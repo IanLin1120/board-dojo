@@ -10,5 +10,6 @@
 | Fairy-Stockfish | 4779441312a5ddfbee5e340ce46a6b95d23cd421（2026-12-15 的 master） | GPL-3.0 | https://github.com/fairy-stockfish/Fairy-Stockfish |
 | KataGo | v1.18.2 | MIT | https://github.com/lightvector/KataGo/tree/v1.18.2 |
 | KataGo 網路 g170 b6c96、b10c128 | 隨 KataGo 原始碼提供 | 見 KataGo 專案 | https://github.com/lightvector/KataGo |
+| three.js（3D 繪圖，包在網頁介面裡） | r170 | MIT | https://github.com/mrdoob/three.js |
 
 GPL-3.0 全文：https://www.gnu.org/licenses/gpl-3.0.txt
