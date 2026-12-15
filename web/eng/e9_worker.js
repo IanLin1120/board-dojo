@@ -18,4 +18,5 @@ function goAnalyze(a) { const A = wkGo(a.n), B = goLoad(a), col = B.M[1], komi =
 function wkRun(op, a) { if (op === 'cl') return clSearch(a); if (op === 'go') return goAnalyze(a); if (op === 'life') return lifeScan(goLoad(a), a.limit); if (op === 'own') { const r = wkGo(a.n).ownership(goLoad(a), a.k || 300); return r; }
   if (op === 'solve') { const B = goLoad(a), r = goSolve(B, {target: a.target, region: a.region, first: a.first, limit: a.limit || 900000}); return {win: r.win, kill: r.kill, over: r.over, pv: r.pv, move: r.move, nodes: r.nodes}; }
   if (op === 'solveAll') { const B = goLoad(a), col = B.M[1], out = []; for (const p of a.region) { if (B.c[p] || !B.legal(p, col)) continue; const X = GoBoard(a.n).copy(B); X.play(p, col); const r = goSolve(X, {target: a.target, region: a.region, first: a.first === 'kill' ? 'live' : 'kill', limit: a.limit || 250000}); out.push({m: p, ok: a.first === 'kill' ? r.kill && !r.over : !r.kill && !r.over, over: r.over, pv: r.pv}); } return out; }
+  if (op === 'daily') return genDaily(a);
   throw new Error('?'); }

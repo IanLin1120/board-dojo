@@ -42,7 +42,7 @@ import java.util.ArrayList;
 /** 日日棋院：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
 public class MainActivity extends Activity {
     static final String HOST = "app.local"; static final int REQ_FILE = 11;
-    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root;
+    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); cur = this;
@@ -56,12 +56,17 @@ public class MainActivity extends Activity {
             v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom)); return android.view.WindowInsets.CONSUMED; } });
         WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(true);
         s.setSupportZoom(false); s.setTextZoom(100); s.setMediaPlaybackRequiresUserGesture(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        eng = new EngineHost(new File(getApplicationInfo().nativeLibraryDir), new File(getFilesDir(), "engines"), new EngineHost.Sink() {
+            public void lines(String id, java.util.List<String> L) { js("window.NE&&NE.on(" + JSONObject.quote(id) + "," + new JSONArray(L) + ")"); }
+            public void exit(String id, int code) { js("window.NE&&NE.exit(" + JSONObject.quote(id) + "," + code + ")"); }
+            public void progress(String n, long d, long t, String err) { js("window.NE&&NE.prog(" + JSONObject.quote(n) + "," + d + "," + t + "," + (err == null ? "null" : JSONObject.quote(err)) + ")"); } });
         web.addJavascriptInterface(new Bridge(), "NB"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         web.loadUrl("https://" + HOST + "/index.html");
     }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
-    @Override protected void onDestroy() { if (cur == this) cur = null; super.onDestroy(); }
+    @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (tts != null) tts.shutdown(); super.onDestroy(); }
+    void js(final String code) { runOnUiThread(new Runnable() { public void run() { try { if (web != null) web.evaluateJavascript(code, null); } catch (Throwable t) { } } }); }
 
     /** 原生 → 網頁的事件（更新進度） */
     static void emit(String type, final String json) {
@@ -103,6 +108,25 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        /* ---- 外部引擎 ---- */
+        @JavascriptInterface public String engInfo() { return "{\"libs\":" + eng.list(eng.libs) + ",\"files\":" + eng.list(eng.data) + ",\"dp\":" + EngineHost.dotprod() + ",\"cores\":" + Runtime.getRuntime().availableProcessors() + "}"; }
+        @JavascriptInterface public String engStart(String id, String lib, String args) { try { JSONArray a = new JSONArray(args); ArrayList<String> L = new ArrayList<String>(); for (int i = 0; i < a.length(); i++) L.add(a.getString(i)); return eng.start(id, lib, L); } catch (Throwable t) { return "引擎啟動失敗：" + t.getMessage(); } }
+        @JavascriptInterface public boolean engSend(String id, String line) { return eng.send(id, line); }
+        @JavascriptInterface public void engStop(String id) { eng.stop(id); }
+        @JavascriptInterface public String engPath(String name) { return eng.file(name).getAbsolutePath(); }
+        @JavascriptInterface public boolean engWrite(String name, String text) { try { eng.write(name, text); return true; } catch (Throwable t) { return false; } }
+        /* 只允許從本 App 的更新網址下載 */
+        @JavascriptInterface public boolean engGet(String name, String sha, double size) { try { eng.download(name, Updater.SOURCE + "engines/" + EngineHost.safe(name), sha, (long) size); return true; } catch (Throwable t) { return false; } }
+        @JavascriptInterface public void engCancel(String name) { eng.cancel(name); }
+        @JavascriptInterface public void engDel(String name) { try { eng.file(name).delete(); } catch (Throwable t) { } }
+        /* ---- 語音（手機內建的文字轉語音） ---- */
+        @JavascriptInterface public void say(final String text, final float pitch, final float rate, final float vol) { runOnUiThread(new Runnable() { public void run() { try {
+            if (tts == null) { tts = new android.speech.tts.TextToSpeech(MainActivity.this, new android.speech.tts.TextToSpeech.OnInitListener() { public void onInit(int st) { if (st == 0) { int r = tts.setLanguage(java.util.Locale.TAIWAN); if (r < 0) r = tts.setLanguage(java.util.Locale.CHINESE); ttsOk = r >= 0; if (ttsOk) say(text, pitch, rate, vol); } } }); return; }
+            if (!ttsOk) return; tts.setPitch(pitch); tts.setSpeechRate(rate); Bundle b = new Bundle(); b.putFloat(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_VOLUME, vol); tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, b, "v"); } catch (Throwable t) { } } }); }
+        /* ---- App 名稱與圖示（25 種組合，各是一個 activity-alias） ---- */
+        @JavascriptInterface public boolean setLook(int name, int icon) { try { PackageManager pm = getPackageManager(); String on = "L" + name + icon; if (!on.matches("L[0-4][0-4]")) return false; String pk = getPackageName();
+            pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + on), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+            for (int i = 0; i < 5; i++) for (int j = 0; j < 5; j++) { String c = "L" + i + j; if (!c.equals(on)) pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + c), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP); } return true; } catch (Throwable t) { return false; } }
         @JavascriptInterface public void vibrate(int ms) { vibrate2(ms, 0); }
         @JavascriptInterface public void vibrate2(int ms, int amp) { try { Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE); if (v == null) return; ms = Math.max(1, Math.min(600, ms)); amp = Math.max(1, Math.min(255, amp));
             if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(ms, v.hasAmplitudeControl() ? amp : VibrationEffect.DEFAULT_AMPLITUDE)); else v.vibrate(ms); } catch (Exception e) { } }
