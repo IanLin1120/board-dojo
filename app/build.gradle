@@ -31,6 +31,7 @@ android {
             if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
         }
     }
+    packaging { jniLibs { useLegacyPackaging true; keepDebugSymbols += ['**/*.so'] } }   // 引擎是可執行檔，要解壓到手機上才能啟動
     lint {
         checkReleaseBuilds false
         abortOnError false

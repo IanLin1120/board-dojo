@@ -14,6 +14,10 @@
 1. 改 `VERSION`，寫 `RELEASE_NOTES.txt`，push 到 `main`，GitHub Actions 會自動建置、簽章、發布。
 2. 只改 `web/`：手機自動收到線上更新（AI 引擎也包在網頁裡，一起更新）；改了 `app/`：把 `version.json` 的 `minApk` 調到新版號。
 
+## 外部引擎
+- 由 `.github/workflows/engines.yml` 從官方原始碼編譯 ARM64 版，放在 `app/src/main/jniLibs/`；神經網路檔在 `engines/`，App 內選用時才下載。授權與原始碼位置見 `NOTICE.md`。
+- `EngineHost.java` 負責啟動與收發指令；`web/parts/c_native.js` 把各引擎的輸出轉成同一種格式。
+
 ## 結構
 - `web/eng/`：自製引擎（西洋棋、象棋 alpha-beta；圍棋 MCTS＋死活窮舉；麻將向聽與台數），在 Web Worker 執行
 - `web/parts/`：介面、解說、教學（`l_data_*`）、定石（`l_data_joseki.js`）、題庫（`m_pz_data.js`）
