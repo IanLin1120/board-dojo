@@ -1,0 +1,21 @@
+# 日日棋院（BoardDojo）
+
+圍棋、象棋、西洋棋、台灣麻將的教學、實戰、AI 分析與殘局。Android APK（WebView 外殼＋單檔網頁介面）＋網頁版，介面與「版本與更新」系統沿用日日帳本。
+
+- 網頁版：https://ianlin1120.github.io/board-dojo/
+- 下載頁（永遠是最新版 APK）：https://ianlin1120.github.io/board-dojo/download.html
+
+## 一次性設定
+1. 建立公開儲存庫 `board-dojo`，把這個資料夾的內容推到 `main`。
+2. Settings → Pages → Source: Deploy from a branch → `main` / root。
+3. Settings → Secrets and variables → Actions：`KEYSTORE_B64`（金鑰檔轉 base64）、`KEYSTORE_PASSWORD`、`KEY_ALIAS`（boarddojo）、`KEY_PASSWORD`。
+
+## 發新版
+1. 改 `VERSION`，寫 `RELEASE_NOTES.txt`，push 到 `main`，GitHub Actions 會自動建置、簽章、發布。
+2. 只改 `web/`：手機自動收到線上更新（AI 引擎也包在網頁裡，一起更新）；改了 `app/`：把 `version.json` 的 `minApk` 調到新版號。
+
+## 結構
+- `web/eng/`：自製引擎（西洋棋、象棋 alpha-beta；圍棋 MCTS＋死活窮舉；麻將向聽與台數），在 Web Worker 執行
+- `web/parts/`：介面、解說、教學（`l_data_*`）、定石（`l_data_joseki.js`）、題庫（`m_pz_data.js`）
+- `tools/gen/`：題庫產生與驗證；`test/`：自動測試
+- 本機建置：`ANDROID_JAR=… KS=… KS_PASS=… KEY_ALIAS=boarddojo KEY_PASS=… tools/build_apk.sh`

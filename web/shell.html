@@ -1,0 +1,35 @@
+<body>
+<div id="app">
+  <section class="page" id="pgHome"><div class="pgBody"><div class="pgInner" id="homeBody"></div></div></section>
+  <section class="page" id="pgLearn">
+    <div class="pgHead two"><div class="phRow"><h1>教學</h1><div class="sub" id="lnSub"></div><span class="grow"></span><button class="swG" data-sw-game></button></div><div id="lnTools"></div></div>
+    <div class="pgBody"><div class="pgInner" id="lnBody"></div></div>
+  </section>
+  <section class="page" id="pgPlay">
+    <div class="pgHead two"><div class="phRow"><h1>實戰</h1><div class="sub" id="plSub"></div><span class="grow"></span><button class="swG" data-sw-game></button></div><div class="pgTools four" id="playTools"></div></div>
+    <div class="pgBody"><div class="pgInner" id="playBody"></div></div>
+  </section>
+  <section class="page" id="pgAna">
+    <div class="pgHead two"><div class="phRow"><h1>AI 分析</h1><div class="sub" id="anaSub"></div><span class="grow"></span><button class="swG" data-sw-game></button></div><div class="pgTools four" id="anaTools"></div></div>
+    <div class="pgBody"><div class="pgInner" id="anaBody"></div></div>
+  </section>
+  <section class="page" id="pgPz">
+    <div class="pgHead two"><div class="phRow"><h1>殘局</h1><div class="sub" id="pzSub"></div><span class="grow"></span><button class="swG" data-sw-game></button></div><div class="pgTools four" id="pzTools"></div></div>
+    <div class="pgBody"><div class="pgInner" id="pzBody"></div></div>
+  </section>
+  <section class="page" id="pgSet">
+    <div class="pgHead"><button class="ic" data-home aria-label="返回">‹</button><div class="grow"><h1>設定</h1><div class="sub">落子、震動、AI、外觀、更新</div></div></div>
+    <div class="pgBody"><div class="pgInner" id="setBody"></div></div>
+  </section>
+  <nav id="tabbar">
+    <button data-tab="Home"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>選棋</button>
+    <button data-tab="Learn"><svg viewBox="0 0 24 24"><path d="M4 5.500c3-1.500 5.500-1.300 8 .5 2.500-1.800 5-2 8-.5V19c-3-1.500-5.500-1.300-8 .5-2.500-1.800-5-2-8-.5zM12 6v13.500"/></svg>教學</button>
+    <button data-tab="Play"><svg viewBox="0 0 24 24"><path d="M5 5l9 9M14 18l4-4M16.500 16.500 20 20M19 5l-5.500 5.500M10 14l-4 4M4 14l6 6M4 20l3.500-3.500M19 5v3.500M19 5h-3.500M5 5v3.500M5 5h3.500"/></svg>實戰</button>
+    <button data-tab="Ana"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20.500 20.500M7.500 12l2-2.500 1.800 1.500 2.200-3"/></svg>AI 分析</button>
+    <button data-tab="Pz"><svg viewBox="0 0 24 24"><path d="M9 4.500a2 2 0 1 1 4 0V6h4.500v4.500H19a2 2 0 1 1 0 4h-1.500V19.500H13V18a2 2 0 1 0-4 0v1.500H4.500V15H6a2 2 0 1 0 0-4H4.500V6H9z"/></svg>殘局</button>
+  </nav>
+</div>
+<div id="busy"><div class="box"><div class="spin"></div><div id="busyT"></div></div></div>
+<div id="toast"></div>
+<input type="file" id="filePick" class="hide">
+</body>

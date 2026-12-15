@@ -1,0 +1,152 @@
+package com.ian.boarddojo;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.util.Base64;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+
+/** 日日棋院：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
+public class MainActivity extends Activity {
+    static final String HOST = "app.local"; static final int REQ_FILE = 11;
+    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b); cur = this;
+        getWindow().setStatusBarColor(Color.parseColor("#efe5d3")); getWindow().setNavigationBarColor(Color.parseColor("#efe5d3")); setBarsLight(true);
+        web = new WebView(this); web.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        web.setBackgroundColor(Color.parseColor("#efe5d3")); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setHapticFeedbackEnabled(false);
+        /* Android 15 以上一律「滿版到邊」：自己把狀態列、導覽列、鍵盤的高度留出來，畫面才不會被蓋住 */
+        root = new android.widget.FrameLayout(this); root.setBackgroundColor(Color.parseColor("#efe5d3")); root.addView(web); setContentView(root); setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
+        if (Build.VERSION.SDK_INT >= 35) root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { @Override public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets ins) {
+            android.graphics.Insets bars = ins.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout()), ime = ins.getInsets(android.view.WindowInsets.Type.ime());
+            v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom)); return android.view.WindowInsets.CONSUMED; } });
+        WebSettings s = web.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setDatabaseEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(true);
+        s.setSupportZoom(false); s.setTextZoom(100); s.setMediaPlaybackRequiresUserGesture(false); s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        web.addJavascriptInterface(new Bridge(), "NB"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
+        web.loadUrl("https://" + HOST + "/index.html");
+    }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
+    @Override protected void onDestroy() { if (cur == this) cur = null; super.onDestroy(); }
+
+    /** 原生 → 網頁的事件（更新進度） */
+    static void emit(String type, final String json) {
+        final MainActivity a = cur; if (a == null || a.web == null) return; if (!"apk".equals(type)) return;
+        final String js = "window.Upd&&Upd.onApk(" + JSONObject.quote(json) + ")";
+        a.runOnUiThread(new Runnable() { public void run() { try { a.web.evaluateJavascript(js, null); } catch (Throwable t) { } } });
+    }
+    void setBarsLight(boolean light) { int f = 0; if (light) { f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR; if (Build.VERSION.SDK_INT >= 26) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR; } getWindow().getDecorView().setSystemUiVisibility(f); }
+    @Override public void onBackPressed() { web.evaluateJavascript("(window.__back&&window.__back())?1:0", new ValueCallback<String>() { @Override public void onReceiveValue(String v) { if (!"1".equals(v)) moveTaskToBack(true); } }); }
+    static String mime(String p) { p = p.toLowerCase(); if (p.endsWith(".html")) return "text/html"; if (p.endsWith(".js") || p.endsWith(".mjs")) return "application/javascript"; if (p.endsWith(".css")) return "text/css"; if (p.endsWith(".json") || p.endsWith(".webmanifest")) return "application/json"; if (p.endsWith(".png")) return "image/png"; return "application/octet-stream"; }
+    void openExternal(String url) { try { Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); } catch (Exception e) { Toast.makeText(this, "無法開啟連結", Toast.LENGTH_SHORT).show(); } }
+
+    class Client extends WebViewClient {
+        @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl(); if (!HOST.equals(u.getHost())) return null; String p = u.getPath(); if (p == null || p.equals("/") || p.isEmpty()) p = "/index.html";
+            try { InputStream in = getAssets().open(p.substring(1)); String m = mime(p); WebResourceResponse res = new WebResourceResponse(m, m.startsWith("text/") || m.contains("json") || m.contains("javascript") ? "utf-8" : null, in);
+                java.util.HashMap<String, String> h = new java.util.HashMap<String, String>(); h.put("Access-Control-Allow-Origin", "*"); res.setResponseHeaders(h); return res; }
+            catch (Exception e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new java.io.ByteArrayInputStream(new byte[0])); }
+        }
+        @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (HOST.equals(u.getHost())) return false; openExternal(u.toString()); return true; }
+    }
+    class Chrome extends WebChromeClient {
+        @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+            if (fileCb != null) fileCb.onReceiveValue(null); fileCb = cb;
+            String type = "*/*"; String[] acc = p.getAcceptTypes(); ArrayList<String> mimes = new ArrayList<String>();
+            if (acc != null) for (String a : acc) if (a != null) for (String x : a.split(",")) { x = x.trim(); if (x.contains("/")) mimes.add(x); }
+            Intent pick = new Intent(Intent.ACTION_GET_CONTENT); pick.addCategory(Intent.CATEGORY_OPENABLE);
+            if (mimes.size() == 1) type = mimes.get(0); pick.setType(type); if (mimes.size() > 1) pick.putExtra(Intent.EXTRA_MIME_TYPES, mimes.toArray(new String[0]));
+            if (p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            try { startActivityForResult(Intent.createChooser(pick, "選擇檔案"), REQ_FILE); } catch (Exception e) { fileCb = null; cb.onReceiveValue(null); }
+            return true;
+        }
+    }
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        if (req != REQ_FILE) { super.onActivityResult(req, res, data); return; }
+        ValueCallback<Uri[]> cb = fileCb; fileCb = null; if (cb == null) return; ArrayList<Uri> out = new ArrayList<Uri>();
+        if (res == RESULT_OK && data != null) { if (data.getClipData() != null) { ClipData cd = data.getClipData(); for (int i = 0; i < cd.getItemCount(); i++) if (cd.getItemAt(i).getUri() != null) out.add(cd.getItemAt(i).getUri()); } else if (data.getData() != null) out.add(data.getData()); }
+        cb.onReceiveValue(out.isEmpty() ? null : out.toArray(new Uri[0]));
+    }
+
+    class Bridge {
+        @JavascriptInterface public void vibrate(int ms) { vibrate2(ms, 0); }
+        @JavascriptInterface public void vibrate2(int ms, int amp) { try { Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE); if (v == null) return; ms = Math.max(1, Math.min(600, ms)); amp = Math.max(1, Math.min(255, amp));
+            if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(ms, v.hasAmplitudeControl() ? amp : VibrationEffect.DEFAULT_AMPLITUDE)); else v.vibrate(ms); } catch (Exception e) { } }
+        @JavascriptInterface public String shareFiles(final String b64Json, final String text, final String pkg) {
+            try { JSONArray a = new JSONArray(b64Json); File d = ShareFiles.dir(MainActivity.this); File[] old = d.listFiles(); if (old != null) for (File f : old) f.delete();
+                final ArrayList<Uri> us = new ArrayList<Uri>(); String mt = null;
+                for (int k = 0; k < a.length(); k++) { JSONObject o = a.getJSONObject(k); String m = o.optString("mime", "image/jpeg"); String ext = m.contains("pdf") ? ".pdf" : m.contains("png") ? ".png" : ".jpg";
+                    File f = new File(d, "board_" + System.currentTimeMillis() + "_" + k + ext); FileOutputStream os = new FileOutputStream(f); os.write(Base64.decode(o.getString("b64"), Base64.DEFAULT)); os.close(); us.add(ShareFiles.uri(MainActivity.this, f));
+                    mt = mt == null ? m : (mt.equals(m) ? mt : (mt.startsWith("image/") && m.startsWith("image/") ? "image/*" : "*/*")); }
+                final String type = mt == null ? "*/*" : mt; final String[] res = {"chooser"}; final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+                runOnUiThread(new Runnable() { public void run() {
+                    Intent i = new Intent(us.size() > 1 ? Intent.ACTION_SEND_MULTIPLE : Intent.ACTION_SEND); i.setType(type);
+                    if (us.size() > 1) i.putParcelableArrayListExtra(Intent.EXTRA_STREAM, us); else if (us.size() == 1) i.putExtra(Intent.EXTRA_STREAM, us.get(0));
+                    if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    if (us.size() > 0) { ClipData cd = ClipData.newRawUri("file", us.get(0)); for (int k = 1; k < us.size(); k++) cd.addItem(new ClipData.Item(us.get(k))); i.setClipData(cd); }
+                    boolean ok = false; if (pkg != null && !pkg.isEmpty()) { try { Intent j = new Intent(i); j.setPackage(pkg); startActivity(j); ok = true; res[0] = "app"; } catch (Throwable t) { } }
+                    if (!ok) { try { startActivity(Intent.createChooser(i, "傳到哪個 App？")); } catch (Throwable t) { res[0] = "fail"; } }
+                    done.countDown(); } });
+                done.await(3, java.util.concurrent.TimeUnit.SECONDS); return res[0];
+            } catch (Throwable t) { return "fail"; } }
+        @JavascriptInterface public String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; } }
+        @JavascriptInterface public void openUrl(final String url) { runOnUiThread(new Runnable() { public void run() { openExternal(url); } }); }
+        @JavascriptInterface public boolean canInstall() { return getPackageManager().canRequestPackageInstalls(); }
+        @JavascriptInterface public void askInstall() { runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { } } }); }
+        @JavascriptInterface public void installApk(String url) { Updater.start(MainActivity.this, url); }
+        @JavascriptInterface public void share(final String text) { runOnUiThread(new Runnable() { public void run() { try { Intent i = new Intent(Intent.ACTION_SEND); i.setType("text/plain"); i.putExtra(Intent.EXTRA_TEXT, text); startActivity(Intent.createChooser(i, "分享")); } catch (Throwable t) { } } }); }
+        @JavascriptInterface public boolean shareImg(final String b64, final String name, final String text, final boolean share) {
+            try { byte[] data = Base64.decode(b64, Base64.DEFAULT); Uri uri;
+                if (Build.VERSION.SDK_INT >= 29) { ContentValues cv = new ContentValues(); cv.put(MediaStore.Images.Media.DISPLAY_NAME, name); cv.put(MediaStore.Images.Media.MIME_TYPE, "image/png"); cv.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/" + getString(R.string.app_name));
+                    uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv); if (uri == null) return false; OutputStream os = getContentResolver().openOutputStream(uri); os.write(data); os.close(); }
+                else { File f = new File(ShareFiles.dir(MainActivity.this), name); FileOutputStream o = new FileOutputStream(f); o.write(data); o.close(); uri = ShareFiles.uri(MainActivity.this, f); }
+                if (share) { final Uri fu = uri; runOnUiThread(new Runnable() { public void run() { try { Intent i = new Intent(Intent.ACTION_SEND); i.setType("image/png"); i.putExtra(Intent.EXTRA_STREAM, fu); if (text != null && !text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text); i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); startActivity(Intent.createChooser(i, "分享")); } catch (Throwable t) { } } }); }
+                return true; } catch (Throwable t) { return false; } }
+        @JavascriptInterface public void copy(String t) { ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE); if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("text", t)); }
+        @JavascriptInterface public String paste() { try { ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE); if (cm == null || !cm.hasPrimaryClip()) return ""; CharSequence t = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this); return t == null ? "" : t.toString(); } catch (Exception e) { return ""; } }
+        @JavascriptInterface public void setBars(final String color, final boolean light) { runOnUiThread(new Runnable() { public void run() { try { int c = Color.parseColor(color); getWindow().setStatusBarColor(c); getWindow().setNavigationBarColor(c); web.setBackgroundColor(c); if (root != null) root.setBackgroundColor(c); setBarsLight(light); } catch (Exception e) { } } }); }
+        @JavascriptInterface public synchronized boolean saveBegin(String name, String mime) {
+            try { if (saveOut != null) { try { saveOut.close(); } catch (Exception e) { } saveOut = null; } saveName = name;
+                if (Build.VERSION.SDK_INT >= 29) { ContentValues cv = new ContentValues(); cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name); cv.put(MediaStore.MediaColumns.MIME_TYPE, mime); cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS); cv.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                    saveUri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv); if (saveUri == null) return false; saveOut = getContentResolver().openOutputStream(saveUri); }
+                else { File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS); if (dir == null) return false; dir.mkdirs(); File f = new File(dir, name); saveUri = null; saveName = f.getAbsolutePath(); saveOut = new FileOutputStream(f); }
+                return saveOut != null; } catch (Exception e) { return false; } }
+        @JavascriptInterface public synchronized boolean saveChunk(String b64) { try { if (saveOut == null) return false; saveOut.write(Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { return false; } }
+        @JavascriptInterface public synchronized String saveEnd() { try { if (saveOut == null) return ""; saveOut.flush(); saveOut.close(); saveOut = null;
+            if (saveUri != null && Build.VERSION.SDK_INT >= 29) { ContentValues cv = new ContentValues(); cv.put(MediaStore.MediaColumns.IS_PENDING, 0); getContentResolver().update(saveUri, cv, null, null); } return saveName; } catch (Exception e) { return ""; } }
+    }
+}

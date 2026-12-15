@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""組合單檔網頁：python3 web/build.py  →  web/dist/，並複製到 APK 的 assets。AI 引擎包在同一個 HTML 裡，線上更新就能升級"""
+import os, shutil, json
+here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..')
+ver = os.environ.get('VER') or open(os.path.join(root, 'VERSION')).read().strip(); cfg = json.load(open(os.path.join(root, 'app.json'), encoding='utf-8'))
+R = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
+eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj'])
+order = ['a_core', 'c_engine', 'd_games', 'd_board', 'e_explain', 'f_table', 'g_play', 'h_mjui', 'i_rec', 'j_ana', 'l_data_a_go', 'l_data_cl', 'l_data_joseki', 'm_pz_data', 'n_pz', 'o_learn', 'h_update', 'p_set']
+icon = open(os.path.join(root, 'tools', 'icon.svg'), encoding='utf-8').read().strip()
+app = '\n'.join(R('parts', n + '.js') for n in order).replace('__VER__', ver).replace('__NAME__', cfg['name']).replace('__REPO__', cfg['repo']).replace('__ICON__', json.dumps(icon, ensure_ascii=False))
+app = app.replace("'use strict';", "'use strict';\n" + eng + '\nconst ENG_SRC = ' + json.dumps(eng + '\n' + R('eng', 'e9_worker.js'), ensure_ascii=False).replace('</', '<\\/') + ';', 1)
+assert '</script' not in app.lower() and "const APP_VERSION = '" + ver + "'" in app
+shell = R('shell.html').strip()
+html = ('<!DOCTYPE html>\n<html lang="zh-Hant" data-theme="light">\n<head>\n<script>' + R('ota_boot.js').replace('__VER__', ver) + '</script>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
+  '<meta name="theme-color" content="#efe5d3">\n<title>' + cfg['name'] + '</title>\n<link rel="icon" href="icon-192.png">\n<link rel="manifest" href="manifest.webmanifest">\n<style>' + R('base.css') + '</style>\n<style>' + R('app.css') + '</style>\n</head>\n'
+  + shell.replace('</body>', '') + '\n<script>' + R('vendor', 'qrgen.js') + '</script>\n<script>' + app + '</script>\n</body>\n</html>\n')
+man = json.dumps({'name': cfg['name'], 'short_name': cfg['name'], 'start_url': './', 'display': 'standalone', 'background_color': '#efe5d3', 'theme_color': '#efe5d3', 'icons': [{'src': 'icon-%d.png' % s, 'sizes': '%dx%d' % (s, s), 'type': 'image/png'} for s in (192, 512)]}, ensure_ascii=False)
+for d in (os.path.join(here, 'dist'), os.path.join(root, 'app', 'src', 'main', 'assets')):
+    os.makedirs(d, exist_ok=True); open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html); open(os.path.join(d, 'manifest.webmanifest'), 'w', encoding='utf-8').write(man)
+    for n in ('icon-192.png', 'icon-512.png'): shutil.copy(os.path.join(here, n), os.path.join(d, n))
+print('built v%s  %d bytes' % (ver, len(html)))
