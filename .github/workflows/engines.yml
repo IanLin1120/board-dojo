@@ -1,0 +1,67 @@
+name: Build engines
+# 從官方原始碼編譯 ARM64 引擎，放進 APK；神經網路檔放在 engines/ 供 App 內下載
+on:
+  workflow_dispatch:
+  push:
+    branches: [engines-build]
+    paths: ['.github/workflows/engines.yml']
+permissions:
+  contents: write
+jobs:
+  engines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 準備工具
+        run: |
+          sudo apt-get update -q; sudo apt-get install -y -q qemu-user-static libeigen3-dev
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"; echo "NDK=$NDK" >> $GITHUB_ENV
+          echo "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin" >> $GITHUB_PATH
+          mkdir -p $RUNNER_TEMP/b app/src/main/jniLibs/arm64-v8a engines
+          echo "LIB=$PWD/app/src/main/jniLibs/arm64-v8a" >> $GITHUB_ENV; echo "ENGD=$PWD/engines" >> $GITHUB_ENV
+      - name: 下載官方原始碼與網路檔
+        working-directory: ${{ runner.temp }}/b
+        run: |
+          git clone -q --depth 1 -b sf_17.1 https://github.com/official-stockfish/Stockfish sf
+          git clone -q https://github.com/official-pikafish/Pikafish pf && git -C pf checkout -q f1b2208ba7fb92f72d5e36f40e17ccf1187fbde0
+          git clone -q --depth 1 https://github.com/fairy-stockfish/Fairy-Stockfish fs
+          git clone -q --depth 1 -b v1.18.2 https://github.com/lightvector/KataGo kg
+          for n in nn-1c0000000000.nnue nn-37f18f62d772.nnue; do curl -fsSL -o $ENGD/$n https://raw.githubusercontent.com/official-stockfish/networks/master/$n; cp $ENGD/$n sf/src/; done
+          curl -fsSL -o $ENGD/pikafish.nnue https://github.com/official-pikafish/Networks/releases/download/master-net/pikafish.nnue; cp $ENGD/pikafish.nnue pf/src/
+          cp kg/cpp/tests/models/g170e-b10c128-s1141046784-d204142634.bin.gz $ENGD/kata-b10.bin.gz
+          cp kg/cpp/tests/models/g170-b6c96-s175395328-d26788732.bin.gz $ENGD/kata-b6.bin.gz
+      - name: 編譯 Stockfish、Pikafish、Fairy-Stockfish
+        working-directory: ${{ runner.temp }}/b
+        run: |
+          L='-static -Wl,-z,max-page-size=16384'
+          for a in armv8 armv8-dotprod; do
+            (cd sf/src && make clean >/dev/null; make -j4 build ARCH=$a COMP=ndk EXTRACXXFLAGS=-DNNUE_EMBEDDING_OFF EXTRALDFLAGS="$L" && cp stockfish $LIB/libstockfish_$a.so)
+            (cd pf/src && make clean >/dev/null; make -j4 build ARCH=$a COMP=ndk EXTRACXXFLAGS=-DNNUE_EMBEDDING_OFF EXTRALDFLAGS="$L" && cp pikafish $LIB/libpikafish_$a.so)
+          done
+          (cd fs/src && make -j4 build ARCH=armv8 COMP=ndk largeboards=yes nnue=no EXTRACXXFLAGS=-DNNUE_EMBEDDING_OFF EXTRALDFLAGS="$L" && cp stockfish $LIB/libfairy.so)
+          cd $LIB; for a in stockfish pikafish; do mv lib${a}_armv8-dotprod.so lib${a}_dp.so; done
+      - name: 編譯 KataGo（Eigen CPU）
+        working-directory: ${{ runner.temp }}/b
+        run: |
+          mkdir kb; cd kb
+          cmake ../kg/cpp -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release \
+            -DUSE_BACKEND=EIGEN -DNO_GIT_REVISION=1 -DNO_LIBZIP=1 -DBUILD_DISTRIBUTED=0 -DEIGEN3_INCLUDE_DIRS=/usr/include/eigen3 -DEigen3_DIR=/usr/share/eigen3/cmake \
+            -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_EXE_LINKER_FLAGS='-static -Wl,-z,max-page-size=16384'
+          make -j4; cp katago $LIB/libkatago.so
+      - name: 用模擬器實際跑每個引擎
+        run: |
+          cd $LIB; for f in *.so; do llvm-strip $f; done; ls -la; Q=qemu-aarch64-static
+          t(){ echo "== $1"; (printf "$2"; sleep 25; echo quit) | $Q ./$1 | grep -v '^option' | tail -3 | tee /tmp/o; grep -q '^bestmove' /tmp/o; }
+          for a in armv8 dp; do
+            t libstockfish_$a.so "uci\nsetoption name EvalFile value $ENGD/nn-1c0000000000.nnue\nsetoption name EvalFileSmall value $ENGD/nn-37f18f62d772.nnue\nposition startpos\ngo depth 6\n"
+            t libpikafish_$a.so "uci\nsetoption name EvalFile value $ENGD/pikafish.nnue\nposition startpos\ngo depth 6\n"
+          done
+          t libfairy.so "uci\nsetoption name UCI_Variant value xiangqi\nposition startpos\ngo depth 6\n"
+          $Q ./libkatago.so version
+          printf 'logToStderr=true\nnumAnalysisThreads=1\nnumSearchThreadsPerAnalysisThread=2\nnnMaxBatchSize=2\n' > /tmp/k.cfg
+          (echo '{"id":"a","moves":[["B","E5"]],"rules":"chinese","komi":7.5,"boardXSize":9,"boardYSize":9,"maxVisits":4}'; sleep 1) | timeout 300 $Q ./libkatago.so analysis -config /tmp/k.cfg -model $ENGD/kata-b6.bin.gz | tee /tmp/o | cut -c1-200; grep -q moveInfos /tmp/o
+      - name: 提交
+        if: always()
+        run: |
+          sha256sum engines/* app/src/main/jniLibs/arm64-v8a/* || true; git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add engines app/src/main/jniLibs; git commit -q -m "engines: ARM64 引擎與網路檔 [skip ci]" && git push origin HEAD:engines-build || true
