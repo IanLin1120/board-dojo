@@ -1,0 +1,14 @@
+# 第三方元件
+
+引擎都是獨立的執行檔，App 以文字指令和它們溝通；原始碼未經修改，由 `.github/workflows/engines.yml` 編譯。
+
+| 元件 | 版本 | 授權 | 原始碼 |
+|---|---|---|---|
+| Stockfish | sf_17.1 | GPL-3.0 | https://github.com/official-stockfish/Stockfish/tree/sf_17.1 |
+| Pikafish | f1b2208ba7fb92f72d5e36f40e17ccf1187fbde0 | GPL-3.0 | https://github.com/official-pikafish/Pikafish |
+| pikafish.nnue | master-net | 僅限非商業使用，見官方說明 | https://github.com/official-pikafish/Networks |
+| Fairy-Stockfish | 4779441312a5ddfbee5e340ce46a6b95d23cd421（2026-12-15 的 master） | GPL-3.0 | https://github.com/fairy-stockfish/Fairy-Stockfish |
+| KataGo | v1.18.2 | MIT | https://github.com/lightvector/KataGo/tree/v1.18.2 |
+| KataGo 網路 g170 b6c96、b10c128 | 隨 KataGo 原始碼提供 | 見 KataGo 專案 | https://github.com/lightvector/KataGo |
+
+GPL-3.0 全文：https://www.gnu.org/licenses/gpl-3.0.txt
