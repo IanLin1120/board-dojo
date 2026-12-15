@@ -45,7 +45,7 @@ jobs:
         run: |
           mkdir kb; cd kb
           cmake ../kg/cpp -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release \
-            -DUSE_BACKEND=EIGEN -DNO_GIT_REVISION=1 -DNO_LIBZIP=1 -DBUILD_DISTRIBUTED=0 -DEIGEN3_INCLUDE_DIRS=/usr/include/eigen3 -DEigen3_DIR=/usr/share/eigen3/cmake \
+            -DCMAKE_CXX_FLAGS='-include sys/endian.h' -DUSE_BACKEND=EIGEN -DNO_GIT_REVISION=1 -DNO_LIBZIP=1 -DBUILD_DISTRIBUTED=0 -DEIGEN3_INCLUDE_DIRS=/usr/include/eigen3 -DEigen3_DIR=/usr/share/eigen3/cmake \
             -DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=BOTH -DCMAKE_EXE_LINKER_FLAGS='-static -Wl,-z,max-page-size=16384'
           make -j4; cp katago $LIB/libkatago.so
       - name: 用模擬器實際跑每個引擎
