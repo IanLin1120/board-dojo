@@ -3,7 +3,7 @@ import sys, os, glob, json, re, difflib, subprocess, numpy as np, sherpa_onnx
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from lines import *
 from pypinyin import lazy_pinyin
 D=glob.glob('/home/claude/tts/sherpa-onnx-sense-voice*/')[0]; M=[f for f in glob.glob(D+'*.onnx')]; m=[x for x in M if 'int8' in x] or M
-R=sherpa_onnx.OfflineRecognizer.from_sense_voice(model=m[0],tokens=D+'tokens.txt',num_threads=2,language='zh',use_itn=False); O='/home/claude/tts/out/'; bad=[]; n=0; tot=0
+R=sherpa_onnx.OfflineRecognizer.from_sense_voice(model=m[0],tokens=D+'tokens.txt',num_threads=2,language='zh',use_itn=False); O='/home/claude/tts/out2/'; bad=[]; n=0; tot=0
 py=lambda t: ''.join(lazy_pinyin(re.sub(r'[^一-鿿A-Za-z]','',t))).lower()
 for c in V:
     if V[c].get('nan'): continue

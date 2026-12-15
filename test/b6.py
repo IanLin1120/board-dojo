@@ -11,28 +11,35 @@ prep(a,'阿明',['man','gin','yue','jiao']); prep(b,'小華',['man','gin','yue',
 def join(x,code): x.ev("NET.lobby('go')"); x.wait(250); x.pg.locator('#ntI').fill(code); x.tap('[data-a=join]')
 def host(g,d=1):
     a.ev("g=>NET.lobby(g)",g); a.wait(250)
-    if g=='lb': a.pg.locator(f'.sheet .seg[data-k=d] button[data-v="{d}"]').click()
+    if g=='lb': a.pg.locator(f'.sheet .seg[data-op=decks] button[data-v="{d}"]').click()
+    two=g=='dk'
+    if two: a.pg.locator('.sheet .seg[data-op=rule] button[data-v=an]').click()
     a.tap('[data-a=host]'); assert w(a,'!!NET.R&&NET.up'); return a.ev('NET.R.code')
-G=sys.argv[1].split(',') if len(sys.argv)>1 else ['b2','s7','bj','om','lb','lb2','xm','mj']
+G=sys.argv[1].split(',') if len(sys.argv)>1 else ['b2','dk','s7','bj','om','lb','lb2','xm','mj']
+ALL=P
 for gi,gg in enumerate(G):
-    g=gg[:2]; code=host(g,2 if gg=='lb2' else 1); join(b,code); join(c,code); s=w(a,'TN.count()===3')
-    if gi==0: ok('三人坐下',s and w(b,'TN.on&&TN.seats.filter(s=>s&&s.u).length===3')); a.wait(200); a.shot('lob')
+    g=gg[:2]; code=host(g,2 if gg=='lb2' else 1); join(b,code); P=ALL
+    if g=='dk':
+        s=w(a,'TN.count()===2'); join(c,code); ok('暗棋坐滿後第三人會被告知',w(c,'!NET.R')); P=[a,b]
+    else: join(c,code); s=w(a,'TN.count()===3')
+    if gi==0 and g!='dk': ok('三人坐下',s and w(b,'TN.on&&TN.seats.filter(s=>s&&s.u).length===3')); a.wait(200); a.shot('lob')
     a.tap('[data-a=go]'); ok(gg+' 三邊都開桌',all(w(x,f"PT.el&&PT.k==='{g}'&&PT.v") for x in P)); 
-    if gi==0: ok('同角色自動錯開',a.ev("new Set(Cast.ov.id).size")==4 and b.ev("Cast.ov.n[0]")=='小華',b.ev("JSON.stringify(Cast.ov)")); ok('加入的人拿不到別人的牌',b.ev("!PT.H&&!JSON.stringify(PT.v).includes('hands')"))
+    if gi==0 and g!='dk': ok('同角色自動錯開',a.ev("new Set(Cast.ov.id).size")==4 and b.ev("Cast.ov.n[0]")=='小華',b.ev("JSON.stringify(Cast.ov)")); ok('加入的人拿不到別人的牌',b.ev("!PT.H&&!JSON.stringify(PT.v).includes('hands')"))
     for x in P: x.ev('window.AUTO=1')
-    f=all(w(x,'!!PT.done',170000) for x in P); D=[x.ev('PT.done&&PT.done.d') for x in P]; p=[x.ev('TN.me') for x in P]; same=f and all(D[i] is None or D[i]==[D[0][(p[i]+k)%4] for k in range(4)] for i in range(3)); ok(gg+' 打完而且三邊結果一致',same,(D,p) if f else [x.ev('JSON.stringify({v:PT.v,sent:PT.sent,q:TN.pq.length,in:PT.in&&PT.in.L})').__str__()[:300] for x in P])
-    if gi==0: a.tap('.ptE [data-x=again]'); ok('房主再開一局，大家一起重來',all(w(x,'!PT.done&&PT.v') for x in P))
+    f=all(w(x,'!!PT.done',170000) for x in P); D=[x.ev('PT.done&&PT.done.d') for x in P]; p=[x.ev('TN.me') for x in P]; same=f and all(D[i] is None or D[i]==[D[0][(p[i]+k)%4] for k in range(4)] for i in range(len(P))); ok(gg+' 打完而且三邊結果一致',same,(D,p) if f else [x.ev('JSON.stringify({v:PT.v,sent:PT.sent,q:TN.pq.length,in:PT.in&&PT.in.L})').__str__()[:300] for x in P])
+    if gi==0: a.ev('()=>{PT.hold=0;PT.draw()}'); a.tap('.ptE [data-x=again]'); ok('房主再開一局，大家一起重來',all(w(x,'!PT.done&&PT.v') for x in P))
     if gg==G[-1]: break
     for x in P: x.ev('window.AUTO=0')
-    a.ev('PT.close()'); ok(gg+' 房主關桌，朋友也回到外面',w(b,'!PT.el') and w(c,'!PT.el')); [x.wait(400) for x in P]
+    a.ev('PT.close()'); ok(gg+' 房主關桌，朋友也回到外面',all(w(x,'!PT.el') for x in P[1:])); [x.wait(400) for x in P]
+P=ALL
 # 漏訊息、重開、離開、補位
 for x in P: x.ev('window.AUTO=0')
 a.ev('PT.close()'); w(b,'!PT.el'); w(c,'!PT.el'); code=host('b2'); join(b,code); join(c,code); w(a,'TN.count()===3'); a.tap('[data-a=go]'); [w(x,'PT.v') for x in P]
 b.ev("{const m=TN.msg;let n=0;TN.msg=o=>{if(o.t==='tv'&&++n%3===0)return true;return m(o)};0}")
 for x in P: x.ev('window.AUTO=1')
-ok('每三則漏一則畫面仍能打完',all(w(x,'!!PT.done',170000) for x in P)); a.ev('window.AUTO=0'); a.tap('.ptE [data-x=again]'); w(c,'!PT.done&&PT.v'); c.ev('window.AUTO=0')
+ok('每三則漏一則畫面仍能打完',all(w(x,'!!PT.done',170000) for x in P)); a.ev('window.AUTO=0'); a.ev('()=>{PT.hold=0;PT.draw()}'); a.tap('.ptE [data-x=again]'); w(c,'!PT.done&&PT.v'); c.ev('window.AUTO=0')
 c.pg.reload(); c.pg.wait_for_function('window.__ready===true'); c.ev("S.onboard=true;sheets.slice().forEach(x=>x.close())"); u=c.ev('S.uid'); prep(c,'美美',['mi','gin','yue','jiao']); join(c,code); ok('朋友重開 App 用同一個房號回到原座位',w(c,"PT.el&&PT.net&&PT.v") and c.ev('TN.me')==2,(u,c.ev('TN.me'))); ok('手牌和房主記的一致',c.ev('PT.v.hand.length')==a.ev('PT.H.g.hands[2].length'))
 b.ev('PT.close()'); ok('有人離開由電腦接手',w(a,'!TN.human(1)')); a.ev('window.AUTO=1'); c.ev('window.AUTO=1'); ok('剩兩人照樣打完',w(a,'!!PT.done',170000) and w(c,'!!PT.done',30000))
-a.ev("void NET.send({t:'say',x:'👏 好棋！'})"); ok('快捷訊息顯示在角色旁',w(c,"document.querySelector('.spk')",5000))
+b_=c.ev('()=>{document.querySelectorAll(".fxK").forEach(x=>x.remove())}'); a.ev("()=>PT.emote(0,'flip')"); ok('情緒貼圖傳到朋友畫面',w(c,"document.querySelector('.fxK')",5000)); a.ev("void NET.send({t:'say',x:'👏 好棋！'})"); ok('快捷訊息顯示在角色旁',w(c,"document.querySelector('.spk')",5000))
 for x in P: print([e for e in x.err if 'GL Driver' not in e][:4])
 R.append(not any(e for x in P for e in x.err if 'GL Driver' not in e)); print(sum(R),'/',len(R)); [x.close() for x in (c,b,a)]
