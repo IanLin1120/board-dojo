@@ -21,5 +21,5 @@
 ## 結構
 - `web/eng/`：自製引擎（西洋棋、象棋 alpha-beta；圍棋 MCTS＋死活窮舉；麻將向聽與台數），在 Web Worker 執行
 - `web/parts/`：介面、解說、教學（`l_data_*`）、定石（`l_data_joseki.js`）、題庫（`m_pz_data.js`）
-- `tools/gen/`：題庫產生與驗證；`test/`：自動測試
+- `tools/gen/`：題庫產生與驗證；`test/`：自動測試；`tools/voice/`：角色台詞與語音合成；`voices/`：App 下載的語音包；`tools/look/chess3d.py`：西洋棋子算圖
 - 本機建置：`ANDROID_JAR=… KS=… KS_PASS=… KEY_ALIAS=boarddojo KEY_PASS=… tools/build_apk.sh`

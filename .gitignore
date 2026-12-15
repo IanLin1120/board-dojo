@@ -6,3 +6,4 @@ local.properties
 *.keystore
 web/dist/
 app/src/main/assets/
+__pycache__/

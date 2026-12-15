@@ -17,7 +17,7 @@ class App:
         if eng:
             for n, f in (('__ES', s.es), ('__EW', s.ew), ('__EK', s.ek), ('__EP', s.ep)): s.c.expose_function(n, f)
             js += f'window.__NET={json.dumps(NET)};window.__EI={json.dumps({"libs": {k: 1 for k in BIN}, "files": {k: os.path.getsize(v) for k, v in NET.items()} if files else {}, "dp": False, "cores": 4})};' + EB
-        s.c.add_init_script(js + init); s.pg = s.c.new_page(); s.pg.on('pageerror', lambda e: s.err.append('PE ' + str(e)[:300])); s.pg.on('console', lambda m: s.err.append('C ' + m.text[:300]) if m.type in ('error', 'warning') and 'ERR_' not in m.text and 'Failed to load' not in m.text else None)
+        s.c.add_init_script(js + init); s.pg = s.c.new_page(); s.pg.on('pageerror', lambda e: s.err.append('PE ' + str(e)[:200] + ' @ ' + (e.stack or '')[:260])); s.pg.on('console', lambda m: s.err.append('C ' + m.text[:300]) if m.type in ('error', 'warning') and 'ERR_' not in m.text and 'Failed to load' not in m.text else None)
         s.c.route('https://ianlin1120.github.io/**', lambda r: r.abort()); s.port = serve(); s.pg.goto(url or f'http://127.0.0.1:{s.port}/index.html'); s.pg.wait_for_function('window.__ready===true'); s.pg.evaluate('window.NE0=NE')
         if eng: s.pg.evaluate('''setInterval(async()=>{const L=await __EP();for(const [i,l,x] of L){if(l.length)NE.on(i,l);if(x)NE.exit(i,0)}},40)''')
         if not url: s.pg.evaluate("S.onboard=true;sheets.slice().forEach(x=>x.close())"); s.wait(350)
