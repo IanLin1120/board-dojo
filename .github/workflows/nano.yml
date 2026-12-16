@@ -1,0 +1,33 @@
+name: 查看 ML Kit GenAI 介面
+on:
+  push:
+    branches: [nano-check]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: |
+          mkdir -p /tmp/q && cd /tmp/q
+          echo "dependencyResolutionManagement { repositories { google(); mavenCentral() } }" > settings.gradle
+          V=$(curl -s https://dl.google.com/dl/android/maven2/com/google/mlkit/genai-prompt/maven-metadata.xml | tee meta.txt | grep -o '<latest>[^<]*' | cut -c9-)
+          cat > build.gradle <<G
+          plugins { id 'java' }
+          configurations { x }
+          dependencies { x 'com.google.mlkit:genai-prompt:$V' }
+          task cp(type: Copy) { from configurations.x; into 'lib' }
+          G
+          gradle --no-daemon cp 2>&1 | tail -20 > log.txt || true
+          cat meta.txt >> log.txt; ls -la lib >> log.txt || true
+          for f in lib/*.aar; do n=$(basename $f .aar); mkdir -p u/$n; unzip -qo $f -d u/$n; done
+          for d in u/genai-*; do echo "== $d"; cat $d/AndroidManifest.xml; cat $d/META-INF/com/android/build/gradle/aar-metadata.properties; for c in $(unzip -l $d/classes.jar | grep -o 'com/google/mlkit/genai/[A-Za-z/$]*\.class' | grep -v internal | grep -v '\$[0-9]'); do javap -cp "$d/classes.jar" "$(echo ${c%.class} | tr / .)"; done; done > api.txt 2>&1 || true
+          cp log.txt api.txt $GITHUB_WORKSPACE/
+      - run: |
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add log.txt api.txt; git commit -m "api [skip ci]"; git push
