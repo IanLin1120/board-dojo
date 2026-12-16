@@ -41,11 +41,11 @@ import java.util.ArrayList;
 
 /** 日日棋院：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
 public class MainActivity extends Activity {
-    static final String HOST = "app.local"; static final int REQ_FILE = 11;
-    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk, ttsLis, land, light; NanoHost nano;
+    static final String HOST = "app.local"; static final int REQ_FILE = 11, REQ_CAM = 12;
+    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk, ttsLis, land, light; NanoHost nano; String link = ""; android.webkit.PermissionRequest camReq;
 
     @Override protected void onCreate(Bundle b) {
-        super.onCreate(b); cur = this;
+        super.onCreate(b); cur = this; if (b == null) link = linkOf(getIntent());
         getWindow().setStatusBarColor(Color.parseColor("#efe5d3")); getWindow().setNavigationBarColor(Color.parseColor("#efe5d3")); setBarsLight(true);
         web = new WebView(this); web.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         web.setBackgroundColor(Color.parseColor("#efe5d3")); web.setOverScrollMode(View.OVER_SCROLL_NEVER); web.setHapticFeedbackEnabled(false);
@@ -64,6 +64,14 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "NB"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         web.loadUrl("https://" + HOST + "/index.html");
     }
+    /** 邀請連結 boarddojo://room/房號、boarddojo://friend/代碼；只接受固定格式，其他內容一律不理 */
+    static String linkOf(Intent i) { try { if (i == null || !Intent.ACTION_VIEW.equals(i.getAction()) || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return ""; Uri u = i.getData(); if (u == null || !"boarddojo".equals(u.getScheme())) return ""; String h = u.getHost(), p = u.getLastPathSegment(), g = u.getQueryParameter("g"); if (p == null) return ""; p = p.toUpperCase(java.util.Locale.ROOT);
+        if ("room".equals(h) && p.matches("[1-9][A-Z0-9]{5}")) return "?room=" + p + (g != null && g.matches("[a-z0-9]{2,5}") ? "&g=" + g : ""); if ("friend".equals(h) && p.matches("[A-HJ-NP-Z2-9]{12}")) return "?friend=" + p; } catch (Throwable t) { } return ""; }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); String l = linkOf(i); if (!l.isEmpty()) js("window.onLink&&onLink(" + JSONObject.quote(l) + ")"); }
+    /** 掃描 QR Code 的相機：只給 App 自己的頁面，而且只給影像 */
+    void camera(android.webkit.PermissionRequest r) { boolean v = false; for (String x : r.getResources()) if (android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(x)) v = true; if (!v || r.getOrigin() == null || !HOST.equals(r.getOrigin().getHost())) { r.deny(); return; }
+        if (checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) { r.grant(new String[]{android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE}); return; } if (camReq != null) camReq.deny(); camReq = r; requestPermissions(new String[]{android.Manifest.permission.CAMERA}, REQ_CAM); }
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q != REQ_CAM || camReq == null) return; android.webkit.PermissionRequest r = camReq; camReq = null; if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) r.grant(new String[]{android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE}); else r.deny(); }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
     @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (nano != null) nano.close(); if (tts != null) tts.shutdown(); super.onDestroy(); }
@@ -93,6 +101,8 @@ public class MainActivity extends Activity {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { Uri u = r.getUrl(); if (HOST.equals(u.getHost())) return false; openExternal(u.toString()); return true; }
     }
     class Chrome extends WebChromeClient {
+        @Override public void onPermissionRequest(final android.webkit.PermissionRequest r) { runOnUiThread(new Runnable() { public void run() { try { camera(r); } catch (Throwable t) { r.deny(); } } }); }
+        @Override public void onPermissionRequestCanceled(android.webkit.PermissionRequest r) { if (camReq == r) camReq = null; }
         @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
             if (fileCb != null) fileCb.onReceiveValue(null); fileCb = cb;
             String type = "*/*"; String[] acc = p.getAcceptTypes(); ArrayList<String> mimes = new ArrayList<String>();
@@ -170,6 +180,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean canInstall() { return getPackageManager().canRequestPackageInstalls(); }
         @JavascriptInterface public void askInstall() { runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { } } }); }
         @JavascriptInterface public void installApk(String url) { Updater.start(MainActivity.this, url); }
+        /* 開 App 時帶進來的邀請連結，讀一次就清掉 */
+        @JavascriptInterface public synchronized String link() { String l = link; link = ""; return l; }
+        /* 文字直接傳到指定的 App（LINE）；沒裝就讓使用者自己選 */
+        @JavascriptInterface public String shareTo(final String text, final String pkg) { final String[] res = {"app"}; final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1); runOnUiThread(new Runnable() { public void run() { Intent i = new Intent(Intent.ACTION_SEND); i.setType("text/plain"); i.putExtra(Intent.EXTRA_TEXT, text); try { Intent j = new Intent(i); j.setPackage(pkg); startActivity(j); } catch (Throwable t) { res[0] = "chooser"; try { startActivity(Intent.createChooser(i, "分享")); } catch (Throwable x) { res[0] = "fail"; } } done.countDown(); } }); try { done.await(3, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { } return res[0]; }
         @JavascriptInterface public void share(final String text) { runOnUiThread(new Runnable() { public void run() { try { Intent i = new Intent(Intent.ACTION_SEND); i.setType("text/plain"); i.putExtra(Intent.EXTRA_TEXT, text); startActivity(Intent.createChooser(i, "分享")); } catch (Throwable t) { } } }); }
         @JavascriptInterface public boolean shareImg(final String b64, final String name, final String text, final boolean share) {
             try { byte[] data = Base64.decode(b64, Base64.DEFAULT); Uri uri;

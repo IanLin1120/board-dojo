@@ -11,8 +11,8 @@ def serve(d=None, port=0):
 NB = '''window.__vib=0;window.NB={vibrate2(){window.__vib++},vibrate(){},version(){return "1.1.0"},setBars(){},copy(t){window.__cp=t},paste(){return ""},openUrl(u){window.__url=u},share(t){window.__sh=t},shareFiles(){return "app"},canInstall(){return true},installApk(u){window.__apk=u},saveBegin(){return false},say(t){(window.__say=window.__say||[]).push(t)},setLook(a,b){window.__look=[a,b];return true}};'''
 EB = '''Object.assign(NB,{engInfo(){return JSON.stringify(__EI)},engStart(i,l,a){__ES(i,l,a);return ""},engSend(i,s){__EW(i,s);return true},engStop(i){__EK(i)},engPath(n){return __NET[n]||n},engWrite(){return true},engGet(n,s,z){let d=0;const t=setInterval(()=>{d+=z/6;if(d>=z){clearInterval(t);__EI.files[n]=z;window.NE&&NE.prog(n,z,z,"")}else window.NE&&NE.prog(n,d,z,null)},120);return true},engCancel(n){window.NE&&NE.prog(n,0,1,"已取消")},engDel(n){delete __EI.files[n]}});'''
 class App:
-    def __init__(s, w=412, h=892, nb=True, eng=False, files=True, init='', p=None, url=None, scale=2):
-        s.own = p is None; s.p = p or sync_playwright().start(); s.b = s.p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    def __init__(s, w=412, h=892, nb=True, eng=False, files=True, init='', p=None, url=None, scale=2, args=()):
+        s.own = p is None; s.p = p or sync_playwright().start(); s.b = s.p.chromium.launch(executable_path='/usr/bin/google-chrome', args=list(args)+['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         s.c = s.b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=scale, has_touch=True, locale='zh-TW', timezone_id='Asia/Taipei'); s.err = []; s.pr = {}; js = NB if nb else ''
         if eng:
             for n, f in (('__ES', s.es), ('__EW', s.ew), ('__EK', s.ek), ('__EP', s.ep)): s.c.expose_function(n, f)

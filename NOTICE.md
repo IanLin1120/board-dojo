@@ -15,6 +15,8 @@
 | WORLD／pyworld（調整語調的工具，不含在 App 裡） | — | BSD／MIT | https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder |
 | sherpa-onnx（執行語音合成的工具，不含在 App 裡） | — | Apache-2.0 | https://github.com/k2-fsa/sherpa-onnx |
 | ML Kit GenAI Prompt API（呼叫手機內建的離線 Gemini Nano；模型由系統下載，不含在 App 裡） | genai-prompt 1.0.0 | Google ML Kit 服務條款 | https://developers.google.com/ml-kit/terms |
+| jsQR（讀取 QR Code，包在網頁介面裡） | 1.4.0 | Apache-2.0 | https://github.com/cozmo/jsQR |
+| QR Code Generator for JavaScript（產生 QR Code，包在網頁介面裡） | — | MIT | https://github.com/kazuhikoarase/qrcode-generator |
 | three.js（3D 繪圖，包在網頁介面裡） | r170 | MIT | https://github.com/mrdoob/three.js |
 
 GPL-3.0 全文：https://www.gnu.org/licenses/gpl-3.0.txt
