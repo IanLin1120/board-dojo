@@ -1,6 +1,7 @@
 'use strict';
+/* 舊版 Safari 沒有 roundRect */ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(Array.isArray(r) ? r[0] : +r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 /* ============================================================
-   日日棋院 — 核心：工具、資料儲存、主題、面板、拖曳排序（沿用日日帳本）
+   棋樂無窮 — 核心：工具、資料儲存、主題、面板、拖曳排序（沿用日日帳本）
    ============================================================ */
 const APP_NAME = '__NAME__';
 const APP_VERSION = '__VER__';

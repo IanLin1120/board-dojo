@@ -39,7 +39,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 
-/** 日日棋院：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
+/** 棋樂無窮：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
 public class MainActivity extends Activity {
     static final String HOST = "app.local"; static final int REQ_FILE = 11, REQ_CAM = 12;
     static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk, ttsLis, land, light; NanoHost nano; String link = ""; android.webkit.PermissionRequest camReq;
@@ -152,9 +152,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void nanoDown() { nano.download(); }
         @JavascriptInterface public void nanoAsk(String id, String prompt, String b64, float temp) { nano.ask(id, prompt, b64, temp); }
         /* ---- App 名稱與圖示（25 種組合，各是一個 activity-alias） ---- */
-        @JavascriptInterface public boolean setLook(int name, int icon) { try { PackageManager pm = getPackageManager(); String on = "L" + name + icon; if (!on.matches("L[0-4][0-4]")) return false; String pk = getPackageName();
+        @JavascriptInterface public boolean setLook(int name, int icon) { try { PackageManager pm = getPackageManager(); String on = "L" + name + icon; if (!on.matches("L[0-4][0-4]|L0[56]")) return false; String pk = getPackageName();
             pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + on), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
-            for (int i = 0; i < 5; i++) for (int j = 0; j < 5; j++) { String c = "L" + i + j; if (!c.equals(on)) pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + c), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP); } return true; } catch (Throwable t) { return false; } }
+            for (int i = 0; i < 5; i++) for (int j = 0; j < (i == 0 ? 7 : 5); j++) { String c = "L" + i + j; if (!c.equals(on)) pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + c), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP); } return true; } catch (Throwable t) { return false; } }
         @JavascriptInterface public void vibrate(int ms) { vibrate2(ms, 0); }
         @JavascriptInterface public void vibrate2(int ms, int amp) { try { Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE); if (v == null) return; ms = Math.max(1, Math.min(600, ms)); amp = Math.max(1, Math.min(255, amp));
             if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(ms, v.hasAmplitudeControl() ? amp : VibrationEffect.DEFAULT_AMPLITUDE)); else v.vibrate(ms); } catch (Exception e) { } }

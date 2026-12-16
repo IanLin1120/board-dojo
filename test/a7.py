@@ -4,7 +4,7 @@ a=App(); H={'Access-Control-Allow-Origin':'*'}; R={'app':'1.0.1','apk':10000,'ap
 def rt(r):
     u=r.request.url; hits.append(u.split('/')[-1].split('?')[0])
     if 'version.json' in u: r.fulfill(json=R,headers=H)
-    elif 'apks.json' in u: r.fulfill(json=[{'v':'1.1.0','file':'日日棋院_v1.1.0.apk','date':'2026-12-16','size':900000,'notes':'新功能'},{'v':'1.0.0','file':'日日棋院_v1.0.0.apk','date':'2026-12-15','size':800000}],headers=H)
+    elif 'apks.json' in u: r.fulfill(json=[{'v':'1.1.0','file':'棋樂無窮_v1.1.0.apk','date':'2026-12-16','size':900000,'notes':'新功能'},{'v':'1.0.0','file':'棋樂無窮_v1.0.0.apk','date':'2026-12-15','size':800000}],headers=H)
     elif 'index.html' in u: r.fulfill(body=body['h'],content_type='text/html',headers=H)
     else: r.abort()
 a.c.unroute('https://ianlin1120.github.io/**'); a.c.route('https://ianlin1120.github.io/**',rt)

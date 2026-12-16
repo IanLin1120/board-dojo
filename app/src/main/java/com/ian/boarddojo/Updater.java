@@ -62,6 +62,7 @@ final class Updater {
             c.setInstanceFollowRedirects(false);
             c.setConnectTimeout(20000);
             c.setReadTimeout(60000);
+            c.setRequestProperty("Accept-Encoding", "identity");   /* 不要壓縮，才拿得到正確的總大小、算得出百分比 */
             int code = c.getResponseCode();
             if (code >= 300 && code < 400) {
                 u = new URL(new URL(u), c.getHeaderField("Location")).toString();
@@ -78,7 +79,7 @@ final class Updater {
                 os.write(buf, 0, n);
                 got += n;
                 long now = System.currentTimeMillis();
-                if (now - last > 400) { last = now; report("download", len > 0 ? (double) got / len : -1, null); }
+                if (now - last > 400) { last = now; report("download", len > 0 ? (double) got / len : -1, String.format(java.util.Locale.US, "%.1f", got / 1048576.0) + (len > 0 ? "／" + String.format(java.util.Locale.US, "%.1f", len / 1048576.0) : "") + " MB"); }
             }
             os.close();
             in.close();

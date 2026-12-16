@@ -19,7 +19,7 @@ const NE = {info: {libs: {}, files: {}}, P: {}, dl: {}, cb: new Set(), n: 0,
   cancel(id) { ENGS[id].files.forEach(f => { if (NE.dl[f.f]) NB.engCancel(f.f); }); },
   del(id) { NE.kill(id); const keep = new Set(); Object.keys(ENGS).forEach(k => { if (k !== id) ENGS[k].files.forEach(f => keep.add(f.f)); }); ENGS[id].files.forEach(f => { if (!keep.has(f.f)) NB.engDel(f.f); }); NE.refresh(); NE.tell(); },
   pct(id) { const F = ENGS[id].files; if (!F.some(f => NE.dl[f.f])) return null; return F.reduce((a, f) => a + (NE.dl[f.f] ? NE.dl[f.f].d : NE.info.files[f.f] === f.z ? f.z : 0), 0) / NE.size(id); },
-  prog(n, d, t, err) { const q = NE.dl[n]; if (!q) return; if (err == null) q.d = d; else { delete NE.dl[n]; NE.refresh(); if (err) { if (err !== '已取消') toast('⚠️ 下載失敗：' + err, 4000); } else if (NE.have(q.id)) { toast(`✅ ${ENGS[q.id].n} 可以使用了`, 3000); buzz(40); } } NE.tell(); },
+  prog(n, d, t, err) { let q = NE.dl[n]; /* 介面重新載入過（例如套用更新），下載還在跑：把進度接回來 */ if (!q) { if (err != null) { NE.refresh(); NE.tell(); return; } const id = Object.keys(ENGS).find(k => ENGS[k].files.some(f => f.f === n)); if (!id) return; q = NE.dl[n] = {d, t, id}; NE.watch(n); } if (err == null) q.d = d; else { delete NE.dl[n]; NE.refresh(); if (err) { if (err !== '已取消') toast('⚠️ 下載失敗：' + err, 4000); } else if (NE.have(q.id)) { toast(`✅ ${ENGS[q.id].n} 可以使用了`, 3000); buzz(40); } } NE.tell(); },
   tell() { NE.cb.forEach(f => f()); },
   /* ---- 行程 ---- */
   on(id, L) { const p = NE.P[id]; if (p) p.q.alive = true; if (p) for (const l of L) p.line(l); },

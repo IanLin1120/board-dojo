@@ -36,18 +36,18 @@ var Upd = {
       const v = await this.getJson('version.json'); lsSet('bd.updLast', {v, t: Date.now()});
       const apk = this.apk(), apkNew = IS_APP && apk && v.apkName && this.gt(v.apkName, apk), must = IS_APP && v.minApk && apk && this.gt(v.minApk, apk);
       const apkDlg = must => { this.say('有新版 APK v' + (v.apkName || v.app) + (must ? '（需要重新安裝）' : ''));
-        this.dialog('🎉 有新版 APK v' + esc(v.apkName || v.app), (v.notes ? esc(v.notes) + '<br><br>' : '') + (must ? '這次是大改版（手機端程式有更新），需要安裝新的 APK。' : '手機端程式有更新，建議安裝新的 APK。') +
-          (this.native() ? '按「下載並安裝」會直接在 App 裡下載，完成後跳出系統的「更新」確認；' : '') + '會直接覆蓋舊版，對局紀錄、學習進度、自製殘局與設定都會保留。',
-          [[this.native() ? '⬇ 下載並安裝' : '⬇ 下載最新版 APK', () => self.installLatest()], ['稍後', () => { if (!must) lsSet('bd.apkSnooze', {v: v.apkName, t: Date.now()}); }]]); };
+        this.dialog('🎉 有新版 APK v' + esc(v.apkName || v.app), (v.notes ? esc(v.notes) + '<br><br>' : '') + (must ? '這次是大改版（手機端程式有更新），需要安裝新的 APK。' : '你的介面已經是最新版，功能都一樣，可以不用安裝。') +
+          (this.native() ? '按「下載並安裝」會直接在 App 裡下載，完成後跳出系統的「更新」確認；' : '') + '會直接覆蓋舊版，對局紀錄、學習進度、自製殘局與設定都會保留。<br><br>如果跳出「Play 安全防護建議掃描應用程式」，按「掃描應用程式」就可以繼續安裝。',
+          [[this.native() ? '⬇ 下載並安裝' : '⬇ 下載最新版 APK', () => self.installLatest()], ['稍後', null]]); };
       if (must) { apkDlg(true); return; }
-      const snz = lsGet('bd.apkSnooze', null), snoozed = !manual && snz && snz.v === v.apkName && Date.now() - snz.t < 12 * 3600e3;
-      if (apkNew && !this.gt(v.app, APP_VERSION)) { if (!snoozed) apkDlg(false); else this.say('有新版 APK v' + v.apkName); return; }
+      /* 介面已經是最新、只是 APK 檔比較舊：手機端程式沒有變，不用重裝，也就不會跳安裝和掃描的視窗。只有自己按檢查時才問 */
+      if (apkNew && !this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION + '（不用重新安裝）'); if (manual) apkDlg(false); return; }
       if (!this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION); if (manual) toast('已經是最新版本 v' + APP_VERSION); return; }
       if (!IS_APP) { this.say('有新版本 v' + v.app);
         if (manual) this.dialog('有新版本 v' + esc(v.app), (v.notes ? esc(v.notes) + '<br><br>' : '') + '網頁版請開啟 GitHub 上的最新網頁版，或重新下載 HTML 檔。', [['🌐 開啟最新網頁版', () => openUrl(GH.pages)], ['稍後', null]]); return; }
       this.say('下載新版本 v' + v.app + '…');
       const r = await fetch(GH.pages + 'index.html?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status);
-      const html = await r.text();
+      let html = ''; if (r.body && r.body.getReader) { const rd = r.body.getReader(), td = new TextDecoder(); let got = 0, last = 0; for (;;) { const {done, value} = await rd.read(); if (done) break; got += value.length; html += td.decode(value, {stream: true}); if (Date.now() - last > 250) { last = Date.now(); this.say(`下載新版本 v${v.app}… ${(got / 1048576).toFixed(1)} MB`); } } html += td.decode(); } else html = await r.text();
       if (html.indexOf("const APP_VERSION = '" + v.app + "'") < 0 || html.length < 200000) throw new Error('下載不完整，稍後再試');
       await this.store(html); lsSet('bd.ota', {ver: v.app, minApk: v.minApk || ''}); try { localStorage.removeItem('bd.otaFail'); } catch (e) {}
       this.say('已下載 v' + v.app + '，重新開啟後套用');
@@ -72,7 +72,7 @@ var Upd = {
       this.dialog('需要允許安裝', '第一次在 App 內更新，需要允許「' + APP_NAME + '」安裝應用程式。按「前往設定」打開「允許來自這個來源的應用程式」，回到 App 後會自動繼續下載安裝。',
         [['前往設定', () => NB.askInstall()], ['改用瀏覽器下載', () => { self.pend = null; openUrl(url); }], ['取消', () => { self.pend = null; }]]); return; }
     this.pend = null; this.instUrl = url; this.instAt = Date.now();
-    this.dialog('⬇ 更新到 v' + esc(v || ''), '<div id="apkTx" class="small muted">準備下載…</div><div class="prog" style="margin-top:8px"><i id="apkBar" style="width:0%"></i></div>', [['在背景繼續', null]]);
+    this.dialog('⬇ 更新到 v' + esc(v || ''), '<div id="apkTx" class="small muted">準備下載…</div><div class="prog ind" style="margin-top:8px"><i id="apkBar" style="width:30%"></i></div>', [['在背景繼續', null]]);
     NB.installApk(url);
   },
   onResume() {
@@ -82,8 +82,8 @@ var Upd = {
   /* 原生端回報下載／安裝進度 */
   onApk(d) {
     try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; }
-    const set = (t, p) => { const tx = $('#apkTx'), bar = $('#apkBar'); if (tx) tx.textContent = t; if (bar && p != null) bar.style.width = Math.round(p * 100) + '%'; };
-    if (d.state === 'download') set(d.pct >= 0 ? '下載中 ' + Math.round(d.pct * 100) + '%' : '下載中…', d.pct >= 0 ? d.pct : null);
+    const set = (t, p) => { const tx = $('#apkTx'), bar = $('#apkBar'); if (tx) tx.textContent = t; if (bar) setBar(bar.parentNode, p); };
+    if (d.state === 'download') set('下載中 ' + (d.pct > 0 ? Math.round(d.pct * 100) + '%' : '') + (d.msg ? '（' + d.msg + '）' : '…'), d.pct > 0 ? d.pct : null);
     else if (d.state === 'installing') set('下載完成，準備安裝…', 1);
     else if (d.state === 'confirm') set('請在系統視窗按「更新」；安裝完成後重新開啟 App 就是新版本（對局紀錄、學習進度與設定都保留）', 1);
     else if (d.state === 'done') { this.instAt = 0; set('✓ 安裝完成', 1); toast('✓ 已更新完成'); }
