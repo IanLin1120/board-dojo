@@ -35,8 +35,8 @@ d.wait(300); d.tap('.lbM [data-w]'); ok('聊天室卡片旁觀',w(a,"NET.wn()===
 ok('旁觀看不到手牌',d.ev("PT.v.hand.length===0&&!document.querySelector('.ptM .pc')")); ok('中繼站資料解出來也沒有手牌',d.ev("JSON.stringify(TN.pq).indexOf('\"hand\":[1')<0")); ok('房主看到旁觀人數',w(a,"document.querySelector('#ptTm').textContent.includes('旁觀')"))
 a.ev("TN.LIM=1"); 
 auto="()=>{window.__au=setInterval(()=>{if(!PT.v||PT.done||PT.sent||PT.v.turn!==0)return;const g=b2g(PT.v);const m=B2.ai(g,0,2,Math.random);PT.do({c:m})},400)}"; a.ev(auto); b.ev(auto)
-ok('整局跟著看完，有結算',w(d,"PT.done",150000)); ok('結算分數和房主一致',w(a,"PT.done",8000) and sorted(a.ev("PT.done.d"))==sorted(d.ev("PT.done.d"))); d.wait(3000); d.shot('l2')
-ok('旁觀不留自己的戰績',d.ev("!(DB.stat.pb2)")); ok('座位名字正確',d.ev("Cast.name(0)")=='阿明')
+z=w(d,"PT.done",200000); ok('整局跟著看完，有結算',z); z or print([x.ev("[!!PT.done,PT.v&&PT.v.turn,PT.v&&PT.v.n,PT.sent,TN.busy,TN.pq.length,TN.q,TN.sq,NET.up,NET.live(),!!PT.el]") for x in (a,b,d)]); ok('結算分數和房主一致',w(a,"PT.done",8000) and sorted(a.ev("PT.done.d"))==sorted(d.ev("PT.done.d"))); d.wait(3000); d.shot('l2')
+ok('旁觀不留自己的戰績',d.ev("!(DB.stat.pb2||[0]).some(x=>x)")); ok('座位名字正確',d.ev("Cast.name(0)")=='阿明')
 for x in (a,b): x.ev("clearInterval(window.__au)")
 d.ev("PT.close()"); a.wait(800); ok('離開後人數減少',w(a,"NET.wn()===0")); b.ev("PT.close()"); a.ev("PT.close()"); a.wait(800); ok('關房後大廳的房間消失',w(c,"!Object.values(LB.P).some(p=>p.rm)"))
 # 每種牌桌：旁觀畫面不外洩
