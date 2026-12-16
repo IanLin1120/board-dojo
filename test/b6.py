@@ -22,7 +22,7 @@ ALL=P
 for gi,gg in enumerate(G):
     g=gg[:2]; code=host(g,2 if gg=='lb2' else 1,gg); join(b,code); P=ALL
     if g=='dk':
-        s=w(a,'TN.count()===2'); join(c,code); ok('暗棋坐滿後第三人會被告知',w(c,'!NET.R')); P=[a,b]
+        s=w(a,'TN.count()===2'); join(c,code); ok('暗棋坐滿後第三人會被問要不要旁觀',w(c,"!NET.R&&document.querySelector('.dlg')")); c.ev("()=>{document.querySelector('.dlg [data-a=\"0\"]').click()}"); c.wait(400); P=[a,b]
     else: join(c,code); s=w(a,'TN.count()===3')
     if gi==0 and g!='dk': ok('三人坐下',s and w(b,'TN.on&&TN.seats.filter(s=>s&&s.u).length===3')); a.wait(200); a.shot('lob')
     a.tap('[data-a=go]'); ok(gg+' 三邊都開桌',all(w(x,f"PT.el&&PT.k==='{g}'&&PT.v") for x in P)); 

@@ -180,6 +180,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean canInstall() { return getPackageManager().canRequestPackageInstalls(); }
         @JavascriptInterface public void askInstall() { runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { } } }); }
         @JavascriptInterface public void installApk(String url) { Updater.start(MainActivity.this, url); }
+        /* 線上對戰或掛機代打時，螢幕保持開著 */
+        @JavascriptInterface public void keepOn(final int on) { runOnUiThread(new Runnable() { public void run() { try { if (on == 1) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); } catch (Throwable t) { } } }); }
         /* 開 App 時帶進來的邀請連結，讀一次就清掉 */
         @JavascriptInterface public synchronized String link() { String l = link; link = ""; return l; }
         /* 文字直接傳到指定的 App（LINE）；沒裝就讓使用者自己選 */

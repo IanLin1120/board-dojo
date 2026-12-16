@@ -11,7 +11,7 @@ ok('進牌桌轉橫式',a.ev('OR')==[1]); ok('預設用手機台灣語音合成'
 ok('小句音高語速各不同',a.ev("new Set(SY.map(x=>x[2]+'|'+x[3])).size")>6)
 t=a.ev("(async()=>{Vo.stop();const t0=Date.now();Vo.say('man','rob',null,0);await sleep(60);await Vo.idle(6000);return Date.now()-t0})()"); ok('逐句播放並等待講完',600<t<4000,t)
 a.ev("()=>{window.BADV=1;Vo.wc.clear();Vo.stop();Vo.say('jun','mad',null,0)}"); a.wait(900); ok('合成失敗改用直接唸',a.ev("(window.SV||[]).length>0"),a.ev("window.SV"))
-ok('金爺、鐵牛不走手機語音',a.ev("(()=>{const n=SY.length;Vo.stop();Vo.say('gin','hu');Vo.say('niu','hu');return SY.length===n})()"))
+ok('講台語的鐵牛、春嬌嬤不走手機語音',a.ev("(()=>{const n=SY.length;Vo.stop();Vo.say('ma','hu');Vo.say('niu','hu');return SY.length===n})()")); ok('夾雜角色的台語句子都指定走語音包',a.ev("['gin','dj','cai'].every(c=>Array.isArray(VT.N[c])&&VT.N[c].length>3)"))
 a.ev('PT.close()'); ok('離開切回直式',a.ev('OR[OR.length-1]')==0)
 a.ev("showTab('Set')"); a.wait(400); ok('離線 AI 可下載',a.ev("$('#nanoC').textContent.includes('下載後就能離線')")); a.ev("$('[data-nn=get]').click()"); a.wait(400); ok('顯示下載進度',a.ev("/%/.test($('#nanoC').textContent)"),a.ev("$('#nanoC small').textContent")); a.wait(1200); ok('下載完可以用',a.ev("NANO.ok()&&$('#nanoC').textContent.includes('可以使用')"))
 a.ev("setGame('go');showTab('Ana');AN.demo();AN.go(6)"); a.wait(4500); a.ev("(()=>{const q=AN.cur();deepTalk(q.s,q.an[q.s.i])})()"); a.wait(1200); ok('深入解說用離線 Gemini',a.ev("$('#dpT').textContent.includes('先佔大場')&&$('#dpT').textContent.includes('離線')")); ok('問題裡有引擎分析',a.ev("/引擎評估/.test(NP[0])"),a.ev("NP[0].length"))
