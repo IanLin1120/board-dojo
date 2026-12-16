@@ -1,0 +1,92 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :cp
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797379330955.json
+
+BUILD SUCCESSFUL in 12s
+1 actionable task: 1 executed
+<?xml version='1.0' encoding='UTF-8'?>
+<metadata>
+  <groupId>com.google.mlkit</groupId>
+  <artifactId>genai-prompt</artifactId>
+  <versioning>
+    <latest>1.0.0</latest>
+    <release>1.0.0</release>
+    <versions>
+      <version>1.0.0-alpha1</version>
+      <version>1.0.0-beta1</version>
+      <version>1.0.0-beta2</version>
+      <version>1.0.0-beta3</version>
+      <version>1.0.0-beta4</version>
+      <version>1.0.0-beta5</version>
+      <version>1.0.0</version>
+    </versions>
+    <lastUpdated>20261207210254</lastUpdated>
+  </versioning>
+</metadata>
+total 13440
+drwxr-xr-x 2 runner runner    4096 Dec 16 00:02 .
+drwxr-xr-x 4 runner runner    4096 Dec 16 00:02 ..
+-rw-r--r-- 1 runner runner  111229 Dec 16 00:02 activity-1.6.0.aar
+-rw-r--r-- 1 runner runner   31705 Dec 16 00:02 annotation-1.3.0.jar
+-rw-r--r-- 1 runner runner   36019 Dec 16 00:02 annotation-experimental-1.3.0.aar
+-rw-r--r-- 1 runner runner   29371 Dec 16 00:02 annotations-23.0.0.jar
+-rw-r--r-- 1 runner runner 1135853 Dec 16 00:02 appcompat-1.6.1.aar
+-rw-r--r-- 1 runner runner   66329 Dec 16 00:02 appcompat-resources-1.6.1.aar
+-rw-r--r-- 1 runner runner  208835 Dec 16 00:02 checker-qual-3.12.0.jar
+-rw-r--r-- 1 runner runner   42953 Dec 16 00:02 collection-1.1.0.jar
+-rw-r--r-- 1 runner runner  446495 Dec 16 00:02 common-18.11.1.aar
+-rw-r--r-- 1 runner runner   25895 Dec 16 00:02 concurrent-futures-1.0.0.jar
+-rw-r--r-- 1 runner runner 1115684 Dec 16 00:02 core-1.9.0.aar
+-rw-r--r-- 1 runner runner   11257 Dec 16 00:02 core-common-2.1.0.jar
+-rw-r--r-- 1 runner runner  178051 Dec 16 00:02 core-ktx-1.9.0.aar
+-rw-r--r-- 1 runner runner    6059 Dec 16 00:02 core-runtime-2.1.0.aar
+-rw-r--r-- 1 runner runner   10591 Dec 16 00:02 cursoradapter-1.0.0.aar
+-rw-r--r-- 1 runner runner   33238 Dec 16 00:02 customview-1.0.0.aar
+-rw-r--r-- 1 runner runner   32470 Dec 16 00:02 drawerlayout-1.0.0.aar
+-rw-r--r-- 1 runner runner  134505 Dec 16 00:02 emoji2-1.2.0.aar
+-rw-r--r-- 1 runner runner   21917 Dec 16 00:02 emoji2-views-helper-1.2.0.aar
+-rw-r--r-- 1 runner runner   14835 Dec 16 00:02 error_prone_annotations-2.7.1.jar
+-rw-r--r-- 1 runner runner    4617 Dec 16 00:02 failureaccess-1.0.1.jar
+-rw-r--r-- 1 runner runner     921 Dec 16 00:02 firebase-annotations-16.0.0.jar
+-rw-r--r-- 1 runner runner   30176 Dec 16 00:02 firebase-components-16.1.0.aar
+-rw-r--r-- 1 runner runner   17847 Dec 16 00:02 firebase-encoders-16.1.0.jar
+-rw-r--r-- 1 runner runner    9451 Dec 16 00:02 firebase-encoders-json-17.1.0.aar
+-rw-r--r-- 1 runner runner  298197 Dec 16 00:02 fragment-1.3.6.aar
+-rw-r--r-- 1 runner runner   80754 Dec 16 00:02 genai-common-1.0.0.aar
+-rw-r--r-- 1 runner runner 1345146 Dec 16 00:02 genai-prompt-1.0.0.aar
+-rw-r--r-- 1 runner runner  316113 Dec 16 00:02 genai-schema-1.0.0.jar
+-rw-r--r-- 1 runner runner 2974216 Dec 16 00:02 guava-31.0.1-jre.jar
+-rw-r--r-- 1 runner runner    7669 Dec 16 00:02 interpolator-1.0.0.aar
+-rw-r--r-- 1 runner runner    8781 Dec 16 00:02 j2objc-annotations-1.3.jar
+-rw-r--r-- 1 runner runner    2497 Dec 16 00:02 javax.inject-1.jar
+-rw-r--r-- 1 runner runner   19936 Dec 16 00:02 jsr305-3.0.2.jar
+-rw-r--r-- 1 runner runner 1747660 Dec 16 00:02 kotlin-stdlib-2.0.21.jar
+-rw-r--r-- 1 runner runner     963 Dec 16 00:02 kotlin-stdlib-jdk7-1.8.20.jar
+-rw-r--r-- 1 runner runner     969 Dec 16 00:02 kotlin-stdlib-jdk8-1.8.20.jar
+-rw-r--r-- 1 runner runner   20637 Dec 16 00:02 kotlinx-coroutines-android-1.7.3.jar
+-rw-r--r-- 1 runner runner 1551152 Dec 16 00:02 kotlinx-coroutines-core-jvm-1.7.3.jar
+-rw-r--r-- 1 runner runner   20358 Dec 16 00:02 kotlinx-coroutines-guava-1.7.3.jar
+-rw-r--r-- 1 runner runner   24230 Dec 16 00:02 lifecycle-common-2.5.1.jar
+-rw-r--r-- 1 runner runner    9431 Dec 16 00:02 lifecycle-livedata-2.0.0.aar
+-rw-r--r-- 1 runner runner   10078 Dec 16 00:02 lifecycle-livedata-core-2.5.1.aar
+-rw-r--r-- 1 runner runner    9331 Dec 16 00:02 lifecycle-process-2.4.1.aar
+-rw-r--r-- 1 runner runner   12288 Dec 16 00:02 lifecycle-runtime-2.5.1.aar
+-rw-r--r-- 1 runner runner   34830 Dec 16 00:02 lifecycle-viewmodel-2.5.1.aar
+-rw-r--r-- 1 runner runner   34933 Dec 16 00:02 lifecycle-viewmodel-savedstate-2.5.1.aar
+-rw-r--r-- 1 runner runner    2199 Dec 16 00:02 listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+-rw-r--r-- 1 runner runner   33445 Dec 16 00:02 loader-1.0.0.aar
+-rw-r--r-- 1 runner runner  439602 Dec 16 00:02 play-services-base-18.5.0.aar
+-rw-r--r-- 1 runner runner  439122 Dec 16 00:02 play-services-basement-18.9.0.aar
+-rw-r--r-- 1 runner runner   80343 Dec 16 00:02 play-services-tasks-18.2.0.aar
+-rw-r--r-- 1 runner runner    2336 Dec 16 00:02 resourceinspection-annotation-1.0.1.jar
+-rw-r--r-- 1 runner runner   19326 Dec 16 00:02 savedstate-1.2.0.aar
+-rw-r--r-- 1 runner runner   19371 Dec 16 00:02 startup-runtime-1.1.1.aar
+-rw-r--r-- 1 runner runner    4444 Dec 16 00:02 tracing-1.0.0.aar
+-rw-r--r-- 1 runner runner    4879 Dec 16 00:02 transport-api-2.2.1.aar
+-rw-r--r-- 1 runner runner   35697 Dec 16 00:02 transport-backend-cct-2.3.3.aar
+-rw-r--r-- 1 runner runner   97859 Dec 16 00:02 transport-runtime-2.2.6.aar
+-rw-r--r-- 1 runner runner   33236 Dec 16 00:02 vectordrawable-1.1.0.aar
+-rw-r--r-- 1 runner runner   34496 Dec 16 00:02 vectordrawable-animated-1.1.0.aar
+-rw-r--r-- 1 runner runner   31061 Dec 16 00:02 versionedparcelable-1.1.1.aar
+-rw-r--r-- 1 runner runner   53513 Dec 16 00:02 viewpager-1.0.0.aar

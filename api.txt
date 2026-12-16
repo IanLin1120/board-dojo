@@ -1,0 +1,1290 @@
+== u/genai-common-1.0.0
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.mlkit.genai.common" >
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="35" />
+
+    <queries>
+        <package android:name="com.google.android.aicore" />
+    </queries>
+
+</manifest>cat: u/genai-common-1.0.0/META-INF/com/android/build/gradle/aar-metadata.properties: No such file or directory
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public abstract class com.google.mlkit.genai.common.BaseOptions {
+  public com.google.mlkit.genai.common.BaseOptions();
+  public abstract java.lang.Integer getTargetVersion();
+  public int getTargetVersionOrDefault();
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.BaseRequest$OverrideRequestKind extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public abstract class com.google.mlkit.genai.common.BaseRequest {
+  public com.google.mlkit.genai.common.BaseRequest();
+  public abstract java.lang.Integer getOverrideRequestKind();
+  public int getOverrideRequestKindOrDefault();
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.DownloadCallback {
+  public default void onDownloadStarted(long);
+  public default void onDownloadFailed(com.google.mlkit.genai.common.GenAiException);
+  public default void onDownloadProgress(long);
+  public default void onDownloadCompleted();
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.DownloadStatus$DownloadCompleted extends com.google.mlkit.genai.common.DownloadStatus {
+  public static final com.google.mlkit.genai.common.DownloadStatus$DownloadCompleted INSTANCE;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.DownloadStatus$DownloadFailed extends com.google.mlkit.genai.common.DownloadStatus {
+  public com.google.mlkit.genai.common.DownloadStatus$DownloadFailed(com.google.mlkit.genai.common.GenAiException);
+  public final com.google.mlkit.genai.common.GenAiException getE();
+  public final com.google.mlkit.genai.common.GenAiException component1();
+  public final com.google.mlkit.genai.common.DownloadStatus$DownloadFailed copy(com.google.mlkit.genai.common.GenAiException);
+  public static com.google.mlkit.genai.common.DownloadStatus$DownloadFailed copy$default(com.google.mlkit.genai.common.DownloadStatus$DownloadFailed, com.google.mlkit.genai.common.GenAiException, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.DownloadStatus$DownloadProgress extends com.google.mlkit.genai.common.DownloadStatus {
+  public com.google.mlkit.genai.common.DownloadStatus$DownloadProgress(long);
+  public final long getTotalBytesDownloaded();
+  public final long component1();
+  public final com.google.mlkit.genai.common.DownloadStatus$DownloadProgress copy(long);
+  public static com.google.mlkit.genai.common.DownloadStatus$DownloadProgress copy$default(com.google.mlkit.genai.common.DownloadStatus$DownloadProgress, long, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.DownloadStatus$DownloadStarted extends com.google.mlkit.genai.common.DownloadStatus {
+  public com.google.mlkit.genai.common.DownloadStatus$DownloadStarted(long);
+  public final long getBytesToDownload();
+  public final long component1();
+  public final com.google.mlkit.genai.common.DownloadStatus$DownloadStarted copy(long);
+  public static com.google.mlkit.genai.common.DownloadStatus$DownloadStarted copy$default(com.google.mlkit.genai.common.DownloadStatus$DownloadStarted, long, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public abstract class com.google.mlkit.genai.common.DownloadStatus {
+  public com.google.mlkit.genai.common.DownloadStatus(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.ExperimentalGenAiApi extends java.lang.annotation.Annotation {
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.FeatureStatus extends java.lang.annotation.Annotation {
+  public static final int UNAVAILABLE;
+  public static final int DOWNLOADABLE;
+  public static final int DOWNLOADING;
+  public static final int AVAILABLE;
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.FeatureStatusResult$UnavailableReason extends java.lang.annotation.Annotation {
+  public static final int NONE;
+  public static final int UNKNOWN;
+  public static final int TEMPORARY_ERROR;
+  public static final int OS_VERSION_UNSUPPORTED;
+  public static final int DEVICE_UNSUPPORTED;
+  public static final int LOCALE_UNSUPPORTED;
+  public static final int SPEECH_SERVICES_MISSING;
+  public static final int SPEECH_SERVICES_OUTDATED;
+  public static final int VOICE_UNSUPPORTED;
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FeatureStatusResult {
+  public com.google.mlkit.genai.common.FeatureStatusResult(int, int);
+  public int getStatus();
+  public int getUnavailableReason();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$BoolValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$BoolValue(boolean);
+  public final boolean getValue();
+  public final boolean component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$BoolValue copy(boolean);
+  public static com.google.mlkit.genai.common.FunctionArgValue$BoolValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$BoolValue, boolean, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$DoubleValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$DoubleValue(double);
+  public final double getValue();
+  public final double component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$DoubleValue copy(double);
+  public static com.google.mlkit.genai.common.FunctionArgValue$DoubleValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$DoubleValue, double, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$IntValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$IntValue(int);
+  public final int getValue();
+  public final int component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$IntValue copy(int);
+  public static com.google.mlkit.genai.common.FunctionArgValue$IntValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$IntValue, int, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$ListValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$ListValue(java.util.List<? extends com.google.mlkit.genai.common.FunctionArgValue>);
+  public final java.util.List<com.google.mlkit.genai.common.FunctionArgValue> getValues();
+  public final java.util.List<com.google.mlkit.genai.common.FunctionArgValue> component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$ListValue copy(java.util.List<? extends com.google.mlkit.genai.common.FunctionArgValue>);
+  public static com.google.mlkit.genai.common.FunctionArgValue$ListValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$ListValue, java.util.List, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$LongValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$LongValue(long);
+  public final long getValue();
+  public final long component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$LongValue copy(long);
+  public static com.google.mlkit.genai.common.FunctionArgValue$LongValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$LongValue, long, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$MapValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$MapValue(java.util.Map<java.lang.String, ? extends com.google.mlkit.genai.common.FunctionArgValue>);
+  public final java.util.Map<java.lang.String, com.google.mlkit.genai.common.FunctionArgValue> getMap();
+  public final java.util.Map<java.lang.String, com.google.mlkit.genai.common.FunctionArgValue> component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$MapValue copy(java.util.Map<java.lang.String, ? extends com.google.mlkit.genai.common.FunctionArgValue>);
+  public static com.google.mlkit.genai.common.FunctionArgValue$MapValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$MapValue, java.util.Map, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionArgValue$StringValue extends com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue$StringValue(java.lang.String);
+  public final java.lang.String getValue();
+  public final java.lang.String component1();
+  public final com.google.mlkit.genai.common.FunctionArgValue$StringValue copy(java.lang.String);
+  public static com.google.mlkit.genai.common.FunctionArgValue$StringValue copy$default(com.google.mlkit.genai.common.FunctionArgValue$StringValue, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public abstract class com.google.mlkit.genai.common.FunctionArgValue {
+  public com.google.mlkit.genai.common.FunctionArgValue(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public final class com.google.mlkit.genai.common.FunctionCall {
+  public com.google.mlkit.genai.common.FunctionCall(java.lang.String, java.util.Map<java.lang.String, ? extends com.google.mlkit.genai.common.FunctionArgValue>, java.lang.String);
+  public com.google.mlkit.genai.common.FunctionCall(java.lang.String, java.util.Map, java.lang.String, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.lang.String getName();
+  public final java.util.Map<java.lang.String, com.google.mlkit.genai.common.FunctionArgValue> getArguments();
+  public final java.lang.String getId();
+  public final java.lang.String component1();
+  public final java.util.Map<java.lang.String, com.google.mlkit.genai.common.FunctionArgValue> component2();
+  public final java.lang.String component3();
+  public final com.google.mlkit.genai.common.FunctionCall copy(java.lang.String, java.util.Map<java.lang.String, ? extends com.google.mlkit.genai.common.FunctionArgValue>, java.lang.String);
+  public static com.google.mlkit.genai.common.FunctionCall copy$default(com.google.mlkit.genai.common.FunctionCall, java.lang.String, java.util.Map, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.GenAiException$ErrorCode extends java.lang.annotation.Annotation {
+  public static final int UNKNOWN;
+  public static final int REQUEST_PROCESSING_ERROR;
+  public static final int CANCELLED;
+  public static final int NOT_AVAILABLE;
+  public static final int BUSY;
+  public static final int RESPONSE_PROCESSING_ERROR;
+  public static final int REQUEST_TOO_LARGE;
+  public static final int REQUEST_TOO_SMALL;
+  public static final int RESPONSE_GENERATION_ERROR;
+  public static final int NOT_SUPPORTED;
+  public static final int PER_APP_BATTERY_USE_QUOTA_EXCEEDED;
+  public static final int BACKGROUND_USE_BLOCKED;
+  public static final int NOT_ENOUGH_DISK_SPACE;
+  public static final int NEEDS_SYSTEM_UPDATE;
+  public static final int FEATURE_NOT_FOUND;
+  public static final int AICORE_INCOMPATIBLE;
+  public static final int INVALID_INPUT_IMAGE;
+  public static final int CACHE_PROCESSING_ERROR;
+  public static final int STRUCTURED_OUTPUT_REQUEST_ERROR;
+  public static final int STRUCTURED_OUTPUT_RESPONSE_ERROR;
+  public static final int STRUCTURED_OUTPUT_MAX_TOKENS_ERROR;
+  public static final int AUDIO_BUFFER_OVERFLOW;
+  public static final int MAX_TURNS_EXCEEDED;
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public class com.google.mlkit.genai.common.GenAiException extends java.lang.Exception {
+  public com.google.mlkit.genai.common.GenAiException(java.lang.Throwable, int);
+  public com.google.mlkit.genai.common.GenAiException(java.lang.String, java.lang.Throwable, int);
+  public com.google.mlkit.genai.common.GenAiException(java.lang.Throwable, int, java.time.Duration);
+  public com.google.mlkit.genai.common.GenAiException(java.lang.String, java.lang.Throwable, int, java.time.Duration);
+  public com.google.mlkit.genai.common.GenAiException(java.lang.Throwable, int, java.time.Duration, int, int);
+  public com.google.mlkit.genai.common.GenAiException(java.lang.String, java.lang.Throwable, int, java.time.Duration, int, int);
+  public int getAiCoreErrorCode();
+  public int getAiCoreErrorType();
+  public int getErrorCode();
+  public java.time.Duration getRetryDelay();
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.StreamingCallback {
+  public abstract void onNewText(java.lang.String);
+  public default void onNewThought(java.lang.String);
+  public default void onNewFunctionCall(com.google.mlkit.genai.common.FunctionCall);
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public interface com.google.mlkit.genai.common.audio.AudioSource$Mode extends java.lang.annotation.Annotation {
+  public static final int STREAMING;
+  public static final int ONE_SHOT;
+}
+Compiled from "com.google.mlkit:genai-common@@1.0.0"
+public class com.google.mlkit.genai.common.audio.AudioSource implements java.io.Closeable {
+  public static com.google.mlkit.genai.common.audio.AudioSource fromPfd(android.os.ParcelFileDescriptor, int, android.media.AudioFormat);
+  public static com.google.mlkit.genai.common.audio.AudioSource fromPfd(android.os.ParcelFileDescriptor, int);
+  public static com.google.mlkit.genai.common.audio.AudioSource fromPfd(android.os.ParcelFileDescriptor);
+  public static com.google.mlkit.genai.common.audio.AudioSource fromMic();
+  public static com.google.mlkit.genai.common.audio.AudioSource fromFile(java.io.File) throws java.io.IOException;
+  public static com.google.mlkit.genai.common.audio.AudioSource fromUri(android.content.Context, android.net.Uri) throws java.io.IOException;
+  public android.os.ParcelFileDescriptor getPfd();
+  public int getMode();
+  public android.media.AudioFormat getAudioFormat();
+  public void close() throws java.io.IOException;
+}
+== u/genai-prompt-1.0.0
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.google.mlkit.genai.prompt" >
+
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="35" />
+
+    <uses-permission android:name="com.google.android.apps.aicore.service.BIND_SERVICE" />
+
+    <queries>
+        <package android:name="com.google.android.aicore" />
+    </queries>
+
+</manifest>cat: u/genai-prompt-1.0.0/META-INF/com/android/build/gradle/aar-metadata.properties: No such file or directory
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.AppFunctionTools$Companion {
+  static final com.google.mlkit.genai.prompt.AppFunctionTools$Companion zza;
+  public final com.google.mlkit.genai.prompt.AppFunctionTools getClient(android.content.Context, java.util.Set<java.lang.String>);
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient$default(com.google.mlkit.genai.prompt.AppFunctionTools$Companion, android.content.Context, java.util.Set, int, java.lang.Object);
+  public final com.google.mlkit.genai.prompt.AppFunctionTools getClient(java.util.Set<java.lang.String>);
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient$default(com.google.mlkit.genai.prompt.AppFunctionTools$Companion, java.util.Set, int, java.lang.Object);
+  public final com.google.mlkit.genai.prompt.AppFunctionTools getClient(android.content.Context);
+  public final com.google.mlkit.genai.prompt.AppFunctionTools getClient();
+  static {};
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient$default(com.google.mlkit.genai.prompt.AppFunctionTools$Companion, com.google.android.gms.internal.mlkit_genai_prompt.zzyt, java.util.Set, int, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.AppFunctionTools {
+  public static final com.google.mlkit.genai.prompt.AppFunctionTools$Companion Companion;
+  public abstract java.lang.Object executeAppFunction(com.google.mlkit.genai.common.FunctionCall, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.FunctionResponsePart>);
+  public abstract boolean isAppFunction(java.lang.String);
+  public abstract java.lang.Object getAppFunctions(kotlin.coroutines.Continuation<? super java.util.List<com.google.mlkit.genai.schema.tools.FunctionDeclaration>>);
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient(android.content.Context, java.util.Set<java.lang.String>);
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient(java.util.Set<java.lang.String>);
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient(android.content.Context);
+  public static com.google.mlkit.genai.prompt.AppFunctionTools getClient();
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CachedContext$Companion {
+  public com.google.mlkit.genai.prompt.CachedContext$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+  public static final com.google.mlkit.genai.prompt.CachedContext zza(java.lang.String);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CachedContext {
+  public static final com.google.mlkit.genai.prompt.CachedContext$Companion Companion;
+  public final java.lang.String getName();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public com.google.mlkit.genai.prompt.CachedContext(java.lang.String, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.Caches {
+  public abstract java.lang.Object create(com.google.mlkit.genai.prompt.CreateCachedContextRequest, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.CachedContext>);
+  public abstract java.lang.Object get(java.lang.String, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.CachedContext>);
+  public abstract java.lang.Object list(kotlin.coroutines.Continuation<? super java.util.List<com.google.mlkit.genai.prompt.CachedContext>>);
+  public abstract java.lang.Object delete(java.lang.String, kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Candidate$Companion {
+  public com.google.mlkit.genai.prompt.Candidate$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+  public static final com.google.mlkit.genai.prompt.Candidate zza(java.lang.String, java.lang.Integer);
+  public static final com.google.mlkit.genai.prompt.Candidate zzb(java.lang.String, java.util.List, java.lang.Integer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Candidate$FinishReason$Companion {
+  public static final int STOP;
+  public static final int MAX_TOKENS;
+  public static final int OTHER;
+  static final com.google.mlkit.genai.prompt.Candidate$FinishReason$Companion zza;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.Candidate$FinishReason extends java.lang.annotation.Annotation {
+  public static final com.google.mlkit.genai.prompt.Candidate$FinishReason$Companion Companion;
+  public static final int STOP;
+  public static final int MAX_TOKENS;
+  public static final int OTHER;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Candidate {
+  public static final com.google.mlkit.genai.prompt.Candidate$Companion Companion;
+  public final java.lang.String getText();
+  public final java.util.List<com.google.mlkit.genai.common.FunctionCall> getFunctionCalls();
+  public final java.lang.Integer getFinishReason();
+  public com.google.mlkit.genai.prompt.Candidate(java.lang.String, java.util.List, java.lang.Integer, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Content$Builder {
+  public com.google.mlkit.genai.prompt.Content$Builder();
+  public final int getRole();
+  public final void setRole(int);
+  public final com.google.mlkit.genai.prompt.Content$Builder setRole(int);
+  public final com.google.mlkit.genai.prompt.Content$Builder role(int);
+  public final com.google.mlkit.genai.prompt.Content$Builder addPart(com.google.mlkit.genai.prompt.Part);
+  public final com.google.mlkit.genai.prompt.Content$Builder parts(com.google.mlkit.genai.prompt.Part...);
+  public final com.google.mlkit.genai.prompt.Content$Builder text(java.lang.String);
+  public final com.google.mlkit.genai.prompt.Content$Builder image(android.graphics.Bitmap);
+  public final com.google.mlkit.genai.prompt.Content build();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Content$Companion {
+  public final com.google.mlkit.genai.prompt.Content$Builder builder();
+  public com.google.mlkit.genai.prompt.Content$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Content$Role$Companion {
+  public static final int USER;
+  public static final int MODEL;
+  static final com.google.mlkit.genai.prompt.Content$Role$Companion zza;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.Content$Role extends java.lang.annotation.Annotation {
+  public static final com.google.mlkit.genai.prompt.Content$Role$Companion Companion;
+  public static final int USER;
+  public static final int MODEL;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Content {
+  public static final com.google.mlkit.genai.prompt.Content$Companion Companion;
+  public final int getRole();
+  public final java.util.List<com.google.mlkit.genai.prompt.Part> getParts();
+  public com.google.mlkit.genai.prompt.Content(int, java.util.List, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ContentKt {
+  public static final com.google.mlkit.genai.prompt.Content content(kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.Content$Builder, kotlin.Unit>);
+  public static final com.google.mlkit.genai.prompt.Content content(int, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.Content$Builder, kotlin.Unit>);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CountTokensResponse$Companion {
+  public com.google.mlkit.genai.prompt.CountTokensResponse$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CountTokensResponse {
+  public static final com.google.mlkit.genai.prompt.CountTokensResponse$Companion Companion;
+  public com.google.mlkit.genai.prompt.CountTokensResponse(int);
+  public final int getTotalTokens();
+  public final int component1();
+  public final com.google.mlkit.genai.prompt.CountTokensResponse copy(int);
+  public static com.google.mlkit.genai.prompt.CountTokensResponse copy$default(com.google.mlkit.genai.prompt.CountTokensResponse, int, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CreateCachedContextRequest$Builder {
+  public com.google.mlkit.genai.prompt.CreateCachedContextRequest$Builder(java.lang.String, com.google.mlkit.genai.prompt.PromptPrefix);
+  public final com.google.mlkit.genai.prompt.CreateCachedContextRequest build();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CreateCachedContextRequest {
+  public final java.lang.String getName();
+  public final com.google.mlkit.genai.prompt.PromptPrefix getPromptPrefix();
+  public com.google.mlkit.genai.prompt.CreateCachedContextRequest(java.lang.String, com.google.mlkit.genai.prompt.PromptPrefix, kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.CreateCachedContextRequestKt {
+  public static final com.google.mlkit.genai.prompt.CreateCachedContextRequest createCachedContextRequest(java.lang.String, com.google.mlkit.genai.prompt.PromptPrefix);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Feature$Companion {
+  public static final int SYSTEM_PROMPT;
+  public static final int THINKING_MODE;
+  public static final int PREFIX_CACHING;
+  public static final int STRUCTURED_OUTPUT;
+  public static final int FUNCTION_CALLING;
+  static final com.google.mlkit.genai.prompt.Feature$Companion zza;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.Feature extends java.lang.annotation.Annotation {
+  public static final com.google.mlkit.genai.prompt.Feature$Companion Companion;
+  public static final int SYSTEM_PROMPT;
+  public static final int THINKING_MODE;
+  public static final int PREFIX_CACHING;
+  public static final int STRUCTURED_OUTPUT;
+  public static final int FUNCTION_CALLING;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.FunctionCallPart$Companion {
+  public final com.google.mlkit.genai.prompt.FunctionCallPart create(com.google.mlkit.genai.common.FunctionCall);
+  public com.google.mlkit.genai.prompt.FunctionCallPart$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.FunctionCallPart extends com.google.mlkit.genai.prompt.Part {
+  public static final com.google.mlkit.genai.prompt.FunctionCallPart$Companion Companion;
+  public com.google.mlkit.genai.prompt.FunctionCallPart(com.google.mlkit.genai.common.FunctionCall);
+  public final com.google.mlkit.genai.common.FunctionCall getFunctionCall();
+  public final com.google.mlkit.genai.common.FunctionCall component1();
+  public final com.google.mlkit.genai.prompt.FunctionCallPart copy(com.google.mlkit.genai.common.FunctionCall);
+  public static com.google.mlkit.genai.prompt.FunctionCallPart copy$default(com.google.mlkit.genai.prompt.FunctionCallPart, com.google.mlkit.genai.common.FunctionCall, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.FunctionResponsePart$Companion {
+  public final com.google.mlkit.genai.prompt.FunctionResponsePart create(java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.Object>);
+  public final com.google.mlkit.genai.prompt.FunctionResponsePart create(java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.Object>);
+  public com.google.mlkit.genai.prompt.FunctionResponsePart$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.FunctionResponsePart extends com.google.mlkit.genai.prompt.Part {
+  public static final com.google.mlkit.genai.prompt.FunctionResponsePart$Companion Companion;
+  public com.google.mlkit.genai.prompt.FunctionResponsePart(java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.Object>);
+  public com.google.mlkit.genai.prompt.FunctionResponsePart(java.lang.String, java.lang.String, java.util.Map, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.lang.String getId();
+  public final java.lang.String getName();
+  public final java.util.Map<java.lang.String, java.lang.Object> getResponse();
+  public final java.lang.String component1();
+  public final java.lang.String component2();
+  public final java.util.Map<java.lang.String, java.lang.Object> component3();
+  public final com.google.mlkit.genai.prompt.FunctionResponsePart copy(java.lang.String, java.lang.String, java.util.Map<java.lang.String, ? extends java.lang.Object>);
+  public static com.google.mlkit.genai.prompt.FunctionResponsePart copy$default(com.google.mlkit.genai.prompt.FunctionResponsePart, java.lang.String, java.lang.String, java.util.Map, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateContentRequest$Builder {
+  public final com.google.mlkit.genai.prompt.SystemInstruction getSystemInstruction();
+  public final void setSystemInstruction(com.google.mlkit.genai.prompt.SystemInstruction);
+  public final java.lang.Float getTemperature();
+  public final void setTemperature(java.lang.Float);
+  public final java.lang.Integer getSeed();
+  public final void setSeed(java.lang.Integer);
+  public final java.lang.Integer getTopK();
+  public final void setTopK(java.lang.Integer);
+  public final java.lang.Float getTopP();
+  public final void setTopP(java.lang.Float);
+  public final java.lang.Integer getCandidateCount();
+  public final void setCandidateCount(java.lang.Integer);
+  public final java.lang.Integer getMaxOutputTokens();
+  public final void setMaxOutputTokens(java.lang.Integer);
+  public final com.google.mlkit.genai.prompt.PromptPrefix getPromptPrefix();
+  public final void setPromptPrefix(com.google.mlkit.genai.prompt.PromptPrefix);
+  public final java.lang.String getCachedContextName();
+  public final void setCachedContextName(java.lang.String);
+  public final boolean getEnableThinking();
+  public final void setEnableThinking(boolean);
+  public final java.lang.String getSessionId();
+  public final void setSessionId(java.lang.String);
+  public final boolean getEnableSessionCacheWrite();
+  public final void setEnableSessionCacheWrite(boolean);
+  public final java.util.List<com.google.mlkit.genai.schema.tools.FunctionDeclaration> getDynamicTools();
+  public final void setDynamicTools(java.util.List<com.google.mlkit.genai.schema.tools.FunctionDeclaration>);
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder setTools(java.util.List<com.google.mlkit.genai.schema.tools.FunctionDeclaration>);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Builder(java.util.List<com.google.mlkit.genai.prompt.Content>);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Builder(com.google.mlkit.genai.prompt.Content);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Builder(com.google.mlkit.genai.prompt.TextPart);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Builder(com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Builder(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.TextPart);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Builder(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart);
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest build();
+  public final void zza(com.google.mlkit.genai.schema.response.ResponseSchema);
+  public final void zzb(boolean);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateContentRequest$Companion {
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder builder(com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart);
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder builder(com.google.mlkit.genai.prompt.TextPart);
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder builder(com.google.mlkit.genai.prompt.Content);
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder builder(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.TextPart);
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder builder(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateContentRequest {
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest$Companion Companion;
+  public final float getTemperature();
+  public final int getSeed();
+  public final int getTopK();
+  public final int getCandidateCount();
+  public final int getMaxOutputTokens();
+  public final java.util.List<com.google.mlkit.genai.prompt.Content> getContents();
+  public final com.google.mlkit.genai.prompt.PromptPrefix getPromptPrefix();
+  public final java.lang.String getCachedContextName();
+  public final com.google.mlkit.genai.prompt.SystemInstruction getSystemInstruction();
+  public final boolean getEnableThinking();
+  public final java.util.List<com.google.mlkit.genai.schema.tools.FunctionDeclaration> getDynamicTools();
+  public final java.lang.String getSessionId();
+  public final float getTopP();
+  public final boolean getEnableSessionCacheWrite();
+  public final com.google.mlkit.genai.prompt.ImagePart getImage();
+  public final com.google.mlkit.genai.prompt.TextPart getText();
+  public static com.google.mlkit.genai.prompt.GenerateContentRequest$Builder toBuilder$default(com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart, int, java.lang.Object);
+  public com.google.mlkit.genai.prompt.GenerateContentRequest(float, int, int, int, int, java.util.List, com.google.mlkit.genai.prompt.PromptPrefix, java.lang.String, com.google.mlkit.genai.prompt.SystemInstruction, boolean, java.util.List, java.lang.String, float, com.google.mlkit.genai.schema.response.ResponseSchema, boolean, boolean, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+  public final com.google.mlkit.genai.schema.response.ResponseSchema zza();
+  public final boolean zzb();
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest$Builder zzc(com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart);
+  public static final kotlin.text.Regex zzd();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateContentRequestKt {
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest(com.google.mlkit.genai.prompt.TextPart, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerateContentRequest$Builder, kotlin.Unit>);
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest(com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerateContentRequest$Builder, kotlin.Unit>);
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.TextPart, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerateContentRequest$Builder, kotlin.Unit>);
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.ImagePart, com.google.mlkit.genai.prompt.TextPart, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerateContentRequest$Builder, kotlin.Unit>);
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest(com.google.mlkit.genai.prompt.Content, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerateContentRequest$Builder, kotlin.Unit>);
+  public static com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest$default(com.google.mlkit.genai.prompt.Content, kotlin.jvm.functions.Function1, int, java.lang.Object);
+  public static final com.google.mlkit.genai.prompt.GenerateContentRequest generateContentRequest(com.google.mlkit.genai.prompt.SystemInstruction, com.google.mlkit.genai.prompt.Content, kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerateContentRequest$Builder, kotlin.Unit>);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateContentResponse$Companion {
+  public final com.google.mlkit.genai.prompt.GenerateContentResponse create(java.util.List<com.google.mlkit.genai.prompt.Candidate>, java.util.List<com.google.mlkit.genai.prompt.Candidate>, com.google.mlkit.genai.prompt.UsageMetadata);
+  public com.google.mlkit.genai.prompt.GenerateContentResponse$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+  public static final com.google.mlkit.genai.prompt.GenerateContentResponse zza(java.util.List);
+  public static final com.google.mlkit.genai.prompt.GenerateContentResponse zzb(java.util.List, java.util.List);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateContentResponse {
+  public static final com.google.mlkit.genai.prompt.GenerateContentResponse$Companion Companion;
+  com.google.mlkit.genai.prompt.GenerateContentResponse(java.util.List, java.util.List, com.google.mlkit.genai.prompt.UsageMetadata, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  public final java.util.List<com.google.mlkit.genai.prompt.Candidate> getCandidates();
+  public final java.util.List<com.google.mlkit.genai.prompt.Candidate> getThoughtProcess();
+  public final com.google.mlkit.genai.prompt.UsageMetadata getUsageMetadata();
+  public static final com.google.mlkit.genai.prompt.GenerateContentResponse create(java.util.List<com.google.mlkit.genai.prompt.Candidate>, java.util.List<com.google.mlkit.genai.prompt.Candidate>, com.google.mlkit.genai.prompt.UsageMetadata);
+  public com.google.mlkit.genai.prompt.GenerateContentResponse(java.util.List, java.util.List, com.google.mlkit.genai.prompt.UsageMetadata, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateTypedContentRequest$Builder<T> {
+  public final boolean getIncludeSchemaInPrompt();
+  public final void setIncludeSchemaInPrompt(boolean);
+  public com.google.mlkit.genai.prompt.GenerateTypedContentRequest$Builder(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.reflect.KClass<T>);
+  public final com.google.mlkit.genai.prompt.GenerateTypedContentRequest<T> build();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateTypedContentRequest$Companion {
+  public final <T> com.google.mlkit.genai.prompt.GenerateTypedContentRequest$Builder<T> builder(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.reflect.KClass<T>);
+  public com.google.mlkit.genai.prompt.GenerateTypedContentRequest$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateTypedContentRequest<T> {
+  public static final com.google.mlkit.genai.prompt.GenerateTypedContentRequest$Companion Companion;
+  public final com.google.mlkit.genai.prompt.GenerateContentRequest getGenerateContentRequest();
+  public final kotlin.reflect.KClass<T> getOutputClass();
+  public final boolean getIncludeSchemaInPrompt();
+  public com.google.mlkit.genai.prompt.GenerateTypedContentRequest(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.reflect.KClass, boolean, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateTypedContentRequestKt {
+  public static final <T> com.google.mlkit.genai.prompt.GenerateTypedContentRequest<T> generateTypedContentRequest(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.reflect.KClass<T>);
+  public static final <T> com.google.mlkit.genai.prompt.GenerateTypedContentRequest<T> generateTypedContentRequest(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.reflect.KClass<T>, boolean);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateTypedContentResponse$Companion {
+  public com.google.mlkit.genai.prompt.GenerateTypedContentResponse$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerateTypedContentResponse<T> {
+  public static final com.google.mlkit.genai.prompt.GenerateTypedContentResponse$Companion Companion;
+  public final java.util.List<com.google.mlkit.genai.prompt.TypedCandidate<T>> getCandidates();
+  public com.google.mlkit.genai.prompt.GenerateTypedContentResponse(java.util.List, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.Generation {
+  public static final com.google.mlkit.genai.prompt.Generation INSTANCE;
+  public final com.google.mlkit.genai.prompt.GenerativeModel getClient();
+  public final com.google.mlkit.genai.prompt.GenerativeModel getClient(com.google.mlkit.genai.prompt.GenerationConfig);
+  public final int getSessionTurnCount(java.lang.String);
+  public final void setSessionTurnCount(java.lang.String, int);
+  public final boolean clearSessionTurnCount(java.lang.String);
+  public final java.lang.Object deleteSessionCache(java.lang.String, kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  public final java.lang.Object clearAllSessionCaches(kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerationConfig$Builder {
+  public com.google.mlkit.genai.prompt.GenerationConfig$Builder();
+  public final java.util.concurrent.ExecutorService getWorkerExecutor();
+  public final void setWorkerExecutor(java.util.concurrent.ExecutorService);
+  public final com.google.mlkit.genai.prompt.ModelConfig getModelConfig();
+  public final void setModelConfig(com.google.mlkit.genai.prompt.ModelConfig);
+  public final com.google.mlkit.genai.prompt.GenerationConfig build();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerationConfig$Companion {
+  public final com.google.mlkit.genai.prompt.GenerationConfig$Builder builder();
+  public com.google.mlkit.genai.prompt.GenerationConfig$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerationConfig {
+  public static final com.google.mlkit.genai.prompt.GenerationConfig$Companion Companion;
+  public final java.util.concurrent.ExecutorService getWorkerExecutor();
+  public final com.google.mlkit.genai.prompt.ModelConfig getModelConfig();
+  public com.google.mlkit.genai.prompt.GenerationConfig(java.util.concurrent.ExecutorService, com.google.mlkit.genai.prompt.ModelConfig, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.GenerationConfigKt {
+  public static final com.google.mlkit.genai.prompt.GenerationConfig generationConfig(kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.GenerationConfig$Builder, kotlin.Unit>);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.GenerativeModel {
+  public abstract com.google.mlkit.genai.prompt.Caches getCaches();
+  public abstract java.lang.Object getBaseModelName(kotlin.coroutines.Continuation<? super java.lang.String>);
+  public abstract java.lang.Object checkStatus(kotlin.coroutines.Continuation<? super java.lang.Integer>);
+  public abstract java.lang.Object getAvailableFeatures(kotlin.coroutines.Continuation<? super java.util.List<java.lang.Integer>>);
+  public abstract java.lang.Object isCachingFeatureAvailable(kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  public abstract java.lang.Object isStructuredOutputFeatureAvailable(kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  public abstract java.lang.Object isSystemPromptAvailable(kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  public abstract java.lang.Object isThinkingModeAvailable(kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  public abstract kotlinx.coroutines.flow.Flow<com.google.mlkit.genai.common.DownloadStatus> download();
+  public abstract java.lang.Object warmup(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public abstract java.lang.Object countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.CountTokensResponse>);
+  public abstract <T> java.lang.Object countTokens(com.google.mlkit.genai.prompt.GenerateTypedContentRequest<T>, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.CountTokensResponse>);
+  public abstract java.lang.Object getTokenLimit(kotlin.coroutines.Continuation<? super java.lang.Integer>);
+  public abstract java.lang.Object generateContent(com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.GenerateContentResponse>);
+  public default java.lang.Object generateContent(java.lang.String, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.GenerateContentResponse>);
+  public abstract java.lang.Object generateContent(com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.common.StreamingCallback, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.GenerateContentResponse>);
+  public default java.lang.Object generateContent(java.lang.String, com.google.mlkit.genai.common.StreamingCallback, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.GenerateContentResponse>);
+  public abstract kotlinx.coroutines.flow.Flow<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContentStream(com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public default kotlinx.coroutines.flow.Flow<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContentStream(java.lang.String);
+  public abstract <T> java.lang.Object generateContent(com.google.mlkit.genai.prompt.GenerateTypedContentRequest<T>, kotlin.coroutines.Continuation<? super com.google.mlkit.genai.prompt.GenerateTypedContentResponse<T>>);
+  public abstract java.lang.Object clearImplicitCaches(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public abstract java.lang.Object deleteSessionCache(java.lang.String, kotlin.coroutines.Continuation<? super java.lang.Boolean>);
+  public abstract java.lang.Object clearAllSessionCaches(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+  public abstract void close();
+  public abstract com.google.common.util.concurrent.ListenableFuture zza(com.google.mlkit.genai.common.DownloadCallback);
+  public abstract com.google.common.util.concurrent.ListenableFuture zzb();
+  public abstract com.google.common.util.concurrent.ListenableFuture zzc(com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public abstract com.google.common.util.concurrent.ListenableFuture zzd();
+  public abstract com.google.common.util.concurrent.ListenableFuture zze();
+  public abstract java.util.concurrent.ExecutorService zzf();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ImagePart$Companion {
+  public com.google.mlkit.genai.prompt.ImagePart$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ImagePart extends com.google.mlkit.genai.prompt.Part {
+  public static final com.google.mlkit.genai.prompt.ImagePart$Companion Companion;
+  public com.google.mlkit.genai.prompt.ImagePart(android.graphics.Bitmap);
+  public final android.graphics.Bitmap getBitmap();
+  public final int getWidth();
+  public final int getHeight();
+  public com.google.mlkit.genai.prompt.ImagePart(android.net.Uri) throws java.io.IOException, java.lang.IllegalArgumentException;
+  public com.google.mlkit.genai.prompt.ImagePart(byte[]) throws java.lang.IllegalArgumentException;
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public final android.graphics.Bitmap component1();
+  public final com.google.mlkit.genai.prompt.ImagePart copy(android.graphics.Bitmap);
+  public static com.google.mlkit.genai.prompt.ImagePart copy$default(com.google.mlkit.genai.prompt.ImagePart, android.graphics.Bitmap, int, java.lang.Object);
+  public java.lang.String toString();
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ModelConfig$Builder {
+  public com.google.mlkit.genai.prompt.ModelConfig$Builder();
+  public final int getReleaseStage();
+  public final void setReleaseStage(int);
+  public final int getPreference();
+  public final void setPreference(int);
+  public final com.google.mlkit.genai.prompt.ModelConfig build();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ModelConfig$Companion {
+  public final com.google.mlkit.genai.prompt.ModelConfig$Builder builder();
+  public final com.google.mlkit.genai.prompt.ModelConfig getDEFAULT();
+  public com.google.mlkit.genai.prompt.ModelConfig$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ModelConfig {
+  public static final com.google.mlkit.genai.prompt.ModelConfig$Companion Companion;
+  public final int getReleaseStage();
+  public final int getPreference();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public static final com.google.mlkit.genai.prompt.ModelConfig$Builder builder();
+  public static final com.google.mlkit.genai.prompt.ModelConfig getDEFAULT();
+  public com.google.mlkit.genai.prompt.ModelConfig(int, int, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+  public static final com.google.mlkit.genai.prompt.ModelConfig zza();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ModelConfigKt {
+  public static final com.google.mlkit.genai.prompt.ModelConfig modelConfig(kotlin.jvm.functions.Function1<? super com.google.mlkit.genai.prompt.ModelConfig$Builder, kotlin.Unit>);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ModelPreference$Companion {
+  public static final int FAST;
+  public static final int FULL;
+  static final com.google.mlkit.genai.prompt.ModelPreference$Companion zza;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.ModelPreference extends java.lang.annotation.Annotation {
+  public static final com.google.mlkit.genai.prompt.ModelPreference$Companion Companion;
+  public static final int FAST;
+  public static final int FULL;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.ModelReleaseStage$Companion {
+  public static final int STABLE;
+  public static final int PREVIEW;
+  static final com.google.mlkit.genai.prompt.ModelReleaseStage$Companion zza;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.ModelReleaseStage extends java.lang.annotation.Annotation {
+  public static final com.google.mlkit.genai.prompt.ModelReleaseStage$Companion Companion;
+  public static final int STABLE;
+  public static final int PREVIEW;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public abstract class com.google.mlkit.genai.prompt.Part {
+  public com.google.mlkit.genai.prompt.Part(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.PromptPrefix {
+  public com.google.mlkit.genai.prompt.PromptPrefix(java.lang.String);
+  public final java.lang.String getTextString();
+  public com.google.mlkit.genai.prompt.PromptPrefix(boolean, boolean);
+  public com.google.mlkit.genai.prompt.PromptPrefix(java.lang.String, boolean, boolean);
+  public final boolean shouldCacheSystemInstruction();
+  public final boolean shouldCacheTools();
+  public final java.lang.String component1();
+  public final com.google.mlkit.genai.prompt.PromptPrefix copy(java.lang.String);
+  public static com.google.mlkit.genai.prompt.PromptPrefix copy$default(com.google.mlkit.genai.prompt.PromptPrefix, java.lang.String, int, java.lang.Object);
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  public java.lang.String toString();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.SystemInstruction extends com.google.mlkit.genai.prompt.Part {
+  public com.google.mlkit.genai.prompt.SystemInstruction(java.lang.String);
+  public final java.lang.String getTextString();
+  public final java.lang.String component1();
+  public final com.google.mlkit.genai.prompt.SystemInstruction copy(java.lang.String);
+  public static com.google.mlkit.genai.prompt.SystemInstruction copy$default(com.google.mlkit.genai.prompt.SystemInstruction, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.TextPart extends com.google.mlkit.genai.prompt.Part {
+  public com.google.mlkit.genai.prompt.TextPart(java.lang.String);
+  public final java.lang.String getTextString();
+  public final java.lang.String component1();
+  public final com.google.mlkit.genai.prompt.TextPart copy(java.lang.String);
+  public static com.google.mlkit.genai.prompt.TextPart copy$default(com.google.mlkit.genai.prompt.TextPart, java.lang.String, int, java.lang.Object);
+  public java.lang.String toString();
+  public int hashCode();
+  public boolean equals(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.TypedCandidate$Companion {
+  public com.google.mlkit.genai.prompt.TypedCandidate$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.TypedCandidate$TypedFinishReason$Companion {
+  public static final int STOP;
+  public static final int MAX_TOKENS;
+  public static final int OTHER;
+  static final com.google.mlkit.genai.prompt.TypedCandidate$TypedFinishReason$Companion zza;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public interface com.google.mlkit.genai.prompt.TypedCandidate$TypedFinishReason extends java.lang.annotation.Annotation {
+  public static final com.google.mlkit.genai.prompt.TypedCandidate$TypedFinishReason$Companion Companion;
+  public static final int STOP;
+  public static final int MAX_TOKENS;
+  public static final int OTHER;
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.TypedCandidate<T> {
+  public static final com.google.mlkit.genai.prompt.TypedCandidate$Companion Companion;
+  public final T getResponse();
+  public final java.lang.Integer getFinishReason();
+  public com.google.mlkit.genai.prompt.TypedCandidate(java.lang.Object, java.lang.Integer, kotlin.jvm.internal.DefaultConstructorMarker);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.UsageMetadata$Companion {
+  public final com.google.mlkit.genai.prompt.UsageMetadata create(int, int, int);
+  public com.google.mlkit.genai.prompt.UsageMetadata$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.UsageMetadata {
+  public static final com.google.mlkit.genai.prompt.UsageMetadata$Companion zza;
+  public final int getPromptTokenCount();
+  public final int getCandidatesTokenCount();
+  public final int getTotalTokenCount();
+  public com.google.mlkit.genai.prompt.UsageMetadata(int, int, int);
+  public final boolean equals(java.lang.Object);
+  public final int hashCode();
+  public final java.lang.String toString();
+  public static final com.google.mlkit.genai.prompt.UsageMetadata create(int, int, int);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.java.CachesFutures$Companion {
+  public final com.google.mlkit.genai.prompt.java.CachesFutures from(com.google.mlkit.genai.prompt.GenerativeModel);
+  public com.google.mlkit.genai.prompt.java.CachesFutures$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public abstract class com.google.mlkit.genai.prompt.java.CachesFutures {
+  public static final com.google.mlkit.genai.prompt.java.CachesFutures$Companion Companion;
+  public com.google.mlkit.genai.prompt.java.CachesFutures();
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.CachedContext> create(com.google.mlkit.genai.prompt.CreateCachedContextRequest);
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.util.List<com.google.mlkit.genai.prompt.CachedContext>> list();
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.CachedContext> get(java.lang.String);
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Boolean> delete(java.lang.String);
+  public static final com.google.mlkit.genai.prompt.java.CachesFutures from(com.google.mlkit.genai.prompt.GenerativeModel);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.java.GenerativeModelFutures$Companion {
+  public final com.google.mlkit.genai.prompt.java.GenerativeModelFutures from(com.google.mlkit.genai.prompt.GenerativeModel);
+  public com.google.mlkit.genai.prompt.java.GenerativeModelFutures$Companion(kotlin.jvm.internal.DefaultConstructorMarker);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public abstract class com.google.mlkit.genai.prompt.java.GenerativeModelFutures {
+  public static final com.google.mlkit.genai.prompt.java.GenerativeModelFutures$Companion Companion;
+  public com.google.mlkit.genai.prompt.java.GenerativeModelFutures();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.String> getBaseModelName();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Integer> checkStatus();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Void> download(com.google.mlkit.genai.common.DownloadCallback);
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Void> warmup();
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.CountTokensResponse> countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Integer> getTokenLimit();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.util.List<java.lang.Integer>> getAvailableFeatures();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Boolean> isSystemPromptAvailable();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Boolean> isThinkingModeAvailable();
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.common.StreamingCallback);
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(java.lang.String);
+  public abstract com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(java.lang.String, com.google.mlkit.genai.common.StreamingCallback);
+  public abstract com.google.mlkit.genai.prompt.GenerativeModel getGenerativeModel();
+  public abstract com.google.common.util.concurrent.ListenableFuture<java.lang.Void> clearImplicitCaches();
+  public static final com.google.mlkit.genai.prompt.java.GenerativeModelFutures from(com.google.mlkit.genai.prompt.GenerativeModel);
+  static {};
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zza implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zza(com.google.mlkit.genai.prompt.java.zzm);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzaa implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzaa(com.google.mlkit.genai.prompt.java.zzao, java.lang.String);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzab implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzab(com.google.mlkit.genai.prompt.java.zzao, java.lang.String, com.google.mlkit.genai.common.StreamingCallback);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzac implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzac(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzad implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzad(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzae implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzae(com.google.mlkit.genai.prompt.java.zzao);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzaf extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  com.google.mlkit.genai.prompt.java.zzaf(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzag extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  final com.google.mlkit.genai.prompt.GenerateContentRequest zze;
+  com.google.mlkit.genai.prompt.java.zzag(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, com.google.mlkit.genai.prompt.GenerateContentRequest, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzah extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  final com.google.mlkit.genai.prompt.GenerateContentRequest zze;
+  final com.google.mlkit.genai.common.StreamingCallback zzf;
+  com.google.mlkit.genai.prompt.java.zzah(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.common.StreamingCallback, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzai extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  final java.lang.String zze;
+  com.google.mlkit.genai.prompt.java.zzai(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, java.lang.String, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzaj extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  final java.lang.String zze;
+  final com.google.mlkit.genai.common.StreamingCallback zzf;
+  com.google.mlkit.genai.prompt.java.zzaj(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, java.lang.String, com.google.mlkit.genai.common.StreamingCallback, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzak extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  com.google.mlkit.genai.prompt.java.zzak(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzal extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  com.google.mlkit.genai.prompt.java.zzal(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzam extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  com.google.mlkit.genai.prompt.java.zzam(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzan extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzao zzd;
+  com.google.mlkit.genai.prompt.java.zzan(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzao, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.java.zzao extends com.google.mlkit.genai.prompt.java.GenerativeModelFutures {
+  public com.google.mlkit.genai.prompt.java.zzao(com.google.mlkit.genai.prompt.GenerativeModel);
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.String> getBaseModelName();
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Integer> checkStatus();
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Void> download(com.google.mlkit.genai.common.DownloadCallback);
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Void> warmup();
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.CountTokensResponse> countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Integer> getTokenLimit();
+  public final com.google.common.util.concurrent.ListenableFuture<java.util.List<java.lang.Integer>> getAvailableFeatures();
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Boolean> isSystemPromptAvailable();
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Boolean> isThinkingModeAvailable();
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.common.StreamingCallback);
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(java.lang.String);
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.GenerateContentResponse> generateContent(java.lang.String, com.google.mlkit.genai.common.StreamingCallback);
+  public final com.google.mlkit.genai.prompt.GenerativeModel getGenerativeModel();
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Void> clearImplicitCaches();
+  public static final com.google.mlkit.genai.prompt.GenerativeModel zza(com.google.mlkit.genai.prompt.java.zzao);
+  static java.lang.Object zzb(com.google.mlkit.genai.prompt.java.zzao, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzc(com.google.mlkit.genai.prompt.java.zzao, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzd(com.google.mlkit.genai.prompt.java.zzao, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zze(com.google.mlkit.genai.prompt.java.zzao, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzf(com.google.mlkit.genai.prompt.java.zzao, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzg(com.google.mlkit.genai.prompt.java.zzao, com.google.mlkit.genai.prompt.GenerateContentRequest, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzh(com.google.mlkit.genai.prompt.java.zzao, com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.common.StreamingCallback, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzi(com.google.mlkit.genai.prompt.java.zzao, java.lang.String, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzj(com.google.mlkit.genai.prompt.java.zzao, java.lang.String, com.google.mlkit.genai.common.StreamingCallback, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzb implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzb(com.google.mlkit.genai.prompt.java.zzm, java.lang.String);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzc implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzc(com.google.mlkit.genai.prompt.java.zzm, java.lang.String);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzd implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzd(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zze implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zze(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzf implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzf(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzg implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzg(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzh implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzh(com.google.mlkit.genai.prompt.java.zzm, com.google.mlkit.genai.prompt.CreateCachedContextRequest);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzi extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzm zzd;
+  final com.google.mlkit.genai.prompt.CreateCachedContextRequest zze;
+  com.google.mlkit.genai.prompt.java.zzi(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzm, com.google.mlkit.genai.prompt.CreateCachedContextRequest, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzj extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzm zzd;
+  final java.lang.String zze;
+  com.google.mlkit.genai.prompt.java.zzj(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzm, java.lang.String, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzk extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzm zzd;
+  final java.lang.String zze;
+  com.google.mlkit.genai.prompt.java.zzk(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzm, java.lang.String, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzl extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function2 {
+  java.lang.Object zza;
+  int zzb;
+  final androidx.concurrent.futures.CallbackToFutureAdapter$Completer zzc;
+  final com.google.mlkit.genai.prompt.java.zzm zzd;
+  com.google.mlkit.genai.prompt.java.zzl(androidx.concurrent.futures.CallbackToFutureAdapter$Completer, com.google.mlkit.genai.prompt.java.zzm, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+  public final kotlin.coroutines.Continuation create(java.lang.Object, kotlin.coroutines.Continuation);
+  public final java.lang.Object invoke(java.lang.Object, java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+public final class com.google.mlkit.genai.prompt.java.zzm extends com.google.mlkit.genai.prompt.java.CachesFutures {
+  public com.google.mlkit.genai.prompt.java.zzm(com.google.mlkit.genai.prompt.GenerativeModel);
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.CachedContext> create(com.google.mlkit.genai.prompt.CreateCachedContextRequest);
+  public final com.google.common.util.concurrent.ListenableFuture<java.util.List<com.google.mlkit.genai.prompt.CachedContext>> list();
+  public final com.google.common.util.concurrent.ListenableFuture<com.google.mlkit.genai.prompt.CachedContext> get(java.lang.String);
+  public final com.google.common.util.concurrent.ListenableFuture<java.lang.Boolean> delete(java.lang.String);
+  public static final com.google.mlkit.genai.prompt.Caches zza(com.google.mlkit.genai.prompt.java.zzm);
+  static java.lang.Object zzb(com.google.mlkit.genai.prompt.java.zzm, com.google.mlkit.genai.prompt.CreateCachedContextRequest, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzc(com.google.mlkit.genai.prompt.java.zzm, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zzd(com.google.mlkit.genai.prompt.java.zzm, java.lang.String, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+  static java.lang.Object zze(com.google.mlkit.genai.prompt.java.zzm, java.lang.String, androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzn implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzn(com.google.mlkit.genai.prompt.java.zzao);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzo implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzo(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzp implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzp(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzq implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzq(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzr implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzr(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzs implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzs(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzt implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzt(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzu implements java.lang.Runnable {
+  com.google.mlkit.genai.prompt.java.zzu(kotlinx.coroutines.Job);
+  public final void run();
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzv implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzv(com.google.mlkit.genai.prompt.java.zzao);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzw implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzw(com.google.mlkit.genai.prompt.java.zzao);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzx implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzx(com.google.mlkit.genai.prompt.java.zzao);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzy implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzy(com.google.mlkit.genai.prompt.java.zzao, com.google.mlkit.genai.prompt.GenerateContentRequest);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.java.zzz implements androidx.concurrent.futures.CallbackToFutureAdapter$Resolver {
+  com.google.mlkit.genai.prompt.java.zzz(com.google.mlkit.genai.prompt.java.zzao, com.google.mlkit.genai.prompt.GenerateContentRequest, com.google.mlkit.genai.common.StreamingCallback);
+  public final java.lang.Object attachCompleter(androidx.concurrent.futures.CallbackToFutureAdapter$Completer);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zza implements kotlin.jvm.functions.Function1 {
+  static final com.google.mlkit.genai.prompt.zza zza;
+  public static {};
+  public final java.lang.Object invoke(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zzb implements kotlin.jvm.functions.Function1 {
+  static final com.google.mlkit.genai.prompt.zzb zza;
+  public static {};
+  public final java.lang.Object invoke(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zzc extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+  java.lang.Object zza;
+  final com.google.mlkit.genai.prompt.Generation zzb;
+  int zzc;
+  com.google.mlkit.genai.prompt.zzc(com.google.mlkit.genai.prompt.Generation, kotlin.coroutines.Continuation);
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zzd implements kotlin.jvm.functions.Function1 {
+  static final com.google.mlkit.genai.prompt.zzd zza;
+  public static {};
+  public final java.lang.Object invoke(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zze implements kotlin.jvm.functions.Function1 {
+  static final com.google.mlkit.genai.prompt.zze zza;
+  public static {};
+  public final java.lang.Object invoke(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zzf implements kotlin.jvm.functions.Function1 {
+  static final com.google.mlkit.genai.prompt.zzf zza;
+  public static {};
+  public final java.lang.Object invoke(java.lang.Object);
+}
+Compiled from "com.google.mlkit:genai-prompt@@1.0.0"
+final class com.google.mlkit.genai.prompt.zzg implements kotlin.jvm.functions.Function0 {
+  static final com.google.mlkit.genai.prompt.zzg zza;
+  public static {};
+  public final java.lang.Object invoke();
+}
