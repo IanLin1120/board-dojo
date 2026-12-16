@@ -42,7 +42,7 @@ import java.util.ArrayList;
 /** 日日棋院：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
 public class MainActivity extends Activity {
     static final String HOST = "app.local"; static final int REQ_FILE = 11;
-    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk;
+    static MainActivity cur; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk, ttsLis, land, light; NanoHost nano;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); cur = this;
@@ -60,12 +60,13 @@ public class MainActivity extends Activity {
             public void lines(String id, java.util.List<String> L) { js("window.NE&&NE.on(" + JSONObject.quote(id) + "," + new JSONArray(L) + ")"); }
             public void exit(String id, int code) { js("window.NE&&NE.exit(" + JSONObject.quote(id) + "," + code + ")"); }
             public void progress(String n, long d, long t, String err) { js("window.NE&&NE.prog(" + JSONObject.quote(n) + "," + d + "," + t + "," + (err == null ? "null" : JSONObject.quote(err)) + ")"); } });
+        nano = new NanoHost(new NanoHost.Sink() { public void on(String j) { js("window.NANO&&NANO.on(" + j.replace("\u2028", " ").replace("\u2029", " ") + ")"); } });
         web.addJavascriptInterface(new Bridge(), "NB"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         web.loadUrl("https://" + HOST + "/index.html");
     }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
-    @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (tts != null) tts.shutdown(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (nano != null) nano.close(); if (tts != null) tts.shutdown(); super.onDestroy(); }
     void js(final String code) { runOnUiThread(new Runnable() { public void run() { try { if (web != null) web.evaluateJavascript(code, null); } catch (Throwable t) { } } }); }
 
     /** 原生 → 網頁的事件（更新進度） */
@@ -74,7 +75,10 @@ public class MainActivity extends Activity {
         final String js = "window.Upd&&Upd.onApk(" + JSONObject.quote(json) + ")";
         a.runOnUiThread(new Runnable() { public void run() { try { a.web.evaluateJavascript(js, null); } catch (Throwable t) { } } });
     }
-    void setBarsLight(boolean light) { int f = 0; if (light) { f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR; if (Build.VERSION.SDK_INT >= 26) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR; } getWindow().getDecorView().setSystemUiVisibility(f); }
+    void setBarsLight(boolean l) { light = l; int f = 0; if (light) { f |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR; if (Build.VERSION.SDK_INT >= 26) f |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR; } if (land) f |= View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY; getWindow().getDecorView().setSystemUiVisibility(f); }
+    /** 四人牌桌：強制橫式並藏起狀態列；離開後切回直式（平板保持原本可以旋轉） */
+    void orient(boolean l) { land = l; boolean tab = getResources().getConfiguration().smallestScreenWidthDp >= 600; setRequestedOrientation(l ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : tab ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT); setBarsLight(light); root.setBackgroundColor(l ? Color.parseColor("#2a1218") : Color.parseColor("#efe5d3")); }
+    @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f && land) setBarsLight(light); }
     @Override public void onBackPressed() { web.evaluateJavascript("(window.__back&&window.__back())?1:0", new ValueCallback<String>() { @Override public void onReceiveValue(String v) { if (!"1".equals(v)) moveTaskToBack(true); } }); }
     static String mime(String p) { p = p.toLowerCase(); if (p.endsWith(".html")) return "text/html"; if (p.endsWith(".js") || p.endsWith(".mjs")) return "application/javascript"; if (p.endsWith(".css")) return "text/css"; if (p.endsWith(".json") || p.endsWith(".webmanifest")) return "application/json"; if (p.endsWith(".png")) return "image/png"; return "application/octet-stream"; }
     void openExternal(String url) { try { Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)); i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); } catch (Exception e) { Toast.makeText(this, "無法開啟連結", Toast.LENGTH_SHORT).show(); } }
@@ -126,6 +130,17 @@ public class MainActivity extends Activity {
         /* 手機裡有哪些台灣華語語音；第一次呼叫會先啟動語音引擎，下次再問就有 */
         @JavascriptInterface public String ttsVoices() { JSONArray a = new JSONArray(); try { if (tts == null) { say("", 1f, 1f, 0f); return "[]"; } java.util.Set<android.speech.tts.Voice> vs = tts.getVoices(); if (vs != null) for (android.speech.tts.Voice v : vs) { java.util.Locale l = v.getLocale(); if (l == null || !"TW".equals(l.getCountry()) && !"TWN".equals(l.getISO3Country())) continue; java.util.Set<String> f = v.getFeatures(); if (f != null && f.contains("notInstalled")) continue; a.put(v.getName()); } } catch (Throwable t) { } return a.toString(); }
         @JavascriptInterface public void sayV(final String text, final String voice, final float pitch, final float rate) { runOnUiThread(new Runnable() { public void run() { try { if (tts == null) { say(text, pitch, rate, 1f); return; } java.util.Set<android.speech.tts.Voice> vs = tts.getVoices(); if (vs != null) for (android.speech.tts.Voice v : vs) if (v.getName().equals(voice)) { tts.setVoice(v); break; } tts.setPitch(pitch); tts.setSpeechRate(rate); tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, new Bundle(), "v"); } catch (Throwable t) { } } }); }
+        /* 合成成聲音檔交給網頁播放，網頁再加上語調起伏；完成時呼叫 Vo.wav(編號, base64) */
+        @JavascriptInterface public void synth(final String id, final String text, final String voice, final float pitch, final float rate) { runOnUiThread(new Runnable() { public void run() { final File f = new File(getCacheDir(), "v_" + id.replaceAll("[^A-Za-z0-9]", "") + ".wav"); try { if (tts == null || !ttsOk) { js("window.Vo&&Vo.wav(" + JSONObject.quote(id) + ",'')"); if (tts == null) say("", 1f, 1f, 0f); return; }
+            if (!ttsLis) { ttsLis = true; tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() { public void onStart(String u) { } public void onError(String u) { done(u, false); } public void onDone(String u) { done(u, true); }
+                void done(String u, boolean ok) { if (u == null || !u.startsWith("s:")) return; String k = u.substring(2), b = ""; File g = new File(getCacheDir(), "v_" + k.replaceAll("[^A-Za-z0-9]", "") + ".wav"); try { if (ok && g.length() > 100 && g.length() < 4000000) { byte[] d = new byte[(int) g.length()]; java.io.DataInputStream in = new java.io.DataInputStream(new java.io.FileInputStream(g)); in.readFully(d); in.close(); b = Base64.encodeToString(d, Base64.NO_WRAP); } } catch (Throwable t) { } g.delete(); js("window.Vo&&Vo.wav(" + JSONObject.quote(k) + ",'" + b + "')"); } }); }
+            java.util.Set<android.speech.tts.Voice> vs = tts.getVoices(); if (vs != null) for (android.speech.tts.Voice v : vs) if (v.getName().equals(voice)) { tts.setVoice(v); break; } tts.setPitch(pitch); tts.setSpeechRate(rate); if (tts.synthesizeToFile(text, new Bundle(), f, "s:" + id) != 0) js("window.Vo&&Vo.wav(" + JSONObject.quote(id) + ",'')"); } catch (Throwable t) { js("window.Vo&&Vo.wav(" + JSONObject.quote(id) + ",'')"); } } }); }
+        /* ---- 畫面方向 ---- */
+        @JavascriptInterface public void orient(final int l) { runOnUiThread(new Runnable() { public void run() { try { MainActivity.this.orient(l == 1); } catch (Throwable t) { } } }); }
+        /* ---- 手機裡的離線 Gemini（Gemini Nano） ---- */
+        @JavascriptInterface public void nanoStatus() { nano.status(); }
+        @JavascriptInterface public void nanoDown() { nano.download(); }
+        @JavascriptInterface public void nanoAsk(String id, String prompt, String b64, float temp) { nano.ask(id, prompt, b64, temp); }
         /* ---- App 名稱與圖示（25 種組合，各是一個 activity-alias） ---- */
         @JavascriptInterface public boolean setLook(int name, int icon) { try { PackageManager pm = getPackageManager(); String on = "L" + name + icon; if (!on.matches("L[0-4][0-4]")) return false; String pk = getPackageName();
             pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + on), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);

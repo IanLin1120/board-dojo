@@ -41,3 +41,8 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 }
+
+dependencies {
+    implementation 'com.google.mlkit:genai-prompt:1.0.0'   // 手機內建的離線 Gemini（Gemini Nano）
+    implementation 'com.google.guava:guava:31.1-android'
+}

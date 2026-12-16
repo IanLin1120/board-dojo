@@ -9,16 +9,18 @@ def w(x,j,t=30000):
 def prep(x,n,cs): x.ev("([n,c])=>{S.sound=false;S.voice=false;S.t3d=false;S.ptSp='fast';S.nick=n;S.cast=c;for(const k in PGS)(S.ptSeen=S.ptSeen||{})[k]=1}",[n,cs]); x.ev(BOT); x.ev("setInterval(()=>{if(window.AUTO&&PT.el&&PT.net)try{BOT()}catch(e){console.error(e)}},60)")
 prep(a,'阿明',['man','gin','yue','jiao']); prep(b,'小華',['man','gin','yue','jiao']); prep(c,'美美',['mi','gin','yue','jiao'])
 def join(x,code): x.ev("NET.lobby('go')"); x.wait(250); x.pg.locator('#ntI').fill(code); x.tap('[data-a=join]')
-def host(g,d=1):
+def host(g,d=1,gg0=''):
     a.ev("g=>NET.lobby(g)",g); a.wait(250)
+    if g=='cc': a.pg.locator('.sheet .seg[data-op=n] button[data-v="3"]').click()
+    if gg0=='om2': a.pg.locator('.sheet .seg[data-op=jk] button[data-v="2"]').click()
     if g=='lb': a.pg.locator(f'.sheet .seg[data-op=decks] button[data-v="{d}"]').click()
     two=g=='dk'
     if two: a.pg.locator('.sheet .seg[data-op=rule] button[data-v=an]').click()
     a.tap('[data-a=host]'); assert w(a,'!!NET.R&&NET.up'); return a.ev('NET.R.code')
-G=sys.argv[1].split(',') if len(sys.argv)>1 else ['b2','dk','s7','bj','om','lb','lb2','xm','mj']
+G=sys.argv[1].split(',') if len(sys.argv)>1 else ['b2','dk','s7','bj','om2','lb','lb2','xm','mj','n9','ht','cc']
 ALL=P
 for gi,gg in enumerate(G):
-    g=gg[:2]; code=host(g,2 if gg=='lb2' else 1); join(b,code); P=ALL
+    g=gg[:2]; code=host(g,2 if gg=='lb2' else 1,gg); join(b,code); P=ALL
     if g=='dk':
         s=w(a,'TN.count()===2'); join(c,code); ok('暗棋坐滿後第三人會被告知',w(c,'!NET.R')); P=[a,b]
     else: join(c,code); s=w(a,'TN.count()===3')

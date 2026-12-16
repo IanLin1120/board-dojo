@@ -1,6 +1,8 @@
 /* ============ 通用搜尋（西洋棋、象棋共用）：疊代加深＋PVS＋置換表＋空步裁剪＋靜態搜尋 ============ */
 const MATE = 30000;
 function mkRand(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+/* 洗牌用的亂數：直接向手機系統拿加密等級的亂數（和產生金鑰同一種），不從固定種子推算，所以排列無法預測、也不會重複 */
+const trueR = (() => { const C = globalThis.crypto; if (!C || !C.getRandomValues) return Math.random; const B = new Uint32Array(512); let i = 512; return () => { if (i > 510) { C.getRandomValues(B); i = 0; } const a = B[i++] >>> 5, b = B[i++] >>> 6; return (a * 67108864 + b) / 9007199254740992; }; })();
 function makeSearch(G) {
   const SZ = 1 << 18, kH = new Int32Array(SZ), kM = new Int32Array(SZ), kS = new Int16Array(SZ), kD = new Int8Array(SZ), kF = new Uint8Array(SZ);
   const hist = new Int32Array(1 << 14), killers = new Int32Array(256), P = G.P; let nodes = 0, stopAt = 0, stopped = false, maxN = 0, excl = null;
