@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from h import *
 a=App(eng=True)
 for g,k in (('chess','sf'),('xq','pika'),('chess','fairy'),('xq','fairy'),('go','kata10'),('go','kata6')):

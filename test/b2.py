@@ -1,5 +1,5 @@
 """線上對戰測試：兩個瀏覽器，中繼站用 Playwright 的 WebSocket 攔截在測試程式內模擬，不連外、不裝套件"""
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from net import *
 a=mk(); b=mk(a.p); R=[]
 def ok(n,v): R.append((n,bool(v))); print(('✓ ' if v else '✗ ')+n)

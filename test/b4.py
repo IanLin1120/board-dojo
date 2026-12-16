@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from h import *
 R=[]
 def ok(n,v): R.append(bool(v)); print(('✓ ' if v else '✗ ')+n)

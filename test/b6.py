@@ -1,5 +1,5 @@
 """牌桌線上對戰：三個瀏覽器（房主＋兩位朋友）＋一位電腦，全部遊戲各玩完整局；再測漏訊息、重開 App、離開與中途加入"""
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from net import *; from b5 import BOT,FAST
 a=mk(init=FAST,w=360,h=780,scale=1); b=mk(a.p,init=FAST,w=360,h=780,scale=1); c=mk(a.p,init=FAST,w=360,h=780,scale=1); P=[a,b,c]; R=[]
 def ok(n,v,x=''): R.append(bool(v)); print(('✓ ' if v else '✗ ')+n,x,flush=True)

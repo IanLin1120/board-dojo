@@ -1,5 +1,5 @@
 """排版檢查：每個畫面找出 文字超出按鈕、按鈕重疊、按鈕太近、超出畫面、同一列高度不一致"""
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from h import *
 JS='''()=>{const out=[],vw=innerWidth,vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);if(r.width<2||r.height<2||c.visibility==='hidden'||c.display==='none')return null;for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p);if(o.overflowY==='auto'||o.overflowY==='scroll'||p.classList.contains('shBody')||p.classList.contains('pgBody')){const q=p.getBoundingClientRect();if(r.bottom>q.bottom+1||r.top<q.top-1)return null}}return r};const root=sheets.length?sheets[sheets.length-1].el:document.querySelector('#app');const nm=e=>(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\\s+/).join('.'):e.tagName)+' "'+(e.textContent||'').trim().slice(0,22)+'"';
 const inScroll=e=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowX;if((o==='auto'||o==='scroll')&&p.scrollWidth>p.clientWidth+2&&!p.classList.contains('pgBody')&&!p.classList.contains('shBody'))return true}return false};

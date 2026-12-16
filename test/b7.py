@@ -1,5 +1,5 @@
 """語音包：下載、快取、報牌排隊、壞掉時退回手機語音；分支樹各棋種抽樣"""
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from h import *; from b5 import BOT
 a=App(393,852,scale=1); R=[]
 def ok(n,v,x=''): R.append(bool(v)); print(('✓ ' if v else '✗ ')+n,x,flush=True)

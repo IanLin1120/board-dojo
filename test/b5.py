@@ -1,5 +1,5 @@
 """歡樂牌桌：機器人透過真正的按鈕把每種遊戲玩到結束。時間加速。用法：b5.py 局數 2d|3d [遊戲,..]"""
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from h import *
 FAST="{const st=window.setTimeout;window.setTimeout=(f,t,...a)=>st(f,t>60?t/14:t,...a)}"
 BOT='''(()=>{const q=s=>document.querySelector(s);window.BOT=()=>{const v=PT.v,k=PT.k;if(!v||PT.done||PT.sent)return;const E=s=>{const b=q('.ptM '+s)||q('.ptB '+s);if(b&&!b.disabled){b.click();return true}return false},R=Math.random;
