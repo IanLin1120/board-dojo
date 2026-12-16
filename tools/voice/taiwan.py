@@ -19,4 +19,10 @@ def make(src, dst):
             p=' '.join(T)
         out.append((w,p))
     open(dst,'w',encoding='utf-8').write('\n'.join(f'{w} {p}' for w,p in out)+'\n')
+def elder(src,dst):
+    """外省老伯伯：保留捲舌與兒化，聲調改成中原官話（河南一帶）的調型：一聲→揚、二聲→降、三聲→平、四聲→曲"""
+    M={'1':'2','2':'4','3':'1','4':'3','5':'5'}; keep=set('的了嗎呢吧啊啦喔囉')
+    with open(dst,'w',encoding='utf-8') as f:
+        for l in open(src,encoding='utf-8'):
+            if ' ' in l: w,p=l.rstrip('\n').split(' ',1); f.write(w+' '+re.sub(r'(?<= )[1-5](?= |$)',lambda m:M[m[0]],' '+p).strip()+'\n')
 if __name__=='__main__': make(*sys.argv[1:3])
