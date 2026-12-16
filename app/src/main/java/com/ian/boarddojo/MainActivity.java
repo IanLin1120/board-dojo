@@ -138,6 +138,7 @@ public class MainActivity extends Activity {
             if (tts == null) { tts = new android.speech.tts.TextToSpeech(MainActivity.this, new android.speech.tts.TextToSpeech.OnInitListener() { public void onInit(int st) { if (st == 0) { int r = tts.setLanguage(java.util.Locale.TAIWAN); if (r < 0) r = tts.setLanguage(java.util.Locale.CHINESE); ttsOk = r >= 0; if (ttsOk) say(text, pitch, rate, vol); } } }); return; }
             if (!ttsOk) return; tts.setPitch(pitch); tts.setSpeechRate(rate); Bundle b = new Bundle(); b.putFloat(android.speech.tts.TextToSpeech.Engine.KEY_PARAM_VOLUME, vol); tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, b, "v"); } catch (Throwable t) { } } }); }
         /* 手機裡有哪些台灣華語語音；第一次呼叫會先啟動語音引擎，下次再問就有 */
+        @JavascriptInterface public void hush() { runOnUiThread(new Runnable() { public void run() { try { if (tts != null) tts.stop(); } catch (Throwable t) { } } }); }
         @JavascriptInterface public String ttsVoices() { JSONArray a = new JSONArray(); try { if (tts == null) { say("", 1f, 1f, 0f); return "[]"; } java.util.Set<android.speech.tts.Voice> vs = tts.getVoices(); if (vs != null) for (android.speech.tts.Voice v : vs) { java.util.Locale l = v.getLocale(); if (l == null || !"TW".equals(l.getCountry()) && !"TWN".equals(l.getISO3Country())) continue; java.util.Set<String> f = v.getFeatures(); if (f != null && f.contains("notInstalled")) continue; a.put(v.getName()); } } catch (Throwable t) { } return a.toString(); }
         @JavascriptInterface public void sayV(final String text, final String voice, final float pitch, final float rate) { runOnUiThread(new Runnable() { public void run() { try { if (tts == null) { say(text, pitch, rate, 1f); return; } java.util.Set<android.speech.tts.Voice> vs = tts.getVoices(); if (vs != null) for (android.speech.tts.Voice v : vs) if (v.getName().equals(voice)) { tts.setVoice(v); break; } tts.setPitch(pitch); tts.setSpeechRate(rate); tts.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, new Bundle(), "v"); } catch (Throwable t) { } } }); }
         /* 合成成聲音檔交給網頁播放，網頁再加上語調起伏；完成時呼叫 Vo.wav(編號, base64) */
@@ -150,7 +151,13 @@ public class MainActivity extends Activity {
         /* ---- 手機裡的離線 Gemini（Gemini Nano） ---- */
         @JavascriptInterface public void nanoStatus() { nano.status(); }
         @JavascriptInterface public void nanoDown() { nano.download(); }
-        @JavascriptInterface public void nanoAsk(String id, String prompt, String b64, float temp) { nano.ask(id, prompt, b64, temp); }
+        @JavascriptInterface public void nanoAsk(String id, String prompt, String b64, float temp) { nano.ask(id, prompt, b64, temp, 120); }
+        @JavascriptInterface public void nanoAskT(String id, String prompt, String b64, float temp, int sec) { nano.ask(id, prompt, b64, temp, Math.max(5, Math.min(120, sec))); }
+        @JavascriptInterface public void nanoReset() { nano.reset(); }
+        /** 剩餘空間與 AICore 版本，卡住時給使用者看 */
+        @JavascriptInterface public String nanoInfo() { JSONObject o = new JSONObject(); try { o.put("free", new android.os.StatFs(getFilesDir().getPath()).getAvailableBytes()); } catch (Throwable t) { } try { o.put("ver", getPackageManager().getPackageInfo("com.google.android.aicore", 0).versionName); } catch (Throwable t) { } return o.toString(); }
+        /** 0 開 AICore 的應用程式資訊、1 開 Play 商店 */
+        @JavascriptInterface public void nanoOpen(final int store) { runOnUiThread(new Runnable() { public void run() { String p = "com.google.android.aicore"; try { startActivity(store == 1 ? new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + p)) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + p))); } catch (Throwable t) { if (store == 1) openExternal("https://play.google.com/store/apps/details?id=" + p); else try { startActivity(new Intent(Settings.ACTION_APPLICATION_SETTINGS)); } catch (Throwable u) { } } } }); }
         /* ---- App 名稱與圖示（25 種組合，各是一個 activity-alias） ---- */
         @JavascriptInterface public boolean setLook(int name, int icon) { try { PackageManager pm = getPackageManager(); String on = "L" + name + icon; if (!on.matches("L[0-4][0-4]|L0[56]")) return false; String pk = getPackageName();
             pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + on), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);

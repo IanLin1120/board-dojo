@@ -12,7 +12,7 @@
 
 ## 發新版
 1. 改 `VERSION`，寫 `RELEASE_NOTES.txt`，push 到 `main`，GitHub Actions 會自動建置、簽章、發布。
-2. 只改 `web/`：手機自動收到線上更新（AI 引擎也包在網頁裡，一起更新）；改了 `app/`：把 `version.json` 的 `minApk` 調到新版號。
+2. 每個版本手機都會提醒下載安裝新的 APK（`minApk` 由建置流程自動設成新版號）；不再只線上替換介面。
 
 ## 外部引擎
 - 由 `.github/workflows/engines.yml` 從官方原始碼編譯 ARM64 版，放在 `app/src/main/jniLibs/`；神經網路檔在 `engines/`，App 內選用時才下載。授權與原始碼位置見 `NOTICE.md`。

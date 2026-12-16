@@ -38,9 +38,9 @@ const IDB = {
 };
 
 /* ---------- 狀態 ---------- */
-const S_DEF = {autoUpd: true, theme: 'auto', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2}, live: true, warn: true, think: 1, game: ''};
+const S_DEF = {autoUpd: true, theme: 'auto', skin: 'd3', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2}, live: true, warn: true, think: 1, game: ''};
 let S = Object.assign({}, S_DEF);
-const saveS = debounce(() => { IDB.put('kv', 'S', S).catch(() => {}); try { localStorage.setItem('bd.theme', JSON.stringify({theme: S.theme, palette: S.palette, scale: S.scale})); } catch (e) {} }, 150);
+const saveS = debounce(() => { IDB.put('kv', 'S', S).catch(() => {}); try { localStorage.setItem('bd.theme', JSON.stringify({theme: S.theme, skin: S.skin, palette: S.palette, scale: S.scale})); } catch (e) {} }, 150);
 function saveErr(e) { toast('⚠️ 儲存失敗：' + (e && e.message || e), 4000); }
 
 /* ---------- 震動、提示 ---------- */
@@ -78,7 +78,7 @@ const isDark = () => S.theme === 'dark' || (S.theme === 'auto' && window.matchMe
 let palStyle;
 function applyTheme() {
   const root = document.documentElement, dark = isDark();
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  root.setAttribute('data-theme', dark ? 'dark' : 'light'); root.setAttribute('data-face', S.skin === 'flat' ? 'flat' : 'd3');
   const p = PALETTES[S.palette] || PALETTES.earth, vars = (dark ? p.d : p.l) || {};
   if (!palStyle) { palStyle = document.createElement('style'); document.head.appendChild(palStyle); }
   palStyle.textContent = ':root:root{' + Object.keys(vars).map(k => '--' + k + ':' + vars[k]).join(';') + '}';

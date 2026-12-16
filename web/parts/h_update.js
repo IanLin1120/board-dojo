@@ -1,8 +1,8 @@
 /* ============================================================
    版本與更新（與 Terra 瀏覽器／網頁擷取、AI 全能翻譯相同的機制）
-   - version.json：最新介面版本（線上更新，不用重裝）與 APK 版本
+   - version.json：最新版本號。App 每個版本都下載安裝新的 APK
    - apks.json：所有 APK 版本清單，可下載任一版
-   - index.html：最新介面；App 下載後存在 IndexedDB（bd-ota），下次開啟由開機程式套用
+   - index.html：網頁版（手機瀏覽器、電腦、iPhone 主畫面）用的最新介面
    ============================================================ */
 function dialog(title, html, btns) {
   const w = el('<div class="shWrap center"><div class="shBg"></div><div class="dlg"><h3 class="dlgT"></h3><div class="dlgB"></div><div class="dlgBtns"></div></div></div>');
@@ -27,31 +27,22 @@ var Upd = {
     const r = await fetch(GH.pages + name + '?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status === 404 ? 'GitHub 上還沒有發布版本（請確認已開啟 GitHub Pages）' : 'HTTP ' + r.status); return r.json();
   },
-  idb() { return new Promise((res, rej) => { const q = indexedDB.open('bd-ota', 1); q.onupgradeneeded = () => { q.result.createObjectStore('f'); }; q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
-  async store(html) { const db = await this.idb(); await new Promise((res, rej) => { const t = db.transaction('f', 'readwrite'); t.objectStore('f').put(html, 'html'); t.oncomplete = res; t.onerror = () => rej(t.error); }); db.close(); },
   async check(manual) {
     const self = this;
     try {
       this.say('檢查中…');
       const v = await this.getJson('version.json'); lsSet('bd.updLast', {v, t: Date.now()});
-      const apk = this.apk(), apkNew = IS_APP && apk && v.apkName && this.gt(v.apkName, apk), must = IS_APP && v.minApk && apk && this.gt(v.minApk, apk);
-      const apkDlg = must => { this.say('有新版 APK v' + (v.apkName || v.app) + (must ? '（需要重新安裝）' : ''));
-        this.dialog('🎉 有新版 APK v' + esc(v.apkName || v.app), (v.notes ? esc(v.notes) + '<br><br>' : '') + (must ? '這次是大改版（手機端程式有更新），需要安裝新的 APK。' : '你的介面已經是最新版，功能都一樣，可以不用安裝。') +
-          (this.native() ? '按「下載並安裝」會直接在 App 裡下載，完成後跳出系統的「更新」確認；' : '') + '會直接覆蓋舊版，對局紀錄、學習進度、自製殘局與設定都會保留。<br><br>如果跳出「Play 安全防護建議掃描應用程式」，按「掃描應用程式」就可以繼續安裝。',
-          [[this.native() ? '⬇ 下載並安裝' : '⬇ 下載最新版 APK', () => self.installLatest()], ['稍後', null]]); };
-      if (must) { apkDlg(true); return; }
-      /* 介面已經是最新、只是 APK 檔比較舊：手機端程式沒有變，不用重裝，也就不會跳安裝和掃描的視窗。只有自己按檢查時才問 */
-      if (apkNew && !this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION + '（不用重新安裝）'); if (manual) apkDlg(false); return; }
-      if (!this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION); if (manual) toast('已經是最新版本 v' + APP_VERSION); return; }
-      if (!IS_APP) { this.say('有新版本 v' + v.app);
+      /* App：每個版本都下載安裝新的 APK，不再只換介面。網頁版：重新整理就是最新版 */
+      const apk = this.apk(), nv = v.apkName || v.app;
+      if (!IS_APP) { if (!this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION); if (manual) toast('已經是最新版本 v' + APP_VERSION); return; }
+        this.say('有新版本 v' + v.app);
         if (manual) this.dialog('有新版本 v' + esc(v.app), (v.notes ? esc(v.notes) + '<br><br>' : '') + '網頁版請開啟 GitHub 上的最新網頁版，或重新下載 HTML 檔。', [['🌐 開啟最新網頁版', () => openUrl(GH.pages)], ['稍後', null]]); return; }
-      this.say('下載新版本 v' + v.app + '…');
-      const r = await fetch(GH.pages + 'index.html?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status);
-      let html = ''; if (r.body && r.body.getReader) { const rd = r.body.getReader(), td = new TextDecoder(); let got = 0, last = 0; for (;;) { const {done, value} = await rd.read(); if (done) break; got += value.length; html += td.decode(value, {stream: true}); if (Date.now() - last > 250) { last = Date.now(); this.say(`下載新版本 v${v.app}… ${(got / 1048576).toFixed(1)} MB`); } } html += td.decode(); } else html = await r.text();
-      if (html.indexOf("const APP_VERSION = '" + v.app + "'") < 0 || html.length < 200000) throw new Error('下載不完整，稍後再試');
-      await this.store(html); lsSet('bd.ota', {ver: v.app, minApk: v.minApk || ''}); try { localStorage.removeItem('bd.otaFail'); } catch (e) {}
-      this.say('已下載 v' + v.app + '，重新開啟後套用');
-      this.dialog('已下載新版本 v' + esc(v.app), v.notes ? esc(v.notes) : '介面與功能更新', [['🔄 立即套用', () => location.reload()], ['下次開啟時套用', null]]);
+      if (!this.gt(nv, apk || APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION); if (manual) toast('已經是最新版本 v' + APP_VERSION); return; }
+      this.say('有新版 APK v' + nv);
+      const z = lsGet('bd.updZ', null); if (!manual && z && z.v === nv && Date.now() - z.t < 12 * 3600e3) return;   /* 按過「稍後」：12 小時內不再自動跳出來 */
+      this.dialog('🎉 有新版本 v' + esc(nv), (v.notes ? `<div class="updN">${v.notes.split('；').map(esc).join('<br>')}</div>` : '') +
+        (this.native() ? '按「下載並安裝」會在 App 裡下載，完成後跳出系統的「更新」確認。' : '') + '會直接覆蓋舊版，對局紀錄、學習進度、自製殘局與設定都會保留。<br><br>如果跳出「Play 安全防護建議掃描應用程式」，按「掃描應用程式」就可以繼續安裝。',
+        [[this.native() ? '⬇ 下載並安裝' : '⬇ 下載最新版 APK', () => self.installLatest()], ['稍後', () => lsSet('bd.updZ', {v: nv, t: Date.now()})]]);
     } catch (e) { const m = e instanceof TypeError ? '網路連線失敗' : e.message; this.say('無法檢查更新：' + m); if (manual) toast('無法檢查更新：' + m, 3500); }
   },
   async releases() {
@@ -89,7 +80,6 @@ var Upd = {
     else if (d.state === 'done') { this.instAt = 0; set('✓ 安裝完成', 1); toast('✓ 已更新完成'); }
     else if (d.state === 'error') { this.instAt = 0; const u = this.instUrl; this.dialog('更新沒有完成', esc(d.msg || '未知錯誤') + '<br><br>可以改用瀏覽器下載 APK，再點通知安裝（直接覆蓋舊版）。', [['改用瀏覽器下載', () => { if (u) openUrl(u); }], ['關閉', null]]); }
   },
-  restore() { this.dialog('還原為 APK 內建版本？', '會刪除線上下載的新版介面，改回這支 APK 內建的版本。對局紀錄、學習進度、自製殘局與設定不受影響。', [['還原', () => { try { localStorage.removeItem('bd.ota'); } catch (e) {} location.replace(location.pathname + '#builtin'); location.reload(); }], ['取消', null]]); },
   /* 分享 App：選「連結」或「QR Code」。QR Code 可以給對方直接掃，也可以存成精美圖片分享 */
   share() { const url = GH.pages + 'download.html', txt = APP_NAME + ' App 下載：' + url;
     const sh = sheet({title: '📤 分享這個 App'}); sh.body.innerHTML = `<div class="shareCh"><button class="card" data-s="link"><i>🔗</i><b>分享連結</b><small>傳到 LINE、訊息、Email</small></button><button class="card" data-s="qr"><i>🔳</i><b>QR Code</b><small>給對方掃描，或分享成圖片</small></button></div><div class="small muted" style="margin-top:.6rem">網址固定不變，打開永遠是最新版 APK</div>`;
@@ -123,13 +113,12 @@ var Upd = {
   isOpen() { return !!(this.dlg && !this.dlg.closed); },
   /* 設定頁的「版本與更新」卡片 */
   card() {
-    const last = lsGet('bd.updLast', null), apk = this.apk(), ota = window.__OTA || (lsGet('bd.ota', null) || {}).ver;
+    const last = lsGet('bd.updLast', null), apk = this.apk();
     const row = (a, ic, t, s, extra) => `<button class="setR" data-a="${a}" style="width:100%;text-align:left"><span style="font-size:1.3rem">${ic}</span><div class="t"><b>${t}</b><small>${s}</small>${extra || ''}</div><span class="muted">›</span></button>`;
-    return `<div class="setR"><div class="t"><b>自動更新</b><small>開啟時自動更新介面</small></div><button class="sw2 ${this.autoOn() ? 'on' : ''}" data-sw="autoUpd" role="switch" aria-checked="${this.autoOn()}"></button></div>` +
-      row('updChk', '🔄', '檢查更新', '目前版本 v' + APP_VERSION + (IS_APP ? '・APK v' + (apk || '?') : '・網頁版') + (window.__OTA ? '（已線上更新）' : ''),
+    return `<div class="setR"><div class="t"><b>自動更新</b><small>${IS_APP ? '開啟時檢查，有新版就提醒下載安裝' : '開啟時檢查有沒有新版'}</small></div><button class="sw2 ${this.autoOn() ? 'on' : ''}" data-sw="autoUpd" role="switch" aria-checked="${this.autoOn()}"></button></div>` +
+      row('updChk', '🔄', '檢查更新', '目前版本 v' + APP_VERSION + (IS_APP ? '・APK v' + (apk || '?') : '・網頁版'),
         `<small id="updSt">${last ? '上次檢查 ' + new Date(last.t).toLocaleString('zh-TW', {hour12: false}).slice(0, -3) + (last.v && this.gt(last.v.app, APP_VERSION) ? '・有新版本 v' + esc(last.v.app) : '') : ''}</small>`) +
       (IS_APP ? row('updApk', '⬇', '下載 APK 到手機', '可選最新版或任一舊版本') : row('updWeb', '🌐', '開啟線上最新網頁版', 'GitHub Pages 上永遠是最新版')) +
-      (IS_APP && ota ? row('updBack', '↩️', '還原為 APK 內建版本', '線上更新後有問題時使用（v' + esc(window.APP_BUILTIN || '') + '）') : '') +
       row('updShare', '📤', '分享這個 App', '傳最新版 APK 下載網址');
   }
 };

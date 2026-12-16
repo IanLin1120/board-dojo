@@ -10,9 +10,28 @@ icon = open(os.path.join(root, 'tools', 'icon.svg'), encoding='utf-8').read().st
 app = '\n'.join(R('parts', n + '.js') for n in order).replace('__VER__', ver).replace('__NAME__', cfg['name']).replace('__REPO__', cfg['repo']).replace('__ICON__', json.dumps(icon, ensure_ascii=False)).replace('__ENGS__', json.dumps(json.loads(R('engines.json')), ensure_ascii=False)).replace('__GUIDE__', R('guide.json')).replace('__LOOK__', R('look.json')).replace('__CHESS__', R('chess.json').strip()).replace('__VTEXT__', R('voice.json').strip())
 app = app.replace("'use strict';", "'use strict';\n" + eng + '\nconst ENG_SRC = ' + json.dumps(eng + '\n' + R('eng', 'e9_worker.js'), ensure_ascii=False).replace('</', '<\\/') + ';', 1)
 assert '</script' not in app.lower() and "const APP_VERSION = '" + ver + "'" in app
+def skin(css, pre='[data-face=d3]'):
+    """每個選擇器前面加上 [data-face=d3]；:root 開頭的直接接在後面；@media 往裡面處理"""
+    import re
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); out = []; i = 0
+    def cut(sel):
+        L = []; d = 0; b = ''
+        for ch in sel:
+            d += ch in '([' ; d -= ch in ')]'
+            if ch == ',' and not d: L.append(b); b = ''
+            else: b += ch
+        return [x.strip() for x in L + [b]]
+    while i < len(css):
+        j = css.find('{', i)
+        if j < 0: break
+        sel = css[i:j].strip(); d = 1; k = j + 1
+        while d: d += css[k] == '{'; d -= css[k] == '}'; k += 1
+        body = css[j + 1:k - 1]
+        out.append(sel + '{' + skin(body, pre) + '}' if sel.startswith('@media') else ','.join(x.replace(':root', ':root' + pre, 1) if x.startswith(':root') else pre + ' ' + x for x in cut(sel)) + '{' + body + '}'); i = k
+    return '\n'.join(out)
 shell = R('shell.html').strip()
-html = ('<!DOCTYPE html>\n<html lang="zh-Hant" data-theme="light">\n<head>\n<script>' + R('ota_boot.js').replace('__VER__', ver) + '</script>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
-  '<meta name="theme-color" content="#efe5d3">\n<title>' + cfg['name'] + '</title>\n<meta name="description" content="圍棋、象棋、西洋棋、五子棋、麻將和各種牌桌遊戲，有 AI 對手、教學、殘局和線上對戰。">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="' + cfg['name'] + '">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">\n<style>' + R('base.css') + '</style>\n<style>' + R('app.css') + '</style>\n</head>\n'
+html = ('<!DOCTYPE html>\n<html lang="zh-Hant" data-theme="light" data-face="d3">\n<head>\n<script>' + R('ota_boot.js').replace('__VER__', ver) + '</script>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
+  '<meta name="theme-color" content="#efe5d3">\n<title>' + cfg['name'] + '</title>\n<meta name="description" content="圍棋、象棋、西洋棋、五子棋、麻將和各種牌桌遊戲，有 AI 對手、教學、殘局和線上對戰。">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="' + cfg['name'] + '">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">\n<style>' + R('base.css') + '</style>\n<style>' + R('app.css') + '\n' + skin(R('skin3d.css')) + '</style>\n</head>\n'
   + shell.replace('</body>', '') + '\n<script>' + R('vendor', 'qrgen.js') + '</script>\n<script>' + R('vendor', 'three.js') + '</script>\n<script>' + R('vendor', 'jsqr.js') + '</script>\n<script>' + app + '</script>\n</body>\n</html>\n')
 man = json.dumps({'id': './', 'name': cfg['name'], 'short_name': cfg['name'], 'description': '圍棋、象棋、西洋棋、五子棋、麻將和各種牌桌遊戲，有 AI 對手、教學、殘局和線上對戰。', 'lang': 'zh-Hant', 'scope': './', 'categories': ['games', 'education'], 'start_url': './', 'display': 'standalone', 'background_color': '#efe5d3', 'theme_color': '#efe5d3', 'icons': [{'src': 'icon-%d.png' % s, 'sizes': '%dx%d' % (s, s), 'type': 'image/png'} for s in (192, 512)] + [{'src': 'icon-mask.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False)
 for d in (os.path.join(here, 'dist'), os.path.join(root, 'app', 'src', 'main', 'assets')):

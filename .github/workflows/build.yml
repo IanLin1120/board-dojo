@@ -94,7 +94,7 @@ jobs:
           json.dump(L, open('apks.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           try: old = json.load(open('version.json', encoding='utf-8'))
           except Exception: old = {}
-          json.dump({'app': ver, 'apk': code, 'apkName': ver, 'minApk': os.environ.get('MIN_APK') or old.get('minApk', ver),
+          json.dump({'app': ver, 'apk': code, 'apkName': ver, 'minApk': ver,   # 每個版本都要安裝新的 APK
                      'notes': notes.replace('\n', '；')}, open('version.json', 'w', encoding='utf-8'), ensure_ascii=False)
           PY
 
