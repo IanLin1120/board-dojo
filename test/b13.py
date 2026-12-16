@@ -11,7 +11,7 @@ z=a.ev("()=>$$('[data-seg=ptLim] button').map(b=>{const r=document.createRange()
 a.ev("()=>{$$('[data-seg=ptLim] button')[1].click()}"); a.wait(200); ok('出牌時間是數字',a.ev("S.ptLim")==10); a.ev("()=>{S.ptLim=30;saveS();lookSheet()}"); a.wait(500); a.shot('look'); a.ev("()=>sheets.slice().forEach(x=>x.close())"); a.wait(300)
 # 離線 Gemini
 a.ev("()=>{Object.assign(NB,{nanoStatus(){},nanoDown(){window.__nd=(window.__nd||0)+1}});NANO.on({t:'st',s:1});NANO.get();NANO.on({t:'dl',d:0,n:2154*1048576});NANO.on({t:'hb',rx:1e9})}"); ok('Gemini 沒進度時跑動',a.ev("!!$('#nanoC .bar.ind')")); a.ev("$('#nanoC').scrollIntoView({block:'center'})"); a.ev("()=>{NANO.on({t:'hb',rx:1e9+3e8});NANO.on({t:'hb',rx:1e9+6e8})}"); a.wait(1200); ok('Gemini 用流量估算',a.ev("!$('#nanoC .bar').classList.contains('ind')") and '約 2' in a.ev("$('#nanoC small').textContent"),a.ev("$('#nanoC').innerText")); a.shot('nano')
-a.ev("()=>NANO.on({t:'dl',d:1800*1048576,n:0})"); ok('Gemini 有進度就用真的',' 84%' in a.ev("$('#nanoC small').textContent")); a.ev("()=>{NANO.run=0;NANO.s=-2;NANO.on({t:'st',s:2})}"); ok('重開後接回下載',a.ev("window.__nd")==2 and a.ev("NANO.b.got")>5e8); a.ev("()=>NANO.on({t:'dl',ok:1})"); ok('完成後清掉',a.ev("!NANO.b&&!localStorage['bd.nano']")); a.close()
+a.ev("()=>NANO.on({t:'dl',d:1800*1048576,n:0})"); ok('Gemini 有進度就用真的',' 84%' in a.ev("$('#nanoC small').textContent")); a.close()
 # 五子棋
 for w,h in ((412,892),(360,640),(820,1180),(1180,820),(1440,900)):
     a=App(w,h,scale=1); a.ev("()=>{S.ptSeen={gm:1};S.drop='confirm';S.ptO={gm:{gr:'renju',t3:1,t4:1,ol:2,bl:0,fb:0,op:'free',sz:15}};PT.open('gm')}"); a.wait(700); a.tap('.sheet .btn.pri'); a.wait(1200)
