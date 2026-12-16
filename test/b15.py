@@ -18,7 +18,7 @@ b.ev("()=>{LB.open2?LB.open2('room'):0}"); b.wait(500); b.tap('.lbR [data-j]'); 
 ok('座位和顏色一致',a.ev("PT.v.turn")!=b.ev("PT.v.turn") and {a.ev("PT.v.turn"),b.ev("PT.v.turn")}=={0,2}); ok('線上沒有悔棋',b.ev("!PT.el.querySelector('[data-x=undo]')"))
 m=lambda:(a if a.ev("PT.v.turn===0") else b)
 def play(i):
-    x=m(); n=x.ev("PT.v.mv.length"); x.ev("i=>GMU.tap(i)",i); return w(a,f"PT.v.mv.length==={n+1}&&!PT.sent") and w(b,f"PT.v.mv.length==={n+1}&&!PT.sent")
+    x=m(); n=x.ev("PT.v.mv.length"); x.ev("i=>GMU.tap(i)",i); r=w(a,f"PT.v.mv.length==={n+1}&&!PT.sent") and w(b,f"PT.v.mv.length==={n+1}&&!PT.sent"); r or print(i,n,[y.ev('[PT.v.turn,PT.sent,PT.v.mv,PT.sel,PT.afk,PT.v.fb,PT.v.cm,TN.wa,document.querySelector("#toast").textContent]') for y in (a,b)]); return r
 ok('第一手',play(112)); ok('對方可以選交換',w(m(),"PT.v.ph==='swap'")); x=m(); x.shot('n2'); x.ev("()=>PT.el.querySelector('.ptK [data-s=\"1\"]').click()"); ok('交換後顏色改變',w(a,"PT.v.ph==='play'") and w(b,"PT.v.ph==='play'") and x.ev("PT.v.col[0]===1&&PT.v.turn!==0"))
 b.ev("()=>TN.act({undo:1})"); a.wait(600); ok('偷送悔棋沒有用',a.ev("PT.v.mv.length")==1)
 code=a.ev("NET.R.code"); d.ev("()=>{LB.open2('room')}"); d.wait(500); ok('可以旁觀',d.ev("()=>{const e=document.querySelector('.lbR [data-w]');if(e){e.click();return 1}return 0}")==1 and w(d,"PT.el&&PT.net.spec&&PT.v&&PT.v.mv.length>=1",20000)); d.wait(500); d.shot('n3')

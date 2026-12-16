@@ -17,7 +17,7 @@ def host(g,d=1,gg0=''):
     two=g=='dk'
     if two: a.pg.locator('.sheet .seg[data-op=rule] button[data-v=an]').click()
     a.tap('[data-a=host]'); assert w(a,'!!NET.R&&NET.up'); return a.ev('NET.R.code')
-G=sys.argv[1].split(',') if len(sys.argv)>1 else ['b2','dk','s7','bj','om2','lb','lb2','xm','mj','n9','ht','cc']
+G=sys.argv[1].split(',') if len(sys.argv)>1 else ['b2','dk','s7','bj','om2','lb','lb2','xm','mj','n9','ht','cc','te']
 ALL=P
 for gi,gg in enumerate(G):
     g=gg[:2]; code=host(g,2 if gg=='lb2' else 1,gg); join(b,code); P=ALL
@@ -32,7 +32,7 @@ for gi,gg in enumerate(G):
     if gi==0: a.ev('()=>{PT.hold=0;PT.draw()}'); a.tap('.ptE [data-x=again]'); ok('房主再開一局，大家一起重來',all(w(x,'!PT.done&&PT.v') for x in P))
     if gg==G[-1]: break
     for x in P: x.ev('window.AUTO=0')
-    a.ev('PT.close()'); ok(gg+' 房主關桌，朋友也回到外面',all(w(x,'!PT.el') for x in P[1:])); [x.wait(400) for x in P]
+    a.ev('PT.close()'); two=gg[:2] in ('dk','gm'); ok(gg+(' 房主關桌，朋友也回到外面' if two else ' 房主離開，換人接手'),all(w(x,'!PT.el') for x in P[1:]) if two else w(P[1],'TN.host||TN.on&&NET.hu&&PT.v') and sum(x.ev('TN.host') for x in P[1:])==1); [x.ev('()=>{PT.el&&PT.close()}') for x in sorted(P[1:],key=lambda x:x.ev('TN.host'))]; [x.wait(400) for x in P]
 P=ALL
 # 漏訊息、重開、離開、補位
 for x in P: x.ev('window.AUTO=0')
