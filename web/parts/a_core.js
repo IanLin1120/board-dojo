@@ -38,7 +38,7 @@ const IDB = {
 };
 
 /* ---------- 狀態 ---------- */
-const S_DEF = {autoUpd: true, theme: 'auto', skin: 'd3', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2, sg: 2, ot: 2, ck: 2, wz: 2, dk: 2, cc: 2}, live: true, warn: true, think: 1, game: ''};
+const S_DEF = {autoUpd: true, theme: 'auto', skin: 'd3', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2, sg: 2, ot: 2, ck: 2, wz: 2, dk: 2}, live: true, warn: true, noRep: true, think: 1, game: ''};
 let S = Object.assign({}, S_DEF);
 const saveS = debounce(() => { IDB.put('kv', 'S', S).catch(() => {}); try { localStorage.setItem('bd.theme', JSON.stringify({theme: S.theme, skin: S.skin, palette: S.palette, scale: S.scale})); } catch (e) {} }, 150);
 function saveErr(e) { toast('⚠️ 儲存失敗：' + (e && e.message || e), 4000); }

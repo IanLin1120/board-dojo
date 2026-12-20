@@ -25,16 +25,16 @@ class EngineHost {
     static String safe(String n) { if (n == null || !n.matches("[A-Za-z0-9._-]{1,80}") || n.startsWith(".")) throw new IllegalArgumentException("檔名不合規則"); return n; }
     File file(String name) { return new File(data, safe(name)); }
 
-    class Proc { final String id; final Process p; final OutputStream in; final ArrayList<String> buf = new ArrayList<String>(); volatile boolean dead;
+    class Proc { final String id; final Process p; final OutputStream in; final ArrayList<String> buf = new ArrayList<String>(); volatile boolean dead, killed;
         Proc(String id, Process p) { this.id = id; this.p = p; this.in = p.getOutputStream(); }
         void run() {
             Thread r = new Thread(new Runnable() { public void run() {
                 try { BufferedReader b = new BufferedReader(new InputStreamReader(p.getInputStream(), "UTF-8"), 65536); String l; while ((l = b.readLine()) != null) { synchronized (buf) { buf.add(l); buf.notifyAll(); } } } catch (IOException e) { }
                 int c = -1; try { c = p.waitFor(); } catch (InterruptedException e) { } dead = true; synchronized (buf) { buf.notifyAll(); }
-                try { Thread.sleep(60); } catch (InterruptedException e) { } synchronized (procs) { if (procs.get(id) == Proc.this) procs.remove(id); } sink.exit(id, c); } }, "eng-r-" + id); r.setDaemon(true); r.start();
+                try { Thread.sleep(60); } catch (InterruptedException e) { } synchronized (procs) { if (procs.get(id) == Proc.this) procs.remove(id); } if (!killed) sink.exit(id, c); } }, "eng-r-" + id); r.setDaemon(true); r.start();
             /* 合併輸出：引擎每秒可能吐上百行，累積 40ms 再一次送給畫面 */
             Thread w = new Thread(new Runnable() { public void run() { while (true) { ArrayList<String> o; synchronized (buf) { while (buf.isEmpty() && !dead) { try { buf.wait(); } catch (InterruptedException e) { return; } } if (buf.isEmpty()) return; }
-                try { Thread.sleep(40); } catch (InterruptedException e) { return; } synchronized (buf) { o = new ArrayList<String>(buf); buf.clear(); } sink.lines(id, o); } } }, "eng-w-" + id); w.setDaemon(true); w.start(); }
+                try { Thread.sleep(40); } catch (InterruptedException e) { return; } synchronized (buf) { o = new ArrayList<String>(buf); buf.clear(); } if (killed) return; /* 自己關掉的行程：剩下的輸出不要混進重新啟動的那一個 */ sink.lines(id, o); } } }, "eng-w-" + id); w.setDaemon(true); w.start(); }
         synchronized boolean send(String l) { try { in.write((l + "\n").getBytes("UTF-8")); in.flush(); return true; } catch (IOException e) { return false; } }
     }
     /** args 裡的 @名稱 會換成資料夾內檔案的完整路徑 */
@@ -45,7 +45,7 @@ class EngineHost {
             Proc p = new Proc(id, b.start()); synchronized (procs) { procs.put(id, p); } p.run(); return ""; } catch (Exception e) { return "引擎啟動失敗：" + e.getMessage(); }
     }
     boolean send(String id, String line) { Proc p; synchronized (procs) { p = procs.get(id); } return p != null && !p.dead && p.send(line); }
-    void stop(String id) { Proc p; synchronized (procs) { p = procs.remove(id); } if (p != null) { p.dead = true; p.p.destroy(); } }
+    void stop(String id) { Proc p; synchronized (procs) { p = procs.remove(id); } if (p != null) { p.killed = true; p.dead = true; p.p.destroy(); } }
     void stopAll() { ArrayList<String> k; synchronized (procs) { k = new ArrayList<String>(procs.keySet()); } for (String i : k) stop(i); }
 
     /** 下載到暫存檔，核對大小與 SHA-256 後才改名，中斷不會留下壞檔 */
