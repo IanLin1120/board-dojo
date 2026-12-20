@@ -55,7 +55,7 @@ jobs:
       - name: 下載開源模型
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q sherpa-onnx numpy soundfile pyworld pypinyin librosa 'setuptools<81'
           mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
           for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia tts-models/vits-mms-nan asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
