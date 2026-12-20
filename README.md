@@ -1,6 +1,6 @@
 # 棋樂無窮（BoardDojo）
 
-圍棋、象棋、西洋棋、日本將棋、黑白棋、西洋跳棋、五子棋、暗棋、跳棋、台灣麻將的教學、實戰、AI 分析與殘局，加上多種牌桌遊戲。Android APK（WebView 外殼＋單檔網頁介面）＋網頁版，介面與「版本與更新」系統沿用日日帳本。
+圍棋、象棋、西洋棋、日本將棋、黑白棋、西洋跳棋、五子棋、暗棋、台灣麻將的教學、實戰、AI 分析與殘局，加上多種牌桌遊戲。Android APK（WebView 外殼＋單檔網頁介面）＋網頁版，介面與「版本與更新」系統沿用日日帳本。
 
 - 網頁版：https://ianlin1120.github.io/board-dojo/
 - 下載頁（永遠是最新版 APK）：https://ianlin1120.github.io/board-dojo/download.html
@@ -25,7 +25,9 @@
 - 將棋、黑白棋、西洋跳棋：規則 `web/eng/e13_boards.js`、出題 `e14_gen.js`、課程 `l_data_nb.js`、題庫 `m_pz_nb.js`；黑白棋與西洋跳棋的搜尋是 C 寫的（`tools/eng/`，用 `build.sh` 編成 `web/wasm/`），黑白棋評估權重 `othello.bin` 由自我對局訓練。將棋在 App 內用 Fairy-Stockfish，網頁版用內建引擎
 - 籌碼桌的獎懲與上頭：`web/eng/e12_bonus.js`、`s_hx.js`
 - 3D 角色：`r_3d.js`（二十位，程式產生的模型，沒有外部美術檔）；`tools/three.sh` 重新打包 three.js
-- 暗棋、跳棋：規則沿用牌桌（`e8_dark.js`、`e9_more.js`），`web/eng/e15_dkcc.js` 轉成棋類共用介面並負責分析與出題；測試 `test/t_dc.js`、`test/b25.py`
+- 暗棋：規則沿用牌桌（`e8_dark.js`），`web/eng/e15_dark.js` 轉成棋類共用介面並負責分析與出題；測試 `test/t_dc.js`、`test/b25.py`
+- 禁止重複走：棋類在 `d_games.js` 的 `REP`，牌桌版在 `e8_dark.js` 的 `RPT`；測試 `test/t_rep.js`
+- Edax、Rapfi：`.github/workflows/engines_nb.yml` 編譯，`c_native.js` 的 `EdaxProc`、`RapfiProc` 溝通；`test/eng/app.js` 在 CI 用模擬器實際對局
 - 五子棋引擎：`tools/eng/gomoku.c`（PVS＋連續衝四＋連續進攻），編成 `web/wasm/gomoku.wasm`
 - 分析紀錄：`j_ana.js` 的 `ANC`，用起始局面＋棋譜當鑰匙存在 IndexedDB
 - 語音：`tools/voice/`，推到 `voices-build` 分支會在 GitHub Actions 合成並打包成 `voices/v5`

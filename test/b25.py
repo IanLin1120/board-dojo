@@ -1,4 +1,4 @@
-"""暗棋、跳棋當成完整棋類：實戰（翻棋、連吃停手）、AI 應手、檢討、課程、解題、擺盤、AI 對打、每日題、紀錄"""
+"""暗棋當成完整棋類：實戰（翻棋、連吃停手）、AI 應手、檢討、課程、解題、擺盤、AI 對打、每日題、紀錄"""
 import sys; from h import App
 F=[]
 def ok(n,c,x=''): print(('✓ ' if c else '✗ ')+n,x if not c else ''); c or F.append(n)
@@ -9,9 +9,7 @@ a.ev("setGame('dk');showTab('Play')"); X(); a.ev("PL.start(PL.fresh('dk',{init:{
 h=a.ev("document.querySelector('#plB canvas').getBoundingClientRect().height"); ok('暗棋棋盤放得進畫面',h<560,h)
 # 連吃與停手
 a.ev("PL.start(PL.fresh('dk',{init:{fen:'4/1pRn/3c/4/4/4/k3/4 w 0 ming 0 R - 1'},lv:1,me:0}))"); a.wait(500); tap(6); tap(7); tap(7); a.wait(500); ok('連吃時出現停手按鈕',a.ev("!!document.querySelector('#plB [data-c=s]')")); a.shot('dkchain'); a.ev("document.querySelector('#plB [data-c=s]').click()"); a.wait(300); ok('停手後換對方',a.ev("PL.cur().s.mv.includes('stop')"))
-# 跳棋
-a.ev("setGame('cc');showTab('Play')"); X(); a.ev("PL.start(PL.fresh('cc',{init:{},lv:2,me:0}))"); a.wait(600); f,t=a.ev("(()=>{const m=St.pos(PL.cur().s).legal().find(m=>m.j);return[m.f,m.t]})()"); tap(f); tap(t); tap(t); a.wait(3000); r=a.ev("[PL.cur().s.i,St.turn(PL.cur().s)]"); ok('跳棋走子，AI 有應手',r[0]>=2 and r[1]==0,r)
-for g in ('dk','cc'):
+for g in ('dk',):
     a.ev(f"setGame('{g}');PL.start(Object.assign(PL.fresh('{g}',{{init:{{}},lv:3,me:3}}),{{lv2:2,tm:1,rs:1}}))"); a.wait(7000); n=a.ev("PL.cur().s.i"); ok(g+' AI 對打會一直下',n>=5,n); a.ev("PL.cur().stop=1;PL.tok++")
     a.ev("AN.load(St.clone(PL.cur().s),'t',true)"); a.pg.wait_for_function("AN.cur().rev===true",timeout=60000); a.wait(700); r=a.ev("({n:Object.keys(AN.cur().an).length,m:AN.cur().main.length,j:AN.cur().J.filter(Boolean).length,t:document.querySelector('#anC').innerText})"); ok(g+' 全局檢討',r['n']==r['m']+1 and r['j']>=r['m']-1 and '目前狀況' in r['t'],r); 
     a.ev("whyBad(AN.cur().s,1,AN.cur().an[1],AN.cur().an[2])"); a.wait(900); ok(g+' 為什麼不好',a.ev("document.querySelector('.sheet').innerText.length")>60); X()

@@ -1,6 +1,6 @@
 # 第三方元件
 
-引擎都是獨立的執行檔，App 以文字指令和它們溝通；原始碼未經修改，由 `.github/workflows/engines.yml` 編譯。
+引擎都是獨立的執行檔，App 以文字指令和它們溝通；原始碼未經修改，由 `.github/workflows/engines.yml`、`engines_nb.yml` 編譯。
 
 | 元件 | 版本 | 授權 | 原始碼 |
 |---|---|---|---|
@@ -10,6 +10,10 @@
 | Fairy-Stockfish | 4779441312a5ddfbee5e340ce46a6b95d23cd421（2026-12-15 的 master） | GPL-3.0 | https://github.com/fairy-stockfish/Fairy-Stockfish |
 | KataGo | v1.18.2 | MIT | https://github.com/lightvector/KataGo/tree/v1.18.2 |
 | KataGo 網路 g170 b6c96、b10c128 | 隨 KataGo 原始碼提供 | 見 KataGo 專案 | https://github.com/lightvector/KataGo |
+| Edax | 4.7，786421f355219ade872ce7285c1cab1eaf67836a | GPL-3.0 | https://github.com/abulmo/edax-reversi |
+| Edax 評估檔 eval.dat（engines/edax-eval.dat） | 官方 v4.4 發布檔 | GPL-3.0，隨 Edax 提供 | https://github.com/abulmo/edax-reversi/releases/tag/v4.4 |
+| Rapfi | 1387d11312190ec66665d361ff07a7c70221b78a | GPL-3.0 | https://github.com/dhbloo/rapfi |
+| Rapfi 網路檔（engines/rapfi-*） | 7eeb19b55219a48138756293f92211a1539bab4d | CC0-1.0 | https://github.com/dhbloo/rapfi-networks |
 | Kokoro-82M v1.1-zh（合成華語角色語音，App 只含合成後的聲音） | v1.1-zh | Apache-2.0 | https://github.com/hexgrad/kokoro |
 | ZipVoice distill zh-en（合成華語角色語音，App 只含合成後的聲音；訓練資料 Emilia 為 CC-BY-NC-4.0） | zh-en-emilia | Apache-2.0 | https://github.com/k2-fsa/ZipVoice |
 | Meta MMS-TTS nan（合成台語角色語音，App 只含合成後的聲音） | facebook/mms-tts-nan | CC-BY-NC-4.0，僅限非商業使用 | https://github.com/facebookresearch/fairseq/tree/main/examples/mms |
