@@ -1,0 +1,46 @@
+«level 12⏎setboard ---------------------------OX------XO--------------------------- X⏎hint 3⏎#⏎#»
+New book 24 24......done>
+>
+>
+>
+12@73%  +00        0:00.056        146994    2624893 f5 F6 e6 F4 g5 G6 g4 E7 f3
+12@73%  +00        0:00.002          1757     878500 e6 F6 f5 F4 g5 G6 g4 E7 f3
+12@73%  -01        0:00.001          1162    1162000 d3 E3 f4 C3 c4 D6 d2 C5 c2
+>
+>
+># 4213ms
+«level 16⏎setboard ---O------OOX----OXXX--OOXOXOO-OOXXOXO-OOOXOX----XOX------O-X--- X⏎hint 3⏎#⏎#»
+
+>
+>
+16@73%  -04        0:01.018       4135645    4062520 b8 D8 e7 F1 f3 A8 a7 F7 g3
+16@73%  -04        0:00.015         30671    2044733 e7 A8 e1 D8 a3 F1 c1 B1 b2
+16@73%  -05        0:00.003          3888    1296000 f3 A3 g3 F7 b8 D8 g5 F6 e7
+>
+>
+># 1054ms
+«move-time 2⏎setboard ---O------OOX----OXXX--OOXOXOO-OOXXOXO-OOOXOX----XOX------O-X--- O⏎hint 1⏎#⏎#»
+
+>
+>
+16@73%  +01        0:00.276       1042066    3775601 A8 a3 F1 e1 C1 b2 A2 a7 B8
+>
+>
+># 299ms
+«level 30⏎setboard ---------------------------OX------XO--------------------------- X⏎hint 3»
+
+>
+>
+16@73%  +00        0:00.140        432971    3092650 f5 F6 e6 F4 g5 E7 e3 F3 d3
+># 1505ms
+«stop⏎#⏎#»
+
+>
+>
+># 5017ms
+«quit»
+
+ERROR: ./book.c : book_save : 1702 : error #2 : No such file or directory
+Cannot open file: data/book.dat
+
+# exit 0 12111ms

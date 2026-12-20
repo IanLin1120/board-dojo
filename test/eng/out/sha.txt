@@ -1,0 +1,17 @@
+f8b2299612d9fa4414157e70e932636e33111c2602d0c2fc382a7d90ef21b792  engines/edax-eval.dat
+6bc0d1b0ff8e1d857f7f412923cd458f38f1a435087c91ae71fec3676c23ef62  engines/rapfi-free.bin.lz4
+b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af  engines/rapfi-model.bin
+7ab8c974c30da07717ce6a504616a62ac8c981500503f0ced0fadefd3f46c5ec  engines/rapfi-renju-b.bin.lz4
+a31f318518d3b5630489054d9eb013fd5353c553999640c2bcfd8d95e6fe4e4e  engines/rapfi-renju-w.bin.lz4
+84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d  engines/rapfi-std.bin.lz4
+76a9a1c551ce1d0efb046a27352c6da605823dd2ab6f40455cb38a5473ea734e  engines/rapfi.toml
+fb53424454aec9b1a10fc6414a4264dea219f15c1c53efd349ebbba20018f797  app/src/main/jniLibs/arm64-v8a/libedax.so
+4b58d6d55ccfbcc109803b834b9c71fd8346319309b32ac5fdb524ba8c587450  app/src/main/jniLibs/arm64-v8a/librapfi_armv8.so
+d0c2e6e7347d508f25d1427866c0c8972ae2114bbf872adc530f86a9e7153289  app/src/main/jniLibs/arm64-v8a/librapfi_dp.so
+-rw-r--r-- 1 runner runner 13952436 Dec 20 12:41 engines/edax-eval.dat
+-rw-r--r-- 1 runner runner 10030398 Dec 20 12:41 engines/rapfi-free.bin.lz4
+-rw-r--r-- 1 runner runner    25896 Dec 20 12:41 engines/rapfi-model.bin
+-rw-r--r-- 1 runner runner  9984172 Dec 20 12:41 engines/rapfi-renju-b.bin.lz4
+-rw-r--r-- 1 runner runner  9844944 Dec 20 12:41 engines/rapfi-renju-w.bin.lz4
+-rw-r--r-- 1 runner runner 10345775 Dec 20 12:41 engines/rapfi-std.bin.lz4
+-rw-r--r-- 1 runner runner     1688 Dec 20 13:01 engines/rapfi.toml
