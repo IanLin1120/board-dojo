@@ -1,0 +1,41 @@
+name: 台語語音（單獨重跑）
+on:
+  push:
+    branches: [voices-nan]
+permissions:
+  contents: read
+jobs:
+  # 台語句子：MMS 唸，再換成每位角色自己的音色
+  nan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [niu, ma, 'gin,dj,cai,wang,lulu,bo,gu']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q sherpa-onnx numpy soundfile pyworld pypinyin librosa 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia tts-models/vits-mms-nan asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"
+          git clone -q https://github.com/myshell-ai/OpenVoice ov; mkdir -p ovc
+          for f in config.json checkpoint.pth; do curl -sSfL -o ovc/$f https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/$f; done; ls -la . ovc
+      - name: 合成
+        run: |
+          set -o pipefail; id=$(echo '${{ matrix.c }}' | tr , -)
+          TTS="$HOME/tts/" OUT="$PWD/out/" OV="$HOME/tts/ov" OVC="$HOME/tts/ovc" NT=4 python tools/voice/nan6.py '${{ matrix.c }}' | tee log-nan-$id.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v6-nan-${{ strategy.job-index }}
+          path: |
+            out/*.ogg
+            log-*.txt
+          retention-days: 7
