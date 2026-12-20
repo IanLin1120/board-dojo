@@ -1,7 +1,9 @@
 name: 合成角色語音
-# 手動執行：每位角色一個工作同時合成，最後合成語音包 voices/v5 並提交
+# 推到 voices-build 分支或手動執行：每位角色一個工作同時合成，最後合成語音包 voices/v5 並提交回同一個分支
 on:
   workflow_dispatch:
+  push:
+    branches: [voices-build]
 permissions:
   contents: write
 jobs:
@@ -11,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai]
+        c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,11 +26,17 @@ jobs:
           for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
           curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
       - name: 合成
-        run: TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }}
+        run: TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }} | tee log-${{ matrix.c }}.txt
       - uses: actions/upload-artifact@v4
-        with: {name: 'v-${{ matrix.c }}', path: 'out/*.ogg', retention-days: 7}
+        with:
+          name: v-${{ matrix.c }}
+          path: |
+            out/*.ogg
+            log-*.txt
+          retention-days: 7
   pack:
     needs: gen
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +45,6 @@ jobs:
       - name: 打包（台語句子沿用 v4 的錄音）
         run: |
           pip install -q soundfile numpy
-          python3 tools/voice/pack.py "$PWD/out/"
+          python3 tools/voice/pack.py "$PWD/out/out/"; cat out/log-*.txt > voices/v5/log.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add voices/v5; git commit -m "語音包 v5（ZipVoice） [skip ci]" && git pull --rebase -q && git push

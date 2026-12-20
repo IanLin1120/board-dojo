@@ -7,9 +7,9 @@ from pypinyin import lazy_pinyin
 W = os.environ.get('TTS', '/home/claude/tts/'); O = os.environ.get('OUT', W + 'out5/'); os.makedirs(O + 'ref', exist_ok=True); NT = int(os.environ.get('NT', '2'))
 K = W + 'kokoro-multi-lang-v1_1/'; Z = glob.glob(W + 'sherpa-onnx-zipvoice-distill-fp32*/')[0]; D = glob.glob(W + 'sherpa-onnx-sense-voice*/')[0]
 M = sherpa_onnx.OfflineTtsModelConfig; C = lambda m: sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=m))
-taiwan.make(K + 'lexicon-zh.txt', W + 'lexicon-tw.txt')
+taiwan.make(K + 'lexicon-zh.txt', W + 'lexicon-tw.txt'); taiwan.zip_make(Z + 'lexicon.txt', W + 'lexicon-ztw.txt', Z + 'tokens.txt')
 ko = C(M(kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=K + 'model.onnx', voices=K + 'voices.bin', tokens=K + 'tokens.txt', data_dir=K + 'espeak-ng-data', dict_dir=K + 'dict', lexicon=K + 'lexicon-us-en.txt,' + W + 'lexicon-tw.txt'), num_threads=NT))
-zv = C(M(zipvoice=sherpa_onnx.OfflineTtsZipvoiceModelConfig(tokens=Z + 'tokens.txt', encoder=Z + 'encoder.onnx', decoder=Z + 'decoder.onnx', vocoder=W + 'vocos_24khz.onnx', data_dir=Z + 'espeak-ng-data', lexicon=Z + 'lexicon.txt', guidance_scale=2.0), num_threads=NT))
+zv = C(M(zipvoice=sherpa_onnx.OfflineTtsZipvoiceModelConfig(tokens=Z + 'tokens.txt', encoder=Z + 'encoder.onnx', decoder=Z + 'decoder.onnx', vocoder=W + 'vocos_24khz.onnx', data_dir=Z + 'espeak-ng-data', lexicon=W + 'lexicon-ztw.txt', guidance_scale=2.0), num_threads=NT))
 rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=[f for f in glob.glob(D + '*.onnx') if 'int8' in f][0], tokens=D + 'tokens.txt', num_threads=NT, language='zh', use_itn=False)
 py = lambda t: ''.join(lazy_pinyin(re.sub(r'[^一-鿿A-Za-z]', '', t))).lower()
 def sim(x, sr, t):
@@ -19,7 +19,9 @@ def stat(x, sr):
     if u.sum() < 8: return 0, 1, 0
     ap = pw.d4c(x, f0, t, sr); st = 12 * np.log2(f0[u] / np.exp(np.log(f0[u]).mean())); return float(st.std()), float(ap[u].mean()), float(np.exp(np.log(f0[u]).mean()))
 # 角色：說話者、音高、語速、聲道（>1 比較像小孩）
-CH = dict(man=(43, 1.05, 1.06, 1), jiao=(45, 1.04, 1.14, 1), yue=(8, 1.03, .98, 1), mi=(41, 1.12, 1.05, 1.03), jun=(58, 1.0, 1.04, 1), yo=(91, 1.03, .92, 1), gin=(58, .86, 1.0, .96), bao=(41, 1.3, .95, 1.15), pri=(43, 1.14, 1.02, 1.04), jie=(8, .88, .93, .97), stu=(45, 1.1, 1.05, 1.04), dj=(45, 1.02, 1.14, 1), cai=(91, .97, 1.14, .98))
+CH = dict(man=(43, 1.05, 1.06, 1), jiao=(45, 1.04, 1.14, 1), yue=(8, 1.03, .98, 1), mi=(41, 1.12, 1.05, 1.03), jun=(58, 1.0, 1.04, 1), yo=(91, 1.03, .92, 1), gin=(58, .86, 1.0, .96), bao=(41, 1.3, .95, 1.15), pri=(43, 1.14, 1.02, 1.04), jie=(8, .88, .93, .97), stu=(45, 1.1, 1.05, 1.04), dj=(45, 1.02, 1.14, 1), cai=(91, .97, 1.14, .98), wang=(91, .96, 1.14, 1), lulu=(8, 1.1, 1.06, 1), bo=(58, .8, .92, .95), shi=(91, 1.34, 1.08, 1.1), gu=(43, .9, .95, .98))
+# 台式綜藝類型的原創角色：語調起伏更大、句尾往上揚
+SHOW = {'wang', 'lulu', 'gin', 'cai', 'dj'}; SREF = {'joy': '來來來，各位觀眾朋友，今天的節目，真的是太精彩了啦，掌聲在哪裡！', 'n': '好，接下來喔，我們就請這位來賓，來幫我們示範一下啦！'}
 # 情緒：(語調起伏, 音高, 語速, 整句弧度, 參考句)
 EM = {'joy': (1.75, 1.12, 1.08, 2.0, '哇，真的假的！我居然贏了耶，太開心了啦，哈哈！'), 'mad': (1.6, 1.08, 1.12, 1.0, '喂！你到底在幹嘛啦！我真的快要被你氣死了！'), 'sad': (1.35, .98, .86, -1.0, '嗚，怎麼會這樣啦，人家真的好難過喔。'), 'sly': (1.6, 1.0, .95, 1.5, '喔？就這樣而已喔，看來你今天，是贏不了我的囉。'), 'wow': (1.8, 1.14, 1.04, 2.5, '咦？等一下，怎麼會是這張！也太誇張了吧！'), 'n': (1.3, 1.0, 1.0, .5, '好啊，那我們就開始吧，等一下輪到你的時候，我再跟你說。')}
 EV = dict(joy='start chi pon kong hu zimo nice laugh call combo jump full safe ting last eat win', mad='mad flip rob slap', sad='cry lose regret slow out pass', sly='taunt gloat idle', wow='gun oops flop zero')
@@ -39,6 +41,7 @@ def best(text, ref, rt, sr, sp, n, want, steps=8):
     return B
 def ref(c, e):
     f = f'{O}ref/{c}_{e}.wav'; R, P, S, arc, t = EM[e]
+    if c in SHOW: R *= 1.12; arc += .8; t = SREF.get(e, t)
     if not os.path.exists(f):
         sid, p, sp, fm = CH[c]; k = ko.generate(t, sid=sid, speed=sp * S); q = shape(k.samples, k.sample_rate, R, p * P, arc, fm); B = best(t, list(map(float, q * .9)), t, k.sample_rate, 1.0, 6, 6, 16); sf.write(f, B[1], B[2]); print('參考', c, e, [round(v, 2) for v in B[3:]], flush=True)
     x, sr = sf.read(f, dtype='float32'); return list(map(float, x)), t, sr

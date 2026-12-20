@@ -8,7 +8,10 @@ T['N']={c:x for c,x in T['N'].items() if x}
 json.dump(T,open(os.path.join(root,'web','voice.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 if '--text' in sys.argv: sys.exit()
 V4=os.path.join(root,'voices','v4'); I4=json.load(open(os.path.join(V4,'index.json')))
+NN=os.path.join(here,'nan5')   # 新角色的台語句子（先合成好放在 repo）
 def old(c,k):   # 台語句子沿用 v4
+    p=os.path.join(NN,f'{c}_{k}.ogg')
+    if os.path.exists(p): return open(p,'rb').read()
     q=I4.get(c,{}).get(k)
     if not q: return None
     with open(os.path.join(V4,c+'.bin'),'rb') as f: f.seek(q[0]); return f.read(q[1])
