@@ -1,4 +1,4 @@
-"""語音包：每個角色一個檔 voices/v5/<角色>.bin（ogg/opus 接在一起），位置表在 voices/v5/index.json；字幕寫進 web/voice.json 打包進網頁"""
+"""語音包：每個角色一個檔 voices/v6/<角色>.bin（ogg/opus 接在一起），位置表在 voices/v6/index.json；字幕寫進 web/voice.json 打包進網頁"""
 import os, sys, json, soundfile as sf
 here=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,here); from lines import *
 root=os.path.join(here,'..','..'); O=sys.argv[1] if len(sys.argv)>1 else '/home/claude/tts/out4/'
@@ -8,14 +8,11 @@ T['N']={c:x for c,x in T['N'].items() if x}
 json.dump(T,open(os.path.join(root,'web','voice.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 if '--text' in sys.argv: sys.exit()
 V4=os.path.join(root,'voices','v4'); I4=json.load(open(os.path.join(V4,'index.json')))
-NN=os.path.join(here,'nan5')   # 新角色的台語句子（先合成好放在 repo）
-def old(c,k):   # 台語句子沿用 v4
-    p=os.path.join(NN,f'{c}_{k}.ogg')
-    if os.path.exists(p): return open(p,'rb').read()
+def old(c,k):   # 萬一有沒合成成功的，才沿用 v4
     q=I4.get(c,{}).get(k)
     if not q: return None
     with open(os.path.join(V4,c+'.bin'),'rb') as f: f.seek(q[0]); return f.read(q[1])
-D=os.path.join(root,'voices','v5'); os.makedirs(D,exist_ok=True); ix={}; miss=[]; n=new=0
+D=os.path.join(root,'voices','v6'); os.makedirs(D,exist_ok=True); ix={}; miss=[]; n=new=0
 for c in L:
     X=ix[c]={}
     with open(os.path.join(D,c+'.bin'),'wb') as f:
