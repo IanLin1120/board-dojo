@@ -53,7 +53,8 @@ let touchAt = 0;
 document.addEventListener('pointerdown', e => { const hit = e.target.closest && e.target.closest('button,select,input,textarea,[data-a],label,summary,canvas'); if (S.hapAll !== false || hit) { touchAt = Date.now(); buzz(hit ? 12 : 8); } }, true);
 document.addEventListener('click', e => { if (Date.now() - touchAt > 600 && e.target.closest && e.target.closest('button,select,[data-a],label,summary')) buzz(12); }, true);
 /* 落子用的重震：不受連續觸控的節流限制 */
-function thud(ms) { buzzAt = 0; buzz(ms || 34); }
+let thudN = 0; function thud(ms) { buzzAt = 0; thudN++; buzz(ms || 34); }
+/* 自己下、對方下、AI 對打：棋子或牌每動一步都震一下 */ const stepV = () => thud(26);
 let toastT; function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.remove('undo'); /* 牌桌上：放最上面、短一點，不擋手牌 */ const tb = !!document.querySelector('.pty'); t.classList.toggle('tb', tb); if (tb) ms = Math.min(ms || 1600, 2000); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2400); }
 /* 有「復原」按鈕的提示（刪除後 5 秒內可以救回來） */
 function toastUndo(msg, undo) { const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span><button class="tUndo">↩ 復原</button>`; t.classList.add('on', 'undo'); clearTimeout(toastT);
