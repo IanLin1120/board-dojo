@@ -17,7 +17,7 @@ for x in (b,c): x.ev("c=>NET.lobby('te',{join:c})",code)
 ok('三個人入座',w(a,"TN.count()===3")); a.tap('[data-a=go]'); ok('都進桌',all(w(x,"PT.el&&PT.k==='te'&&PT.v") for x in (a,b,c))); ok('起始籌碼一樣',all(x.ev("PT.net.sc.every(z=>z===8000)") for x in (a,b,c)),[x.ev("PT.net.sc") for x in (a,b,c)])
 ok('線上沒有 AI 提示',all(x.ev("!PT.el.querySelector('[data-x=hint],[data-x=tip],[data-x=recs]')") for x in (a,b,c))); ok('看不到別人的底牌',b.ev("PT.v.hands.every(h=>!h)||!!PT.v.show"))
 ok('一局打完',all(w(x,"PT.done",40000) for x in (a,b,c))); a.wait(500)
-A=a.ev("PT.net.sc"); ok('籌碼總數不變',sum(A)==32000,A)
+A=a.ev("PT.net.sc"); ok('籌碼總數大致不變（差額是獎懲）',sum(A)==32000,A)
 def same(): 
     R={}
     for k,x in N.items():
