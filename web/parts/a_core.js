@@ -38,7 +38,7 @@ const IDB = {
 };
 
 /* ---------- 狀態 ---------- */
-const S_DEF = {autoUpd: true, theme: 'auto', skin: 'd3', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2}, live: true, warn: true, think: 1, game: ''};
+const S_DEF = {autoUpd: true, theme: 'auto', skin: 'd3', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2, sg: 2, ot: 2, ck: 2, wz: 2}, live: true, warn: true, think: 1, game: ''};
 let S = Object.assign({}, S_DEF);
 const saveS = debounce(() => { IDB.put('kv', 'S', S).catch(() => {}); try { localStorage.setItem('bd.theme', JSON.stringify({theme: S.theme, skin: S.skin, palette: S.palette, scale: S.scale})); } catch (e) {} }, 150);
 function saveErr(e) { toast('⚠️ 儲存失敗：' + (e && e.message || e), 4000); }
@@ -54,7 +54,7 @@ document.addEventListener('pointerdown', e => { const hit = e.target.closest && 
 document.addEventListener('click', e => { if (Date.now() - touchAt > 600 && e.target.closest && e.target.closest('button,select,[data-a],label,summary')) buzz(12); }, true);
 /* 落子用的重震：不受連續觸控的節流限制 */
 function thud(ms) { buzzAt = 0; buzz(ms || 34); }
-let toastT; function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.remove('undo'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2400); }
+let toastT; function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.remove('undo'); /* 牌桌上：放最上面、短一點，不擋手牌 */ const tb = !!document.querySelector('.pty'); t.classList.toggle('tb', tb); if (tb) ms = Math.min(ms || 1600, 2000); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2400); }
 /* 有「復原」按鈕的提示（刪除後 5 秒內可以救回來） */
 function toastUndo(msg, undo) { const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span><button class="tUndo">↩ 復原</button>`; t.classList.add('on', 'undo'); clearTimeout(toastT);
   t.querySelector('.tUndo').onclick = e => { e.stopPropagation(); buzz(15); t.classList.remove('on', 'undo'); clearTimeout(toastT); undo(); };

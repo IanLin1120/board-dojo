@@ -4,11 +4,13 @@ import os, shutil, json
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..')
 ver = os.environ.get('VER') or open(os.path.join(root, 'VERSION')).read().strip(); cfg = json.load(open(os.path.join(root, 'app.json'), encoding='utf-8'))
 R = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
-eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj', 'e5_gen', 'e6_card', 'e7_table', 'e8_dark', 'e9_more', 'e10_gomoku', 'e11_holdem'])
-order = ['a_core', 'b_icons', 'c_engine', 'c_native', 'd_games', 'd_board', 'e_explain', 'f_table', 'g_play', 'h_mjui', 'i_rec', 'j_ana', 'l_data_a_go', 'l_data_cl', 'l_data_joseki', 'm_pz_data', 'n_pz', 'n_tree', 'n_daily', 'o_learn', 'o_net', 'o_guide', 'p_look', 'r_cast', 'r_3d', 's_party', 's_gomoku', 's_holdem', 's_tnet', 's_room', 't_rec', 't_hand', 'u_safe', 'u_lobby', 'u_inv', 'u_pwa', 'h_update', 'p_set']
+eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj', 'e5_gen', 'e6_card', 'e7_table', 'e8_dark', 'e9_more', 'e10_gomoku', 'e11_holdem', 'e12_bonus', 'e13_boards', 'e14_gen'])
+import base64, glob
+WASM = {k: base64.b64encode(open(os.path.join(here, 'wasm', f), 'rb').read()).decode() for k, f in (('othello', 'othello.wasm'), ('checkers', 'checkers.wasm'), ('ow', 'othello.bin')) if os.path.exists(os.path.join(here, 'wasm', f))}
+order = ['a_core', 'b_icons', 'c_engine', 'c_native', 'd_games', 'd_board', 'e_explain', 'e_new', 'f_table', 'g_play', 'h_mjui', 'i_rec', 'j_ana', 'l_data_a_go', 'l_data_cl', 'l_data_joseki', 'm_pz_data', 'm_pz_nb', 'l_data_nb', 'n_pz', 'n_tree', 'n_daily', 'o_learn', 'o_net', 'o_guide', 'p_look', 'r_cast', 'r_3d', 'r_3dn', 's_party', 's_gomoku', 's_holdem', 's_hx', 's_tnet', 's_room', 't_rec', 't_hand', 'u_safe', 'u_lobby', 'u_inv', 'u_pwa', 'h_update', 'p_set']
 icon = open(os.path.join(root, 'tools', 'icon.svg'), encoding='utf-8').read().strip()
 app = '\n'.join(R('parts', n + '.js') for n in order).replace('__VER__', ver).replace('__NAME__', cfg['name']).replace('__REPO__', cfg['repo']).replace('__ICON__', json.dumps(icon, ensure_ascii=False)).replace('__ENGS__', json.dumps(json.loads(R('engines.json')), ensure_ascii=False)).replace('__GUIDE__', R('guide.json')).replace('__LOOK__', R('look.json')).replace('__CHESS__', R('chess.json').strip()).replace('__VTEXT__', R('voice.json').strip())
-app = app.replace("'use strict';", "'use strict';\n" + eng + '\nconst ENG_SRC = ' + json.dumps(eng + '\n' + R('eng', 'e9_worker.js'), ensure_ascii=False).replace('</', '<\\/') + ';', 1)
+app = app.replace("'use strict';", "'use strict';\n" + eng + '\nconst ENG_SRC = ' + json.dumps(eng + '\n' + R('eng', 'e9_worker.js') + '\nconst WASM = ' + json.dumps(WASM) + ';', ensure_ascii=False).replace('</', '<\\/') + ';', 1)
 assert '</script' not in app.lower() and "const APP_VERSION = '" + ver + "'" in app
 def skin(css, pre='[data-face=d3]'):
     """每個選擇器前面加上 [data-face=d3]；:root 開頭的直接接在後面；@media 往裡面處理"""
