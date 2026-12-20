@@ -15,7 +15,7 @@ def old(c,k):   # 台語句子沿用 v4
     q=I4.get(c,{}).get(k)
     if not q: return None
     with open(os.path.join(V4,c+'.bin'),'rb') as f: f.seek(q[0]); return f.read(q[1])
-D=os.path.join(root,'voices','v5'); os.makedirs(D,exist_ok=True); ix={}; miss=[]; n=0
+D=os.path.join(root,'voices','v5'); os.makedirs(D,exist_ok=True); ix={}; miss=[]; n=new=0
 for c in L:
     X=ix[c]={}
     with open(os.path.join(D,c+'.bin'),'wb') as f:
@@ -23,6 +23,8 @@ for c in L:
             p=os.path.join(O,f'{c}_{k}.ogg')
             b=open(p,'rb').read() if os.path.exists(p) else old(c,k)
             if not b: miss.append(c+'_'+k); continue
-            if not os.path.exists(p): n4=globals().get('n4',0)+1
+            new+=os.path.exists(p)
             X[k]=[f.tell(),len(b)]; f.write(b); n+=1
-json.dump(ix,open(os.path.join(D,'index.json'),'w'),separators=(',',':')); print(n,'段，缺',len(miss),miss[:5],{c:os.path.getsize(os.path.join(D,c+'.bin'))>>10 for c in L})
+json.dump(ix,open(os.path.join(D,'index.json'),'w'),separators=(',',':')); need=[int(a[7:]) for a in sys.argv if a.startswith('--need=')]; print('新合成',new,'段')
+if need and new<need[0]: sys.exit(f'新合成的聲音只有 {new} 段，少於 {need[0]}，不打包')
+print(n,'段，缺',len(miss),miss[:5],{c:os.path.getsize(os.path.join(D,c+'.bin'))>>10 for c in L})
