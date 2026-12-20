@@ -6,6 +6,7 @@ on:
     branches: [voices-build]
 permissions:
   contents: write
+  actions: read
 jobs:
   gen:
     runs-on: ubuntu-latest
@@ -13,6 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # 分三段同時跑：台詞、牌名、數字
+        p: ['^[a-z]{2,}', '^[mcpbx][0-9]', '^[nt][0-9]']
         c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu]
     steps:
       - uses: actions/checkout@v4
@@ -25,13 +28,19 @@ jobs:
           mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
           for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
           curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 沿用上一次已經完成的聲音，唸不清楚的重做
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh run download 50600805796 -n v-${{ matrix.c }} -D . || echo 沒有可沿用的; ls out 2>/dev/null | wc -l
+          for k in $(cat log-${{ matrix.c }}.txt 2>/dev/null | awk '{for(i=1;i<=NF;i++)if($i=="相似"&&$(i+1)<0.82)print $2}'); do rm -f out/${{ matrix.c }}_$k.ogg; done; rm -f log-*.txt; ls out 2>/dev/null | wc -l
       - name: 合成
         run: |
           set -o pipefail
-          TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }} | tee log-${{ matrix.c }}.txt
+          TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }} '${{ matrix.p }}' | tee log-${{ matrix.c }}-${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: v-${{ matrix.c }}
+          name: v5-${{ matrix.c }}-${{ strategy.job-index }}
           path: |
             out/*.ogg
             log-*.txt
@@ -43,10 +52,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {pattern: 'v-*', path: out, merge-multiple: true}
+        with: {pattern: 'v5-*', path: out, merge-multiple: true}
       - name: 打包（台語句子沿用 v4 的錄音）
         run: |
           pip install -q soundfile numpy
-          python3 tools/voice/pack.py "$PWD/out/out/" --need=6000; cat out/log-*.txt > voices/v5/log.txt
+          python3 tools/voice/pack.py "$PWD/out/out/" --need=7200; cat out/log-*.txt > voices/v5/log.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add voices/v5; git commit -m "語音包 v5（ZipVoice） [skip ci]" && git pull --rebase -q && git push

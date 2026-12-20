@@ -7,7 +7,7 @@ V=ROOT+'/voices/'; hits=[]
 def rt(r): hits.append(r.request.url); r.fulfill(path=V+r.request.url.split('/voices/')[-1],headers={'access-control-allow-origin':'*'})
 a.c.route('https://ianlin1120.github.io/board-dojo/voices/**',rt)
 a.ev("()=>{for(const k in PGS)(S.ptSeen=S.ptSeen||{})[k]=1;S.t3d=false;S.sound=true}"); a.ev(BOT); a.ev("()=>{S.vsrc='rec';window.LOG=[];const p=Vo.push;Vo.push=(i,k,t)=>{LOG.push([i,k,t]);return p(i,k,t)};PT.open('b2',{lv:2})}"); a.pg.wait_for_function("Vo.st==='ok'",timeout=20000); ok('進牌桌自動下載語音包',True,a.ev('Vo.label()'))
-ok('只下載同桌四位',sum(u.endswith('.bin') for u in hits)==4,len(hits)); a.ev("Vo.prep(true)"); a.pg.wait_for_function("Vo.st==='ok'&&Object.keys(Vo.bin).length===15",timeout=30000)
+ok('只下載同桌四位',sum(u.endswith('.bin') for u in hits)==4,len(hits)); a.ev("Vo.prep(true)"); a.pg.wait_for_function("Vo.st==='ok'&&Object.keys(Vo.bin).length===20",timeout=30000)
 ok('每一段位置都在檔案範圍內',a.ev("CAST.every(c=>Object.values(Vo.ix[c.id]).every(x=>x[0]+x[1]<=Vo.bin[c.id].byteLength))")); ok('每個角色每句都有錄音',a.ev("CAST.every(c=>VT.L[c.id]&&Object.entries(VT.L[c.id]).every(([e,A])=>A.every((t,j)=>Vo.ix[c.id][e+j]))&&Object.keys(VT.C).every(k=>Vo.ix[c.id][k]))"))
 ok('十五位都能解碼播放',a.ev("(async()=>{const C=Sfx.c();let n=0;for(const c of CAST){const x=Vo.ix[c.id].hu0,b=await C.decodeAudioData(Vo.bin[c.id].slice(x[0],x[0]+x[1]));if(b.duration>.15)n++}return n})()")==15)
 for k in ['b2','s7','bj','om','lb','xm','mj','dk']:

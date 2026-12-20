@@ -11,6 +11,7 @@
 | KataGo | v1.18.2 | MIT | https://github.com/lightvector/KataGo/tree/v1.18.2 |
 | KataGo 網路 g170 b6c96、b10c128 | 隨 KataGo 原始碼提供 | 見 KataGo 專案 | https://github.com/lightvector/KataGo |
 | Kokoro-82M v1.1-zh（合成華語角色語音，App 只含合成後的聲音） | v1.1-zh | Apache-2.0 | https://github.com/hexgrad/kokoro |
+| ZipVoice distill zh-en（合成華語角色語音，App 只含合成後的聲音；訓練資料 Emilia 為 CC-BY-NC-4.0） | zh-en-emilia | Apache-2.0 | https://github.com/k2-fsa/ZipVoice |
 | Meta MMS-TTS nan（合成台語角色語音，App 只含合成後的聲音） | facebook/mms-tts-nan | CC-BY-NC-4.0，僅限非商業使用 | https://github.com/facebookresearch/fairseq/tree/main/examples/mms |
 | WORLD／pyworld（調整語調的工具，不含在 App 裡） | — | BSD／MIT | https://github.com/JeremyCCHsu/Python-Wrapper-for-World-Vocoder |
 | sherpa-onnx（執行語音合成的工具，不含在 App 裡） | — | Apache-2.0 | https://github.com/k2-fsa/sherpa-onnx |

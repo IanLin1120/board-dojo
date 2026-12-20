@@ -48,11 +48,23 @@ def ref(c, e):
 AF = 'highpass=f=75,afftdn=nr=8:nf=-42:tn=1,equalizer=f=7500:t=q:w=1.1:g=-2,acompressor=threshold=-20dB:ratio=1.8:attack=8:release=120:makeup=1.5,loudnorm=I=-15:TP=-1.5:LRA=11,afade=t=in:d=0.01'
 def save(x, sr, f):
     e = np.abs(x); i = np.where(e > max(.01, e.max() * .025))[0]; x = x[max(0, i[0] - int(sr * .03)):min(len(x), i[-1] + int(sr * .1))]; wv = f'/tmp/v{os.getpid()}.wav'; sf.write(wv, x, sr); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wv, '-af', AF, '-ac', '1', '-ar', '24000', '-c:a', 'libopus', '-b:a', '32k', f], check=True)
+def plain(c, t):
+    """備用：很短的字（數字、牌名）ZipVoice 偶爾會唸不清楚或整段空白，改用 Kokoro 直接唸，再套上角色的音高"""
+    sid, p, sp, fm = CH[c]; k = ko.generate(t, sid=sid, speed=sp * .95); x = np.array(k.samples, np.float32)
+    if len(x) < 1200 or np.abs(x).max() < .02: return None
+    x = shape(x, k.sample_rate, 1.15, p, .3, fm).astype(np.float32); sd, ap, _ = stat(x, k.sample_rate); return (0, x, k.sample_rate, sim(x, k.sample_rate, t), sd, ap)
 def make(c, k, t, e, n=3):
     f = f'{O}{c}_{k}.ogg'
     if os.path.exists(f): return
-    r, rt, sr = ref(c, e); B = best(t, r, rt, sr, 1.0 if k[0] != 'x' else .95, n, 5 if e != 'n' else 3.5)
-    if B: save(B[1], B[2], f); print(c, k, t, '相似', round(B[3], 2), '起伏', round(B[4], 1), '雜訊', round(B[5], 2), flush=True)
+    try:
+        r, rt, sr = ref(c, e); B = best(t, r, rt, sr, 1.0 if k[0] != 'x' else .95, n, 5 if e != 'n' else 3.5)
+        if B and np.abs(B[1]).max() < .02: B = None
+        if not B or B[3] < .82:
+            Q = plain(c, t)
+            if Q and (not B or Q[3] > B[3] + .03): B = Q
+        if B: save(B[1], B[2], f); print(c, k, t, '相似', round(B[3], 2), '起伏', round(B[4], 1), '雜訊', round(B[5], 2), flush=True)
+        else: print(c, k, t, '沒有聲音', flush=True)
+    except Exception as x: print(c, k, t, '失敗', repr(x), flush=True)
 if __name__ == '__main__':
     pat = re.compile(sys.argv[2]) if len(sys.argv) > 2 else None
     for c in sys.argv[1].split(','):

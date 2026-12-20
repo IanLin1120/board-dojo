@@ -1,6 +1,6 @@
 # 棋樂無窮（BoardDojo）
 
-圍棋、象棋、西洋棋、日本將棋、黑白棋、西洋跳棋、五子棋、台灣麻將的教學、實戰、AI 分析與殘局，加上暗棋、跳棋和多種牌桌遊戲。Android APK（WebView 外殼＋單檔網頁介面）＋網頁版，介面與「版本與更新」系統沿用日日帳本。
+圍棋、象棋、西洋棋、日本將棋、黑白棋、西洋跳棋、五子棋、暗棋、跳棋、台灣麻將的教學、實戰、AI 分析與殘局，加上多種牌桌遊戲。Android APK（WebView 外殼＋單檔網頁介面）＋網頁版，介面與「版本與更新」系統沿用日日帳本。
 
 - 網頁版：https://ianlin1120.github.io/board-dojo/
 - 下載頁（永遠是最新版 APK）：https://ianlin1120.github.io/board-dojo/download.html
@@ -24,7 +24,11 @@
 - 五子棋：`web/eng/e10_gomoku.js`（規則、禁手、AI）＋`web/parts/s_gomoku.js`（畫面）
 - 將棋、黑白棋、西洋跳棋：規則 `web/eng/e13_boards.js`、出題 `e14_gen.js`、課程 `l_data_nb.js`、題庫 `m_pz_nb.js`；黑白棋與西洋跳棋的搜尋是 C 寫的（`tools/eng/`，用 `build.sh` 編成 `web/wasm/`），黑白棋評估權重 `othello.bin` 由自我對局訓練。將棋在 App 內用 Fairy-Stockfish，網頁版用內建引擎
 - 籌碼桌的獎懲與上頭：`web/eng/e12_bonus.js`、`s_hx.js`
-- 3D 角色：可愛版在 `r_3d.js`，精緻動畫風在 `r_3dn.js`（程式產生的模型，沒有外部美術檔）；`tools/three.sh` 重新打包 three.js
+- 3D 角色：`r_3d.js`（二十位，程式產生的模型，沒有外部美術檔）；`tools/three.sh` 重新打包 three.js
+- 暗棋、跳棋：規則沿用牌桌（`e8_dark.js`、`e9_more.js`），`web/eng/e15_dkcc.js` 轉成棋類共用介面並負責分析與出題；測試 `test/t_dc.js`、`test/b25.py`
+- 五子棋引擎：`tools/eng/gomoku.c`（PVS＋連續衝四＋連續進攻），編成 `web/wasm/gomoku.wasm`
+- 分析紀錄：`j_ana.js` 的 `ANC`，用起始局面＋棋譜當鑰匙存在 IndexedDB
+- 語音：`tools/voice/`，推到 `voices-build` 分支會在 GitHub Actions 合成並打包成 `voices/v5`
 - 網頁版離線與安裝：`web/sw.js`（另外放一份在根目錄 `sw.js`，兩份要一致）、`u_pwa.js`
 - App 圖示：`tools/look/make.py` 產生 `web/look.json` 與 Android 資源；舊版的桌面捷徑別名（`L00`～`L44`）不能刪，否則已安裝的人桌面圖示會消失
 - 線上功能：`o_net.js`（房間、旁觀）、`u_lobby.js`（大廳、好友、私訊）、`u_safe.js`（發言審核字詞）、`u_inv.js`（邀請卡、QR Code、掃描）；訊息經公開 MQTT 中繼站，沒有自己的伺服器，也沒有管理員權限
