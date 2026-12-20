@@ -4,7 +4,7 @@ import os, shutil, json
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..')
 ver = os.environ.get('VER') or open(os.path.join(root, 'VERSION')).read().strip(); cfg = json.load(open(os.path.join(root, 'app.json'), encoding='utf-8'))
 R = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
-eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj', 'e5_gen', 'e6_card', 'e7_table', 'e8_dark', 'e9_more', 'e10_gomoku', 'e11_holdem', 'e12_bonus', 'e13_boards', 'e14_gen'])
+eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj', 'e5_gen', 'e6_card', 'e7_table', 'e8_dark', 'e9_more', 'e10_gomoku', 'e11_holdem', 'e12_bonus', 'e13_boards', 'e15_dkcc', 'e14_gen'])
 import base64, glob
 WASM = {k: base64.b64encode(open(os.path.join(here, 'wasm', f), 'rb').read()).decode() for k, f in (('othello', 'othello.wasm'), ('checkers', 'checkers.wasm'), ('gomoku', 'gomoku.wasm'), ('ow', 'othello.bin')) if os.path.exists(os.path.join(here, 'wasm', f))}
 order = ['a_core', 'b_icons', 'c_engine', 'c_native', 'd_games', 'd_board', 'e_explain', 'e_new', 'f_table', 'g_play', 'h_mjui', 'i_rec', 'j_ana', 'l_data_a_go', 'l_data_cl', 'l_data_joseki', 'm_pz_data', 'm_pz_nb', 'l_data_nb', 'n_pz', 'n_tree', 'n_daily', 'o_learn', 'o_net', 'o_guide', 'p_look', 'r_cast', 'r_3d', 's_party', 's_gomoku', 's_holdem', 's_hx', 's_tnet', 's_room', 't_rec', 't_hand', 'u_safe', 'u_lobby', 'u_inv', 'u_pwa', 'h_update', 'p_set']
