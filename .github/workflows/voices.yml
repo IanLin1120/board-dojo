@@ -56,6 +56,6 @@ jobs:
       - name: 打包（台語句子沿用 v4 的錄音）
         run: |
           pip install -q soundfile numpy
-          python3 tools/voice/pack.py "$PWD/out/out/" --need=7200; cat out/log-*.txt > voices/v5/log.txt
+          python3 tools/voice/pack.py "$PWD/out/out/" --need=6300; cat out/log-*.txt > voices/v5/log.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add voices/v5; git commit -m "語音包 v5（ZipVoice） [skip ci]" && git pull --rebase -q && git push
