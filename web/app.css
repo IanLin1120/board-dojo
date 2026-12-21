@@ -500,3 +500,14 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .ptH .grow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptH .oriI{width:1.15em;height:1.15em}
 .pty.land .ptH .ic{width:2.4rem;height:2.4rem}
+/* 牌桌標題列的「⋯」收合選單 */
+.ptH{position:relative;z-index:30}
+.ptMoreB{gap:3px;flex-direction:row}
+.ptMoreB b{width:4px;height:4px;border-radius:50%;background:currentColor;display:block}
+.ptMoreB.on{background:rgba(255,255,255,.34)!important}
+.ptMore{position:absolute;top:calc(100% + .35rem);right:.6rem;z-index:40;min-width:11rem;padding:.35rem;border-radius:14px;background:rgba(255,250,240,.98);box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:.15rem;animation:ptMo .16s ease-out;transform-origin:top right}
+.ptMore[hidden]{display:none}
+.ptMore button{display:flex;align-items:center;gap:.6rem;width:100%;padding:.62rem .7rem;border:0;border-radius:10px;background:transparent;color:#3a2618;font-size:1rem;font-weight:700;text-align:left;white-space:nowrap}
+.ptMore button:active{background:rgba(120,80,40,.12)}
+.ptMore button i{font-style:normal;width:1.5rem;text-align:center;font-size:1.15rem}
+@keyframes ptMo{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}

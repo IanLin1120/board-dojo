@@ -69,7 +69,7 @@ Object.assign(MO, {
       await MO.anim(T(3200), q => { const e = 1 - (1 - q) ** 2.5; crater.scale.setScalar(Math.max(.01, Math.min(1, q * 3))); bot.material.emissiveIntensity = 1.4 * (1 - q * .7); wave.position.set(hx, hy + .5, hz); wave.scale.setScalar(.1 + e * R * 1.3); wave.material.opacity = .85 * (1 - q); dust.position.set(hx, hy + 1.5, hz); dust.scale.set(.1 + e * R * .9, .1 + e * R * .9, 1 + q * 2); dust.material.opacity = .5 * (1 - q); shake(q, .9 * (1 - q)); const rr = e * R * 1.3; tiles((p, j) => { const d = Math.hypot(p.x - hx, p.z - hz), w = Math.max(0, 1 - Math.abs(d - rr) / 3); return [w * 1.8 * (1 - q) + Math.sin(q * 40 + j) * .06 * (1 - q), w * .25 * (1 - q)]; }); if (q < .5 && Math.random() < .7) MO.fxA(hx + (Math.random() - .5) * 6, hy + 2, hz + (Math.random() - .5) * 6, Math.random() < .5 ? '🪨' : '💥', 1, {sp: 1.6, up: 1.4, s: 1, life: 1.3}); }); }
     tmp.forEach(e => { Z.s.remove(e); e.geometry && e.geometry.dispose && e.geometry.dispose(); });
     if (G && gp0) G.position.copy(gp0); L.forEach((o, j) => { o.position.y = y0[j]; o.rotation.z = r0[j]; }); MO.zm = zm0; MO.pk3 = null; Z.ev = null; },
-  async doom() { const g = MO.g, A = g.P.filter(p => !p.out); if (A.length < 2) return; g.dm.done = 1; MO.evOn = 1; const k0 = ['wave', 'lava', 'comet'][MO.rnd() * 3 | 0], k = MO.doomK || k0, [ic, nm, why] = MO.DOOM[k];
+  async doom() { const g = MO.g, A = g.P.filter(p => !p.out); if (A.length < 2) return; g.dm = g.dm || {}; g.dm.n = (g.dm.n || 0) + 1; MO.evOn = 1; const k0 = ['wave', 'lava', 'comet'][MO.rnd() * 3 | 0], k = MO.doomK || k0, [ic, nm, why] = MO.DOOM[k];
     /* 先把結果算好（用同一組亂數，線上和回放都一樣），再播動畫 */ const keep = new Set(); A.forEach(p => { const own = g.T.filter(x => x.t === 'prop' && x.own === p.i && x.lv > 0), n = Math.min(own.length, 1 + (MO.rnd() < .5 ? 1 : 0)); for (let j = 0; j < n; j++) { const C = own.filter(x => !keep.has(x.i)); keep.add(C[MO.rnd() * C.length | 0].i); } });
     const W = A.map(p => MOD.worth(g, p)), avg = W.reduce((a, b) => a + b, 0) / W.length, chg = A.map((p, j) => { if (W[j] >= avg) return -Math.round(Math.max(0, p.cash) / 2 / 10) * 10; const d = Math.min(1, (avg - W[j]) / Math.max(1, avg)), f = .25 + .25 * d; return Math.round(Math.max(p.cash, 5000) * f / 10) * 10; });
     MO.banner(`${ic} 世界末日！${nm} ${ic}`, 3200); MO.log(-1, `${ic} 世界末日：${nm}，${why}`); MO.draw(); await MO.w(500);
@@ -79,4 +79,4 @@ Object.assign(MO, {
     MO.draw(); MO.banner(`🏚️ 大部分房子都毀了（每人留下 1～2 棟）<br>💸 有錢人的現金減半，落後的人拿到重建補助`, 3400); Sfx.play(chg[0] < 0 ? 'lose' : 'coin'); await MO.w(3000);
     MO.evOn = 0; MO.view = 'f'; if (MO.focus) MO.focus(g.turn); MO.draw(); }
 });
-{ const tu = MO.turn; MO.turn = async p => { await tu(p); const g = MO.g; if (!g || g.over || !MOD.late(g)) return; if (!g.dm) g.dm = {ok: MO.rnd() < .5 || !!MO.dmF, done: 0}; if (!g.dm.ok || g.dm.done) return; if (g.endF || MO.rnd() < .1) await MO.doom(); }; }
+/* 世界末日的時機改在 s_mono14 */
