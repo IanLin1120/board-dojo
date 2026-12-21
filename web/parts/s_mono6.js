@@ -19,7 +19,7 @@ MO.shapeL = (N, v) => { const d = v === 0 || v === 3 ? 2 : 0, h2 = N / 2 - d, W 
   const walk = V => { const P = []; V.forEach(([x0, z0], k) => { const [x1, z1] = V[(k + 1) % V.length], n = Math.abs(x1 - x0) + Math.abs(z1 - z0); for (let s = 0; s < n; s++) P.push([x0 + (x1 - x0) * s / n, z0 + (z1 - z0) * s / n]); }); return P; };
   let P = walk(V); if (P.length !== N) { const w = Math.round(N / 4) + (N / 2 - 2 * Math.round(N / 4)), h = N / 2 - w; V = [[w, h], [0, h], [0, 0], [w, 0]]; P = walk(V); } return {P, V}; };
 MO.pip = (V, x, z) => { let c = false; for (let i = 0, j = V.length - 1; i < V.length; j = i++) { const [xi, zi] = V[i], [xj, zj] = V[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
-MO.veh0 = MO.veh;
+MO.veh0 = MO.veh; MO.lay5 = MO.lay; MO.terrain5 = MO.terrain;
 Object.assign(MO, {
   lay(g) { const M = MMAP[g.o.map] || MMAP.tw, N = g.T.length, U = 2.2, {P: G0, V} = MO.shapeL(N, MO.SHP[g.o.map] || 0); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; V.forEach(([x, z]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); });
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = ([x, z]) => [(x - cx) * U, (z - cz) * U], P = G0.map(w), Vw = V.map(w), n = P.length;
@@ -32,7 +32,7 @@ Object.assign(MO, {
   /* 角色（連交通工具）站在格子上：人多就散開一點；在牢裡就站在監獄裡 */
   spot(pi, i) { const g = MO.g, L = MO.L, many = g.P.length > 4; if (g.P[pi] && g.P[pi].cell === 'jail') { const o = [[-.3, -.15], [.3, -.15], [-.3, .3], [.3, .3], [0, -.15], [0, .3]][pi]; return [L.J[0] + o[0], L.J[1] + o[1]]; } const [x, z] = L.P[i], o = many ? [[-.36, -.26], [0, -.26], [.36, -.26], [-.36, .28], [0, .28], [.36, .28]][pi] : [[-.27, -.25], [.27, -.25], [-.27, .3], [.27, .3]][pi]; return [x + o[0], z + o[1]]; },
   gy: () => .98, gh(x, z) { const L = MO.L; if (!L) return 0; for (let i = 0; i < L.P.length; i++) if (Math.abs(L.P[i][0] - x) < .86 && Math.abs(L.P[i][1] - z) < .86) return .98; return Math.max(0, L.H(x, z)); },
-  tpos(i) { const L = MO.L, [x, z] = L.P[i], [bx, bz] = L.B[i]; return new THREE.Vector3(x + bx * 1.6, .65, z + bz * 1.6); },
+  tpos(i) { const L = MO.L, [x, z] = L.P[i], [bx, bz] = L.B[i]; return new THREE.Vector3(x + bx * 1.6, 1.0, z + bz * 1.6); },
   /* ---------- 底盤：海上一塊圓角的大板子，草地、圈內淺色、路、廣場、監獄、樹 ---------- */
   terrain(s, mk) { const L = MO.L, M = L.M, Z = MO.Z, T = MTER[M.st] || MTER.tw, [x0, x1, z0, z1] = L.b, W = x1 - x0, H = z1 - z0, m = M3.m;
     const sea = new THREE.Mesh(new THREE.PlaneGeometry(W * 5, H * 5), new THREE.MeshStandardMaterial({color: M.sea || '#3f9ac4', roughness: .25, metalness: .15, transparent: true, opacity: .9})); sea.rotation.x = -Math.PI / 2; sea.position.y = -.05; s.add(sea); Z.sea = sea;

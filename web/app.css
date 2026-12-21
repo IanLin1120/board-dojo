@@ -438,3 +438,27 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moRec{margin-top:.3rem;min-height:3rem;border-radius:999px;font-weight:800;user-select:none;-webkit-user-select:none;touch-action:none}.moRec.on{background:#ffe3df;border-color:#ff7a6a;color:#c0392b}
 .moH .ic.dot{position:relative}.moH .ic.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 0 2px #fff}
 .seg.moSz{display:grid;grid-template-columns:repeat(5,1fr)}.seg.moSz button{min-width:0}
+/* ---- v2.9 大富翁：浮空棋盤＋底下 3D 地圖；按鈕一致、對稱；不用毛玻璃（有些手機會閃） ---- */
+.mo,.mo *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mo{background:radial-gradient(120% 70% at 50% 38%,#2b4a78 0%,#16264a 45%,#0a1124 100%)}
+.moCv{touch-action:none}
+.moH{display:flex;justify-content:space-between;gap:0}
+.moH .ic,.moZ .ic{flex:none;width:2.6rem;height:2.6rem;border-radius:14px;border:1px solid rgba(255,255,255,.9);background:linear-gradient(180deg,#fffaf0,#f0e2c6);color:#5a3a22;font-size:1.15rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(5,12,30,.35),inset 0 -2px 0 rgba(160,120,70,.25);padding:0}
+.moH .ic:active,.moZ .ic:active{transform:scale(.94)}.moZ .ic.on,.moH .ic.on{background:linear-gradient(180deg,#ffe58f,#f6c343);border-color:#fff3c4}
+.moH .ic[data-m=back]{font-size:1.5rem}
+.moPs{top:calc(3.65rem + var(--sat,0px))}
+.moT{position:absolute;z-index:5;left:calc(.55rem + var(--sal,0px));top:calc(var(--psb,9.4rem) + .55rem);max-width:55%;padding:.3rem .7rem;border-radius:12px;background:rgba(255,250,240,.9);color:#5a3a22;border:1px solid #fff;box-shadow:0 3px 10px rgba(5,12,30,.3)}
+.moT b{font-size:.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.moT small{font-size:.68rem;opacity:.8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo:not(.land) .moZ{top:calc(var(--psb,9.4rem) + .55rem);gap:.45rem}
+.mo.land .moT{top:auto;bottom:1rem;left:calc(10.3rem + var(--sal,0px) + 3rem)}
+.mo.land .moZ{flex-direction:row}
+.moB{background:linear-gradient(180deg,rgba(26,20,15,0),rgba(26,20,15,.84) 16%,rgba(26,20,15,.95));border-radius:22px 22px 0 0}
+.mo.land .moB{background:linear-gradient(90deg,rgba(26,20,15,0),rgba(26,20,15,.9) 12%)}
+.moBn{background:rgba(32,24,18,.92)}
+/* 這一局發生的事：跟遊戲一致的奶油色 */
+.hlP.moLp{background:linear-gradient(180deg,#fffaf0,#f6ead3);color:#3a2716;border:1px solid #fff;border-radius:22px;box-shadow:0 18px 44px rgba(5,12,30,.45),inset 0 1px 0 #fff}
+.hlP.moLp .hlH{border-bottom:1px solid rgba(120,80,40,.15);background:transparent}.hlP.moLp .hlH b{color:#3a2716}
+.hlP.moLp .ic{background:#efe2c8;color:#5a3a22;border:0;border-radius:12px}
+.hlP.moLp .moLr{color:#9a7a55;opacity:1;font-weight:800}.hlP.moLp .moLi{color:#3a2716;background:rgba(255,255,255,.55);border-radius:0 10px 10px 0;padding:.3rem .6rem;margin:.25rem 0}
+/* 房間人數一排五個一樣大 */
+.sheet .seg.moSz{grid-template-columns:repeat(5,minmax(0,1fr))!important}.sheet .seg.moSz>button{grid-column:auto!important}
