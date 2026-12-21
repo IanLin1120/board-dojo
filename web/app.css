@@ -401,3 +401,28 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moMaps button small{font-size:.68rem;opacity:.7;font-weight:600}
 .moDn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:3.4rem;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--pc);text-shadow:0 6px 18px rgba(0,0,0,.45);animation:moDn 1.3s ease-out forwards;pointer-events:none}
 @keyframes moDn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+/* ---- 大富翁：圓潤、柔和、有質感的介面（毛玻璃、柔光陰影、大圓角） ---- */
+.moH .ic,.moT{border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);box-shadow:0 6px 18px rgba(20,40,60,.18),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.moT b{letter-spacing:.02em}.moT small{opacity:.85}
+.moPs{gap:.4rem}
+.moC{border-radius:18px;border:1.5px solid rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(255,253,248,.96),rgba(250,242,228,.92));box-shadow:0 8px 22px rgba(30,40,60,.16),inset 0 1px 0 #fff;overflow:hidden;position:relative}
+.moC::before{height:5px;border-radius:0;background:linear-gradient(90deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#fff))}
+.moC.on{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 35%,transparent),0 10px 26px rgba(30,40,60,.25);transform:translateY(-1px)}
+.moC{transition:transform .25s,box-shadow .25s}.moA{filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.moN em{color:#3c8a4a}
+.moB{background:linear-gradient(180deg,rgba(18,22,30,0),rgba(18,22,30,.55) 22%,rgba(18,22,30,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:26px 26px 0 0}
+.mo.land .moB{border-radius:26px 0 0 26px}
+.moNs button{border-radius:999px;min-width:2.5rem;height:2.5rem;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);transition:transform .15s,background .2s}
+.moNs button:active{transform:scale(.92)}
+.moNs button.on{background:linear-gradient(180deg,#ffe58f,#f6c343);border-color:#fff3c4;box-shadow:0 4px 14px rgba(246,195,67,.55),inset 0 1px 0 #fffbe8}
+.moG{border-radius:999px;border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+.mo .moR,.mo .moR.btn{border-radius:999px;background:linear-gradient(180deg,#ff9a6a,#e8663f);box-shadow:0 8px 20px rgba(232,102,63,.45),inset 0 1px 0 rgba(255,255,255,.5);border:0;color:#fff;letter-spacing:.04em}
+.moSl{border-radius:16px;border:1px solid rgba(255,225,140,.6);background:linear-gradient(180deg,rgba(255,225,140,.2),rgba(255,225,140,.08))}
+.moBn{border-radius:999px;padding:.5rem 1.1rem;background:rgba(28,24,22,.72);border:1px solid rgba(255,220,130,.55);box-shadow:0 10px 26px rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.moSay{border-radius:18px 18px 18px 6px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.moCard>div{border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 #fff}
+.moEnd>div{border-radius:28px;border:0;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 4px rgba(255,215,90,.55)}
+.moEnd li{border-radius:14px}
+.moMaps button,.moTl button,.moFo button,.moShop button{border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition:transform .15s}
+.moMaps button:active,.moTl button:active,.moFo button:active,.moShop button:active{transform:scale(.97)}
+.moQ{border-radius:16px}

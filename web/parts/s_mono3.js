@@ -10,7 +10,8 @@ const M3 = { mc: {}, tc: {},
 /* 各地區的顏色 */
 const MSTY = {tw: {w: '#f6e7cf', r: '#c43d2c', a: '#e7b62c', p: '#b8342a'}, jp: {w: '#f7f1e4', r: '#3b4350', a: '#c23a2c', p: '#7a4b2a'}, kr: {w: '#f2e9d6', r: '#4a5563', a: '#2f8a72', p: '#a5422f'}, cn: {w: '#efdcbc', r: '#e2a82c', a: '#2e7d5b', p: '#b8312f'}, eu: {w: '#f4ead6', r: '#a8492e', a: '#36598c', p: '#5a3a24'}, us: {w: '#ddd2c2', r: '#5d6b78', a: '#e6c84a', p: '#a8553a'}, sea: {w: '#f4e3c1', r: '#d1782b', a: '#e4b33a', p: '#2f8f6f'}};
 const MBLD = {
-  /* 小工具：底部對齊 y */ B(g, w, h, d, m, x, y, z, ry) { const e = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); e.position.set(x || 0, (y || 0) + h / 2, z || 0); if (ry) e.rotation.y = ry; e.castShadow = true; g.add(e); return e; },
+  /* 圓角方塊（快取）：所有房子、車子、監獄都用這個，邊角圓潤不死板 */ gc: {}, rg(w, h, d) { const k = [w, h, d].map(v => v.toFixed(3)).join(); if (MBLD.gc[k]) return MBLD.gc[k]; const mn = Math.min(w, d), b = Math.min(.035, mn * .14, h * .3), g = b < .004 || mn < .03 ? new THREE.BoxGeometry(w, h, d) : T3.rbox(w, d, h, Math.min(mn * .3, .12), b); if (!g.isBoxGeometry) g.rotateX(-Math.PI / 2); return MBLD.gc[k] = g; },
+  /* 小工具：底部對齊 y */ B(g, w, h, d, m, x, y, z, ry) { const e = new THREE.Mesh(MBLD.rg(w, h, d), m); e.position.set(x || 0, (y || 0) + h / 2, z || 0); if (ry) e.rotation.y = ry; e.castShadow = true; g.add(e); return e; },
   C(g, rt, rb, h, m, x, y, z, sg) { const e = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, sg || 16), m); e.position.set(x || 0, (y || 0) + h / 2, z || 0); e.castShadow = true; g.add(e); return e; },
   K(g, r, h, m, x, y, z, sg, ry) { const e = new THREE.Mesh(new THREE.ConeGeometry(r, h, sg || 16), m); e.position.set(x || 0, (y || 0) + h / 2, z || 0); if (ry) e.rotation.y = ry; e.castShadow = true; g.add(e); return e; },
   Sp(g, r, m, x, y, z) { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m); e.position.set(x || 0, y || 0, z || 0); e.castShadow = true; g.add(e); return e; },
