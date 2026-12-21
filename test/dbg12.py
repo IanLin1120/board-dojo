@@ -1,0 +1,10 @@
+from h import App
+a=App(600,900,scale=1); a.ev("IDB.del('kv','mo:save');S.voice=false;S.moZm=.6;S.moSp='mid'")
+a.ev("MO.mount((()=>{const g=MOD.make({map:'jp',lap:20,np:4,veh:'sedan'},MO.ids(),Math.random);g.o.dice=2;g.o.lv=2;g.turn=0;g.started=1;g.first=0;let k=0;g.T.forEach(x=>{if(x.t==='prop'&&k++%2){x.own=k%4;x.lv=1+k%5;}});g.P.forEach((p,i)=>{p.pos=3;p.skip=0;p.veh=['sedan','pumpkin','car','bike'][i]});return g})())"); a.wait(5000); a.ev("MO.tok++;MO.zoom(.6)"); a.wait(1500)
+a.pg.screenshot(path='/tmp/g1.png')
+a.ev("MO.move(MO.g.P[0],2)"); a.wait(600); a.pg.screenshot(path='/tmp/g2.png'); a.wait(2500)
+a.ev("MO.disaster('meteor',MO.g.P[1])"); a.wait(1400); a.pg.screenshot(path='/tmp/g3.png'); a.wait(3000)
+a.ev("MO.disaster('ufo',MO.g.P[2])"); a.wait(2300); a.pg.screenshot(path='/tmp/g4.png'); a.wait(3500)
+a.ev("MO.disaster('crash',MO.g.P[3])"); a.wait(1200); a.pg.screenshot(path='/tmp/g5.png'); a.wait(5000)
+a.ev("MO.owners()"); a.wait(800); a.pg.screenshot(path='/tmp/g6.png')
+print(a.ev("MO.g.P.map(p=>[p.skip,p.at,p.pos])"), [e for e in a.err if 'GL Driver' not in e][:3]); a.close()

@@ -426,3 +426,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moMaps button,.moTl button,.moFo button,.moShop button{border-radius:18px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition:transform .15s}
 .moMaps button:active,.moTl button:active,.moFo button:active,.moShop button:active{transform:scale(.97)}
 .moQ{border-radius:16px}
+.moOw{border-radius:18px;padding:.6rem .7rem;margin-bottom:.6rem;background:var(--surface,#fff);border:1px solid var(--line,rgba(0,0,0,.08));box-shadow:0 4px 14px rgba(0,0,0,.06);border-left:5px solid var(--pc)}
+.moOh{display:grid;grid-template-columns:2.4rem 1fr;grid-template-rows:auto auto;column-gap:.55rem;align-items:center;margin-bottom:.45rem}.moOh .moA{grid-row:span 2;width:2.4rem;height:2.4rem}.moOh b{font-size:.95rem}.moOh small{font-size:.74rem;opacity:.75}
+.moOl{display:flex;flex-direction:column;gap:.3rem}.moOl button{display:grid;grid-template-columns:.5rem 1fr auto;gap:.55rem;align-items:center;text-align:left;padding:.4rem .6rem;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--pc) 6%,var(--surface,#fff));color:inherit}
+.moOl i{width:.5rem;height:1.8rem;border-radius:99px}.moOl span{display:flex;flex-direction:column;min-width:0}.moOl b{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.moOl small{font-size:.7rem;opacity:.7}.moOl em{font-style:normal;font-weight:900;color:#c0602a;font-variant-numeric:tabular-nums}
