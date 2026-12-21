@@ -468,3 +468,12 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moRd{display:flex;flex-wrap:wrap;gap:.25rem .5rem;font-size:.74rem;line-height:1.5;opacity:.95}.moRd span{display:inline-flex;gap:.25rem;align-items:center;padding:0 .45rem;border-radius:999px;background:rgba(255,255,255,.1);border-left:3px solid var(--pc,#ffd75a)}.moRd .me{border-left-color:#8fe08a}.moRd .ok{border-left-color:#8fe08a;opacity:.85}.moRd b{color:#ffe58f}
 .moR{position:relative}.moR[data-cd]::after{content:attr(data-cd);position:absolute;top:-.45rem;right:-.3rem;min-width:1.3rem;height:1.3rem;padding:0 .25rem;border-radius:999px;background:#fff;color:#c0392b;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .moC{position:relative}.moSd{position:absolute;top:.25rem;right:.3rem;font-style:normal;font-size:.8rem;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+/* v3.1 底部面板：道具和一顆／兩顆骰同一排；點數一排 7 個一樣大；提示條不擋按鈕 */
+.moTop{display:flex;align-items:center;gap:.5rem;min-width:0}.moTop .moIt{flex:1;min-width:0;display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none}.moTop .moIt::-webkit-scrollbar{display:none}.moTop .moSl{flex:none;max-width:9rem}.moTop .moSl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.moTop .moIt0{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moDc{position:static!important;flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)}.moDc button{min-width:3.9rem;height:2rem;padding:0 .55rem;white-space:nowrap}
+.moNs{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:.35rem!important}.moNs button{min-width:0!important;width:100%;height:2.45rem!important;padding:0!important}
+.moHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0}
+.moGR{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}.moGR .moR{min-width:7.2rem}
+.mo:not(.land) .moBan{top:calc(var(--psb,9.4rem) + 3.5rem)!important;left:.6rem;right:3.9rem;width:auto;transform:none}
+.moFl{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 45%,var(--fc),transparent 70%);animation:moFl 1.3s ease-out forwards}@keyframes moFl{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+.moAh{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.moAh>span{font-size:.75rem;opacity:.8}
