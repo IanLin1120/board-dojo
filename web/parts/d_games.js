@@ -10,9 +10,10 @@ const GAMES = {
   wz: {n: '五子棋', en: 'GOMOKU', d: '連五、衝四活三、禁手', c: '#7a5636', s: ['黑', '白'], ic: 'wz'},
   ot: {n: '黑白棋', en: 'OTHELLO', d: '翻面搶角、行動力', c: '#2f7a58', s: ['黑', '白'], ic: 'ot'},
   ck: {n: '西洋跳棋', en: 'CHECKERS', d: '一定要吃、連吃升王', c: '#9a3b34', s: ['黑', '白'], ic: 'ck'},
-  dk: {n: '暗棋', en: 'BANQI', d: '翻棋、比大小、炮翻山', c: '#7d3f34', s: ['先手', '後手'], ic: 'dk'},
+  dk: {n: '暗棋', en: 'BANQI', d: '翻棋、比大小、炮翻山', c: '#7d3f34', s: ['先手', '後手'], ic: 'dk', hide: 1},
   mj: {n: '麻將', en: 'MAHJONG', d: '台灣十六張', c: '#5a7a44', s: ['東', '南'], ic: 'mj'}
 };
+/* 首頁、換棋、每日題目列出的棋（暗棋改到下方遊樂區） */ const GK = () => Object.keys(GAMES).filter(g => !GAMES[g].hide);
 const LV = [['新手', '🌱', '#5a7a44'], ['中階', '🌿', '#3f8f86'], ['高手段位', '🔥', '#d2603a'], ['大師段位', '👑', '#8a5a9e']];
 const CL0 = {chess: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', xq: 'rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1'};
 CL0.sg = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL[-] w 0 1'; CL0.ot = '8/8/8/3OX3/3XO3/8/8/8 w 0 1'; CL0.ck = '1m1m1m1m/m1m1m1m1/1m1m1m1m/8/8/M1M1M1M1/1M1M1M1M/M1M1M1M1 w 0 1'; CL0.dk = Dark().fen(); CL0.wz = Array(15).fill('15').join('/') + ' w free 1';
