@@ -462,3 +462,9 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .hlP.moLp .moLr{color:#9a7a55;opacity:1;font-weight:800}.hlP.moLp .moLi{color:#3a2716;background:rgba(255,255,255,.55);border-radius:0 10px 10px 0;padding:.3rem .6rem;margin:.25rem 0}
 /* 房間人數一排五個一樣大 */
 .sheet .seg.moSz{grid-template-columns:repeat(5,minmax(0,1fr))!important}.sheet .seg.moSz>button{grid-column:auto!important}
+.aMo2{display:block;width:100%;height:100%;border-radius:inherit}
+/* v3.0 一顆／兩顆骰、12 步雷達、自動擲骰倒數、防護罩 */
+.moAim{position:relative}.moDc{position:absolute;right:0;top:-.15rem;display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.12)}.moDc button{border:0;border-radius:999px;padding:.22rem .7rem;font-size:.74rem;font-weight:800;background:transparent;color:#fff;opacity:.75}.moDc button.on{background:#ffe58f;color:#3a2716;opacity:1}
+.moRd{display:flex;flex-wrap:wrap;gap:.25rem .5rem;font-size:.74rem;line-height:1.5;opacity:.95}.moRd span{display:inline-flex;gap:.25rem;align-items:center;padding:0 .45rem;border-radius:999px;background:rgba(255,255,255,.1);border-left:3px solid var(--pc,#ffd75a)}.moRd .me{border-left-color:#8fe08a}.moRd .ok{border-left-color:#8fe08a;opacity:.85}.moRd b{color:#ffe58f}
+.moR{position:relative}.moR[data-cd]::after{content:attr(data-cd);position:absolute;top:-.45rem;right:-.3rem;min-width:1.3rem;height:1.3rem;padding:0 .25rem;border-radius:999px;background:#fff;color:#c0392b;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.moC{position:relative}.moSd{position:absolute;top:.25rem;right:.3rem;font-style:normal;font-size:.8rem;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}

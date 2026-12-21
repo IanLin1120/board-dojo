@@ -12,7 +12,7 @@ res=a.ev("""(async()=>{const g=MO.g,out={},R0=Math.random,R1=MO.rnd;Math.random=
 bad={k:v for k,v in res.items() if v is not True}; ok('27 種主動道具都能成功使用',len(res)==27 and not bad,bad)
 r=a.ev("""(async()=>{const g=MO.g,p=g.P[1],R0=Math.random,R1=MO.rnd;Math.random=()=>0.01;MO.rnd=()=>0.01;p.items=['free'];const x=g.T.find(y=>y.own>=0&&y.own!==1&&!g.P[y.own].out&&y.lv>0);const c0=p.cash;p.skip=0;await MO.prop(p,x);const a1=p.cash===c0;p.items=['pardon'];await MO.lock(p,'jail');const a2=!p.skip;Math.random=R0;MO.rnd=R1;return [a1,a2]})()""")
 ok('免租卡、免罪卡自動使用',r==[True,True],r)
-r=a.ev("""(async()=>{const g=MO.g,p=g.P[3];p.cash=100;p.items=[];p.loans=0;const n0=g.T.filter(x=>x.own===3).length;await MO.pay(p,30000,g.P[1],'測試');return [p.loan>0,g.T.filter(x=>x.own===3).length<n0,p.out]})()""")
+r=a.ev("""(async()=>{const g=MO.g,p=g.P[3];g.P.forEach(q=>q.laps=5);p.cash=100;p.items=[];p.loans=0;const n0=g.T.filter(x=>x.own===3).length;await MO.pay(p,30000,g.P[1],'測試');return [p.loan>0,g.T.filter(x=>x.own===3).length<n0,p.out]})()""")
 ok('付不出來會貸款、賣地，還不夠就破產',r[0] and r[1],r)
 r=a.ev("""(async()=>{const g=MO.g,p=g.P[1];p.cash=9000;const L=[];for(const k of ['ch','fa'])for(let i=0;i<14;i++){try{await MO.card(p,k);}catch(e){L.push(e.message)}}p.skip=99;return L})()""")
 ok('機會、命運卡都能處理',not r,r)
