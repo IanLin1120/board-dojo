@@ -68,7 +68,8 @@ const MOD = {
     return {o: {...o, lap: o.lap || Z.lap, cash: Z.cash, np: n}, T, P, turn: R() * n | 0, round: 1, pot: 0, log: [], over: null, marks: {}, t0: Date.now()}; },
   sizeOf: g => g.T.length,
   /* 錢的計算 ---------------------------------------------------------------- */
-  bcost(g, x, p) { const c = Math.round(x.price * (x.lv >= 4 ? 1 : .5) / 50) * 50; return p && g.P[p.i] && g.P[p.i].id === 'niu' ? Math.round(c * .8 / 50) * 50 : c; },
+  /* v3.2：圈數少的局蓋得比較快就能看到地標（15 圈以內 3 次、16～20 圈 4 次、更多圈 5 次） */ lvs: g => { const L = (g && g.o && g.o.lap) || 25; return L <= 15 ? [0, 1, 3, 5] : L <= 20 ? [0, 1, 2, 4, 5] : [0, 1, 2, 3, 4, 5]; }, nx: (g, lv) => MOD.lvs(g).find(v => v > lv) ?? Math.min(5, lv + 1), ups: g => MOD.lvs(g).length - 1,
+  bcost(g, x, p) { const n = MOD.nx(g, x.lv); let c0 = 0; for (let l = x.lv; l < n; l++) c0 += x.price * (l >= 4 ? 1 : .5); if (n - x.lv > 1) c0 *= .75; const c = Math.round(c0 / 50) * 50; return p && g.P[p.i] && g.P[p.i].id === 'niu' ? Math.round(c * .8 / 50) * 50 : c; },
   buyPrice(g, x, p) { return p && p.id === 'pri' ? Math.round(x.price * .9 / 50) * 50 : x.price; },
   value: x => { let v = x.price; for (let l = 0; l < x.lv; l++) v += Math.round(x.price * (l >= 4 ? 1 : .5) / 50) * 50; return v; },
   group: (g, k) => g.T.filter(x => x.t === 'prop' && x.g === k),

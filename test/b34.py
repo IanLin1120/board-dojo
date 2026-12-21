@@ -3,7 +3,7 @@ import sys; from h import App
 F=[]
 def ok(n,c,x=''): print(('✓ ' if c else '✗ ')+n,'' if c else x); c or F.append(n)
 a=App(412,892,scale=1); a.ev("IDB.del('kv','mo:save');S.voice=false;S.nxSec='0'")
-a.ev("MO.sp=()=>.12;MO.start({map:'"+(sys.argv[1] if len(sys.argv)>1 else 'world')+"',lap:2,dice:2,np:4,lv:3,catch:1});setTimeout(()=>{MO.afk=1;if(MO.rq){const q=MO.rq;MO.rq=null;q.res({aim:0,acc:0})}},3000)")
+a.ev("MO.sp=()=>.12;MO.start({map:'"+(sys.argv[1] if len(sys.argv)>1 else 'tw')+"',lap:2,dice:2,np:4,lv:3,catch:1});setTimeout(()=>{MO.afk=1;if(MO.rq){const q=MO.rq;MO.rq=null;q.res({aim:0,acc:0})}},3000)")
 seen=set()
 for i in range(150):
     a.wait(2000)
