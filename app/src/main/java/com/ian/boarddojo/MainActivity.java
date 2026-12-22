@@ -76,7 +76,10 @@ public class MainActivity extends Activity {
     /** 只給已經允許的：相機（掃 QR Code）、麥克風（線上對戰的語音訊息） */
     String[] granted(boolean v, boolean a) { ArrayList<String> L = new ArrayList<String>(); if (v && checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) L.add(android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE); if (a && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) L.add(android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE); return L.toArray(new String[0]); }
     @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q != REQ_CAM || camReq == null) return; android.webkit.PermissionRequest r = camReq; camReq = null; String[] ok = granted(camV, camA); if (ok.length > 0) r.grant(ok); else r.deny(); }
-    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); fastDisplay(); }
+    /** 螢幕支援 90／120Hz 就用最高的更新率（有些手機預設只給 60） */
+    void fastDisplay() { try { android.view.Display d = getWindowManager().getDefaultDisplay(); android.view.Display.Mode now = d.getMode(), best = now; for (android.view.Display.Mode m : d.getSupportedModes()) if (m.getPhysicalWidth() == now.getPhysicalWidth() && m.getPhysicalHeight() == now.getPhysicalHeight() && m.getRefreshRate() > best.getRefreshRate() + .5f) best = m;
+        android.view.WindowManager.LayoutParams p = getWindow().getAttributes(); if (p.preferredDisplayModeId != best.getModeId()) { p.preferredDisplayModeId = best.getModeId(); getWindow().setAttributes(p); } if (Build.VERSION.SDK_INT >= 35 && web != null) web.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH); } catch (Throwable t) { } }
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
     @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (nano != null) nano.close(); if (tts != null) tts.shutdown(); super.onDestroy(); }
     void js(final String code) { runOnUiThread(new Runnable() { public void run() { try { if (web != null) web.evaluateJavascript(code, null); } catch (Throwable t) { } } }); }

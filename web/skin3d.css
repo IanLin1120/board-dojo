@@ -53,3 +53,6 @@ input:not([type=range]):not([type=checkbox]),textarea,select{background:linear-g
 .btn.ghost,.btn.cardFoot,#viewer .btn{background-image:none;box-shadow:none}
 .ptH .ic,.phRow .oriB,.pty .ic{border-radius:14px;background-image:linear-gradient(180deg,#fffdf6 0,#f3e6cc 100%);color:#5a3a22;border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(214,176,105,.45),inset 0 -2px 0 rgba(160,120,70,.22),0 4px 10px rgba(5,12,30,.32)}
 .ptH .ic:active,.pty .ic:active{transform:translateY(1.5px);box-shadow:inset 0 0 0 1px rgba(214,176,105,.45),inset 0 2px 4px rgba(120,85,40,.25),0 1px 3px rgba(5,12,30,.3)}
+
+/* 德州撲克加注快捷鈕：底色改成象牙白後，字要跟著變深（原本白字看不清楚） */
+.teS button{color:var(--text);border-color:transparent;font-weight:800}

@@ -12,8 +12,22 @@ ko = C(M(kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=K + 'model.onnx', 
 zv = C(M(zipvoice=sherpa_onnx.OfflineTtsZipvoiceModelConfig(tokens=Z + 'tokens.txt', encoder=Z + 'encoder.onnx', decoder=Z + 'decoder.onnx', vocoder=W + 'vocos_24khz.onnx', data_dir=Z + 'espeak-ng-data', lexicon=W + 'lexicon-ztw.txt', guidance_scale=2.0), num_threads=NT))
 rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=[f for f in glob.glob(D + '*.onnx') if 'int8' in f][0], tokens=D + 'tokens.txt', num_threads=NT, language='zh', use_itn=False)
 py = lambda t: ''.join(lazy_pinyin(re.sub(r'[^一-鿿A-Za-z]', '', t))).lower()
+# 比對用的標準讀音：照我們自己的發音表（破音字才不會比錯），聲調也算分
+_LX = {}
+for _l in open(W + 'lexicon-ztw.txt', encoding='utf-8'): _w, _p = _l.rstrip('\n').split(' ', 1); _LX[_w] = re.findall(r'(?:\S+0 )?\S+[1-5](?= |$)', _p)
+_LX = {w: [x.strip().replace('0 ', '').replace(' ', '') for x in p] for w, p in _LX.items() if len(p) == len(w)}; _MX = max(map(len, _LX))
+def want_py(t):
+    o, i = [], 0
+    while i < len(t):
+        for n in range(min(_MX, len(t) - i), 0, -1):
+            if t[i:i + n] in _LX: o += _LX[t[i:i + n]]; i += n; break
+        else: i += 1
+    return o
+def tone_ok(t, g):
+    from pypinyin import Style
+    a, b = want_py(t), lazy_pinyin(re.sub(r'[^一-鿿]', '', g), style=Style.TONE3, neutral_tone_with_five=True); return difflib.SequenceMatcher(None, a, b).ratio() if a else 1
 def sim(x, sr, t):
-    s = rec.create_stream(); z = np.zeros(int(sr * .3), np.float32); s.accept_waveform(sr, np.concatenate([z, np.asarray(x, np.float32), z])); rec.decode_stream(s); return difflib.SequenceMatcher(None, py(t), py(s.result.text)).ratio()
+    s = rec.create_stream(); z = np.zeros(int(sr * .3), np.float32); s.accept_waveform(sr, np.concatenate([z, np.asarray(x, np.float32), z])); rec.decode_stream(s); g = s.result.text; a = ''.join(x[:-1] for x in want_py(t)); return .7 * difflib.SequenceMatcher(None, a, py(g)).ratio() + .3 * tone_ok(t, g)
 def stat(x, sr):
     x = np.asarray(x, np.float64); f0, t = pw.harvest(x, sr, f0_floor=60, f0_ceil=700); u = f0 > 0
     if u.sum() < 8: return 0, 1, 0
@@ -67,7 +81,13 @@ def make(c, k, t, e, n=3):
         else: print(c, k, t, '沒有聲音', flush=True)
     except Exception as x: print(c, k, t, '失敗', repr(x), flush=True)
 if __name__ == '__main__':
-    pat = re.compile(sys.argv[2]) if len(sys.argv) > 2 else None
+    pat = re.compile(sys.argv[2]) if len(sys.argv) > 2 else None; NC = int(os.environ.get('NC', '3'))
+    import json; RD = json.load(open(os.environ['REDO'])) if os.environ.get('REDO') else None
+    if RD:   # 只重錄發音有改的句子
+        for c in sys.argv[1].split(','):
+            T = {f'{ev}{j}': (t, E2.get(ev, 'n')) for ev, A in L[c].items() for j, t in enumerate(A) if isinstance(t, str)}; T.update({k: (t, 'n') for k, t in cards.items()})
+            for k in RD.get(c, []): make(c, k, T[k][0], T[k][1], NC)
+        sys.exit()
     for c in sys.argv[1].split(','):
         for ev, A in L[c].items():
             for j, t in enumerate(A):

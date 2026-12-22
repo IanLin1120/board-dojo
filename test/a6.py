@@ -13,7 +13,7 @@ for g,m in BG.items():
 for k in PTK:
     ST.append(('派對 '+k,f"sheets.slice().forEach(x=>x.close());PT.el&&PT.close();S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));PT.open('{k}',{{lv:2}});setTimeout(()=>{{for(let i=0;i<3;i++){{const b=[...document.querySelectorAll('.sheet button')].find(x=>/^(開始|知道了)$/.test(x.textContent.trim()));b&&b.click()}}sheets.filter(x=>x!==PT.me).slice().forEach(x=>x.close())}},900)",4500))
 ST.append(('派對選單 te',"PT.more&&PT.more()",500))
-ST.append(('大富翁',"PT.el&&PT.close();sheets.slice().forEach(x=>x.close());IDB.del('kv','mo:save');MO.start({map:'tw',lap:15,dice:2,np:6,lv:2,catch:1});setTimeout(()=>sheets.filter(x=>x!==MO.me).slice().forEach(x=>x.close()),4500)",6000))
+ST.append(('大富翁',"PT.el&&PT.close();sheets.slice().forEach(x=>x.close());IDB.del('kv','mo:save');MO.start({map:'tw',lap:15,dice:2,np:5,lv:2,catch:1});setTimeout(()=>sheets.filter(x=>x!==MO.me).slice().forEach(x=>x.close()),4500)",6000))
 ST.append(('大富翁選單',"MO.menu&&MO.menu(true)",500))
 ST.append(('大富翁4人',"MO.close();IDB.del('kv','mo:save');MO.start({map:'af',lap:15,dice:2,np:4,lv:2,catch:1});setTimeout(()=>sheets.filter(x=>x!==MO.me).slice().forEach(x=>x.close()),4500)",6000))
 if ONLY: ST=[x for x in ST if any(o in x[0] for o in ONLY)]

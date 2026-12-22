@@ -8,7 +8,7 @@ for i in range(200):
 st="JSON.stringify([MO.g.P.map(p=>[p.cash,p.pos,p.out,p.laps]),MO.g.T.map(x=>[x.own,x.lv])])"
 A=a.ev(st); n=a.ev("MO.g.dec.length"); print("末日", a.ev("MO.g.log.filter(x=>/世界末日/.test(x.t)).length"));print("局結束", a.ev("!!MO.g.over"), '選擇數', n)
 a.wait(1500); print('有記錄', a.ev("!!MO.lastRec"))
-a.ev("MO.replay(MO.lastRec)")
+a.ev("MO.dmF=1;MO.replay(MO.lastRec)")
 for i in range(200):
     a.wait(2000)
     if a.ev("!!(MO.g&&MO.g.over)") or not a.ev("!!MO.rp"): break

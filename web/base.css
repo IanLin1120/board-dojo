@@ -43,14 +43,15 @@ h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
 
 /* ---------- 版面 ---------- */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
-.page{position:absolute;inset:0 0 calc(var(--nav) + var(--sab)) 0;display:none;flex-direction:column;min-height:0}
-.page.on{display:flex}
+/* 沒在看的分頁保留排版結果（不重新計算），切回來馬上就能滑進來 */
+.page{position:absolute;inset:0 0 calc(var(--nav) + var(--sab)) 0;display:flex;flex-direction:column;min-height:0;visibility:hidden;content-visibility:hidden;pointer-events:none}
+.page.on{visibility:visible;content-visibility:visible;pointer-events:auto}
 .pgHead{padding:calc(var(--sat) + .9rem) 1rem .6rem;display:flex;align-items:flex-end;gap:.6rem}
 .pgBody{flex:1;min-height:0;overflow-y:auto;padding:.2rem 1rem 1.5rem;-webkit-overflow-scrolling:touch}
 .pgInner{max-width:46rem;margin:0 auto}
 
 #tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav) + var(--sab));padding-bottom:var(--sab);display:flex;
-  background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--border-soft);z-index:30}
+  background:var(--surface);border-top:1px solid var(--border-soft);z-index:30}
 #tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;color:var(--muted);font-size:.72rem;font-weight:600;position:relative}
 #tabbar svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #tabbar button.on{color:var(--accent)}
@@ -58,7 +59,7 @@ h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
 
 /* ---------- 共用元件 ---------- */
 .card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r);box-shadow:0 2px 10px var(--sh);}
-.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border:1px solid var(--edge);box-shadow:0 6px 22px var(--sh)}
+.glass{background:var(--surface);border:1px solid var(--edge);box-shadow:0 6px 22px var(--sh)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.62rem 1rem;border-radius:6px;font-weight:700;font-size:.92rem;background:var(--surface-2);border:1px solid var(--border);color:var(--text);white-space:nowrap;transition:transform .12s}
 .btn:active{transform:scale(.96)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
@@ -337,3 +338,6 @@ h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
 .spk button:disabled{opacity:.45}
 .spkG{font-size:.78rem;font-weight:800;color:var(--muted);margin:.4rem 0 .35rem}
 .qrFoot.two{grid-template-columns:1fr 1fr}
+/* v3.6 順暢度：毛玻璃在 120Hz 捲動時很吃效能，改成實色；點擊不等待；長清單只畫看得到的 */
+button,.btn,[role=button],a{touch-action:manipulation}.pgBody,.shBody{overscroll-behavior:contain}#tabbar,.shHead,.shFoot{contain:layout style}.shWrap:not(.on) .sheet{pointer-events:none}
+.sheet{transition:transform .24s cubic-bezier(.22,.9,.3,1)}.shBg{will-change:opacity}

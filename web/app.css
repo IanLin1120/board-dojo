@@ -489,7 +489,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .mo.land .moZ{bottom:calc(.7rem + var(--sab,0px));left:calc(10.4rem + var(--sal,0px));gap:.45rem}
 .mo .moR{min-width:7.8rem;padding-left:.8rem;padding-right:.8rem;white-space:nowrap;letter-spacing:.02em}
 .moR[data-cd]::after{right:0}
-#pgPlay .phRow{grid-template-columns:minmax(0,1fr) auto auto}
+#pgPlay .phRow{grid-template-columns:minmax(0,1fr) auto}
 #pgPlay .phRow .oriB{grid-area:1/2;margin:0}
 #pgPlay .phRow .swG{grid-area:1/3}
 #pgPlay .phRow .sub{grid-area:2/1/3/4}
@@ -659,8 +659,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .mo:not(.land) .moPs .moI:empty::before,.mo:not(.land) .moPs .moX:empty::before{font-size:.58rem}
 .mo:not(.land) .moPs.wide{max-width:calc(var(--pn,4) * 6rem)}
 /* 直式：左右兩家的對話泡泡放在名牌旁邊（朝桌子中央），不會飄到角落 */
-.pty:not(.land) .t3L[data-seat="1"] .say{bottom:auto;top:50%;left:100%;transform:translate(.3rem,-50%);white-space:nowrap}
-.pty:not(.land) .t3L[data-seat="3"] .say{bottom:auto;top:50%;left:auto;right:100%;transform:translate(-.3rem,-50%);white-space:nowrap}
+/* 直式：上家、下家剛出的牌寫在名牌正下方（寫在外側會跑出畫面） */.pty:not(.land) .t3L[data-seat="1"] .say,.pty:not(.land) .t3L[data-seat="3"] .say{bottom:auto;top:calc(100% + .25rem);left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
 /* 橫式玩家卡也換成精裝版：左側玩家色條＋金框頭像 */
 .mo.land .moPs .moC{border-radius:14px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 90%,#fff) 0,color-mix(in srgb,var(--pc) 80%,#000) .42rem,transparent .43rem),linear-gradient(180deg,#fffdf7,#f6ead2);box-shadow:0 5px 12px rgba(10,18,40,.3),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(150,110,60,.16);padding-left:.6rem}
 .mo.land .moPs .moA{border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#f1ddb2);box-shadow:0 0 0 1.5px #fff,0 0 0 3px #e2b75a,0 2px 5px rgba(0,0,0,.25);overflow:hidden}
@@ -670,3 +669,67 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .mo.land .moPs .moC.out{filter:grayscale(.85);opacity:.75}
 .mo.land .moPs .moX:empty{display:none}
 .mo.land .moZ{left:calc(11.1rem + var(--sal,0px))}
+/* ============================================================
+   v3.6 大富翁介面：象牙瓷面＋金線，和玩家卡同一套；格子對齊、大小一致
+   ============================================================ */
+.mo .moB,.mo.land .moB{--gd:linear-gradient(90deg,#c98f2c,#ffe9a6 30%,#f2c24a 60%,#c98f2c);color:#4a2f1a;background:linear-gradient(180deg,#fffdf8 0,#f8efdc 60%,#efe0c2 100%);border:0;border-radius:18px 18px 0 0;padding:.75rem .75rem calc(.7rem + var(--sab,0px));gap:.55rem;box-shadow:0 -8px 26px rgba(8,14,34,.35),inset 0 1.5px 0 #fff}
+.mo .moB::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:var(--gd)}
+.mo .moB:empty{display:none}
+.mo.land .moB{border-radius:16px;padding:.7rem .7rem .65rem;border:1px solid rgba(255,255,255,.9)}
+.mo.land .moB::before{border-radius:16px 16px 0 0}
+.mo .moW{min-height:2.3rem;color:#5a3a22;font-size:.98rem;letter-spacing:.02em}
+.moIt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.mo .moSl{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.6rem;max-width:none;padding:.2rem .35rem;border-radius:11px;border:1px solid rgba(201,143,44,.55);background:linear-gradient(180deg,#fff,#fbf0d8);color:#4a2f1a;box-shadow:0 2px 0 #d9bf8c,0 5px 10px -4px rgba(90,60,20,.4),inset 0 1px 0 #fff;font-size:.8rem;opacity:1}
+.mo .moSl:active{transform:translateY(2px);box-shadow:0 0 0 #d9bf8c,inset 0 2px 4px rgba(120,85,40,.25)}
+.mo .moSl.e{border-style:dashed;border-color:rgba(120,85,40,.3);background:rgba(120,85,40,.05);box-shadow:none;color:rgba(90,60,30,.5);font-weight:700;font-size:.74rem}
+.mo .moSl:disabled{opacity:.6}
+.mo .moRd{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.35rem;align-items:center;font-size:.74rem;font-weight:700;opacity:1;white-space:nowrap}.mo .moRd::-webkit-scrollbar{display:none}
+.mo .moRd span{flex:none;border-radius:7px;background:rgba(120,85,40,.09);padding:.1rem .5rem}.mo .moRd b{color:inherit}
+.mo .moAh>span{font-size:.8rem;font-weight:800;opacity:1}
+.mo .moDc{border-radius:10px;background:rgba(120,85,40,.12);padding:3px;box-shadow:inset 0 1px 3px rgba(90,60,25,.25)}.mo .moDc button{border-radius:8px;color:#6a4a2a;opacity:1;height:1.95rem}
+.mo .moDc button.on{background:linear-gradient(180deg,#fffdf6,#f7e3b4);color:#4a2f1a;box-shadow:0 1px 3px rgba(90,60,25,.35),inset 0 0 0 1px rgba(201,143,44,.6)}
+.mo .moNs{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:.42rem!important}.mo .moNs[data-n="1"]{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.mo .moNs button{height:2.55rem!important;border-radius:11px;border:1px solid rgba(201,143,44,.45);background:linear-gradient(180deg,#fff,#f7ead0);color:#4a2f1a;font-size:1.02rem;box-shadow:0 2.5px 0 #d6bb87,0 5px 9px -4px rgba(90,60,20,.4),inset 0 1px 0 #fff}
+.mo .moNs button:active{transform:translateY(2px);box-shadow:0 0 0 #d6bb87,inset 0 2px 4px rgba(120,85,40,.25)}
+.mo .moNs button.on{background:linear-gradient(180deg,#ffe58f 0,#f6bd3a 55%,#e8a01f 100%);border-color:#fff2c0;color:#4a2600;box-shadow:0 2.5px 0 #b87812,0 0 0 2px rgba(246,189,58,.35),0 6px 14px -3px rgba(224,150,20,.7),inset 0 1px 0 #fff6d0}
+.mo .moHint{opacity:1;color:#7a5a38;font-weight:600;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:0}.mo .moHint b{color:#c2570c}
+.mo .moGR{grid-template-columns:minmax(0,1fr) minmax(8.4rem,.72fr);gap:.6rem}
+.mo .moG{height:2.1rem;border-radius:11px;border:0;opacity:.55;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #d6a640,inset 0 3px 7px rgba(60,20,0,.45)}.mo .moG.on{opacity:1}
+.mo .moG .nd{width:7px;margin-left:-3.5px;top:-1px;bottom:-1px;background:linear-gradient(90deg,#fff,#e8eef4);box-shadow:0 0 0 1.5px #3a2716,0 0 10px rgba(255,255,255,.9)}
+.mo .moB .moGR .moR.btn.pri{min-width:0;width:100%;min-height:3rem;border-radius:13px;border:0;font-size:1.12rem;color:#fff;text-shadow:0 1px 2px rgba(90,20,0,.55);background:linear-gradient(180deg,#ff9a5c 0,#ec5f35 52%,#cf4421 100%);box-shadow:inset 0 0 0 1.5px rgba(255,220,150,.75),inset 0 2px 0 rgba(255,255,255,.55),0 3px 0 #92290f,0 9px 18px -5px rgba(207,68,33,.75)}
+.mo .moB .moGR .moR.btn.pri:active{transform:translateY(3px);box-shadow:inset 0 0 0 1.5px rgba(255,220,150,.6),inset 0 3px 6px rgba(80,15,0,.4),0 0 0 #92290f}
+.mo .moR[data-cd]::after{border-radius:9px;top:-.55rem;right:-.2rem;box-shadow:0 0 0 1.5px #e8a33a,0 2px 6px rgba(0,0,0,.25)}
+.mo .moBn{border-radius:14px;padding:.55rem 1.05rem;color:#4a2f1a;font-size:.92rem;background:linear-gradient(180deg,#fffdf6,#f8ebcf);border:1px solid #fff;box-shadow:0 0 0 1.5px #e0ac48,0 12px 28px -6px rgba(8,14,34,.55),inset 0 1px 0 #fff}.mo .moBn b{color:#c2410c}
+.mo .moSay{border-radius:14px 14px 14px 4px;box-shadow:0 0 0 1.5px rgba(224,172,72,.8),0 8px 20px rgba(8,14,34,.35)}
+.mo .moZ .ic,.mo .moH .ic{border-radius:13px}
+/* 地產對話框 */
+.moTh{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;padding:.55rem .8rem .55rem .6rem;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--gc) 26%,#fffaf0),#fffaf0 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gc) 45%,transparent),inset 5px 0 0 var(--gc)}
+.moTh img{width:5.4rem;height:4.6rem;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px rgba(60,30,5,.3))}.moTh b{display:block;font-size:1.25rem;font-weight:900;margin-bottom:.2rem}.moTh small{display:flex;flex-wrap:wrap;gap:.2rem .3rem;font-size:.74rem;align-items:center}.moTh small span{padding:0 .35rem;border-radius:6px;background:rgba(120,85,40,.1)}.moTh small span.o{box-shadow:inset 0 -2px 0 var(--pc)}
+.moRl{font-size:.8rem;font-weight:800;color:var(--muted,#8a6a45);margin:.2rem 0 .35rem}
+.moRt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-bottom:.7rem}.moRt>div{display:flex;flex-direction:column;align-items:center;gap:.05rem;padding:.42rem .2rem;border-radius:11px;background:linear-gradient(180deg,#fffdf8,#f7ecd6);box-shadow:inset 0 0 0 1px rgba(201,143,44,.32)}.moRt small{font-size:.74rem;color:#8a6a45;font-weight:700}.moRt b{font-size:1.02rem;font-weight:900;color:#b5451b}
+.moRt .on{background:linear-gradient(180deg,#fff0bd,#f9d778);box-shadow:inset 0 0 0 1.5px #e0a02a}
+:root[data-theme=dark] .moRt>div,:root[data-theme=dark] .moTh{background:rgba(255,235,200,.08)}:root[data-theme=dark] .moRt b{color:#ffb37a}:root[data-theme=dark] .moRt .on{background:rgba(240,180,60,.28)}
+.moPy{line-height:1.6;margin-bottom:.2rem}.moPy span{float:right;color:var(--muted,#8a6a45);font-size:.84rem}
+.moQ:has(.moTh){background:none;padding:0;border-radius:0}
+/* 道具屋：八張卡兩欄四列，一頁看完 */
+.moShop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.moShop button{position:relative;display:grid;grid-template-columns:2.5rem minmax(0,1fr);grid-template-rows:1fr auto;align-items:start;gap:.1rem .5rem;padding:.6rem .6rem .5rem;border-radius:14px;border:0;color:#4a2f1a;background:linear-gradient(180deg,#fffefa,#f8edd6);box-shadow:inset 0 0 0 1px rgba(201,143,44,.42),0 2.5px 0 #dcc294,0 7px 12px -6px rgba(90,60,20,.4)}
+.moShop button:active{transform:translateY(2px)}
+.moShop i{width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border-radius:11px;background:radial-gradient(circle at 40% 25%,#fff,#f6e3b8);box-shadow:inset 0 0 0 1px rgba(201,143,44,.5)}
+.moShop b{font-size:.95rem;line-height:1.3}.moShop small{font-size:.74rem;line-height:1.38;opacity:.86}.moShop em{font-size:.67rem;margin-top:.12rem}
+.moShop u{grid-column:1/3;justify-self:stretch;margin-top:.3rem;padding:.28rem .4rem;border-radius:9px;text-align:center;background:linear-gradient(180deg,#f3a04a,#d9702a);color:#fff;font-size:.95rem;text-shadow:0 1px 1px rgba(90,30,0,.45);display:flex;align-items:baseline;justify-content:center;gap:.4rem}
+.moShop u s{font-size:.74rem;font-weight:700;opacity:.8}.moShop button:disabled{opacity:.5;filter:grayscale(.5)}
+.moShop .rare{background:linear-gradient(180deg,#fbf4ff,#e9d6ff);box-shadow:inset 0 0 0 1.5px #a970e8,0 2.5px 0 #b796dc,0 0 14px rgba(169,112,232,.4)}.moShop q{quotes:none;margin-left:.3rem;padding:0 .35rem;border-radius:6px;background:#8a4fd8;color:#fff;font-size:.64rem;font-weight:800;vertical-align:.1em}
+.moRt[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.moRt[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}.moRt[data-n="5"] b,.moRt[data-n="4"] b{font-size:.92rem}
+.mo.land .moT{left:calc(11.1rem + var(--sal,0px))}
+@media (orientation:landscape) and (max-height:520px){.moShop{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}.moShop button{padding:.45rem .45rem .4rem;grid-template-columns:2rem minmax(0,1fr)}.moShop i{width:2rem;height:2rem;font-size:1.2rem}.moShop b{font-size:.84rem}.moShop small{font-size:.68rem}.moShop u{font-size:.84rem;margin-top:.2rem}.sheet .btnCol:has([data-c]){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.6rem}.moTh{padding:.35rem .7rem .35rem .6rem;margin-bottom:.45rem}.moTh img{width:3.8rem;height:3.1rem}.moTh b{font-size:1.05rem;margin:0}.moRt{margin-bottom:.45rem}.moRt>div{padding:.28rem .2rem}.moRt[data-n="6"]{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* 選單打開時，倒數讓到選單左邊；很窄的手機：地圖標題縮小、只留兩顆視角鈕 */
+.pty.land:has(.ptMore:not([hidden])) .ptCd,.pty.k-gm:has(.ptMore:not([hidden])) .ptCd{right:calc(15rem + var(--sar,0px))}
+.moT small{max-width:100%;font-size:min(.7rem,3cqw + .3rem)}.moT{overflow:hidden}
+@media(max-width:356px){.moT{padding:.15rem .3rem}.moT small{font-size:.58rem}.moZ [data-m=zin],.moZ [data-m=zout]{display:none}.moPs[data-n="5"]~.moZ{top:auto}}
+.mo.land .moPs,.mo.land .moPs[data-n]{overflow:visible;max-height:none}
+@media(max-height:385px){.mo.land .moB{gap:.35rem;padding:.55rem .65rem .55rem;max-height:calc(100% - 3.95rem - var(--sat,0px));bottom:calc(.35rem + var(--sab,0px))}.mo.land .moB .moHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:1.35;font-size:.68rem;min-height:0}.mo.land .moB .moNs{gap:.28rem}.mo.land .moB .moNs button{height:2.1rem;min-height:0}.mo.land .moB .moSl{height:2.3rem;min-height:0}.mo.land .moB .moR{min-height:0;height:2.7rem}}
+/* 名牌還沒算好位置前先不顯示（原本會在左上角閃一下） */
+.t3L:not([style*="left"]){visibility:hidden}
+/* 21 點押注：籌碼縮小放到桌子前半，不蓋住左右兩家的名字 */
+.pty:not(.land).k-bj .ptC:has(.chp){top:58%}.pty:not(.land).k-bj .chp{gap:.55rem;margin:.45rem 0}.pty:not(.land).k-bj .chp button{width:3.2rem;height:3.2rem;font-size:1rem;border-width:4px}
