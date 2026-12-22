@@ -9,8 +9,8 @@ mk=lambda lx: C(M(kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=K+'model.
 EM=dict(hu=(1.35,1.06,1.04),zimo=(1.35,1.06,1.04),pon=(1.3,1.05,1.05),kong=(1.35,1.06,1),call=(1.35,1.05,1.05),start=(1.2,1.02,1),nice=(1.25,1.04,1),safe=(1.25,1.04,1),laugh=(1.45,1.08,1.08),taunt=(1.4,1.02,.95),cry=(1.3,1.1,.85),mad=(1.45,1.07,1.1),flip=(1.6,1.12,1.12),regret=(1.25,.96,.88),lose=(1.1,.95,.9),gun=(1.35,1.04,1),think=(1,.98,.92),eat=(1.35,1.04,1.05),combo=(1.45,1.08,1.1),flop=(1.2,1.02,1),oops=(1.3,1,.95),ting=(1.3,1.05,1),last=(1.3,1.05,1),bust=(1.3,.98,.95),lie=(1.3,1.02,1),cover=(1.1,.95,.92))
 EM.update(rob=(1.5,1.1,1.1),slap=(1.4,1.08,1.1),slow=(1.35,1,.95),zero=(1.3,1.05,1),full=(1.4,1.06,1.02),out=(1.2,.96,.92),jump=(1.35,1.07,1.08),idle=(1.25,.99,.94),chi=(1.3,1.04,1.04))
 # 語尾：每個人的尾音習慣（拉長倍率, 上揚半音）
-TL=dict(man=(1.55,2.6),mi=(1.6,3.2),yue=(1.6,2.0),yo=(1.6,-1.2),jun=(1.2,.5),jiao=(1.25,-2.2),gin=(1.35,1.2),bao=(1.7,3.4),pri=(1.5,2.4),jie=(1.45,-1.4),stu=(1.35,2.0),dj=(1.4,1.6),cai=(1.35,1.0)); PT=set('啦嘛喔耶捏囉吼呢吧呀欸喵嗎啊了')
-PA=dict(man=.07,mi=.07,yue=.14,yo=.22,jun=.13,jiao=.04,gin=.12,niu=.08,bao=.2,pri=.12,jie=.2,stu=.08,dj=.06,ma=.14,cai=.05)
+TL=dict(man=(1.55,2.6),mi=(1.6,3.2),yue=(1.6,2.0),yo=(1.6,-1.2),jun=(1.2,.5),jiao=(1.25,-2.2),gin=(1.35,1.2),bao=(1.7,3.4),pri=(1.5,2.4),jie=(1.45,-1.4),stu=(1.35,2.0),dj=(1.4,1.6),cai=(1.35,1.0),wang=(1.4,2.0),lulu=(1.45,2.2),bo=(1.4,-.6),shi=(1.5,2.8),gu=(1.6,1.2)); PT=set('啦嘛喔耶捏囉吼呢吧呀欸喵嗎啊了')
+PA=dict(man=.07,mi=.07,yue=.14,yo=.22,jun=.13,jiao=.04,gin=.12,niu=.08,bao=.2,pri=.12,jie=.2,stu=.08,dj=.06,ma=.14,cai=.05,wang=.05,lulu=.06,bo=.2,shi=.06,gu=.16)
 import re, zlib
 def raw(v,text,sp):
     a=na.generate(text,sid=0,speed=sp) if v.get('nan') else ko.generate(text,sid=v['sid'],speed=sp); return np.array(a.samples,dtype=np.float64),a.sample_rate
@@ -35,7 +35,7 @@ def voice(ch,v,x,sr,R,P,last,end,q,rng,line):
     while p<n-1: pos.append(p); p+=step[int(p)]
     i=np.array(pos); j=i.astype(int); g=g[j]; g[g>0]=np.clip(g[g>0],55,640)
     return pw.synthesize(np.ascontiguousarray(g),np.ascontiguousarray(s[j]),np.ascontiguousarray(ap[j]),sr)
-NV=dict(gin=dict(pitch=.9,speed=1.0),dj=dict(pitch=1.5,speed=1.15,fm=1.15),cai=dict(pitch=1.04,speed=1.2))   # 國台語夾雜的角色講台語時的聲音
+NV=dict(gin=dict(pitch=.9,speed=1.0),dj=dict(pitch=1.5,speed=1.15,fm=1.15),cai=dict(pitch=1.04,speed=1.2),wang=dict(pitch=1.0,speed=1.22),lulu=dict(pitch=1.5,speed=1.12,fm=1.15),bo=dict(pitch=.82,speed=.9,fm=.96),gu=dict(pitch=1.36,speed=.96,fm=1.12))   # 國台語夾雜的角色講台語時的聲音
 def make(ch,key,text,ev=None):
     nan=isinstance(text,tuple); text=text[1] if nan else text
     f=f'{O}{ch}_{key}.ogg'

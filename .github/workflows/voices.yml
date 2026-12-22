@@ -1,0 +1,54 @@
+name: 重錄發音有改的台詞
+# 推到 voices-v8 分支：每位角色一個工作，只重錄 tools/voice/redo.json 列出的句子，合成語音包 voices/v8 並提交回同一個分支
+on:
+  workflow_dispatch:
+  push:
+    branches: [voices-v8]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型（sherpa-onnx 官方發布頁）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q sherpa-onnx numpy soundfile pyworld pypinyin 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 合成
+        run: |
+          set -o pipefail
+          REDO="$PWD/tools/voice/redo.json" NC=5 TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }} | tee log-${{ matrix.c }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v8-${{ matrix.c }}
+          path: |
+            out/*.ogg
+            log-*.txt
+          retention-days: 7
+  pack:
+    needs: [gen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'v8-*', path: out, merge-multiple: true}
+      - name: 打包
+        run: |
+          pip install -q soundfile numpy
+          python3 tools/voice/pack.py "$PWD/out/out/" --need=700; cat out/log-*.txt > voices/v8/log.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/v8; git commit -m "語音包 v8（破音字與捲舌音修正） [skip ci]" && git pull --rebase -q && git push
