@@ -5,7 +5,7 @@ def ok(n,c,x=''): print(('✓ ' if c else '✗ ')+n,'' if c else x); c or F.appe
 a=App(412,892,scale=1); a.ev("IDB.del('kv','mo:save');S.voice=false;S.nxSec='0'")
 a.ev("MO.sp=()=>.12;MO.start({map:'"+(sys.argv[1] if len(sys.argv)>1 else 'tw')+"',lap:2,dice:2,np:4,lv:3,catch:1});setTimeout(()=>{MO.afk=1;if(MO.rq){const q=MO.rq;MO.rq=null;q.res({aim:0,acc:0})}},3000)")
 seen=set()
-for i in range(150):
+for i in range(400):
     a.wait(2000)
     try: r=a.ev("[!!MO.g.over,MO.g.log.slice(-40).map(x=>x.t)]")
     except Exception as e: print('ev',e); break

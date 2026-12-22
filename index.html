@@ -902,6 +902,131 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .mo .moPs .moN>small{font-size:clamp(.5rem,2.6vw,.58rem)}
 .mo .moPs .moN b{font-size:clamp(.62rem,3vw,.74rem)}
 @media (max-width:380px){.mo:not(.land) .moPs[data-n="5"] .moA,.mo:not(.land) .moPs[data-n="6"] .moA{width:1.55rem;height:1.55rem}.mo:not(.land) .moPs .moC{column-gap:.2rem;padding-left:.22rem;padding-right:.22rem}.mo:not(.land) .moPs .moSd{font-size:.6rem;right:.15rem}}
+/* 版本下載清單 */
+.relList{max-height:min(62vh,34rem);overflow-y:auto;margin:-.2rem -.2rem 0;padding:.2rem}
+.relR{display:block;padding:.75rem .1rem .8rem;border-bottom:1px solid rgba(120,90,60,.16)}
+.relR:last-child{border-bottom:0}
+.relTop{display:flex;align-items:center;gap:.4rem}
+.relV{font-size:1.08rem}
+.relTop .vTag{white-space:nowrap}
+.relD{flex:none;min-width:4.6rem;white-space:nowrap}
+.relM{margin:.15rem 0 0}
+.relN{margin:.35rem 0 0;padding-left:1.1rem;font-size:.86rem;line-height:1.5;color:var(--muted,#7a6a5a)}
+.relN li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.relN{list-style:none;padding-left:.2rem}.relN li::before{content:"・";color:#b08a5a}
+/* ===== v3.5 大富翁按鈕：奶油色瓷質按鈕、雙色線條圖示 ===== */
+.mo .moH .ic,.mo .moZ .ic{color:#5a3d26;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);border:1px solid rgba(150,110,70,.28);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22);transition:transform .12s,box-shadow .12s}
+.mo .moH .ic:active,.mo .moZ .ic:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.2)}
+.mo .moH .ic.on{background:linear-gradient(180deg,#ffe9b8,#f6cf7a);color:#5a3410}
+.moI2{width:1.45rem;height:1.45rem;display:block}
+.moI2 .f{fill:#f2c46b;opacity:.55}
+.mo .moZ .moI2{width:1.35rem;height:1.35rem}
+.mo:not(.land) .moH{justify-content:flex-start;gap:.5rem}
+.mo:not(.land) .moH .moMoreB{margin-left:auto}
+.mo .moMenu{position:absolute;z-index:40;top:calc(3.55rem + var(--sat,0px));right:calc(.6rem + var(--sar,0px));min-width:13rem;padding:.4rem;border-radius:16px;background:rgba(255,251,243,.98);border:1px solid rgba(150,110,70,.22);box-shadow:0 16px 36px rgba(20,12,4,.38);display:flex;flex-direction:column;gap:.1rem;animation:ptMo .16s ease-out;transform-origin:top right}
+.mo .moMenu[hidden]{display:none}
+.mo .moMenu button{display:flex;align-items:center;gap:.7rem;width:100%;padding:.66rem .75rem;border:0;border-radius:11px;background:transparent;color:#3e2a1a;font-size:1rem;font-weight:700;text-align:left;white-space:nowrap}
+.mo .moMenu button:active{background:rgba(150,110,70,.12)}
+.mo .moMenu button.on{background:rgba(242,196,107,.28)}
+.mo .moMenu i{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(180deg,#fff8ea,#f0dfc2);color:#5a3d26;box-shadow:0 1px 0 #fff inset,0 2px 0 #d8c09c}
+.mo .moMenu .moI2{width:1.2rem;height:1.2rem}
+/* 縮放鈕：右下角，接在下方面板上面 */
+.mo:not(.land) .moZ,.mo:not(.land) .moPs~.moZ{top:auto;bottom:calc(var(--bh,9rem) + .55rem);right:calc(.6rem + var(--sar,0px));flex-direction:column;gap:.45rem;transition:bottom .25s}
+.mo:not(.land) .moZ .ic{width:2.55rem;height:2.55rem}
+.mo:not(.land) .moPs .moC{height:3.7rem;padding-bottom:.95rem}
+.mo:not(.land) .moPs .moI{bottom:.2rem;font-size:.66rem;max-width:62%}
+.mo.land .moZ .ic{width:2.5rem;height:2.5rem}
+/* 全局觀看的玩家標記 */
+.moMk{position:absolute;inset:0;pointer-events:none;z-index:6;display:none}
+.moMk.on{display:block}
+.moMk .mk{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:.1rem;will-change:transform}
+.moMk .mk span{width:2.5rem;height:2.5rem;border-radius:50%;overflow:hidden;background:#fff;border:3px solid var(--pc);box-shadow:0 4px 12px rgba(0,0,0,.35);display:block}
+.moMk .mk span img,.moMk .mk span svg{width:100%;height:100%;display:block}
+.moMk .mk b{font-size:.72rem;color:#fff;background:var(--pc);padding:.05rem .45rem;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.3);white-space:nowrap}
+.moMk .mk::after{content:"";width:0;height:0;border:6px solid transparent;border-top-color:var(--pc);margin-top:-1px}
+.moMk .mk.cur span{transform:scale(1.18);box-shadow:0 0 0 4px rgba(255,220,120,.85),0 4px 12px rgba(0,0,0,.35)}
+.moCam{display:flex;flex-direction:column;gap:1rem;padding:.4rem 0}
+.moCam label{display:grid;grid-template-columns:3rem auto 1fr auto;align-items:center;gap:.5rem;font-weight:700}
+.moCam input{width:100%}
+/* ===== v3.5 玩家卡：直立 3:5，頭像在上、名字、現金、資產，最下面一排道具 ===== */
+.mo:not(.land) .moPs,.mo:not(.land) .moPs[data-n]{display:grid;grid-template-columns:repeat(var(--pn,4),minmax(0,1fr));gap:.3rem;max-width:calc(var(--pn,4) * 5.6rem);margin:0 auto}
+.mo:not(.land) .moPs[data-n="2"]{--pn:2}.mo:not(.land) .moPs[data-n="3"]{--pn:3}.mo:not(.land) .moPs[data-n="4"]{--pn:4}.mo:not(.land) .moPs[data-n="5"]{--pn:5}.mo:not(.land) .moPs[data-n="6"]{--pn:6}
+.mo:not(.land) .moPs .moC,.mo:not(.land) .moPs[data-n] .moC{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;aspect-ratio:3/5;height:auto;padding:.45rem .2rem .3rem;gap:.12rem;text-align:center;border-radius:14px}
+.mo:not(.land) .moPs .moA,.mo:not(.land) .moPs[data-n] .moA{width:62%;height:auto;aspect-ratio:1;max-width:2.7rem}
+.mo:not(.land) .moPs .moN{align-items:center;width:100%;line-height:1.15}
+.mo:not(.land) .moPs .moN b{font-size:clamp(.6rem,2.7vw,.78rem);display:flex;align-items:center;justify-content:center;gap:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo:not(.land) .moPs .moN b small{font-size:.55rem;padding:0 .2rem}
+.mo:not(.land) .moPs .moN em{font-size:clamp(.7rem,3.1vw,.95rem)}
+.mo:not(.land) .moPs .moN>small{font-size:clamp(.5rem,2.3vw,.6rem)}
+.mo:not(.land) .moPs .moI,.mo:not(.land) .moPs[data-n] .moI{position:static;margin-top:auto;max-width:100%;width:100%;font-size:clamp(.62rem,2.8vw,.8rem);line-height:1.15;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .05rem;min-height:1.9em;word-break:break-all}
+.mo:not(.land) .moPs .moSd,.mo:not(.land) .moPs[data-n] .moSd{display:block;top:.2rem;right:.2rem;font-size:.62rem}
+.mo:not(.land) .moPs,.mo:not(.land) .moPs[data-n]{max-width:calc(var(--pn,4) * 4.7rem)}
+/* ===== v3.5 玩家卡更長：道具、狀態各一行 ===== */
+.mo:not(.land) .moPs .moC,.mo:not(.land) .moPs[data-n] .moC{aspect-ratio:3/5.9}
+.mo:not(.land) .moPs .moI,.mo:not(.land) .moPs[data-n] .moI{margin-top:auto;min-height:1.25em;flex-wrap:nowrap;overflow:hidden}
+.mo:not(.land) .moPs .moX{display:flex;justify-content:center;gap:0 .05rem;width:100%;min-height:1.25em;font-size:clamp(.58rem,2.6vw,.76rem);line-height:1.15;white-space:nowrap;overflow:hidden;border-top:1px dashed rgba(120,90,50,.22);padding-top:.1rem}
+.mo:not(.land) .moPs.wide{max-width:calc(var(--pn,4) * 5.6rem)}
+.mo:not(.land) .moPs.wide .moC{aspect-ratio:auto;min-height:calc(min(100vw / var(--pn,4), 5.6rem) * 1.55)}
+.mo.land .moX{font-size:.72rem;line-height:1}
+/* 圈數＋地圖：放到上方按鈕中間的空位，用淡淡的玻璃牌 */
+.mo:not(.land) .moT{top:calc(.35rem + var(--sat,0px));left:calc(.55rem + var(--sal,0px) + 3 * 2.7rem + 3 * .4rem);right:calc(.55rem + 2.7rem + .5rem);max-width:none;height:2.7rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 .5rem;background:rgba(255,250,240,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 8px rgba(5,12,30,.18);border-radius:14px}
+.mo:not(.land) .moT b{font-size:.78rem;line-height:1.15}.mo:not(.land) .moT small{font-size:.64rem;line-height:1.15}
+/* ===== v3.5 玩家卡精裝版：象牙白卡面＋玩家色頂帶、頭像金框圓章、金色現金、內嵌道具／狀態托盤 ===== */
+.mo:not(.land) .moPs .moC,.mo:not(.land) .moPs[data-n] .moC{
+  --pk:color-mix(in srgb,var(--pc) 82%,#000);overflow:hidden;isolation:isolate;border-radius:16px;
+  border:1.5px solid rgba(255,255,255,.95);
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--pc) 92%,#fff) 0,var(--pk) 2.35rem,transparent 2.36rem),
+    linear-gradient(180deg,#fffdf7 0,#fbf3e2 60%,#f3e6cb 100%);
+  box-shadow:0 6px 16px rgba(10,18,40,.32),0 1px 0 rgba(255,255,255,.9) inset,0 -3px 0 rgba(150,110,60,.18) inset;
+  padding:.4rem .22rem .28rem}
+.mo:not(.land) .moPs .moC::before{content:'';position:absolute;inset:0 0 auto 0;height:2.35rem;z-index:-1;
+  background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.55),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px)}
+.mo:not(.land) .moPs .moC::after{content:'';position:absolute;left:8%;right:8%;top:2.35rem;height:1px;background:linear-gradient(90deg,transparent,rgba(255,220,140,.9),transparent)}
+.mo:not(.land) .moPs .moA,.mo:not(.land) .moPs[data-n] .moA{width:66%;max-width:2.9rem;border-radius:50%;margin-top:.2rem;
+  background:radial-gradient(circle at 50% 35%,#fff 0,#fff6e2 60%,#f1ddb2 100%);
+  box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e2b75a,0 4px 8px rgba(0,0,0,.28);overflow:hidden;filter:none}
+.mo:not(.land) .moPs .moA img,.mo:not(.land) .moPs .moA canvas{width:100%;height:100%;object-fit:cover}
+.mo:not(.land) .moPs .moN b{color:#3b2614;letter-spacing:.02em;margin-top:.12rem}
+.mo:not(.land) .moPs .moN b small{background:linear-gradient(180deg,#ff6a55,#d93a2b);color:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.mo:not(.land) .moPs .moN em{font-style:normal;font-weight:900;letter-spacing:.01em;
+  background:linear-gradient(180deg,#2f9b4c 0,#167234 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+.mo:not(.land) .moPs .moN>small{color:#8a6a45;opacity:1;font-weight:700}
+.mo:not(.land) .moPs .moI,.mo:not(.land) .moPs[data-n] .moI,.mo:not(.land) .moPs .moX{
+  width:calc(100% - .2rem);border-radius:8px;padding:.08rem .1rem;min-height:1.4em;align-items:center;
+  background:linear-gradient(180deg,rgba(120,85,40,.12),rgba(120,85,40,.05));box-shadow:inset 0 1px 2px rgba(90,60,25,.25),0 1px 0 rgba(255,255,255,.8);border-top:0}
+.mo:not(.land) .moPs .moX{margin-top:.18rem;background:linear-gradient(180deg,rgba(60,90,150,.12),rgba(60,90,150,.04))}
+.mo:not(.land) .moPs .moI:empty::before{content:'無道具';font-size:.55rem;color:rgba(110,80,45,.45);font-weight:700}
+.mo:not(.land) .moPs .moX:empty::before{content:'狀態正常';font-size:.55rem;color:rgba(60,80,120,.45);font-weight:700}
+.mo:not(.land) .moPs .moC.on{transform:translateY(-2px);border-color:#ffe08a;
+  box-shadow:0 0 0 2px #f2b93a,0 0 14px 3px rgba(255,200,70,.65),0 10px 22px rgba(10,18,40,.38)}
+.mo:not(.land) .moPs .moC.on .moA{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #ffcf4a,0 0 10px 2px rgba(255,210,80,.9)}
+.mo:not(.land) .moPs .moC.out{filter:grayscale(.85) brightness(.92);opacity:.75}
+.mo:not(.land) .moPs .moSd{top:.25rem;right:.25rem;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.mo:not(.land) .moPs .moC,.mo:not(.land) .moPs[data-n] .moC{min-height:min-content}
+.mo:not(.land) .moPs[data-n="5"] .moA,.mo:not(.land) .moPs[data-n="6"] .moA{width:60%}
+.mo:not(.land) .moPs[data-n="5"] .moC,.mo:not(.land) .moPs[data-n="6"] .moC,.mo:not(.land) .moPs.wide .moC{aspect-ratio:auto;height:auto;padding-bottom:.32rem}
+.mo:not(.land) .moPs .moC{overflow:hidden;height:auto}
+/* ===== v3.5 玩家卡預設更寬更長，道具／狀態圖示放大、可換行 ===== */
+.mo:not(.land) .moPs,.mo:not(.land) .moPs[data-n]{max-width:calc(var(--pn,4) * 6rem);gap:.32rem}
+.mo:not(.land) .moPs .moC,.mo:not(.land) .moPs[data-n] .moC{aspect-ratio:auto;height:auto;min-height:0;padding:.42rem .25rem .34rem}
+.mo:not(.land) .moPs .moI,.mo:not(.land) .moPs[data-n] .moI,.mo:not(.land) .moPs .moX{flex-wrap:wrap;white-space:normal;overflow:visible;min-height:2.7em;align-content:center;gap:.06rem .14rem;font-size:clamp(.72rem,3.3vw,.92rem);line-height:1.25;padding:.12rem .12rem;letter-spacing:0}
+.mo:not(.land) .moPs[data-n="5"] .moI,.mo:not(.land) .moPs[data-n="6"] .moI,.mo:not(.land) .moPs[data-n="5"] .moX,.mo:not(.land) .moPs[data-n="6"] .moX{font-size:clamp(.66rem,2.9vw,.8rem);gap:.04rem .06rem}
+.mo:not(.land) .moPs .moX{margin-top:.22rem}
+.mo:not(.land) .moPs .moI:empty::before,.mo:not(.land) .moPs .moX:empty::before{font-size:.58rem}
+.mo:not(.land) .moPs.wide{max-width:calc(var(--pn,4) * 6rem)}
+/* 直式：左右兩家的對話泡泡放在名牌旁邊（朝桌子中央），不會飄到角落 */
+.pty:not(.land) .t3L[data-seat="1"] .say{bottom:auto;top:50%;left:100%;transform:translate(.3rem,-50%);white-space:nowrap}
+.pty:not(.land) .t3L[data-seat="3"] .say{bottom:auto;top:50%;left:auto;right:100%;transform:translate(-.3rem,-50%);white-space:nowrap}
+/* 橫式玩家卡也換成精裝版：左側玩家色條＋金框頭像 */
+.mo.land .moPs .moC{border-radius:14px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 90%,#fff) 0,color-mix(in srgb,var(--pc) 80%,#000) .42rem,transparent .43rem),linear-gradient(180deg,#fffdf7,#f6ead2);box-shadow:0 5px 12px rgba(10,18,40,.3),inset 0 1px 0 #fff,inset 0 -2px 0 rgba(150,110,60,.16);padding-left:.6rem}
+.mo.land .moPs .moA{border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#f1ddb2);box-shadow:0 0 0 1.5px #fff,0 0 0 3px #e2b75a,0 2px 5px rgba(0,0,0,.25);overflow:hidden}
+.mo.land .moPs .moN b{color:#3b2614}
+.mo.land .moPs .moN em{font-style:normal;font-weight:900;color:#1d7a3a}
+.mo.land .moPs .moC.on{border-color:#ffe08a;box-shadow:0 0 0 2px #f2b93a,0 0 12px 2px rgba(255,200,70,.6),0 6px 14px rgba(10,18,40,.35)}
+.mo.land .moPs .moC.out{filter:grayscale(.85);opacity:.75}
+.mo.land .moPs .moX:empty{display:none}
+.mo.land .moZ{left:calc(11.1rem + var(--sal,0px))}
 
 :root[data-face=d3]{--kh:rgba(255,255,255,.8);--ke:#b89e73;--kd:rgba(110,75,35,.16);--pl1:#fffaf0;--pl2:#efe2ca;--pe:#c7ae85;--pe2:#a88c60;--wl1:#dfceae;--wl2:#eadcc1;--ws:rgba(95,62,25,.3);--amb:rgba(88,58,24,.26);--r:14px;--r-sm:11px}
 :root[data-face=d3][data-theme=dark]{--kh:rgba(255,232,195,.17);--ke:#120c07;--kd:rgba(0,0,0,.3);--pl1:#3d3225;--pl2:#291f15;--pe:#140d07;--pe2:#0c0704;--wl1:#17110b;--wl2:#211911;--ws:rgba(0,0,0,.6);--amb:rgba(0,0,0,.5)}
@@ -989,7 +1114,17 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 [data-face=d3] .gm .gmP{margin:.25rem .45rem}
 [data-face=d3] .gm .gmS{padding:.15rem .45rem .4rem}
 [data-face=d3] .shBody .setC:has(>button.setR):not(:has(>:not(button.setR)))>.setR{background-image:linear-gradient(180deg,var(--pl1),var(--pl2));border-color:color-mix(in srgb,var(--pe) 70%,transparent);box-shadow:inset 0 1px 0 var(--kh),0 3px 0 var(--pe),0 6px 9px -4px var(--amb);transition:transform .09s,box-shadow .09s}
-[data-face=d3] .shBody .setC:has(>button.setR):not(:has(>:not(button.setR)))>.setR:active{transform:translateY(3px);box-shadow:inset 0 2px 5px var(--kd),0 0 0 var(--pe)}</style>
+[data-face=d3] .shBody .setC:has(>button.setR):not(:has(>:not(button.setR)))>.setR:active{transform:translateY(3px);box-shadow:inset 0 2px 5px var(--kd),0 0 0 var(--pe)}
+:root[data-face=d3]{--gl:rgba(255,255,255,.62);--rim:rgba(214,176,105,.55)}
+:root[data-face=d3][data-theme=dark]{--gl:rgba(255,236,200,.12);--rim:rgba(214,176,105,.28)}
+[data-face=d3] .btn,[data-face=d3] .chip,[data-face=d3] .seg button,[data-face=d3] .teS button,[data-face=d3] .swG,[data-face=d3] .hmS,[data-face=d3] .egB,[data-face=d3] .ptEX{border-radius:13px;background-image:linear-gradient(180deg,var(--gl) 0,rgba(255,255,255,0) 48%),linear-gradient(180deg,var(--pl1),var(--pl2));box-shadow:inset 0 0 0 1px var(--rim),inset 0 1.5px 0 var(--kh),inset 0 -.8rem .8rem -.7rem var(--kd),0 2.5px 0 var(--ke),0 6px 12px -4px var(--amb),0 1px 2px rgba(60,35,10,.12)}
+[data-face=d3] .btn.pri,[data-face=d3] .chip.on,[data-face=d3] .seg button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.06) 46%,rgba(0,0,0,.08) 100%);background-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.45),0 2.5px 0 var(--ke),0 7px 14px -5px color-mix(in srgb,var(--accent) 70%,transparent),0 1px 2px rgba(40,15,0,.2)}
+[data-face=d3] .btn.olive{background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.08) 100%)}
+[data-face=d3] .btn.danger2{background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.1) 100%)}
+[data-face=d3] .btn:active,[data-face=d3] .chip:active,[data-face=d3] .seg button:active,[data-face=d3] .teS button:active,[data-face=d3] .swG:active,[data-face=d3] .hmS:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 5px var(--kd),0 .5px 0 var(--ke),0 2px 4px -1px var(--amb)}
+[data-face=d3] .btn.ghost,[data-face=d3] .btn.cardFoot,[data-face=d3] #viewer .btn{background-image:none;box-shadow:none}
+[data-face=d3] .ptH .ic,[data-face=d3] .phRow .oriB,[data-face=d3] .pty .ic{border-radius:14px;background-image:linear-gradient(180deg,#fffdf6 0,#f3e6cc 100%);color:#5a3a22;border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(214,176,105,.45),inset 0 -2px 0 rgba(160,120,70,.22),0 4px 10px rgba(5,12,30,.32)}
+[data-face=d3] .ptH .ic:active,[data-face=d3] .pty .ic:active{transform:translateY(1.5px);box-shadow:inset 0 0 0 1px rgba(214,176,105,.45),inset 0 2px 4px rgba(120,85,40,.25),0 1px 3px rgba(5,12,30,.3)}</style>
 </head>
 <body>
 <div id="app">
@@ -4108,7 +4243,7 @@ const ENG_SRC = "/* ============ 通用搜尋（西洋棋、象棋共用）：�
    棋樂無窮 — 核心：工具、資料儲存、主題、面板、拖曳排序（沿用日日帳本）
    ============================================================ */
 const APP_NAME = '棋樂無窮';
-const APP_VERSION = '3.4.0';
+const APP_VERSION = '3.5.0';
 const APP_VER = APP_VERSION;
 /* 線上更新來源（GitHub Pages） */
 const GH = {repo: 'https://github.com/IanLin1120/board-dojo', pages: 'https://ianlin1120.github.io/board-dojo/'};
@@ -9679,7 +9814,7 @@ function chib2(id, mood) { const k = CAST.find(x => x.id === id) || CAST[0], m =
 /* ---------- 語音與音效 ---------- */
 /* 角色語音。預設用語音包：二十位各有自己的音源，同一位講國語和台語也是同一個聲音。
    也可以改用手機內建的台灣華語語音（口音最道地，但是手機只有三種聲音，大家會比較像），每句話拆成小句，各給不同的音高、快慢，播放時再加上語調起伏；台語的句子固定用語音包 */
-const VPK = 'v6', Vo = { ix: null, bin: {}, q: [], cur: null, st: 'none', pc: 0, until: 0,
+const VPK = 'v7', Vo = { ix: null, bin: {}, q: [], cur: null, st: 'none', pc: 0, until: 0,
   /* 語音包一個角色一個檔，只下載這桌需要的：講台語的句子一定要用，手機沒有台灣語音時全部都用 */ need(id) { return S.voice !== false && (!!VT.N[id] || S.vsrc !== 'tw' || !Vo.twOk()); },
   async prep(force) { if (Vo.st === 'load' || S.voice === false && !force) return; const L = (force ? CAST.map(c => c.id) : [0, 1, 2, 3].map(Cast.at).filter(Vo.need)).filter(id => !Vo.bin[id]); if (!L.length) { if (Vo.st === 'none' || Vo.st === 'fail') Vo.st = Object.keys(Vo.bin).length ? 'ok' : 'none'; return; } Vo.st = 'load'; Vo.pc = 0; let n = 0, dl = 0; try { const B = GH.pages + 'voices/' + VPK + '/'; if (!Vo.ix) { let x = await IDB.get('kv', 'voice:' + VPK).catch(() => null); if (!x) { const r = await fetch(B + 'index.json'); if (!r.ok) throw new Error('HTTP ' + r.status); x = await r.json(); await IDB.put('kv', 'voice:' + VPK, x); /* 舊的語音包清掉，不佔空間 */ ['v1', 'v2', 'v3', 'v4', 'v5'].forEach(y => { IDB.del('kv', 'voice:' + y).catch(() => {}); CAST.forEach(c => IDB.del('kv', `voice:${y}:${c.id}`).catch(() => {})); }); } Vo.ix = x; } const ZS = Object.fromEntries(L.map(id => [id, Object.values(Vo.ix[id]).reduce((a, q) => Math.max(a, q[0] + q[1]), 0)])), ZT = Object.values(ZS).reduce((a, b) => a + b, 0); let gd = 0, pu = 0; const step = k => { gd += k; Vo.pc = Math.min(100, gd / ZT * 100 | 0); if (Date.now() - pu > 250) { pu = Date.now(); Vo.ui(); } }; for (const id of L) { let d = await IDB.get('kv', 'voice:' + VPK + ':' + id).catch(() => null); if (!d) { const r = await fetch(B + id + '.bin'); if (!r.ok) throw new Error('HTTP ' + r.status); const z = ZS[id]; if (r.body && r.body.getReader) { const u = new Uint8Array(z), rd = r.body.getReader(); let o = 0; for (;;) { const {done, value} = await rd.read(); if (done) break; if (o + value.length > z) throw new Error('語音包不完整'); u.set(value, o); o += value.length; step(value.length); } d = o === z ? u.buffer : new ArrayBuffer(0); } else { d = await r.arrayBuffer(); step(z); } if (d.byteLength !== z) throw new Error('語音包不完整'); await IDB.put('kv', 'voice:' + VPK + ':' + id, d); dl++; } else step(ZS[id]); Vo.bin[id] = d; n++; Vo.ui(); } Vo.st = 'ok'; if (dl && (force || PT.el)) toast('🔊 角色語音下載好了'); } catch (e) { Vo.st = 'fail'; console.info('語音包', e.message); } Vo.ui(); },
   ui() { const b = $('#voSt'); if (b) b.textContent = Vo.label(); }, mb: () => (Object.values(Vo.bin).reduce((a, b) => a + b.byteLength, 0) / 1048576).toFixed(1), label: () => Vo.st === 'load' ? `下載中 ${Vo.pc}%` : Vo.st === 'fail' ? '下載失敗，暫時用手機內建語音' : Object.keys(Vo.bin).length ? `已準備 ${Object.keys(Vo.bin).length} 個角色（${Vo.mb()} MB），不用網路也能用` : '進牌桌時自動下載需要的角色', async drop() { Vo.stop(); Vo.ix = null; Vo.bin = {}; Vo.st = 'none'; await IDB.del('kv', 'voice:' + VPK).catch(() => {}); for (const c of CAST) await IDB.del('kv', 'voice:' + VPK + ':' + c.id).catch(() => {}); Vo.ui(); },
@@ -10387,7 +10522,7 @@ const MO = { G: {n: '大富翁', c: '#c0602a', d: '環遊世界買地蓋房子�
   start(o) { const g = MOD.make(o, MO.ids(), MO.rnd); g.o.dice = o.dice; g.o.catch = !!o.catch; g.o.lv = o.lv; MO.mount(g); },
   /* ---------- 畫面 ---------- */
   async mount(g) { if (MO.el) MO.close(); const t = ++MO.tok, M = MOD.MAPS[g.o.map]; MO.g = g; MO.afk = 0; MO.rq = null; MO.view = 'f';
-    MO.el = el(`<div class="mo" style="--sea:${M.sea};--land:${M.land}"><div class="moV"></div><div class="moH"><button class="ic" data-m="back" aria-label="離開">‹</button><button class="ic" data-m="own" aria-label="地產一覽">🏘️</button><button class="ic" data-m="log" aria-label="這一局發生的事">🗂️</button><button class="ic" data-m="afk" aria-label="AI 代打">🤖</button>${ORI.btn('data-m="ori"')}<button class="ic" data-m="rule" aria-label="規則">📜</button><button class="ic" data-m="snd" aria-label="語音">${S.voice === false ? '🔇' : '🔊'}</button></div><div class="moPs"></div><div class="moT"><b>${M.ic} ${esc(M.n)}</b><small id="moS"></small></div><div class="moZ"><button class="ic" data-m="view" aria-label="看整張地圖">🔭</button><button class="ic" data-m="zin" aria-label="放大">＋</button><button class="ic" data-m="zout" aria-label="縮小">－</button><button class="ic" data-m="me3" aria-label="回到目前的角色">🎯</button></div><div class="moBan"></div><div class="moB"></div><div class="moFx"></div></div>`);
+    MO.el = el(`<div class="mo" style="--sea:${M.sea};--land:${M.land}"><div class="moV"></div><div class="moH"><button class="ic" data-m="back" aria-label="離開">‹</button><button class="ic" data-m="own" aria-label="地產一覽">🏘️</button><button class="ic" data-m="log" aria-label="這一局發生的事">🗂️</button><button class="ic moMoreB" data-m="more" aria-label="更多" aria-expanded="false"></button></div><div class="moMenu" hidden></div><div class="moPs"></div><div class="moT"><b>${M.ic} ${esc(M.n)}</b><small id="moS"></small></div><div class="moZ"><button class="ic" data-m="view" aria-label="看整張地圖">🔭</button><button class="ic" data-m="zin" aria-label="放大">＋</button><button class="ic" data-m="zout" aria-label="縮小">－</button><button class="ic" data-m="me3" aria-label="回到目前的角色">🎯</button></div><div class="moBan"></div><div class="moB"></div><div class="moFx"></div></div>`);
     document.body.append(MO.el); const me = {el: MO.el, closed: false, close() { MO.leave(); }}; MO.me = me; sheets.push(me); requestAnimationFrame(() => MO.el && MO.el.classList.add('on')); MO.el.addEventListener('click', MO.click); MO.rsz(); addEventListener('resize', MO.rsz); const l = ORI.of('mo') === 'l'; ORI.set(l ? 1 : (S.ori || {}).mo || S.oriAll ? 2 : 0); Vo.prep(); Vo.warm(); MO.draw();
     try { await MO.scene(); } catch (e) { console.error(e); toast('⚠️ 3D 畫面開不起來：' + e.message, 4000); } if (!MO.ok(t)) return; MO.loop(); },
   rsz() { if (MO.el) MO.el.classList.toggle('land', innerWidth > innerHeight * 1.15); },
@@ -10395,7 +10530,7 @@ const MO = { G: {n: '大富翁', c: '#c0602a', d: '環遊世界買地蓋房子�
   close() { MO.tok++; MO.save(); const e = MO.el; if (!e) return; const i = sheets.indexOf(MO.me); if (i >= 0) sheets.splice(i, 1); MO.me.closed = true; e.remove(); MO.el = null; removeEventListener('resize', MO.rsz); ORI.set(0); clearInterval(MO.nxI); if (MO.Z) { try { MO.Z.r.dispose(); } catch (x) {} MO.Z = null; } if (MO.rq) MO.rq = null; Vo.stop && Vo.stop(); if (typeof Home !== 'undefined' && curTab === 'Home') Home.render(); },
   /* 上方資訊、四家的卡片、下方操作 */
   draw() { const g = MO.g, e = MO.el; if (!g || !e) return; const top = Math.max(...g.P.map(p => p.laps)); MO.decor(); $('#moS', e).textContent = `第 ${Math.min(g.o.lap, top + 1)}／${g.o.lap} 圈・彩池 $${n$(g.pot)}${g.endF ? '・最後一輪' : ''}`;
-    $('.moPs', e).dataset.n = g.P.length; $('.moPs', e).innerHTML = g.P.map(p => { const st = [p.out ? '💀' : '', p.skip ? ({hosp: '🏥', ufo: '🛸'}[p.at] || '🚔') : '', p.fly ? '✈️' : '', p.fx.turtle > 0 ? '🐢' : '', p.fx.freeze > 0 ? '🧊' : '', p.fx.poor > 0 ? '👻' : '', p.fx.fortune > 0 ? '🧧' : '', p.fx.bonus ? '💵' : '', p.loan ? '🏦' : '', MO.insOn && MO.insOn(p) ? '☂️' : '', MOD.rvOn && MOD.rvOn(p) ? '✨' : ''].join(''); return `<button class="moC ${g.turn === p.i && !g.over ? 'on' : ''} ${p.out ? 'out' : ''}" data-pc="${p.i}" style="--pc:${MO.PC[p.i]}"><span class="moA">${chib(p.id, p.out ? 'cry' : 'n')}</span><span class="moN"><b>${esc(MO.cn(p.i))}${p.i === 0 ? '<small>你</small>' : ''}</b><em>$${n$(p.cash)}</em><small>資產 ${nK(MOD.worth(g, p))}</small></span><span class="moI">${p.items.map(k => MOD.it(k).i).join('')}${st}</span></button>`; }).join(''); MO.bar(); },
+    $('.moPs', e).dataset.n = g.P.length; $('.moPs', e).innerHTML = g.P.map(p => { const st = [p.out ? '💀' : '', p.skip ? ({hosp: '🏥', ufo: '🛸'}[p.at] || '🚔') : '', p.fly ? '✈️' : '', p.fx.turtle > 0 ? '🐢' : '', p.fx.freeze > 0 ? '🧊' : '', p.fx.poor > 0 ? '👻' : '', p.fx.fortune > 0 ? '🧧' : '', p.fx.bonus ? '💵' : '', p.loan ? '🏦' : '', MO.insOn && MO.insOn(p) ? '☂️' : '', MOD.rvOn && MOD.rvOn(p) ? '✨' : ''].join(''); return `<button class="moC ${g.turn === p.i && !g.over ? 'on' : ''} ${p.out ? 'out' : ''}" data-pc="${p.i}" style="--pc:${MO.PC[p.i]}"><span class="moA">${chib(p.id, p.out ? 'cry' : 'n')}</span><span class="moN"><b>${esc(MO.cn(p.i))}${p.i === 0 ? '<small>你</small>' : ''}</b><em>${MO.km ? MO.km(p.cash) : '$' + n$(p.cash)}</em><small>資產 ${MO.km ? MO.km(MOD.worth(g, p), 1) : nK(MOD.worth(g, p))}</small></span><span class="moI">${p.items.map(k => MOD.it(k).i).join('')}</span><span class="moX">${st}</span></button>`; }).join(''); MO.bar(); },
   bar() { const g = MO.g, B = MO.el && $('.moB', MO.el); if (!B || !g) return; const q = MO.rq; if (g.over) { B.innerHTML = ''; return; } if (!q) { const p = g.P[g.turn]; B.innerHTML = `<div class="moW">${MO.afk ? `<span>🤖 AI 代打中</span><button class="btn pri" data-m="afk">👋 我回來了</button>` : `<span>${p.i === MO.mine() ? '輪到你' : esc(MO.cn(p.i)) + ' 的回合'}…</span>`}</div>`; return; }
     const P = q.p, n = q.nd || g.o.dice, N = g.T.length, A = [0].concat(Array.from({length: n === 1 ? 6 : 11}, (_, i) => i + n)), dst = q.aim ? g.T[(P.pos + q.aim) % N] : null;
     B.innerHTML = `<div class="moTop">${P.items.length ? `<div class="moIt">${P.items.map((k, j) => { const I = MOD.it(k); return `<button class="moSl" data-it="${j}" ${q.st === 'gauge' ? 'disabled' : ''}><i>${I.i}</i><b>${I.n}</b></button>`; }).join('')}</div>` : '<div class="moIt0">🎒 還沒有道具</div>'}</div>
@@ -10758,25 +10893,26 @@ Object.assign(MO, {
   pos(i) { const d = MO.Z && MO.Z.D[i]; return d ? d.G.position.clone().add(new THREE.Vector3(0, .6, 0)) : new THREE.Vector3(); },
   tpos(i) { const L = MO.L, [x, z] = L.P[i], [bx, bz] = L.B[i]; return new THREE.Vector3(x + bx * 1.02, L.BY[i] + .45, z + bz * 1.02); },
   /* 格子上的字和圖案：每一格一張正方形 */
-  atlas() { const g = MO.g, N = g.T.length, c = 220, cols = 9, cv = document.createElement('canvas'); cv.width = c * cols; cv.height = Math.ceil(N / cols) * c; const x = cv.getContext('2d'), F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif', E = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif', fit = (t, w, px) => { let s = px; x.font = `900 ${s}px ${F}`; while (x.measureText(t).width > w && s > 14) { s -= 2; x.font = `900 ${s}px ${F}`; } };
+  atlas() { let K2; const g = MO.g, N = g.T.length, c = 220, cols = 9, cv = document.createElement('canvas'); K2 = Math.min(2, Math.floor(4096 / (c * cols))) || 1; cv.width = c * cols * K2; cv.height = Math.ceil(N / cols) * c * K2; const x = cv.getContext('2d'), _k = x.scale(K2, K2), F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif', E = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif', fit = (t, w, px) => { let s = px; x.font = `900 ${s}px ${F}`; while (x.measureText(t).width > w && s > 14) { s -= 2; x.font = `900 ${s}px ${F}`; } };
     const TC = {go: ['#ffe08a', '#f5b942'], jail: ['#d4dae2', '#9aa6b4'], jx: ['#d4dae2', '#7f8b9a'], park: ['#d8f2c4', '#6fb04f'], air: ['#cfe8ff', '#7fb8ec'], hosp: ['#ffd6d6', '#f08a8a'], ch: ['#ffe2b8', '#f0a64a'], fa: ['#e8d8ff', '#a47ae0'], shop: ['#c9f0d6', '#5fbf84'], tax: ['#f3e0c8', '#c9955a'], pol: ['#d7e0f0', '#6f8cc0'], lot: ['#ffd9ef', '#e07ab4'], ins: ['#d9f3ff', '#3aa0c8'], rail: ['#ffe6cc', '#d9773a'], hsr: ['#f0f0ff', '#e05a2a']}, R = {};
     g.T.forEach((t, i) => { const X = i % cols * c, Y = (i / cols | 0) * c; R[i] = [X, Y, c, c]; x.save(); x.translate(X, Y); x.textAlign = 'center'; x.textBaseline = 'middle'; const col = t.t === 'prop' ? MOD.GC[t.g] : TC[t.t][1], bg = t.t === 'prop' ? '#fffaf0' : TC[t.t][0], q = x.createLinearGradient(0, 0, 0, c); q.addColorStop(0, bg); q.addColorStop(1, t.t === 'prop' ? '#f3e6cc' : bg); x.fillStyle = q; x.fillRect(0, 0, c, c);
       { /* 滿版的地面：地產是草地、特殊格是土和石子，邊緣一圈顏色像花圃 */ const pr = t.t === 'prop', gq = x.createRadialGradient(c / 2, c / 2, 20, c / 2, c / 2, c * .75); if (pr) { gq.addColorStop(0, '#8fd06a'); gq.addColorStop(1, '#5da447'); } else { const tc = new THREE.Color(TC[t.t][0]).lerp(new THREE.Color('#d9b98a'), .45); gq.addColorStop(0, tc.getStyle()); gq.addColorStop(1, new THREE.Color(tc).multiplyScalar(.82).getStyle()); } x.fillStyle = gq; x.fillRect(0, 0, c, c); let sd = i * 97 + 13; const rn = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
         if (pr) { x.lineCap = 'round'; for (let k = 0; k < 90; k++) { const a = rn() * c, b = rn() * c; x.strokeStyle = rn() < .5 ? 'rgba(40,110,40,.35)' : 'rgba(200,255,170,.35)'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(a, b); x.lineTo(a + (rn() - .5) * 6, b - 7 - rn() * 6); x.stroke(); } for (let k = 0; k < 7; k++) { x.fillStyle = ['#ffffff', '#ffd45a', '#ff9ab8'][k % 3]; x.beginPath(); x.arc(20 + rn() * (c - 40), 20 + rn() * (c - 40), 3.5, 0, 7); x.fill(); } }
         else { for (let k = 0; k < 26; k++) { x.fillStyle = rn() < .5 ? 'rgba(255,255,255,.28)' : 'rgba(90,60,30,.22)'; x.beginPath(); x.ellipse(rn() * c, rn() * c, 3 + rn() * 6, 2 + rn() * 4, rn() * 3, 0, 7); x.fill(); } }
         x.strokeStyle = col; x.globalAlpha = .9; x.lineWidth = 16; x.beginPath(); x.roundRect(8, 8, c - 16, c - 16, 46); x.stroke(); x.globalAlpha = 1; x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 3; x.beginPath(); x.roundRect(19, 19, c - 38, c - 38, 36); x.stroke();
+        { /* 瓷磚的倒角：左上亮、右下暗，加一層釉面光澤 */ const bv = x.createLinearGradient(0, 0, c, c); bv.addColorStop(0, 'rgba(255,255,255,.75)'); bv.addColorStop(.45, 'rgba(255,255,255,.12)'); bv.addColorStop(.55, 'rgba(0,0,0,.05)'); bv.addColorStop(1, 'rgba(40,25,10,.4)'); x.strokeStyle = bv; x.lineWidth = 9; x.beginPath(); x.roundRect(4.5, 4.5, c - 9, c - 9, 50); x.stroke(); const gl = x.createLinearGradient(0, 0, 0, c * .55); gl.addColorStop(0, 'rgba(255,255,255,.22)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gl; x.beginPath(); x.roundRect(14, 14, c - 28, c * .5, [40, 40, 12, 12]); x.fill(); }
         const txt = (s, px, y, fill, w) => { fit(s, c - 40, px); x.lineJoin = 'round'; x.strokeStyle = pr ? 'rgba(25,60,20,.85)' : 'rgba(60,35,15,.8)'; x.lineWidth = w || 9; const dx = MO.ctrX(x, s); x.strokeText(s, c / 2 + dx, y); x.fillStyle = fill; x.fillText(s, c / 2 + dx, y); };
         x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 8; x.shadowOffsetY = 4; if (pr) { x.fillStyle = '#000'; x.globalAlpha = 1; x.font = `82px ${E}`; MO.ctrT(x, t.e || '🏠', c / 2, 86); x.shadowColor = 'transparent'; txt(t.n, 38, 152, '#ffffff'); x.font = `900 27px ${F}`; txt('$' + n$(t.price), 27, 188, '#ffe27a', 7); } else { x.fillStyle = '#000'; x.globalAlpha = 1; x.font = `92px ${E}`; MO.ctrT(x, MOD.ICON[t.t], c / 2, 92); x.shadowColor = 'transparent'; txt(t.n || MOD.NAME[t.t], 40, 170, '#ffffff'); } x.shadowColor = 'transparent'; }
       x.restore(); });
-    /* 夜間發光用：只有字和圖示的遮罩 */ const cv2 = document.createElement('canvas'); cv2.width = cv.width; cv2.height = cv.height; const y2 = cv2.getContext('2d'); y2.fillStyle = '#000'; y2.fillRect(0, 0, cv2.width, cv2.height); y2.textAlign = 'center'; y2.textBaseline = 'middle'; g.T.forEach((t, i) => { const [X, Y] = R[i], pr = t.t === 'prop', f2 = (s2, w, px) => { let z = px; y2.font = `900 ${z}px ${F}`; while (y2.measureText(s2).width > w && z > 14) { z -= 2; y2.font = `900 ${z}px ${F}`; } }; y2.save(); y2.translate(X, Y); y2.fillStyle = '#fff'; y2.font = `${pr ? 82 : 92}px ${E}`; MO.ctrT(y2, pr ? t.e || '🏠' : MOD.ICON[t.t], c / 2, pr ? 86 : 92); y2.fillStyle = '#fff4c8'; if (pr) { f2(t.n, c - 40, 38); y2.fillText(t.n, c / 2, 152); f2('$' + n$(t.price), c - 40, 27); y2.fillText('$' + n$(t.price), c / 2, 188); } else { const nm = t.n || MOD.NAME[t.t]; f2(nm, c - 40, 40); y2.fillText(nm, c / 2, 170); } y2.restore(); });
-    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; const gx = new THREE.CanvasTexture(cv2); gx.colorSpace = THREE.SRGBColorSpace; return {tx, gx, R, W: cv.width, H: cv.height}; },
+    /* 夜間發光用：只有字和圖示的遮罩 */ const cv2 = document.createElement('canvas'); cv2.width = cv.width; cv2.height = cv.height; const y2 = cv2.getContext('2d'); y2.fillStyle = '#000'; y2.fillRect(0, 0, cv2.width, cv2.height); y2.scale(K2, K2); y2.textAlign = 'center'; y2.textBaseline = 'middle'; g.T.forEach((t, i) => { const [X, Y] = R[i], pr = t.t === 'prop', f2 = (s2, w, px) => { let z = px; y2.font = `900 ${z}px ${F}`; while (y2.measureText(s2).width > w && z > 14) { z -= 2; y2.font = `900 ${z}px ${F}`; } }; y2.save(); y2.translate(X, Y); y2.fillStyle = '#fff'; y2.font = `${pr ? 82 : 92}px ${E}`; MO.ctrT(y2, pr ? t.e || '🏠' : MOD.ICON[t.t], c / 2, pr ? 86 : 92); y2.fillStyle = '#fff4c8'; if (pr) { f2(t.n, c - 40, 38); y2.fillText(t.n, c / 2, 152); f2('$' + n$(t.price), c - 40, 27); y2.fillText('$' + n$(t.price), c / 2, 188); } else { const nm = t.n || MOD.NAME[t.t]; f2(nm, c - 40, 40); y2.fillText(nm, c / 2, 170); } y2.restore(); });
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 16; const gx = new THREE.CanvasTexture(cv2); gx.colorSpace = THREE.SRGBColorSpace; gx.anisotropy = 16; return {tx, gx, R, W: cv.width / K2, H: cv.height / K2}; },
   /* ---------- 場景 ---------- */
   async scene() { if (!T3.test()) throw new Error('這台裝置不支援 3D'); const g = MO.g, L = MO.lay(g), M = L.M, box = $('.moV', MO.el), cv = document.createElement('canvas'), r = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance'}); r.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; box.append(cv); cv.className = 'moCv';
     const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 400), N = g.T.length, Z = MO.Z = {r, s, cam, cv, E: L.span, B: {}, D: [], P: [], tw: [], t: 0, mk: {}, tiles: [], tgt: new THREE.Vector3(L.ctr[0], 0, L.ctr[1]), cp: new THREE.Vector3(L.ctr[0], L.span, L.ctr[1] + L.span), veh: {}};
     s.add(new THREE.HemisphereLight('#fff8ec', '#7d8a6c', 1.5)); const Lt = Z.L = new THREE.DirectionalLight('#fff0d6', 2.4); Lt.castShadow = true; Lt.shadow.mapSize.set(1024, 1024); Object.assign(Lt.shadow.camera, {left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 50}); Lt.shadow.bias = -.0006; Lt.shadow.normalBias = .02; s.add(Lt); s.add(Lt.target); const L2 = new THREE.DirectionalLight('#bcd8ff', .5); L2.position.set(20, 14, -20); s.add(L2);
     MO.terrain(s, g.o.map); MO.routes(s);
     const A = MO.atlas(), tm = MO.Z.tm = new THREE.MeshStandardMaterial({map: A.tx, roughness: .8, emissiveMap: A.gx, emissive: '#ffffff', emissiveIntensity: 0}), side = M3.m('#e9dcbf', .8); g.T.forEach((x, i) => { const [px, pz] = L.P[i], y = L.Y[i], G = new THREE.Group(); G.position.set(px, 0, pz); const b = new THREE.Mesh(T3.rbox(1.0, 1.0, .16, .26, .045), side); b.rotation.x = -Math.PI / 2; b.position.y = y - .16; b.receiveShadow = b.castShadow = true; G.add(b); const ped = new THREE.Mesh(new THREE.CylinderGeometry(.36, .46, 1.2, 8), M3.m('#bfae8c', .9)); ped.position.y = y - .78; G.add(ped);
-      const pg = T3.rbox(.86, .86, .004, .2, 0), uv = pg.attributes.uv, ps = pg.attributes.position, [X, Y, cw, ch] = A.R[i]; for (let j = 0; j < uv.count; j++) { const u = ps.getX(j) / .86 + .5, v = ps.getY(j) / .86 + .5; uv.setXY(j, (X + u * cw) / A.W, 1 - (Y + (1 - v) * ch) / A.H); } uv.needsUpdate = true; const top = new THREE.Mesh(pg, tm); top.rotation.x = -Math.PI / 2; top.position.y = y + .005; top.receiveShadow = true; top.userData.i = i; G.add(top); s.add(G); Z.tiles.push(top); MO.build(x, 'init'); });
+      const pg = T3.rbox(.86, .86, .04, .2, .016), uv = pg.attributes.uv, ps = pg.attributes.position, [X, Y, cw, ch] = A.R[i]; for (let j = 0; j < uv.count; j++) { const u = ps.getX(j) / .86 + .5, v = ps.getY(j) / .86 + .5; uv.setXY(j, (X + u * cw) / A.W, 1 - (Y + (1 - v) * ch) / A.H); } uv.needsUpdate = true; const top = new THREE.Mesh(pg, tm); top.rotation.x = -Math.PI / 2; top.position.y = y + .004; top.receiveShadow = true; top.userData.i = i; G.add(top); s.add(G); Z.tiles.push(top); MO.build(x, 'init'); });
     const FM = MO.diceMat(g.P[g.turn].id); Z.dice = [0, 1].map(() => { const d = new THREE.Mesh(new THREE.BoxGeometry(.44, .44, .44), FM); d.castShadow = true; d.visible = false; s.add(d); return d; });
     Z.ring = new THREE.Mesh(new THREE.TorusGeometry(.5, .045, 8, 40), new THREE.MeshBasicMaterial({color: '#ffd75a', transparent: true, opacity: .9})); Z.ring.rotation.x = -Math.PI / 2; Z.ring.visible = false; s.add(Z.ring);
     for (const p of g.P) { const d = await T3.doll(p.id); if (!MO.Z) return; const sc = g.P.length > 4 ? .22 : .27; d.s0 = sc; d.y0 = MO.gy(p.pos); d.G.scale.setScalar(sc); s.add(d.G); Z.D[p.i] = d; const [x, z] = MO.spot(p.i, p.pos); d.G.position.set(x, d.y0, z); d.G.visible = !p.out; d.set('n'); }
@@ -11194,7 +11330,7 @@ Object.assign(MO, {
   cam(k) { const Z = MO.Z, L = MO.L, d = Z.D[MO.fp], a = Z.cam.aspect, all = MO.view === 'a' || !d, pk = MO.pk3 && MO.pk3.t > performance.now() ? MO.pk3.v : null, B = L.b, bw = B[1] - B[0] - 3.2, bh = B[3] - B[2] - 3.2, rot = a < 1 ? bw > bh * 1.08 : bh > bw * 1.08;
     const tg = MO.man ? MO.man.clone() : pk ? pk.clone() : all ? new THREE.Vector3(L.ctr[0], .9, L.ctr[1]) : new THREE.Vector3(d.G.position.x, d.G.position.y, d.G.position.z);
     if (performance.now() - (Z.fast || 0) < 350) k = Math.max(k, .5); const yw = (all ? (rot ? Math.PI / 2 : Math.PI) : MO.man ? Z.yaw - (MO.ry || 0) : MO.yawOf(MO.fp)) + (MO.ry || 0); if (Z.yaw == null) Z.yaw = yw; const dd = ((yw - Z.yaw + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI; Z.yaw += dd * Math.min(1, k * .9);
-    const fv = a < 1 ? 52 : 40; if (Z.cam.fov !== fv) { Z.cam.fov = fv; Z.cam.updateProjectionMatrix(); } const vf = fv * Math.PI / 360, hf = Math.atan(Math.tan(vf) * a), el = Z.ev ? .32 : all ? 1.08 : .68; let f; if (all) { const sx = (rot ? bh : bw) / 2 + 1.1, sz = (rot ? bw : bh) / 2 + 1.1; f = Math.max(sx / Math.tan(hf) * 1.18, sz * Math.sin(el) / Math.tan(vf) + sz * Math.cos(el) * .3) * MO.zm; } else { const hw = 3.2; f = Math.max(hw / Math.tan(hf), hw * .8 / Math.tan(vf * (a < 1 ? .55 : .8))) / 1.06 * MO.zm; }
+    const fv = a < 1 ? 52 : 40; if (Z.cam.fov !== fv) { Z.cam.fov = fv; Z.cam.updateProjectionMatrix(); } const vf = fv * Math.PI / 360, hf = Math.atan(Math.tan(vf) * a), el = Z.ev ? .32 : all ? .92 : (S.moCam && S.moCam.el) || .56; let f; if (all) { const sx = (rot ? bh : bw) / 2 + 1.1, sz = (rot ? bw : bh) / 2 + 1.1; f = Math.max(sx / Math.tan(hf) * 1.0, sz * Math.sin(el) / Math.tan(vf) + sz * Math.cos(el) * .3) * MO.zm; } else { const hw = 2.85 * ((S.moCam && S.moCam.d) || 1); f = Math.max(hw / Math.tan(hf), hw * .8 / Math.tan(vf * (a < 1 ? .55 : .8))) / 1.06 * MO.zm; }
     const fx = Math.sin(Z.yaw), fz = Math.cos(Z.yaw), hz = f * Math.cos(el), cp = new THREE.Vector3(tg.x - fx * hz, tg.y + f * Math.sin(el), tg.z - fz * hz); Z.tgt.lerp(tg, k); Z.cp.lerp(cp, k); Z.cam.position.copy(Z.cp); Z.cam.lookAt(Z.tgt.x + fx * (all ? 0 : 1.2), Z.tgt.y, Z.tgt.z + fz * (all ? 0 : 1.2));
     const sh = Math.min(30, Math.max(9, f * .75)); Object.assign(Z.L.shadow.camera, {left: -sh, right: sh, top: sh, bottom: -sh}); Z.L.shadow.camera.updateProjectionMatrix(); Z.L.position.set(Z.tgt.x - 6, Z.tgt.y + 14, Z.tgt.z + 7); Z.L.target.position.copy(Z.tgt); Z.L.target.updateMatrixWorld(); }
 });
@@ -11826,6 +11962,81 @@ Object.assign(MMAP.au, {bio: [[131, -25, 9, 'red'], [133, -18, 5, 'steppe'], [14
     C.needsUpdate = true; P.needsUpdate = true; T.geometry.computeVertexNormals(); }; }
 
 /* ============================================================
+   大富翁 v3.5：重新繪製的按鈕圖示、「⋯」收合選單、視角設定、
+   縮放鈕移到右下角、全局觀看時每位玩家頭上的標記
+   ============================================================ */
+/* 雙色線條圖示：深色線條＋柔和的填色 */
+MO.IC = (() => { const W = (b, fill) => `<svg class="moI2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${fill ? `<g class="f" stroke="none">${fill}</g>` : ''}${b}</svg>`;
+  return {
+    back: W('<path d="M14.5 5.5 8 12l6.5 6.5"/>'),
+    own: W('<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V19.5h13V9.5"/><path d="M10 19.5v-5h4v5"/>', '<path d="M5.5 10 12 4.8 18.5 10v9.5h-13z"/>'),
+    log: W('<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/>', '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/>'),
+    more: W('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'),
+    view: W('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>', '<circle cx="12" cy="12" r="8.5"/>'),
+    zin: W('<path d="M12 6v12M6 12h12"/>'), zout: W('<path d="M6 12h12"/>'),
+    me3: W('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>', '<circle cx="12" cy="12" r="2.4"/>'),
+    afk: W('<rect x="5" y="8" width="14" height="10.5" rx="3"/><path d="M12 4.5V8M9.5 12.5v1.2M14.5 12.5v1.2M3 12v3M21 12v3"/>', '<rect x="5" y="8" width="14" height="10.5" rx="3"/>'),
+    rule: W('<path d="M6.5 3.5h9l3 3v14h-12z"/><path d="M15.5 3.5v3h3M9.5 11h6M9.5 14.5h6M9.5 18h3.5"/>', '<path d="M6.5 3.5h9l3 3v14h-12z"/>'),
+    snd: W('<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>', '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/>'),
+    snd0: W('<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>', '<path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/>'),
+    cam: W('<path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.2"/>', '<path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/>'),
+    ori: W('<rect x="8" y="3.5" width="8" height="13" rx="1.8"/><path d="M11 14h2"/><path d="M4 14.5a8 8 0 0 0 5.5 6"/><path d="m7.6 21 2-.4-.5-2"/>', '<rect x="8" y="3.5" width="8" height="13" rx="1.8"/>'),
+    chat: W('<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5v-3.5h-1a2 2 0 0 1-2-2z"/>', '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5v-3.5h-1a2 2 0 0 1-2-2z"/>')}; })();
+MO.menuHtml = () => [['afk', MO.afk ? 'AI 代打中（按一下接手）' : 'AI 代打', 'afk'], ['cam', '視角設定', 'cam'], ['ori', '切換直式／橫式', 'ori'], ['rule', '遊戲說明', 'rule'], ['snd', S.voice === false ? '語音：關' : '語音：開', S.voice === false ? 'snd0' : 'snd']].map(([k, t, ic]) => `<button data-m="${k}" class="${k === 'afk' && MO.afk ? 'on' : ''}"><i>${MO.IC[ic]}</i>${t}</button>`).join('');
+MO.menu = on => { const m = MO.el && $('.moMenu', MO.el), b = MO.el && $('.moMoreB', MO.el); if (!m) return; const v = on == null ? m.hidden : !!on; if (v) m.innerHTML = MO.menuHtml(); m.hidden = !v; b && b.classList.toggle('on', v); b && b.setAttribute('aria-expanded', v); if (v) thud(8); };
+MO.icons = () => { const e = MO.el; if (!e || e.dataset.ic) return; e.dataset.ic = 1; $$('.moH [data-m], .moZ [data-m]', e).forEach(b => { const k = b.dataset.m; if (MO.IC[k]) b.innerHTML = MO.IC[k]; }); };
+/* 視角設定：距離和角度，記在設定裡 */
+MO.camSet = () => { const c = S.moCam || {}, sh = sheet({title: '🎥 視角設定'}), d0 = c.d || 1, e0 = c.el || .56; sh.body.innerHTML = `<div class="moCam"><label>距離<span class="small muted">近</span><input type="range" min="0.6" max="1.5" step="0.05" value="${d0}" data-k="d"><span class="small muted">遠</span></label><label>角度<span class="small muted">低</span><input type="range" min="0.3" max="1.0" step="0.02" value="${e0}" data-k="el"><span class="small muted">高</span></label><div class="small muted">調整時畫面會馬上改變，關掉就記住。</div><button class="btn" data-r>恢復預設</button></div>`;
+  sh.body.oninput = e => { const r = e.target.closest('input'); if (!r) return; S.moCam = {...(S.moCam || {}), [r.dataset.k]: +r.value}; MO.view = 'f'; MO.zm = 1; };
+  sh.body.onclick = e => { if (!e.target.closest('[data-r]')) return; S.moCam = {}; saveS(); $$('input', sh.body).forEach(r => r.value = r.dataset.k === 'd' ? 1 : .56); toast('已恢復預設視角'); };
+  const cl = sh.close.bind(sh); sh.close = () => { saveS(); cl(); }; };
+{ const ck = MO.click; MO.click = async e => { const b = e.target.closest('[data-m]'), a = b && b.dataset.m, inMenu = b && b.closest('.moMenu');
+    if (a === 'more') return MO.menu(); if (!b || !inMenu) MO.menu(false);
+    if (a === 'cam') { MO.menu(false); return MO.camSet(); }
+    const r = await ck(e); if (inMenu) { if (a === 'snd' || a === 'afk') { const m = $('.moMenu', MO.el); if (m) m.innerHTML = MO.menuHtml(); } else MO.menu(false); } return r; }; }
+/* 版面：縮放鈕接在下方面板上面（右下角），玩家卡和地圖名稱可以用滿上方 */
+{ const dr = MO.draw; MO.draw = (...a) => { const r = dr(...a); const e = MO.el; if (!e) return r; MO.icons(); const B = $('.moB', e); if (B) { const fs = parseFloat(getComputedStyle(document.documentElement).fontSize), h = B.offsetHeight ? (e.clientHeight - B.offsetTop) / fs : 4; if (Math.abs((MO.bhV || 0) - h) > .1) { MO.bhV = h; e.style.setProperty('--bh', h.toFixed(2) + 'rem'); } } return r; }; }
+/* ---------- 全局觀看：每位玩家頭上一個大頭標記，跟著角色移動 ---------- */
+MO.markTick = () => { const Z = MO.Z, e = MO.el, g = MO.g; if (!Z || !e || !g || !Z.D) return; let box = $('.moMk', e); if (!box) { box = document.createElement('div'); box.className = 'moMk'; e.append(box); } const on = MO.view === 'a'; box.classList.toggle('on', on); if (!on) return;
+  if (box.childElementCount !== g.P.length) box.innerHTML = g.P.map(p => `<div class="mk" style="--pc:${MO.PC[p.i]}"><span>${chib(p.id, 'n')}</span><b>${esc(MO.cn(p.i))}</b></div>`).join('');
+  const v = new THREE.Vector3(), W = e.clientWidth, H = e.clientHeight; [...box.children].forEach((m, i) => { const d = Z.D[i], p = g.P[i]; if (!d || p.out) { m.style.display = 'none'; return; } m.style.display = ''; v.setFromMatrixPosition(d.G.matrixWorld); v.y += .9; v.project(Z.cam); const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H; m.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; m.classList.toggle('cur', i === g.turn); }); };
+{ const lp = MO.loop; MO.loop = (...a) => { const r = lp(...a); if (!MO.mkI) { const f = () => { MO.mkI = requestAnimationFrame(f); try { MO.markTick(); } catch (x) {} }; MO.mkI = requestAnimationFrame(f); } return r; }; }
+{ const cl = MO.close; if (cl) MO.close = (...a) => { if (MO.mkI) { cancelAnimationFrame(MO.mkI); MO.mkI = 0; } return cl(...a); }; }
+/* 金額太大時用 K、M：十萬以上顯示 K，一百萬以上顯示 M（人多時一萬以上就用 K） */
+MO.km = (v, bare) => { const n = MO.g ? MO.g.P.length : 4, a = Math.abs(v), sg = v < 0 ? '-' : '', d = (x, k) => (x / k).toFixed(x / k >= 100 ? 0 : 1).replace(/\.0$/, ''); const t = a >= 1e6 ? d(a, 1e6) + 'M' : a >= (n >= 5 ? 1e4 : 1e5) ? d(a, 1e3) + 'K' : n$(a); return sg + (bare ? '' : '$') + t; };
+/* 狀態圖示多的時候，整排卡片加寬（直式） */
+{ const d0 = MO.draw; MO.draw = function () { const r = d0.apply(this, arguments), P = MO.el && $('.moPs', MO.el); if (P) { const mx = Math.max(0, ...[...P.querySelectorAll('.moC')].map(c => Math.max([...(c.querySelector('.moX') || {textContent: ''}).textContent].length / 2, [...(c.querySelector('.moI') || {textContent: ''}).textContent].length / 2))); P.classList.toggle('wide', mx > 3); } return r; }; }
+
+/* ===== v3.5 大富翁底下的地圖：真實山脈稜線＋地球儀弧面 ===== */
+/* 山脈：[經度,緯度] 折線、高度、寬度、山頂積雪。沿著稜線每一小段放一座峰，高度帶一點起伏，看起來像連綿的山脊 */
+MO.RG = {
+  tw: [[[[121.62, 24.95], [121.38, 24.45], [121.12, 23.75], [120.92, 23.05], [120.78, 22.35]], 3.0, .95, 1], [[[121.0, 24.62], [121.28, 24.36]], 2.6, .8, 1], [[[120.86, 23.62], [120.96, 23.2]], 2.9, .7, 1], [[[121.45, 23.95], [121.15, 22.98]], 1.3, .55, 0], [[[120.78, 23.62], [120.6, 23.08]], 1.6, .6, 0], [[[121.52, 25.2], [121.62, 25.12]], 1.2, .5, 0]],
+  tpe: [[[[121.5, 25.2], [121.58, 25.16], [121.66, 25.12]], 1.6, .9, 0], [[[121.56, 25.0], [121.62, 24.96]], 1.0, .6, 0]],
+  jp: [[[[137.6, 36.8], [137.65, 36.2], [137.75, 35.8]], 3.0, 1.0, 1], [[[138.2, 36.2], [138.3, 35.4]], 2.4, .8, 1], [[[140.8, 40.6], [140.7, 39.3], [140.5, 37.8]], 1.8, .9, 1], [[[142.7, 43.6], [142.9, 42.9], [143.1, 42.2]], 1.8, .8, 1], [[[131.0, 33.3], [131.1, 32.4], [131.0, 31.9]], 1.5, .8, 0], [[[132.9, 33.75], [134.0, 33.9]], 1.4, .7, 0], [[[135.6, 35.6], [136.4, 35.3]], 1.2, .6, 0]],
+  kr: [[[[128.3, 38.5], [128.6, 37.6], [129.0, 36.8], [129.1, 36.2]], 2.2, .9, 1], [[[128.5, 36.9], [128.0, 36.1], [127.6, 35.3]], 2.0, .8, 0], [[[126.45, 33.38], [126.6, 33.34]], 1.6, .5, 1]],
+  cn: [[[[78, 34], [82, 30.6], [85, 28.5], [88.5, 27.9], [92, 27.8], [96, 28.6]], 3.8, 2.2, 1], [[[76, 36.5], [83, 36.2], [90, 36], [97, 35.6], [100, 35.4]], 3.0, 2.0, 1], [[[75, 41], [81, 42], [88, 43], [94, 43.3]], 2.6, 1.8, 1], [[[104, 34], [107.5, 33.9], [111, 33.8]], 1.8, 1.2, 0], [[[113.6, 40], [113.5, 37.5], [113.5, 35]], 1.6, 1.0, 0], [[[99.2, 32], [99.6, 29], [100, 26]], 2.6, 1.4, 1], [[[118.1, 30.1], [118.3, 29.7]], 1.2, .7, 0], [[[110.3, 27.8], [110.6, 25.6]], 1.2, 1.0, 0]],
+  eu: [[[[6.5, 44.4], [7.0, 45.9], [8.5, 46.4], [10.0, 46.6], [12.0, 47.0], [13.5, 47.2], [15.8, 47.5]], 3.0, 1.3, 1], [[[-1.8, 43.0], [0.5, 42.7], [3.0, 42.5]], 2.2, .9, 1], [[[19.0, 49.4], [22.0, 49.0], [24.5, 47.9], [25.8, 46.2], [22.6, 45.3]], 1.8, 1.1, 0], [[[6.0, 59.0], [9.0, 61.6], [12.5, 63.6], [16.5, 67.6], [20.5, 69.4]], 1.8, 1.4, 1], [[[9.2, 44.4], [11.5, 43.7], [13.2, 42.4], [15.4, 40.6], [16.2, 39.3]], 1.5, .8, 0], [[[14.8, 45.2], [17.4, 43.7], [19.8, 42.2]], 1.5, .9, 0], [[[-6.2, 37.1], [-3.2, 37.1]], 1.7, .7, 1]],
+  us: [[[[-114.0, 49.0], [-110.6, 44.6], [-106.6, 40.4], [-106.0, 37.0], [-105.6, 33.5]], 3.0, 2.4, 1], [[[-121.7, 48.8], [-121.8, 45.3], [-121.6, 41.5], [-119.6, 38.0], [-118.3, 35.6]], 2.6, 1.3, 1], [[[-68.6, 45.6], [-73.8, 42.3], [-78.8, 38.6], [-82.8, 35.6], [-85.2, 34.0]], 1.4, 1.7, 0], [[[-112.0, 41.5], [-111.5, 39.5]], 2.0, 1.0, 1], [[[-152.0, 63.5], [-148.0, 63.2]], 2.6, 1.2, 1]],
+  sea: [[[[98.5, 20.0], [98.8, 17.5], [98.8, 13.5]], 1.8, 1.0, 0], [[[103.2, 22.4], [104.2, 20.6], [106.0, 18.2], [107.8, 15.0]], 1.8, 1.0, 0], [[[101.3, 5.5], [101.8, 3.3]], 1.4, .8, 0], [[[116.0, 5.4], [116.6, 6.1]], 2.6, .8, 0], [[[95.5, 5.0], [101.0, -1.5], [104.5, -5.2]], 1.6, .9, 0], [[[106.8, -7.0], [110.4, -7.6], [114.0, -7.9]], 1.6, .7, 0], [[[121.5, 17.5], [121.0, 15.0]], 1.6, .8, 0]],
+  af: [[[[-9.0, 30.6], [-5.5, 32.0], [-1.5, 33.6], [2.5, 34.8], [8.0, 35.6]], 2.4, 1.3, 1], [[[37.2, 14.2], [38.6, 11.5], [39.2, 9.0], [38.4, 6.4]], 2.2, 1.8, 0], [[[36.5, 2.0], [35.6, -3.0], [34.2, -9.0], [33.6, -12.0]], 1.8, 1.3, 0], [[[27.2, -31.6], [29.3, -29.4], [30.8, -26.4]], 1.8, 1.1, 1], [[[17.5, 21.5], [19.0, 20.6]], 1.8, 1.0, 0], [[[29.8, 0.6], [30.0, -0.6]], 2.2, .6, 1]],
+  au: [[[[145.3, -16.0], [146.6, -20.0], [148.6, -24.0], [150.6, -28.0], [151.4, -31.6], [149.6, -35.4], [146.8, -37.3]], 1.8, 1.4, 0], [[[148.0, -36.6], [148.5, -36.0]], 2.2, .8, 1], [[[131.0, -23.7], [133.5, -23.6], [135.6, -23.5]], 1.1, .9, 0], [[[117.0, -33.0], [116.4, -31.0]], .9, .8, 0], [[[145.8, -41.6], [146.4, -42.8]], 1.4, .7, 1]],
+  world: []
+};
+{ const L5 = MO.lay5; MO.lay5 = function (g) { const L = L5.apply(this, arguments); try { const R = MO.RG[g.o.map]; if (R && L && L.pk && L.pj) { let sd = 7; const rn = () => (sd = (sd * 9301 + 49297) % 233280) / 233280; for (const [pts, h, w, sn] of R) { const P = pts.map(([lo, la]) => L.pj(lo, la)); for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], d = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(d / .45)); for (let j = 0; j <= n; j++) { const t = j / n, ph = Math.sin((i + t) / (P.length - 1) * Math.PI); L.pk.push({x: ax + (bx - ax) * t + (rn() - .5) * .25, z: az + (bz - az) * t + (rn() - .5) * .25, h: h * .62 * (.55 + .45 * ph) * (.78 + rn() * .4), r: w * .55 * (.8 + rn() * .4), sn: sn && ph > .45 && rn() > .25 ? 1 : 0}); } } } } } catch (e) { console.info('山脈', e.message); } return L; }; }
+/* 地球儀：海面變成球冠、底座變成球體下半部，陸地和上面的東西照弧度往下彎、往外傾 */
+MO.globe = () => { const Z = MO.Z, G = Z && Z.geo; if (!G || G.userData.globe) return; G.userData.globe = 1; const sea = Z.sea; if (!sea || !sea.geometry.parameters || !sea.geometry.parameters.radius) return; const R = sea.geometry.parameters.radius, cx = sea.position.x, cz = sea.position.z, RG = R * 1.55, drop = (x, z) => { const d2 = (x - cx) ** 2 + (z - cz) ** 2; return RG - Math.sqrt(Math.max(0, RG * RG - d2)); };
+  const th = Math.asin(Math.min(.999, R / RG)); sea.geometry = new THREE.SphereGeometry(RG, 96, 40, 0, Math.PI * 2, 0, th); sea.rotation.set(0, 0, 0); sea.position.set(cx, -.02 - RG, cz);
+  const T = G.children.find(o => o.isMesh && o.geometry.attributes.color); if (T) { const P = T.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i) + T.position.x, z = -P.getY(i) + T.position.z; P.setZ(i, P.getZ(i) - drop(x, z)); } P.needsUpdate = true; T.geometry.computeVertexNormals(); }
+  const keep = new Set([sea, T]); G.children.forEach(o => { if (keep.has(o) || o.userData.gl) return; const p = o.position, d = Math.hypot(p.x - cx, p.z - cz); if (o.geometry && o.geometry.type === 'CylinderGeometry' && d < .5) { o.visible = false; return; } if (o.geometry && o.geometry.type === 'TorusGeometry' && d < .5) { o.visible = false; return; } p.y -= drop(p.x, p.z); if (d > .01) { const a = Math.asin(Math.min(.99, d / RG)), ax = new THREE.Vector3(p.z - cz, 0, -(p.x - cx)).normalize(); o.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(ax, a)); } });
+  /* 球體下半部：深海藍、往下變暗；外面一圈淡淡的大氣光 */ const bm = new THREE.MeshStandardMaterial({color: '#173f6e', roughness: .35, metalness: .25, emissive: '#0b1e38', emissiveIntensity: .6}); const body = new THREE.Mesh(new THREE.SphereGeometry(RG * .998, 96, 48, 0, Math.PI * 2, th, Math.PI - th), bm); body.position.set(cx, -RG - .03, cz); body.userData.gl = 1; G.add(body);
+  const ring = (r, y, w, c, o) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, w, 10, 128), new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: o, depthWrite: false})); m.material.blending = 2; m.rotation.x = -Math.PI / 2; m.position.set(cx, y, cz); m.userData.gl = 1; G.add(m); return m; };
+  Z.rim = ring(R + .02, -drop(cx + R, cz) + .02, .06, '#8ff0ff', .9); ring(RG * 1.01, -RG, .35, '#5fc8ff', .28); ring(RG * 1.04, -RG, .7, '#3a8fe0', .12);
+  /* 經緯線：細細的發光線，讓它更像地球儀 */ const lm = new THREE.LineBasicMaterial({color: '#9fe6ff', transparent: true, opacity: .22, depthWrite: false}); for (let k = 1; k <= 3; k++) { const a = th * k / 3.2, r = RG * Math.sin(a), y = -RG + RG * Math.cos(a) + .03, pts = []; for (let i = 0; i <= 96; i++) { const t = i / 96 * Math.PI * 2; pts.push(new THREE.Vector3(cx + Math.cos(t) * r, y, cz + Math.sin(t) * r)); } const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lm); ln.userData.gl = 1; G.add(ln); }
+  for (let k = 0; k < 6; k++) { const t = k / 6 * Math.PI, pts = []; for (let i = -40; i <= 40; i++) { const a = i / 40 * th; pts.push(new THREE.Vector3(cx + Math.cos(t) * RG * Math.sin(a), -RG + RG * Math.cos(a) + .03, cz + Math.sin(t) * RG * Math.sin(a))); } const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lm); ln.userData.gl = 1; G.add(ln); }
+  Z.globeDrop = drop; };
+{ const ge = MO.geo; MO.geo = function (s, mk) { const r = ge.apply(this, arguments); try { MO.globe(); } catch (e) { console.info('地球儀', e.message); } return r; }; }
+
+/* ============================================================
    牌桌對局紀錄：每一步自己看得到的畫面都存起來，可以回放，也可以讓 AI 檢討哪裡能打得更好
    檢討只用「當時看得到的資訊」：看不到的牌隨機分配很多次，每次都把局面打完，比較你的選擇和其他選擇平均差多少
    ============================================================ */
@@ -12156,9 +12367,9 @@ var Upd = {
   async releases() {
     this.dialog('⬇ 下載 APK', '<div id="relL" class="small muted">讀取 GitHub 版本清單中…</div>', [['關閉', null]]);
     try { const L = await this.getJson('apks.json'), apk = this.apk(), box = $('#relL'); if (!box) return; box.className = '';
-      box.innerHTML = L.length ? L.map((x, i) => `<div class="relR"><div class="grow"><b>v${esc(x.v)}</b>${i === 0 ? ' <span class="vTag" style="background:#5f9a5a">最新</span>' : ''}${apk && x.v === apk ? ' <span class="vTag" style="background:#a2613a">目前安裝</span>' : ''}
-        <div class="small muted">${esc(x.date || '')}${x.size ? '・' + (x.size / 1048576).toFixed(1) + ' MB' : ''}</div>${x.notes ? `<div class="small muted relN">${esc(x.notes)}</div>` : ''}</div>
-        <button class="btn sm ${i === 0 ? 'pri' : ''}" data-v="${esc(x.v)}" data-u="${esc(GH.pages + 'apk/' + encodeURIComponent(x.file))}">⬇</button></div>`).join('') : '<div class="small muted">GitHub 上還沒有可下載的 APK</div>';
+      /* 每個版本一列：版本號、標籤、日期大小，右邊一顆「下載」；說明只留前三個重點，每點一行 */ const pts = n => String(n || '').replace(/^v[\d.]+\s*/, '').split(/\n|・/).map(t => t.replace(/[（(][^）)]*[）)]/g, '').split(/[：:，,]/)[0].trim()).filter(t => t.length > 1).slice(0, 3);
+      box.innerHTML = L.length ? `<div class="relList">${L.map((x, i) => `<div class="relR"><div class="relTop"><b class="relV">v${esc(x.v)}</b>${i === 0 ? '<span class="vTag" style="background:#5f9a5a">最新</span>' : ''}${apk && x.v === apk ? '<span class="vTag" style="background:#a2613a">目前安裝</span>' : ''}<span class="grow"></span><button class="btn sm relD ${i === 0 ? 'pri' : ''}" data-v="${esc(x.v)}" data-u="${esc(GH.pages + 'apk/' + encodeURIComponent(x.file))}">下載</button></div>
+        <div class="small muted relM">${esc(x.date || '')}${x.size ? '・' + (x.size / 1048576).toFixed(1) + ' MB' : ''}</div>${pts(x.notes).length ? `<ul class="relN">${pts(x.notes).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>` : '<div class="small muted">GitHub 上還沒有可下載的 APK</div>';
       $$('[data-u]', box).forEach(b => { b.onclick = () => this.install(b.dataset.u, b.dataset.v); });
     } catch (e) { const box = $('#relL'); if (box) box.textContent = '⚠️ 無法讀取版本清單：' + (e instanceof TypeError ? '網路連線失敗' : e.message); }
   },

@@ -48,9 +48,9 @@ var Upd = {
   async releases() {
     this.dialog('⬇ 下載 APK', '<div id="relL" class="small muted">讀取 GitHub 版本清單中…</div>', [['關閉', null]]);
     try { const L = await this.getJson('apks.json'), apk = this.apk(), box = $('#relL'); if (!box) return; box.className = '';
-      box.innerHTML = L.length ? L.map((x, i) => `<div class="relR"><div class="grow"><b>v${esc(x.v)}</b>${i === 0 ? ' <span class="vTag" style="background:#5f9a5a">最新</span>' : ''}${apk && x.v === apk ? ' <span class="vTag" style="background:#a2613a">目前安裝</span>' : ''}
-        <div class="small muted">${esc(x.date || '')}${x.size ? '・' + (x.size / 1048576).toFixed(1) + ' MB' : ''}</div>${x.notes ? `<div class="small muted relN">${esc(x.notes)}</div>` : ''}</div>
-        <button class="btn sm ${i === 0 ? 'pri' : ''}" data-v="${esc(x.v)}" data-u="${esc(GH.pages + 'apk/' + encodeURIComponent(x.file))}">⬇</button></div>`).join('') : '<div class="small muted">GitHub 上還沒有可下載的 APK</div>';
+      /* 每個版本一列：版本號、標籤、日期大小，右邊一顆「下載」；說明只留前三個重點，每點一行 */ const pts = n => String(n || '').replace(/^v[\d.]+\s*/, '').split(/\n|・/).map(t => t.replace(/[（(][^）)]*[）)]/g, '').split(/[：:，,]/)[0].trim()).filter(t => t.length > 1).slice(0, 3);
+      box.innerHTML = L.length ? `<div class="relList">${L.map((x, i) => `<div class="relR"><div class="relTop"><b class="relV">v${esc(x.v)}</b>${i === 0 ? '<span class="vTag" style="background:#5f9a5a">最新</span>' : ''}${apk && x.v === apk ? '<span class="vTag" style="background:#a2613a">目前安裝</span>' : ''}<span class="grow"></span><button class="btn sm relD ${i === 0 ? 'pri' : ''}" data-v="${esc(x.v)}" data-u="${esc(GH.pages + 'apk/' + encodeURIComponent(x.file))}">下載</button></div>
+        <div class="small muted relM">${esc(x.date || '')}${x.size ? '・' + (x.size / 1048576).toFixed(1) + ' MB' : ''}</div>${pts(x.notes).length ? `<ul class="relN">${pts(x.notes).map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>` : '<div class="small muted">GitHub 上還沒有可下載的 APK</div>';
       $$('[data-u]', box).forEach(b => { b.onclick = () => this.install(b.dataset.u, b.dataset.v); });
     } catch (e) { const box = $('#relL'); if (box) box.textContent = '⚠️ 無法讀取版本清單：' + (e instanceof TypeError ? '網路連線失敗' : e.message); }
   },

@@ -42,3 +42,14 @@ input:not([type=range]):not([type=checkbox]),textarea,select{background:linear-g
 .gm .gmT{padding:.55rem .45rem .2rem}.gm .gmP{margin:.25rem .45rem}.gm .gmS{padding:.15rem .45rem .4rem}
 .shBody .setC:has(>button.setR):not(:has(>:not(button.setR)))>.setR{background-image:linear-gradient(180deg,var(--pl1),var(--pl2));border-color:color-mix(in srgb,var(--pe) 70%,transparent);box-shadow:inset 0 1px 0 var(--kh),0 3px 0 var(--pe),0 6px 9px -4px var(--amb);transition:transform .09s,box-shadow .09s}
 .shBody .setC:has(>button.setR):not(:has(>:not(button.setR)))>.setR:active{transform:translateY(3px);box-shadow:inset 0 2px 5px var(--kd),0 0 0 var(--pe)}
+/* ---------- v3.5 精裝按鍵：圓潤的象牙瓷面、上緣釉光、細金邊、柔和落影；按下時整顆沉下去 ---------- */
+:root{--gl:rgba(255,255,255,.62);--rim:rgba(214,176,105,.55)}
+:root[data-theme=dark]{--gl:rgba(255,236,200,.12);--rim:rgba(214,176,105,.28)}
+.btn,.chip,.seg button,.teS button,.swG,.hmS,.egB,.ptEX{border-radius:13px;background-image:linear-gradient(180deg,var(--gl) 0,rgba(255,255,255,0) 48%),linear-gradient(180deg,var(--pl1),var(--pl2));box-shadow:inset 0 0 0 1px var(--rim),inset 0 1.5px 0 var(--kh),inset 0 -.8rem .8rem -.7rem var(--kd),0 2.5px 0 var(--ke),0 6px 12px -4px var(--amb),0 1px 2px rgba(60,35,10,.12)}
+.btn.pri,.chip.on,.seg button.on{background-image:linear-gradient(180deg,rgba(255,255,255,.34) 0,rgba(255,255,255,.06) 46%,rgba(0,0,0,.08) 100%);background-color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.45),0 2.5px 0 var(--ke),0 7px 14px -5px color-mix(in srgb,var(--accent) 70%,transparent),0 1px 2px rgba(40,15,0,.2)}
+.btn.olive{background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.08) 100%)}
+.btn.danger2{background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.1) 100%)}
+.btn:active,.chip:active,.seg button:active,.teS button:active,.swG:active,.hmS:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px var(--rim),inset 0 2px 5px var(--kd),0 .5px 0 var(--ke),0 2px 4px -1px var(--amb)}
+.btn.ghost,.btn.cardFoot,#viewer .btn{background-image:none;box-shadow:none}
+.ptH .ic,.phRow .oriB,.pty .ic{border-radius:14px;background-image:linear-gradient(180deg,#fffdf6 0,#f3e6cc 100%);color:#5a3a22;border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(214,176,105,.45),inset 0 -2px 0 rgba(160,120,70,.22),0 4px 10px rgba(5,12,30,.32)}
+.ptH .ic:active,.pty .ic:active{transform:translateY(1.5px);box-shadow:inset 0 0 0 1px rgba(214,176,105,.45),inset 0 2px 4px rgba(120,85,40,.25),0 1px 3px rgba(5,12,30,.3)}
