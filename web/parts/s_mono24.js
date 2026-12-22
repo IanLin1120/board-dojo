@@ -3,7 +3,7 @@
    ============================================================ */
 /* 擲 v 點會停在哪、付完過路費（用現在的現金算）能不能收購。經過起點時先把薪水、利息、閒錢稅算進去；算完全部還原 */
 MOD.peek = (g, p, v) => { const N = g.T.length, i = (p.pos + v) % N, x = g.T[i], c0 = p.cash, l0 = p.laps, R = {x, i, st: ''}, O = x.own >= 0 && x.own !== p.i ? g.P[x.own] : null, o0 = O && O.cash;
-  try { if (p.pos + v >= N) { p.laps++; const s = MOD.salary(g, p, i === 0); p.cash += s + (p.id === 'bo' ? Math.min(MOD.skAmt(p), Math.round(p.cash * MOD.skP.bo / 10) * 10) : 0); if (MOD.late(g)) { const L = MOD.rich(g), b = L.length > 1 && L[0] !== p ? Math.round(Math.min(6000, (MOD.worth(g, L[0]) - MOD.worth(g, p)) * .12) / 50) * 50 : 0; if (b >= 200) p.cash += b; } if (p.laps < g.o.lap && p.hd >= 1 && p.cash > MOD.safe(g, p) && (p.inv || 0) < p.cash * MOD.HD.min) p.cash -= Math.max(0, MOD.hdTax(g, p, p.hd)); }
+  try { if (p.pos + v >= N) { p.laps++; const s = MOD.salary(g, p, i === 0); p.cash += s + (p.id === 'bo' ? Math.min(MOD.skAmt(p), Math.round(p.cash * MOD.skP.bo / 10) * 10) : 0); p.cash += MOD.lateB(g, p); if (p.laps < g.o.lap && p.hd >= 1 && p.cash > MOD.safe(g, p) && (p.inv || 0) < p.cash * MOD.HD.min) p.cash -= Math.max(0, MOD.hdTax(g, p, p.hd)); }
     if (x.t !== 'prop') return R; if (x.own < 0) { R.cost = MOD.buyPrice(g, x, p); R.st = p.cash >= R.cost ? 'buy' : 'buy0'; return R; }
     if (x.own === p.i) { R.st = x.lv >= 5 ? 'me' : p.cash >= (R.cost = MOD.bcost(g, x, p)) ? 'up' : 'up0'; return R; }
     let r = MOD.rent(g, x, p); if (!r) { R.st = 'zero'; return R; } if (p.items.includes('free')) { R.st = 'free'; return R; } if (p.items.includes('half')) r = Math.round(r / 2 / 10) * 10; R.rent = r; p.cash -= r; O.cash += r;

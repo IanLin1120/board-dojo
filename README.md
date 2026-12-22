@@ -24,7 +24,9 @@
 - 五子棋：`web/eng/e10_gomoku.js`（規則、禁手、AI）＋`web/parts/s_gomoku.js`（畫面）
 - 將棋、黑白棋、西洋跳棋：規則 `web/eng/e13_boards.js`、出題 `e14_gen.js`、課程 `l_data_nb.js`、題庫 `m_pz_nb.js`；黑白棋與西洋跳棋的搜尋是 C 寫的（`tools/eng/`，用 `build.sh` 編成 `web/wasm/`），黑白棋評估權重 `othello.bin` 由自我對局訓練。將棋在 App 內用 Fairy-Stockfish，網頁版用內建引擎
 - 籌碼桌的獎懲與上頭：`web/eng/e12_bonus.js`、`s_hx.js`
-- 3D 角色：`r_3d.js`（二十位，程式產生的模型，沒有外部美術檔）；`tools/three.sh` 重新打包 three.js
+- 3D 角色：`r_3d.js`（二十二位，程式產生的模型，沒有外部美術檔）；`tools/three.sh` 重新打包 three.js
+- 角色大頭貼：`tools/face/bake.py` 先把每種表情拍成立體小圖，存成 `web/parts/r_face.js`；改了角色造型要重跑
+- 加新角色的語音：台詞寫在 `tools/voice/lines.py`，推到 `voices-add` 分支會自動合成，只多放新角色的檔案
 - 暗棋：規則沿用牌桌（`e8_dark.js`），`web/eng/e15_dark.js` 轉成棋類共用介面並負責分析與出題；測試 `test/t_dc.js`、`test/b25.py`
 - 禁止重複走：棋類在 `d_games.js` 的 `REP`，牌桌版在 `e8_dark.js` 的 `RPT`；測試 `test/t_rep.js`
 - Edax、Rapfi：`.github/workflows/engines_nb.yml` 編譯，`c_native.js` 的 `EdaxProc`、`RapfiProc` 溝通；`test/eng/app.js` 在 CI 用模擬器實際對局

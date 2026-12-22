@@ -1,0 +1,10 @@
+"""新角色相容性：每個遊戲都放孫悟空、阿拉丁進去開一局，換遍 11 種表情、貼圖動作、台詞，並檢查選角色、規則、邀請卡、線上座位。cast22.py [遊戲清單]"""
+import sys
+from h import App
+a=App(356,732,scale=1); a.ev("S.voice=true;S.nxSec='0';S.cast=['wu','ala','man','jun'];S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));0")
+print('資料齊全',a.ev("""()=>{const o=[];for(const c of CAST){const id=c.id,m=[];if(!PSN[id])m.push('PSN');if(!VT.L[id])m.push('台詞');if(!MOD.SK[id])m.push('技能');if(!MO.TRAIL[id])m.push('特效');if(!MO.DSTY[id])m.push('骰子');if(!Vo.TW[id])m.push('備用語音');for(const x of [...PSN[id].idle,...PSN[id].actIdle])if(!T3.IDLE[x])m.push('動作'+x);for(const k in PSN[id].re)for(const x of PSN[id].re[k])if(!EMO[x])m.push('反應'+x);for(const x of T3.MD)if(!FACE[id+x])m.push('圖'+x);const ev=Object.keys(VT.L.man);for(const e of ev)if(!VT.L[id][e])m.push('缺'+e);if(m.length)o.push([id,m.join()])}return [CAST.length,o]}"""))
+G=(sys.argv[1] if len(sys.argv)>1 else 'te,bj,b2,xm,mj,n9,lb,ht,s7,om,dk,cc').split(',')
+for k in G:
+    n0=len(a.err); r=a.ev("""async k=>{sheets.slice().forEach(x=>x.close());PT.el&&PT.close();PT.open(k,{lv:2});await sleep(1200);for(let i=0;i<3;i++){const b=[...document.querySelectorAll('.sheet button')].find(x=>/^(開始|知道了)$/.test(x.textContent.trim()));b&&b.click();await sleep(150)}for(let i=0;i<40&&!PT.v;i++)await sleep(100);const im=[...document.querySelectorAll('.avI img.chb')].map(e=>e.naturalWidth),sv=document.querySelectorAll('.avI svg.chb').length;for(const i of [0,1])for(const m of T3.MD){Cast.set(i,m,0);await sleep(25)}for(const i of [0,1])for(const e of Object.keys(VT.L.wu))Cast.line(i,e);Vo.stop();if(window.T3&&T3.R)for(const e of ['laugh','cry','flip'])await T3.spot(1,e,300);await sleep(900);return [k,!!PT.v,im,'2D:'+sv,T3.R&&T3.R.dolls?T3.R.dolls.map(d=>d&&d.id):null]}""",k)
+    print(r,[e[:160] for e in a.err[n0:] if 'GL Driver' not in e and 'Failed to load' not in e and 'ERR_' not in e][:3],flush=True)
+a.ev("PT.close();0"); print([e[:200] for e in a.err if 'GL Driver' not in e and 'Failed to load' not in e and 'ERR_' not in e][:6]); a.close()

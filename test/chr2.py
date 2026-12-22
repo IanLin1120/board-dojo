@@ -1,0 +1,6 @@
+"""角色各種表情與背面：chr2.py 角色"""
+import sys
+from h import App
+a=App(700,760,scale=1); a.ev("S.voice=false;0")
+a.ev("""async(id)=>{const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;z-index:9999;width:700px;height:760px;background:linear-gradient(#cfe6f5,#f5e3c8)';document.body.append(c);const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(700,760,false);r.autoClear=false;const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(27,1,.1,60);T3.light(s,false);T3.envOn&&T3.envOn(s,r,.5);cam.position.set(0,1.9,8.6);cam.lookAt(0,1.55,0);const d=await T3.doll(id);s.add(d.G);let i=0;const L=[['n',.4],['joy',-.2],['mad',-.2],['rage',.3],['laugh',-.2],['cry',0],['smug',-.3],['regret',0],['zz',.2],['n',1.57],['n',3.14],['n',-1.57]];for(const [m,ry] of L){const [x,zz,q]=T3.POSE[m];for(const [p,v] of [['E',m],['M',m==='zz'?'o':m],['A','n']]){const t=d.F[p][v];for(let n=0;n<80&&!t.rdy;n++)await new Promise(r=>setTimeout(r,10))}d.look(m,m==='zz'?'o':m,'n');d.H.rotation.set(x,0,zz);d.aL.rotation.z=-q;d.aR.rotation.z=m==='smug'?2.4:q;d.G.rotation.y=ry;r.setViewport((i%4)*175,760-((i/4|0)+1)*250,175,250);cam.aspect=.7;cam.updateProjectionMatrix();r.render(s,cam);i++}}""",sys.argv[1])
+a.wait(300); a.shot('chr2'); print([e for e in a.err if 'GL Driver' not in e][:5]); a.close()

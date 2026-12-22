@@ -1,0 +1,55 @@
+name: 新角色語音
+# 推到 voices-add 分支：每位新角色分三份同時合成，放進 voices/v8 並提交回同一個分支（其他角色不動）。
+# 有 tools/voice/redo-add.json 時只重錄裡面列的句子，多試幾次挑最清楚的
+on:
+  push:
+    branches: [voices-add]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [wu, ala]
+        part: ['^[a-z]{2,}[0-9]*$', '^[mxbt][0-9]+$', '^[cpn][0-9]']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型（sherpa-onnx 官方發布頁）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q sherpa-onnx numpy soundfile pyworld pypinyin 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 合成
+        run: |
+          set -o pipefail
+          if [ -f tools/voice/redo-add.json ]; then [ '${{ matrix.part }}' = '^[a-z]{2,}[0-9]*$' ] || { touch log-skip.txt; exit 0; }; export REDO="$PWD/tools/voice/redo-add.json" NC=14; fi
+          TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }} '${{ matrix.part }}' | tee log-${{ matrix.c }}-${{ strategy.job-index }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: add-${{ matrix.c }}-${{ strategy.job-index }}
+          path: |
+            out/*.ogg
+            log-*.txt
+          retention-days: 7
+  pack:
+    needs: [gen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'add-*', path: out, merge-multiple: true}
+      - name: 打包
+        run: |
+          python3 tools/voice/add.py "$PWD/out/out/" wu ala; cat out/log-*.txt >> voices/v8/log-add.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/v8; git commit -m "語音包 v8 加入孫悟空、阿拉丁 [skip ci]" && git push

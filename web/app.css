@@ -475,7 +475,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moHint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0}
 .moGR{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}.moGR .moR{min-width:7.2rem}
 .mo:not(.land) .moBan{top:calc(var(--psb,9.4rem) + 3.5rem)!important;left:.6rem;right:3.9rem;width:auto;transform:none}
-.moFl{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 45%,var(--fc),transparent 70%);animation:moFl 1.3s ease-out forwards}@keyframes moFl{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+.moFl{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 45%,var(--fc),transparent 70%);animation:moFl 1.3s ease-out forwards}@keyframes moFl{0%{opacity:0}20%{opacity:.5}100%{opacity:0}}
 .moAh{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.moAh>span{font-size:.75rem;opacity:.8}
 /* 遊戲中切換直式／橫式 */
 .oriB .oriI{width:1.2em;height:1.2em;display:block;margin:auto}
@@ -914,3 +914,14 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moDh{display:flex;align-items:baseline;gap:.6rem;margin:1rem .1rem .55rem}.moDh b{font-size:1.05rem;font-weight:900}.moDh small{font-size:.76rem;opacity:.75}
 .moDe{padding:1.3rem;border-radius:16px;text-align:center;font-size:.9rem;opacity:.75;border:1.5px dashed var(--line,rgba(120,85,40,.35))}
 .moRt b{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden}.moOs b{overflow:hidden}
+/* ---------- v3.9：選座駕的立體小圖 ---------- */
+.moVeh{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+.moVeh button{display:flex;flex-direction:column;align-items:center;gap:.1rem;min-width:0;padding:.4rem .3rem .45rem;border-radius:18px;border:2px solid var(--line,rgba(0,0,0,.12));background:var(--surface,#fff);color:inherit;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.moVeh img{width:100%;max-width:6.4rem;aspect-ratio:1.36;object-fit:contain;filter:drop-shadow(0 .18rem .18rem rgba(60,30,10,.22))}
+.moVeh i{font-size:2.2rem;font-style:normal}
+.moVeh b{font-size:.86rem;font-weight:800;white-space:nowrap}
+.moVeh button.on{border-color:#c0602a;background:color-mix(in srgb,#c0602a 14%,var(--surface,#fff))}
+.moVeh button:active{transform:scale(.97)}
+@media (orientation:landscape) and (max-height:480px){.moVeh{grid-template-columns:repeat(6,1fr)}}
+/* v3.9：LINE 按鈕在新按鈕樣式下底色被蓋掉，白字看不到 */
+.btn.ivL{background-color:#06b34c!important;background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.1) 100%)!important;color:#fff!important;border-color:transparent;text-shadow:0 1px 1px rgba(0,40,15,.4);--ke:#04803a}

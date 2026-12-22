@@ -36,7 +36,7 @@ MO.LMX = {'開普敦': ['tmt'], '吉力馬札羅': ['kili'], '塞倫蓋蒂': ['b
 /* ---------- 最後兩圈：落後的人更容易翻盤 ---------- */
 MOD.late = g => { const A = g.P.filter(p => !p.out); return !!g.o.lap && A.length > 1 && (Math.max(...A.map(p => p.laps)) >= g.o.lap - 2 || !!g.endF); };
 { const rn = MOD.rent; MOD.rent = (g, x, payer) => { let r = rn(g, x, payer); if (!payer || !r || !MOD.late(g) || x.own < 0) return r; const O = g.P[x.own], wp = MOD.worth(g, payer), wo = MOD.worth(g, O); if (wp < wo * .7) r *= .6; else if (wo < wp * .7) r *= 1.35; return Math.round(r / 10) * 10; }; }
-{ const ps = MO.pass; MO.pass = async (p, exact) => { await ps(p, exact); const g = MO.g; if (!g || g.over || p.out || !MOD.late(g)) return; const L = MOD.rich(g); if (L.length < 2 || L[0] === p) return; const gap = MOD.worth(g, L[0]) - MOD.worth(g, p); if (gap <= 0) return; const b = Math.round(Math.min(6000, gap * .12) / 50) * 50; if (b < 200) return; p.cash += b; MO.banner(`🔥 最後衝刺！${esc(MO.cn(p.i))}落後，多拿 $${n$(b)}`, 1800); MO.log(p.i, `${MO.cn(p.i)}最後衝刺多拿 $${n$(b)}`); MO.draw(); await MO.w(600); }; }
+{ const ps = MO.pass; MO.pass = async (p, exact) => { await ps(p, exact); const g = MO.g; if (!g || g.over || p.out ) return; const b = MOD.lateB(g, p); if (!b) return; p.cash += b; MO.banner(`🔥 最後衝刺！${esc(MO.cn(p.i))}落後，多拿 $${n$(b)}`, 1800); MO.log(p.i, `${MO.cn(p.i)}最後衝刺多拿 $${n$(b)}`); MO.draw(); await MO.w(600); }; }
 /* ---------- 世界毀滅：最後兩圈才可能出現，不是每局都有 ---------- */
 Object.assign(MO.VIB, {
   wave: [[0, 30], [300, 40], [600, 55], [900, 70], [1200, 90], [1500, 120], [1800, 180], [2100, 260], [2450, 200], [2800, 160], [3150, 120], [3500, 90], [3900, 60], [4400, 40]],
