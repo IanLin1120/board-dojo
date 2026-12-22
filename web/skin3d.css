@@ -56,3 +56,8 @@ input:not([type=range]):not([type=checkbox]),textarea,select{background:linear-g
 
 /* 德州撲克加注快捷鈕：底色改成象牙白後，字要跟著變深（原本白字看不清楚） */
 .teS button{color:var(--text);border-color:transparent;font-weight:800}
+
+/* v3.8 棋盤類頁面上方的按鈕：跟大富翁同一套象牙白；開啟中的是金色 */
+:root:not([data-theme=dark]) .pgTools .btn,:root:not([data-theme=dark]) .pgHead .swG,:root:not([data-theme=dark]) .pgHead .ic{color:#5a3d26;border:1px solid rgba(150,110,70,.28);border-radius:13px;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);text-shadow:none;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.18)}
+:root:not([data-theme=dark]) .pgTools .btn.olive,:root:not([data-theme=dark]) .pgTools .btn.on{background:linear-gradient(180deg,#ffe9b8,#f6cf7a);color:#5a3410}
+:root:not([data-theme=dark]) .pgTools .btn:active,:root:not([data-theme=dark]) .pgHead .swG:active,:root:not([data-theme=dark]) .pgHead .ic:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.18)}

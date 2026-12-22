@@ -437,7 +437,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moCh{display:flex;flex-direction:column;gap:.4rem;max-height:40vh;overflow-y:auto;padding:.2rem 0 .6rem}.moCh>div{align-self:flex-start;max-width:85%;display:flex;flex-direction:column;gap:.1rem;padding:.4rem .7rem;border-radius:16px 16px 16px 4px;background:color-mix(in srgb,var(--pc) 12%,var(--surface,#fff));border:1px solid color-mix(in srgb,var(--pc) 30%,transparent)}.moCh>div.me{align-self:flex-end;border-radius:16px 16px 4px 16px}.moCh b{font-size:.7rem;opacity:.75}.moCh span{font-size:.9rem;line-height:1.45}.moCh button{border:0;background:none;color:inherit;font-weight:800;padding:0;text-align:left}
 .moRec{margin-top:.3rem;min-height:3rem;border-radius:999px;font-weight:800;user-select:none;-webkit-user-select:none;touch-action:none}.moRec.on{background:#ffe3df;border-color:#ff7a6a;color:#c0392b}
 .moH .ic.dot{position:relative}.moH .ic.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 0 2px #fff}
-.seg.moSz{display:grid;grid-template-columns:repeat(5,1fr)}.seg.moSz button{min-width:0}
+.seg.moSz{display:grid;grid-template-columns:repeat(3,1fr)}.seg.moSz button{min-width:0}
 /* ---- v2.9 大富翁：浮空棋盤＋底下 3D 地圖；按鈕一致、對稱；不用毛玻璃（有些手機會閃） ---- */
 .mo,.mo *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .mo{background:radial-gradient(120% 70% at 50% 38%,#2b4a78 0%,#16264a 45%,#0a1124 100%)}
@@ -460,8 +460,8 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .hlP.moLp .hlH{border-bottom:1px solid rgba(120,80,40,.15);background:transparent}.hlP.moLp .hlH b{color:#3a2716}
 .hlP.moLp .ic{background:#efe2c8;color:#5a3a22;border:0;border-radius:12px}
 .hlP.moLp .moLr{color:#9a7a55;opacity:1;font-weight:800}.hlP.moLp .moLi{color:#3a2716;background:rgba(255,255,255,.55);border-radius:0 10px 10px 0;padding:.3rem .6rem;margin:.25rem 0}
-/* 房間人數一排五個一樣大 */
-.sheet .seg.moSz{grid-template-columns:repeat(5,minmax(0,1fr))!important}.sheet .seg.moSz>button{grid-column:auto!important}
+/* 房間人數一排三個一樣大 */
+.sheet .seg.moSz{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sheet .seg.moSz>button{grid-column:auto!important}
 .aMo2{display:block;width:100%;height:100%;border-radius:inherit}
 /* v3.0 一顆／兩顆骰、12 步雷達、自動擲骰倒數、防護罩 */
 .moAim{position:relative}.moDc{position:absolute;right:0;top:-.15rem;display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.12)}.moDc button{border:0;border-radius:999px;padding:.22rem .7rem;font-size:.74rem;font-weight:800;background:transparent;color:#fff;opacity:.75}.moDc button.on{background:#ffe58f;color:#3a2716;opacity:1}
@@ -742,7 +742,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 #mo7 .moPs[data-n="2"]{--pn:2}#mo7 .moPs[data-n="3"]{--pn:3}#mo7 .moPs[data-n="5"]{--pn:5}
 #mo7 .moPs .moC{--pk:color-mix(in srgb,var(--pc) 78%,#000);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.14rem;width:auto;height:auto;min-height:0;aspect-ratio:auto;padding:.34rem .26rem .3rem;border-radius:13px;border:1.5px solid rgba(255,255,255,.95);text-align:center;transform:none;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 90%,#fff) 0,var(--pk) 1.75rem,transparent 1.76rem),linear-gradient(180deg,#fffdf7 0,#fbf3e2 60%,#f3e6cb 100%);box-shadow:0 5px 13px rgba(10,18,40,.3),0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(150,110,60,.18) inset}
 #mo7 .moPs .moC::before{content:'';position:absolute;inset:0 0 auto 0;height:1.75rem;z-index:-1;border-radius:0;background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.5),transparent 60%)}
-#mo7 .moPs .moC::after{content:'';position:absolute;left:0;right:0;top:1.75rem;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,220,140,.95),transparent)}
+#mo7 .moPs .moC::after{content:'';position:absolute;z-index:-1;left:0;right:0;top:1.75rem;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,220,140,.95),transparent)}
 #mo7 .moPs .moA{width:2.35rem;height:2.35rem;max-width:none;margin:0;flex:none;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff 0,#fff6e2 60%,#f1ddb2 100%);box-shadow:0 0 0 1.5px #fff,0 0 0 2.75px #e2b75a,0 3px 6px rgba(0,0,0,.25);filter:none}
 #mo7 .moPs .moA img,#mo7 .moPs .moA canvas,#mo7 .moPs .moA svg{width:100%;height:100%;object-fit:cover}
 #mo7 .moPs .moN{display:flex;flex-direction:column;align-items:center;gap:.04rem;width:100%;min-width:0;line-height:1.15;margin-top:.14rem}
@@ -812,5 +812,63 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 #mo7.land .moCard>div{width:11.2rem;padding:.5rem .8rem .55rem}
 #mo7 .moMenu{top:calc(3.35rem + var(--sat,0px))}
 @media(max-height:345px){#mo7.land .moPs .moK{display:none}}
-@media(max-height:690px){#mo7:not(.land):has(.moB .moGR) .moZ{display:grid;grid-template-columns:auto auto}}
+#mo7 .moZ{transition:none!important}#mo7.z2:not(.land) .moZ{display:grid;grid-template-columns:auto auto}
 @media(max-width:340px){#mo7 .moT{padding:0 .2rem}#mo7 .moT small{gap:.25rem;font-size:.6rem}}
+
+/* ============================================================
+   v3.8 牌桌、棋盤的標題列改成跟大富翁同一套：象牙白按鈕、棕色線條圖示、象牙白標題框
+   ============================================================ */
+#pt8 .ptH{--hb:2.7rem;position:relative;z-index:30;display:flex;align-items:center;gap:.36rem;padding:.35rem .45rem .5rem;background:none;box-shadow:none}
+#pt8 .ptH .ic{flex:none;display:grid;place-items:center;width:var(--hb);height:var(--hb);min-width:0;padding:0;margin:0;line-height:1;color:#5a3d26;border:1px solid rgba(150,110,70,.28);border-radius:13px;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22);transition:transform .12s,box-shadow .12s}
+#pt8 .ptH .ic:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.2)}
+#pt8 .ptH .ic.on{background:linear-gradient(180deg,#ffe9b8,#f6cf7a)!important;color:#5a3410}
+#pt8 .ptH .grow{flex:1 1 0;min-width:0;height:var(--hb);max-width:none;margin:0;padding:0 .5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.08rem;overflow:hidden;text-align:center;border-radius:13px;color:#4a2f1a;background:rgba(255,250,240,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(5,12,30,.18)}
+#pt8 .ptH .grow b{display:block;width:100%;margin:0;font-size:.92rem;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
+#pt8 .ptH .grow small{display:block;width:100%;font-size:.7rem;font-weight:700;line-height:1.2;color:#6a4a2c;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+#pt8 .ptH .grow small:empty{display:none}
+#pt8 .ptH .grow small.w2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;font-size:.62rem;line-height:1.15}#pt8 .ptH .grow:has(.w2) b{font-size:.82rem;line-height:1.1}
+#pt8 .ptMore{top:calc(100% + .1rem);right:.45rem;min-width:13rem;padding:.4rem;border-radius:16px;background:rgba(255,251,243,.98);border:1px solid rgba(150,110,70,.22);box-shadow:0 16px 36px rgba(20,12,4,.38);gap:.1rem}
+#pt8 .ptMore button{gap:.7rem;padding:.6rem .75rem;border-radius:11px;color:#3e2a1a}
+#pt8 .ptMore button.on{background:rgba(242,196,107,.28)}
+#pt8 .ptMore i{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(180deg,#fff8ea,#f0dfc2);color:#5a3d26;box-shadow:0 1px 0 #fff inset,0 2px 0 #d8c09c}
+#pt8 .ptMore .moI2{width:1.2rem;height:1.2rem}
+/* 橫式：按鈕離螢幕上下邊和圓角遠一點（--ey 上下、--ex 左右） */
+#pt8.land,#mo7.land{--ey:.95rem;--ex:1.1rem}
+#pt8.land:not(.k-gm) .ptH{position:absolute;left:0;right:0;top:0;pointer-events:none;--hb:2.5rem;gap:.4rem;padding:calc(var(--ey) + var(--sat,0px)) calc(var(--ex) + var(--sar,0px)) 0 calc(var(--ex) + var(--sal,0px))}
+#pt8.land:not(.k-gm) .ptH>*{pointer-events:auto}
+#pt8.land:not(.k-gm) .ptH .grow{order:1;flex:0 1 auto;width:auto;min-width:8.5rem;max-width:min(14rem,33vw);margin-right:auto;padding:0 .8rem}
+#pt8.land:not(.k-gm) .ptH .ic:not([data-x=back]){order:2}
+#pt8.land:not(.k-gm) .ptMore{top:calc(100% + .35rem);right:calc(var(--ex) + var(--sar,0px))}
+#pt8.land:not(.k-gm) .ptMore{display:grid;grid-template-columns:1fr 1fr}#pt8 .ptMore[hidden]{display:none!important}
+#pt8.land .ptM{padding-left:calc(var(--ex) + var(--sal,0px));padding-right:calc(var(--ex) + var(--sar,0px));padding-bottom:calc(var(--ey) + var(--sab,0px))}
+#pt8.land .emB{right:calc(var(--ex) + var(--sar,0px))}#pt8.land.d3 .ptCd{right:calc(var(--ex) + 2.9rem + var(--sar,0px))}
+#pt8.land.d3 .ptG{left:calc(var(--ex) + var(--sal,0px))}#pt8.land .afB{left:calc(var(--ex) + var(--sal,0px))}
+#pt8.land .emT{right:calc(var(--ex) + 3rem)}
+#pt8.land .rpB{padding:.3rem calc(var(--ex) + var(--sar,0px)) calc(var(--ey) + var(--sab,0px)) calc(var(--ex) + var(--sal,0px))}
+#pt8.land>.ptE{padding:calc(var(--ey) + var(--sat,0px)) var(--ex) calc(var(--ey) + var(--sab,0px))}#pt8.land>.ptE>div{max-height:100%}
+#pt8.land .ptTm{top:3.9rem}
+/* 大富翁橫式 */
+#mo7.land{--hb:2.5rem;--zw:3.75rem}
+#mo7.land .moH{top:0;gap:.4rem;padding:calc(var(--ey) + var(--sat,0px)) calc(var(--ex) + var(--sar,0px)) 0 calc(var(--ex) + var(--sal,0px))}
+#mo7.land .moH .ic{width:var(--hb);height:var(--hb)}
+#mo7.land .moT{top:calc(var(--ey) + var(--sat,0px));left:calc(var(--ex) + var(--sal,0px) + var(--hb) + .4rem)}
+#mo7.land .moPs{left:calc(var(--ex) + var(--sal,0px));top:calc(var(--ey) + var(--hb) + .5rem + var(--sat,0px))}
+#mo7.land .moPs .moC{height:calc((100dvh - var(--hb) - .5rem - 2*var(--ey) - var(--sat,0px) - var(--sab,0px) - .34rem)/2)}
+#mo7.land .moZ{right:calc(var(--ex) + var(--sar,0px));top:calc(var(--ey) + var(--hb) + .5rem + var(--sat,0px));bottom:calc(var(--ey) + var(--sab,0px))}
+#mo7.land .moB{bottom:calc(var(--ey) + var(--sab,0px));max-height:calc(100% - 2*var(--ey) - var(--hb) - .5rem - var(--sat,0px) - var(--sab,0px));border-radius:16px;padding-bottom:.55rem}
+#mo7.land .moB::before{border-radius:16px}
+#mo7.land .moB:has(.moW){left:calc(var(--ex) + 2*var(--cw) + .34rem + .7rem + var(--sal,0px));right:calc(var(--zw) + .4rem + var(--sar,0px));width:auto;border-radius:14px;padding:.2rem .8rem}
+#mo7.land .moB:has(.moW)::before{border-radius:14px}
+#mo7.land .moBan{top:calc(var(--ey) + var(--hb) + .5rem + var(--sat,0px));left:calc(var(--ex) + 2*var(--cw) + .7rem + var(--sal,0px))}
+#mo7.land .moMenu{top:calc(var(--ey) + var(--hb) + .5rem + var(--sat,0px));right:calc(var(--ex) + var(--sar,0px))}
+#mo7.land .moB .moRd{flex:none}#mo7.land .moB .moNs{gap:.4rem!important}#mo7.land .moB .moNs button{min-height:0;height:2.3rem!important}#mo7.land .moB .moIt3 .moSl{min-height:0;height:2.15rem}#mo7.land .moB .moGR .moR.btn.pri{min-height:2.7rem}
+@media(max-height:372px){#mo7.land .moB:not(:has(.moW)){padding-top:.5rem;padding-bottom:.6rem;gap:.36rem}#mo7.land .moB .moNs button{height:2.2rem!important}#mo7.land .moB .moAh .moDc button{padding-top:.16rem;padding-bottom:.16rem;min-height:0}}
+@media(max-height:345px){#mo7.land,#pt8.land{--ey:.6rem}#mo7.land .moB .moNs button{height:1.8rem!important}#mo7.land .moB .moIt3 .moSl{height:1.8rem}#mo7.land .moB .moGR .moR.btn.pri{min-height:2.3rem}}
+/* 地產一覽 v3.8 */
+.moOt{margin:0 0 .7rem;padding:.6rem .8rem;border-radius:13px;font-size:.84rem;line-height:1.6;background:color-mix(in srgb,var(--accent) 8%,var(--surface,#fff));border:1px solid var(--line,rgba(0,0,0,.08))}.moOt em{font-style:normal;font-weight:800;color:#c0602a}
+.moOw.v8 .moOh{grid-template-columns:2.6rem minmax(0,1fr) auto;grid-template-rows:auto;margin-bottom:.5rem}.moOw.v8 .moOh .moA{grid-row:auto;width:2.6rem;height:2.6rem}.moOw.v8 .moOh>b{font-size:1.02rem}
+.moOw.v8 .moOh strong{display:flex;align-items:baseline;gap:.4rem;font-size:1.28rem;font-weight:900;color:#17702f;font-variant-numeric:tabular-nums;white-space:nowrap}.moOw.v8 .moOh strong small{font-size:.76rem;font-weight:800;opacity:.8}
+:root[data-theme=dark] .moOw.v8 .moOh strong{color:#7fd39a}:root[data-theme=dark] .moOt em,:root[data-theme=dark] .moOl em{color:#f0a070}
+.moOs{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.2rem;align-items:center;margin-bottom:.55rem;padding:.45rem .4rem;border-radius:12px;background:color-mix(in srgb,var(--pc) 7%,var(--surface-2,#f4ead6));text-align:center}.moOs span{min-width:0}.moOs small{display:block;font-size:.7rem;opacity:.78;white-space:nowrap}.moOs b{display:block;font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap}.moOs u{text-decoration:none;font-weight:900;opacity:.6}
+.moOw.v8 .moOl em{display:grid;grid-template-columns:auto auto;column-gap:.35rem;align-items:baseline;justify-items:end;font-size:1.02rem}.moOw.v8 .moOl em small{font-size:.68rem;font-weight:700;opacity:.9}.moOw.v8 .moOl em s{grid-column:1/-1;text-decoration:none;font-size:.7rem;font-weight:700;color:var(--text-2,#6a5a44)}
+.moHd{margin-bottom:.8rem}

@@ -1,0 +1,3 @@
+from h import App; from hud import MK
+a=App(356,732,scale=2.4); a.ev(MK,['eu',.75,'']); a.wait(5000); J="(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return [Math.round(q('.moPs').bottom),Math.round(q('.moZ').top),Math.round(q('.moZ').bottom),Math.round(q('.moB').top),MO.el.classList.contains('z2')]})()"
+print('等待',a.ev(J)); a.ev("(()=>{const g=MO.g;g.T.forEach(x=>{if(x.t==='prop'&&x.i%3){x.own=-1;x.lv=0;MO.build(x,'init')}});g.turn=0;MO.focus(0);MO.rq={p:g.P[0],aim:7,st:'idle',res(){}};MO.draw()})()"); a.wait(3000); print("面板打開（下、按鈕上緣、按鈕下緣、面板上緣、兩欄）",a.ev(J)); a.ev("MO.rq=null;MO.bar();0"); a.wait(1500); print("面板關掉、沒有重畫",a.ev(J)); a.wait(2500); a.pg.screenshot(path='/tmp/zb.png'); print([e for e in a.err if 'GL Driver' not in e][:3]); a.close()
