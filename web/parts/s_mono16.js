@@ -40,6 +40,6 @@ MO.markTick = () => { const Z = MO.Z, e = MO.el, g = MO.g; if (!Z || !e || !g ||
 { const lp = MO.loop; MO.loop = (...a) => { const r = lp(...a); if (!MO.mkI) { const f = () => { MO.mkI = requestAnimationFrame(f); try { MO.markTick(); } catch (x) {} }; MO.mkI = requestAnimationFrame(f); } return r; }; }
 { const cl = MO.close; if (cl) MO.close = (...a) => { T3.rim.value = .3; if (MO.mkI) { cancelAnimationFrame(MO.mkI); MO.mkI = 0; } return cl(...a); }; }
 /* 金額太大時用 K、M：十萬以上顯示 K，一百萬以上顯示 M（人多時一萬以上就用 K） */
-MO.km = (v, bare) => { const n = MO.g ? MO.g.P.length : 4, a = Math.abs(v), sg = v < 0 ? '-' : '', d = (x, k) => (x / k).toFixed(x / k >= 100 ? 0 : 1).replace(/\.0$/, ''); const t = a >= 1e6 ? d(a, 1e6) + 'M' : a >= (n >= 5 ? 1e4 : 1e5) ? d(a, 1e3) + 'K' : n$(a); return sg + (bare ? '' : '$') + t; };
+MO.km = (v, bare) => { const n = MO.g ? MO.g.P.length : 4, a = Math.abs(v), sg = v < 0 ? '-' : '', d = (x, k) => (x / k).toFixed(x / k >= 100 ? 0 : 1).replace(/\.0$/, ''); const t = a >= 1e6 ? d(a, 1e6) + 'M' : a >= 1e5 ? d(a, 1e3) + 'K' : n$(a); return sg + (bare ? '' : '$') + t; };
 /* 狀態圖示多的時候，整排卡片加寬（直式） */
 { const d0 = MO.draw; MO.draw = function () { const r = d0.apply(this, arguments), P = MO.el && $('.moPs', MO.el); if (P) { const mx = Math.max(0, ...[...P.querySelectorAll('.moC')].map(c => Math.max([...(c.querySelector('.moX') || {textContent: ''}).textContent].length / 2, [...(c.querySelector('.moI') || {textContent: ''}).textContent].length / 2))); P.classList.toggle('wide', mx > 3); } return r; }; }

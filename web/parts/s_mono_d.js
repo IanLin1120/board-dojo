@@ -69,18 +69,18 @@ const MOD = {
   sizeOf: g => g.T.length,
   /* 錢的計算 ---------------------------------------------------------------- */
   /* v3.2：圈數少的局蓋得比較快就能看到地標（15 圈以內 3 次、16～20 圈 4 次、更多圈 5 次） */ lvs: g => { const L = (g && g.o && g.o.lap) || 25; return L <= 15 ? [0, 1, 3, 5] : L <= 20 ? [0, 1, 2, 4, 5] : [0, 1, 2, 3, 4, 5]; }, nx: (g, lv) => MOD.lvs(g).find(v => v > lv) ?? Math.min(5, lv + 1), ups: g => MOD.lvs(g).length - 1,
-  bcost(g, x, p) { const n = MOD.nx(g, x.lv); let c0 = 0; for (let l = x.lv; l < n; l++) c0 += x.price * (l >= 4 ? 1 : .5); if (n - x.lv > 1) c0 *= .75; const c = Math.round(c0 / 50) * 50; return p && g.P[p.i] && g.P[p.i].id === 'niu' ? Math.round(c * .8 / 50) * 50 : c; },
-  buyPrice(g, x, p) { return p && p.id === 'pri' ? Math.round(x.price * .9 / 50) * 50 : x.price; },
+  bcost(g, x, p) { const n = MOD.nx(g, x.lv); let c0 = 0; for (let l = x.lv; l < n; l++) c0 += x.price * (l >= 4 ? 1 : .5); if (n - x.lv > 1) c0 *= .75; const c = Math.round(c0 / 50) * 50; return p && g.P[p.i] && g.P[p.i].id === 'niu' ? Math.round(c * MOD.skP.niu / 50) * 50 : c; },
+  buyPrice(g, x, p) { return p && p.id === 'pri' ? Math.round(x.price * MOD.skP.pri / 50) * 50 : x.price; },
   value: x => { let v = x.price; for (let l = 0; l < x.lv; l++) v += Math.round(x.price * (l >= 4 ? 1 : .5) / 50) * 50; return v; },
   group: (g, k) => g.T.filter(x => x.t === 'prop' && x.g === k),
   full(g, x) { return x.own >= 0 && MOD.group(g, x.g).every(y => y.own === x.own); },
   worth(g, p) { return p.cash + g.T.filter(x => x.t === 'prop' && x.own === p.i).reduce((a, x) => a + MOD.value(x), 0) - p.loan; },
   rich: g => g.P.filter(p => !p.out).sort((a, b) => MOD.worth(g, b) - MOD.worth(g, a)),
   /* 窮的人（翻身規則）：資產最少、而且不到最多的人的 60% */ poor(g, p) { if (!g.o.catch) return false; const L = MOD.rich(g); if (L.length < 2) return false; return L[L.length - 1] === p && MOD.worth(g, p) < MOD.worth(g, L[0]) * .6; },
-  rent(g, x, payer) { if (x.own < 0) return 0; const O = g.P[x.own]; if (O.out || (O.fx.freeze || 0) > 0) return 0; let r = x.price * MOD.RENT[x.lv]; if (MOD.full(g, x)) r *= x.lv ? 1.25 : 2; if ((x.gold || 0) > 0) r *= 2; if ((x.fest || 0) > 0) r *= 2; if ((O.fx.fortune || 0) > 0) r *= 1.5; if ((O.fx.poor || 0) > 0) r *= .5; if (O.id === 'cai') r *= 1.1; if (O.id === 'jie') r *= 1.1;
+  rent(g, x, payer) { if (x.own < 0) return 0; const O = g.P[x.own]; if (O.out || (O.fx.freeze || 0) > 0) return 0; let r = x.price * MOD.RENT[x.lv]; if (MOD.full(g, x)) r *= x.lv ? 1.25 : 2; if ((x.gold || 0) > 0) r *= 2; if ((x.fest || 0) > 0) r *= 2; if ((O.fx.fortune || 0) > 0) r *= 1.5; if ((O.fx.poor || 0) > 0) r *= .5; if (O.id === 'cai') r *= MOD.skP.cai; if (O.id === 'jie' && x.lv >= 1) r *= MOD.skP.jie;
     if (payer) { if ((payer.fx.poor || 0) > 0) r *= 1.3; if (g.o.catch && MOD.worth(g, payer) < MOD.worth(g, O) * .4) r *= .7; } return Math.round(r / 10) * 10; },
-  salary(g, p, exact) { let s = 1500 + 150 * p.pass; if (exact) s *= 2; if (p.id === 'gin') s *= 1.15; if (p.fx.bonus) s *= 2; if (MOD.poor(g, p)) s *= 1.5; return Math.round(s / 10) * 10; },
-  /* 擲骰：骰子數 1 或 2；aim 想要的點數、acc 儀表板準度 0～1。準度越高越容易擲出想要的點數 */ ctl(g, p, acc) { let c = .12 + .6 * acc * acc + (p.combo || 0) * .05; if (p.id === 'jun') c += .12; if (MOD.poor(g, p)) c += .1; return Math.min(.9, c); },
+  salary(g, p, exact) { let s = 1500 + 150 * p.pass; if (exact) s *= 2; if (p.id === 'gin') s *= MOD.skP.gin; if (p.fx.bonus) s *= 2; if (MOD.poor(g, p)) s *= 1.5; return Math.round(s / 10) * 10; },
+  /* 擲骰：骰子數 1 或 2；aim 想要的點數、acc 儀表板準度 0～1。準度越高越容易擲出想要的點數 */ ctl(g, p, acc) { let c = .12 + .6 * acc * acc + (p.combo || 0) * .05; if (p.id === 'jun') c += MOD.skP.jun; if (MOD.poor(g, p)) c += .1; return Math.min(.9, c); },
   roll(g, p, aim, acc, R) { const n = g.o.dice, d = () => 1 + (R() * 6 | 0); let D = Array.from({length: n}, d); if (aim && R() < MOD.ctl(g, p, acc)) { if (n === 1) D = [aim]; else { const L = []; for (let a = 1; a <= 6; a++) { const b = aim - a; if (b >= 1 && b <= 6) L.push([a, b]); } if (L.length) D = L[R() * L.length | 0]; } } return D; },
   /* 機會、命運：好事壞事都有，窮的人抽到好事的機率比較高 */
   CARDS: {ch: [
@@ -89,7 +89,7 @@ const MOD = {
     fa: [
       {n: '中了樂透頭彩', g: 1, f: () => ({cash: 5000})}, {n: '政府發紓困金', g: 1, f: (g, p) => ({cash: MOD.poor(g, p) ? 6000 : 1500})}, {n: '你的城市舉辦慶典，自選一塊地過路費兩倍三回合', g: 1, f: () => ({fest: 1})}, {n: '免費升級一塊地', g: 1, f: () => ({up: 1})}, {n: '飛到機場', g: 1, f: (g) => ({to: g.T.length / 2})}, {n: '收到遺產', g: 1, f: () => ({cash: 3000})},
       {n: '房屋稅：每一級房子 $250', g: 0, f: (g, p) => ({cash: -250 * g.T.filter(x => x.own === p.i).reduce((a, x) => a + x.lv, 0), pot: 1})}, {n: '食物中毒，送醫院', g: 0, f: () => ({hosp: 1})}, {n: '颱風，你的一塊地少一級', g: 0, f: () => ({down: 1})}, {n: '投資失利', g: 0, f: (g, p) => ({cash: -Math.min(4000, Math.round(p.cash * .15 / 10) * 10)})}, {n: '被詐騙集團騙了', g: 0, f: () => ({cash: -2000})}, {n: '捐款做公益，給最窮的人 $1,500', g: 0, f: () => ({give: 1500})}]},
-  draw(g, p, k, R) { let pg = .5; if (p.id === 'yo') pg += .15; if (g.o.catch) { const L = MOD.rich(g); if (MOD.poor(g, p)) pg += .2; else if (L[0] === p && L.length > 1) pg -= .15; } const one = () => { const good = R() < pg, L = MOD.CARDS[k].filter(c => !!c.g === good); return L[R() * L.length | 0]; }; if (p.id === 'gu') { const a = one(), b = one(), best = a.g >= b.g ? a : b; return R() < .3 ? (best === a ? b : a) : best; } return one(); },
+  draw(g, p, k, R) { let pg = .5; if (p.id === 'yo') pg += MOD.skP.yo; if (g.o.catch) { const L = MOD.rich(g); if (MOD.poor(g, p)) pg += .2; else if (L[0] === p && L.length > 1) pg -= .15; } const one = () => { const good = R() < pg, L = MOD.CARDS[k].filter(c => !!c.g === good); return L[R() * L.length | 0]; }; if (p.id === 'gu') { const a = one(), b = one(), best = a.g >= b.g ? a : b; return R() < MOD.skP.gu ? (best === a ? b : a) : best; } return one(); },
   /* 電腦：保留多少現金才安心 */ keep: (g, p, lv) => Math.round(g.o.cash * (lv > 2 ? .12 : lv > 1 ? .16 : .1)) + 400,
   aiBuy(g, p, x, lv, R) { const c = MOD.buyPrice(g, x, p), k = MOD.keep(g, p, lv); if (p.cash - c < k * (lv < 2 ? .5 : 1)) return false; if (lv < 2) return R() < .75; const grp = MOD.group(g, x.g), mine = grp.filter(y => y.own === p.i).length, foe = grp.some(y => y.own >= 0 && y.own !== p.i); return mine > 0 || !foe || p.cash - c > k * 2 || R() < .6; },
   aiUp(g, p, x, lv, R) { const c = MOD.bcost(g, x, p); return p.cash - c > MOD.keep(g, p, lv) * (x.lv >= 4 ? 1.6 : 1.1) && (lv > 1 || R() < .7); },

@@ -2,7 +2,7 @@
    大富翁 v3.6 規則：越玩越刺激（獎懲、過路費隨圈數放大）、每 4 圈一次世界末日、
    醫院獨立區塊、機會命運分散、道具屋重新洗牌、第 3 圈全員七折、關在裡面的人不會被外星人抓
    ============================================================ */
-MOD.RV = 36;
+MOD.RV = 37;
 { const mk = MOD.make; MOD.make = (o, ids, R) => { const g = mk(o, ids, R); g.rv = MOD.RV; return g; }; }
 /* 洗牌：用同一組亂數，每台手機結果一定一樣（原本用 sort 洗牌，不同瀏覽器會洗出不同結果，也洗得不均勻） */
 MO.shuf = L => { const A = L.slice(); for (let i = A.length - 1; i > 0; i--) { const j = MO.rnd() * (i + 1) | 0, t = A[i]; A[i] = A[j]; A[j] = t; } return A; };
@@ -12,7 +12,7 @@ MOD.ESC = 1.16;
 MOD.esc = g => Math.pow(MOD.ESC, Math.min(30, MOD.top(g)));
 MOD.amt = (g, v) => { const x = v * MOD.esc(g), u = x >= 20000 ? 500 : x >= 4000 ? 100 : 50; return v >= 50 ? Math.max(10, Math.round(x / u) * u) : Math.round(x / 10) * 10; };
 /* 過路費：第 4 圈起再往上加；起點薪水的成長放慢，錢才不會只進不出 */
-MOD.RK = {r0: 3, r: .11, s: .62};
+MOD.RK = {r0: 4, r: .04, s: .7};
 { const rn = MOD.rent; MOD.rent = (g, x, payer) => { const r = rn(g, x, payer); if (!r || payer && MOD.rvOn(payer)) return r; return Math.round(r * (1 + Math.max(0, MOD.top(g) - MOD.RK.r0) * MOD.RK.r) / 10) * 10; }; }
 { const sl = MOD.salary; MOD.salary = (g, p, e) => Math.round(sl(g, p, e) * Math.pow(MOD.boost(g), MOD.RK.s - 1) / 10) * 10; }
 /* ---------- 機會、命運：金額照圈數放大，卡片上直接寫這次的金額；後面幾圈多幾張大的 ---------- */
@@ -49,9 +49,9 @@ MOD.stock = (g, p, sale) => { const W = I => (I.rare ? 1 : 1) * (sale && I.p >= 
   while (L.length < 8 - rare.length && pool.length) { const w = pool.map(W), t = w.reduce((a, b) => a + b, 0); let r = MO.rnd() * t, j = 0; while (j < pool.length - 1 && (r -= w[j]) > 0) j++; L.push(pool.splice(j, 1)[0]); }
   const R = MO.shuf(L.concat(rare)); p.seen = R.map(I => I.id); return R.map(I => ({...I})); };
 MO.shop = async (p, sale) => { const g = MO.g; if (p.items.length >= 3) { if (!sale) { MO.banner('🛍️ 道具欄滿了（最多三張）'); await MO.w(800); } return; }
-  const L = MOD.stock(g, p, sale), pr = I => Math.round(I.p * (p.id === 'mi' ? .75 : 1) * (sale ? .7 : 1) / 50) * 50, buy = async I => { const v = pr(I); await MO.pay(p, v, null); if (p.out) return; p.items.push(I.id); MOD.paid(p, I.id, v); };
+  const L = MOD.stock(g, p, sale), pr = I => Math.round(I.p * (p.id === 'mi' ? MOD.skP.mi : 1) * (sale ? .7 : 1) / 50) * 50, buy = async I => { const v = pr(I); await MO.pay(p, v, null); if (p.out) return; p.items.push(I.id); MOD.paid(p, I.id, v); MO.invest(p, v); if (p.id === 'mi') MO.skFx(p); };
   if (!MO.hum(p)) { const lv = g.o.lv, k = MOD.keep(g, p, lv), C = L.filter(I => p.cash - pr(I) > k * (sale ? 1.4 : 2)).sort((a, b) => b.p * b.ok - a.p * a.ok); if (C.length && MO.rnd() < (sale ? .95 : lv > 2 ? .9 : .65)) { const I = C[lv > 1 ? 0 : C.length - 1]; await buy(I); MO.banner(`🛍️ ${esc(MO.cn(p.i))}買了「${I.i} ${I.n}」`); MO.log(p.i, `${MO.cn(p.i)}買了道具「${I.n}」${sale ? '（七折）' : ''}`); } else if (!sale) MO.banner(`🛍️ ${esc(MO.cn(p.i))}逛了一下道具屋`); MO.draw(); return MO.w(sale ? 600 : 900); }
-  for (;;) { if (p.items.length >= 3 || p.out) return; MO.who = p; const a = await MO.dq(() => new Promise(res => { let done = false; const sh = sheet({title: `${sale ? '🎊 全員特賣 7 折' : '🛍️ 道具屋'}・現金 ${MO.km(p.cash)}`, onClose() { if (!done) res(null); }}); sh.body.innerHTML = `${sale ? '<div class="moQ">第 3 圈特賣會：每個人都能買，全部打七折。高級道具比較少出現。</div>' : ''}<div class="moShop">${L.map((I, j) => `<button data-b="${j}" class="${I.rare ? 'rare' : ''}" ${p.cash < pr(I) || I.sold ? 'disabled' : ''}><i>${I.i}</i><span><b>${I.n}${I.rare ? '<q>稀有</q>' : ''}</b><small>${I.d}</small><em>成功率 ${Math.round(MO.okP(p, I.id) * 100)}%</em></span><u>${I.sold ? '已買' : (pr(I) < I.p ? `<s>$${n$(I.p)}</s>` : '') + '$' + n$(pr(I))}</u></button>`).join('')}</div><div class="small muted" style="margin:.6rem 0">最多拿三張，你現在有 ${p.items.length} 張。使用失敗會退回買價的一半。${p.id === 'mi' ? '糯米撒嬌，再打 75 折。' : ''}</div><button class="btn block" data-b="-1">不買了</button>`; sh.body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b || b.disabled) return; done = true; sh.close(); res(+b.dataset.b); }; }), () => -1);
+  for (;;) { if (p.items.length >= 3 || p.out) return; MO.who = p; const a = await MO.dq(() => new Promise(res => { let done = false; const sh = sheet({title: `${sale ? '🎊 全員特賣 7 折' : '🛍️ 道具屋'}・現金 $${n$(p.cash)}`, onClose() { if (!done) res(null); }}); sh.body.innerHTML = `${sale ? '<div class="moQ">第 3 圈特賣會：每個人都能買，全部打七折。高級道具比較少出現。</div>' : ''}<div class="moShop">${L.map((I, j) => `<button data-b="${j}" class="${I.rare ? 'rare' : ''}" ${p.cash < pr(I) || I.sold ? 'disabled' : ''}><i>${I.i}</i><span><b>${I.n}${I.rare ? '<q>稀有</q>' : ''}</b><small>${I.d}</small><em>成功率 ${Math.round(MO.okP(p, I.id) * 100)}%</em></span><u>${I.sold ? '已買' : (pr(I) < I.p ? `<s>$${n$(I.p)}</s>` : '') + '$' + n$(pr(I))}</u></button>`).join('')}</div><div class="small muted" style="margin:.6rem 0">最多拿三張，你現在有 ${p.items.length} 張。使用失敗會退回買價的一半。${p.id === 'mi' ? `糯米撒嬌，再打 ${Math.round(MOD.skP.mi * 100) / 10} 折。` : ''}</div><button class="btn block" data-b="-1">不買了</button>`; sh.body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b || b.disabled) return; done = true; sh.close(); res(+b.dataset.b); }; }), () => -1);
     const I = a == null || a < 0 ? null : L[a]; if (!I || I.sold || p.cash < pr(I)) return; await buy(I); I.sold = 1; Sfx.play('chi'); MO.log(p.i, `${MO.cn(p.i)}買了道具「${I.n}」${sale ? '（七折）' : ''}`); MO.draw(); } };
 /* 第 3 圈：不管站在哪裡，每個人都能買一輪（七折） */
 MO.saleDay = async () => { const g = MO.g; g.sale = 1; Sfx.play('combo'); MO.flash('#ffd27a'); MO.banner('🎊 第 3 圈全員特賣！道具七折，每個人都能買', 2800); MO.log(-1, '第 3 圈全員特賣，道具七折'); MO.evOn = 1; await MO.w(1300); try { const N = g.P.length; for (let d = 1; d <= N; d++) { const p = g.P[(g.turn + d) % N]; if (p.out) continue; if (p.items.length >= 3) { MO.banner(`🎒 ${esc(MO.cn(p.i))}的道具欄滿了，這次不用買`, 1200); await MO.w(500); continue; } await MO.shop(p, 1); } } finally { MO.evOn = 0; } MO.draw(); };
