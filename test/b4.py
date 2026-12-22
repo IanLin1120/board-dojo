@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test')
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from h import *
 R=[]
 def ok(n,v): R.append(bool(v)); print(('✓ ' if v else '✗ ')+n)
@@ -14,7 +14,7 @@ a.ev("()=>{setGame('go');AN.demo()}"); ok('分析用到選的引擎',w("AN.cur()
 for k in list(a.pr): a.ek(k)
 a.ev("NE.exit('kata10',1)"); r=a.ev("async()=>{const x=await analyze(St.make('go',{n:9}),{ms:400});return x.list.length>0}"); ok('引擎意外結束後會重新啟動',r)
 a.ev("()=>engSheet('go')"); a.wait(400); a.pg.locator('[data-d=kata10]').click(); a.wait(300); a.tap('.dlg [data-a="1"]'); a.wait(400); ok('刪除後退回內建',a.ev("NE.pick('go')===null")); a.ev(X)
-a.ev("()=>lookSheet()"); a.wait(400); a.pg.locator('[data-n="3"]').click(); a.pg.locator('[data-i="2"]').click(); a.tap('.sheet [data-a=ok]'); a.wait(400); ok('名稱與圖示套用',a.ev("window.__look.join()+S.look.join()")=='3,23,2'); a.ev("showTab('Home')"); ok('首頁名稱同步',a.pg.locator('.hmH h1').inner_text()=='妙手生花')
+a.ev("()=>lookSheet()"); a.wait(400); a.pg.locator('[data-i="2"]').click(); a.tap('.sheet [data-a=ok]'); a.wait(400); ok('名稱與圖示套用',a.ev("window.__look.join()+S.look.join()")=='0,20,2'); a.ev("showTab('Home')"); ok('首頁名稱同步',a.pg.locator('.hmH h1').inner_text()=='棋樂無窮')
 ok('每種棋都有每日五題',w("['go','xq','chess','mj'].every(g=>DLY.get(g).length===5)",420000))
 ids=a.ev("DLY.all('xq').map(p=>[p.id,p.sol&&p.sol[0],p.lv])"); print('   象棋每日',ids)
 a.ev("()=>DLY.open('go')"); a.wait(400); a.tap('.sheet [data-id]'); a.wait(500); a.ev("async()=>{while(PZ.cur.st==='play'&&PZ.cur.s.i<9)await PZ.play(PZ.cur.p.sol[PZ.cur.s.i]||PZ.cur.p.reg.find(m=>St.legal(PZ.cur.s,m)))}"); ok('每日題答對會記錄',a.ev("DLY.done('go')")==1); a.ev("()=>PZ.next()"); a.wait(300); ok('下一題接到當日第二題',a.ev("PZ.cur.p.id").endswith('go2'))

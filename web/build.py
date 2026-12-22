@@ -4,20 +4,41 @@ import os, shutil, json
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..')
 ver = os.environ.get('VER') or open(os.path.join(root, 'VERSION')).read().strip(); cfg = json.load(open(os.path.join(root, 'app.json'), encoding='utf-8'))
 R = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
-eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj', 'e5_gen', 'e6_card', 'e7_table', 'e8_dark', 'e9_more'])
-order = ['a_core', 'b_icons', 'c_engine', 'c_native', 'd_games', 'd_board', 'e_explain', 'f_table', 'g_play', 'h_mjui', 'i_rec', 'j_ana', 'l_data_a_go', 'l_data_cl', 'l_data_joseki', 'm_pz_data', 'n_pz', 'n_tree', 'n_daily', 'o_learn', 'o_net', 'o_guide', 'p_look', 'r_cast', 'r_3d', 's_party', 's_tnet', 't_rec', 't_hand', 'u_safe', 'u_lobby', 'u_inv', 'h_update', 'p_set']
+eng = '\n'.join(R('eng', n + '.js') for n in ['e0_search', 'e1_chess', 'e2_xq', 'e3_go', 'e4_mj', 'e5_gen', 'e6_card', 'e7_table', 'e8_dark', 'e9_more', 'e10_gomoku', 'e11_holdem', 'e12_bonus', 'e13_boards', 'e15_dark', 'e14_gen'])
+import base64, glob
+WASM = {k: base64.b64encode(open(os.path.join(here, 'wasm', f), 'rb').read()).decode() for k, f in (('othello', 'othello.wasm'), ('checkers', 'checkers.wasm'), ('gomoku', 'gomoku.wasm'), ('ow', 'othello.bin')) if os.path.exists(os.path.join(here, 'wasm', f))}
+order = ['a_core', 'b_icons', 'c_engine', 'c_native', 'd_games', 'd_board', 'e_explain', 'e_new', 'f_table', 'g_play', 'h_mjui', 'i_rec', 'j_ana', 'l_data_a_go', 'l_data_cl', 'l_data_joseki', 'm_pz_data', 'm_pz_nb', 'l_data_nb', 'n_pz', 'n_tree', 'n_daily', 'o_learn', 'o_net', 'o_guide', 'p_look', 'r_cast', 'r_3d', 's_party', 's_gomoku', 's_holdem', 's_hx', 's_tnet', 's_room', 's_mono_d', 's_mono_m', 's_mono', 's_mono3', 's_mono4', 's_mono5', 's_mono6', 's_mono7', 's_mono8', 's_mono9', 's_mono10', 's_mono11', 's_mono12', 's_mono13', 's_mono14', 's_mono15', 's_mono16', 's_mono17', 't_rec', 't_hand', 't_log', 'u_safe', 'u_lobby', 'u_inv', 'u_pwa', 'h_update', 'p_set']
 icon = open(os.path.join(root, 'tools', 'icon.svg'), encoding='utf-8').read().strip()
-app = '\n'.join(R('parts', n + '.js') for n in order).replace('__VER__', ver).replace('__NAME__', cfg['name']).replace('__REPO__', cfg['repo']).replace('__ICON__', json.dumps(icon, ensure_ascii=False)).replace('__ENGS__', json.dumps(json.loads(R('engines.json')), ensure_ascii=False)).replace('__GUIDE__', R('guide.json')).replace('__LOOK__', R('look.json')).replace('__CHESS__', R('chess.json').strip()).replace('__VTEXT__', R('voice.json').strip())
-app = app.replace("'use strict';", "'use strict';\n" + eng + '\nconst ENG_SRC = ' + json.dumps(eng + '\n' + R('eng', 'e9_worker.js'), ensure_ascii=False).replace('</', '<\\/') + ';', 1)
+app = '\n'.join(R('parts', n + '.js') for n in order).replace('__VER__', ver).replace('__NAME__', cfg['name']).replace('__REPO__', cfg['repo']).replace('__ICON__', json.dumps(icon, ensure_ascii=False)).replace('__ENGS__', json.dumps(json.loads(R('engines.json')), ensure_ascii=False)).replace('__RAPFI__', json.dumps(open(os.path.join(root, 'web', 'rapfi.toml'), encoding='utf-8').read())).replace('__GUIDE__', R('guide.json')).replace('__LOOK__', R('look.json')).replace('__CHESS__', R('chess.json').strip()).replace('__VTEXT__', R('voice.json').strip())
+app = app.replace("'use strict';", "'use strict';\n" + eng + '\nconst ENG_SRC = ' + json.dumps(eng + '\n' + R('eng', 'e9_worker.js') + '\nconst WASM = ' + json.dumps(WASM) + ';', ensure_ascii=False).replace('</', '<\\/') + ';', 1)
 assert '</script' not in app.lower() and "const APP_VERSION = '" + ver + "'" in app
+def skin(css, pre='[data-face=d3]'):
+    """每個選擇器前面加上 [data-face=d3]；:root 開頭的直接接在後面；@media 往裡面處理"""
+    import re
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); out = []; i = 0
+    def cut(sel):
+        L = []; d = 0; b = ''
+        for ch in sel:
+            d += ch in '([' ; d -= ch in ')]'
+            if ch == ',' and not d: L.append(b); b = ''
+            else: b += ch
+        return [x.strip() for x in L + [b]]
+    while i < len(css):
+        j = css.find('{', i)
+        if j < 0: break
+        sel = css[i:j].strip(); d = 1; k = j + 1
+        while d: d += css[k] == '{'; d -= css[k] == '}'; k += 1
+        body = css[j + 1:k - 1]
+        out.append(sel + '{' + skin(body, pre) + '}' if sel.startswith('@media') else ','.join(x.replace(':root', ':root' + pre, 1) if x.startswith(':root') else pre + ' ' + x for x in cut(sel)) + '{' + body + '}'); i = k
+    return '\n'.join(out)
 shell = R('shell.html').strip()
-html = ('<!DOCTYPE html>\n<html lang="zh-Hant" data-theme="light">\n<head>\n<script>' + R('ota_boot.js').replace('__VER__', ver) + '</script>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
-  '<meta name="theme-color" content="#efe5d3">\n<title>' + cfg['name'] + '</title>\n<link rel="icon" href="icon-192.png">\n<link rel="manifest" href="manifest.webmanifest">\n<style>' + R('base.css') + '</style>\n<style>' + R('app.css') + '</style>\n</head>\n'
+html = ('<!DOCTYPE html>\n<html lang="zh-Hant" data-theme="light" data-face="d3">\n<head>\n<script>' + R('ota_boot.js').replace('__VER__', ver) + '</script>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
+  '<meta name="theme-color" content="#efe5d3">\n<title>' + cfg['name'] + '</title>\n<meta name="description" content="圍棋、象棋、西洋棋、五子棋、麻將和各種牌桌遊戲，有 AI 對手、教學、殘局和線上對戰。">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="' + cfg['name'] + '">\n<link rel="icon" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">\n<style>' + R('base.css') + '</style>\n<style>' + R('app.css') + '\n' + skin(R('skin3d.css')) + '</style>\n</head>\n'
   + shell.replace('</body>', '') + '\n<script>' + R('vendor', 'qrgen.js') + '</script>\n<script>' + R('vendor', 'three.js') + '</script>\n<script>' + R('vendor', 'jsqr.js') + '</script>\n<script>' + app + '</script>\n</body>\n</html>\n')
-man = json.dumps({'name': cfg['name'], 'short_name': cfg['name'], 'start_url': './', 'display': 'standalone', 'background_color': '#efe5d3', 'theme_color': '#efe5d3', 'icons': [{'src': 'icon-%d.png' % s, 'sizes': '%dx%d' % (s, s), 'type': 'image/png'} for s in (192, 512)]}, ensure_ascii=False)
+man = json.dumps({'id': './', 'name': cfg['name'], 'short_name': cfg['name'], 'description': '圍棋、象棋、西洋棋、五子棋、麻將和各種牌桌遊戲，有 AI 對手、教學、殘局和線上對戰。', 'lang': 'zh-Hant', 'scope': './', 'categories': ['games', 'education'], 'start_url': './', 'display': 'standalone', 'background_color': '#efe5d3', 'theme_color': '#efe5d3', 'icons': [{'src': 'icon-%d.png' % s, 'sizes': '%dx%d' % (s, s), 'type': 'image/png'} for s in (192, 512)] + [{'src': 'icon-mask.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False)
 for d in (os.path.join(here, 'dist'), os.path.join(root, 'app', 'src', 'main', 'assets')):
     os.makedirs(d, exist_ok=True); open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html); open(os.path.join(d, 'manifest.webmanifest'), 'w', encoding='utf-8').write(man)
-    for n in ('icon-192.png', 'icon-512.png'): shutil.copy(os.path.join(here, n), os.path.join(d, n))
+    for n in ('icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask.png', 'sw.js'): shutil.copy(os.path.join(here, n), os.path.join(d, n))
 print('built v%s  %d bytes' % (ver, len(html)))
 chk = shutil.which('node')
 if chk:

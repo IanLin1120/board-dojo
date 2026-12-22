@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>下載 日日棋院</title>
-<meta name="description" content="日日棋院 Android App：圍棋、象棋、西洋棋、麻將的教學、實戰、AI 分析與殘局。">
-<meta property="og:title" content="下載「日日棋院」App">
-<meta property="og:description" content="圍棋、象棋、西洋棋、麻將的教學、實戰、AI 分析與殘局。打開就能下載最新版 APK。">
+<title>下載 棋樂無窮</title>
+<meta name="description" content="棋樂無窮 Android App：圍棋、象棋、西洋棋、五子棋、麻將與各種牌桌遊戲。">
+<meta property="og:title" content="下載「棋樂無窮」App">
+<meta property="og:description" content="圍棋、象棋、西洋棋、五子棋、麻將與各種牌桌遊戲。Android 下載 APK，iPhone、iPad、電腦直接玩網頁版。">
 <meta property="og:image" content="icon-512.png">
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#efe4d2">
@@ -38,10 +38,19 @@ a{color:var(--accent)}
 <main>
   <div class="hero">
     <img src="icon-192.png" alt="">
-    <div><h1>日日棋院</h1><div class="tag">圍棋・象棋・西洋棋・麻將</div></div>
+    <div><h1>棋樂無窮</h1><div class="tag">圍棋・象棋・西洋棋・五子棋・麻將・牌桌遊戲</div></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="iosCard">
+    <a class="dl" href="./">iPhone、iPad、電腦：開啟網頁版</a>
+    <ol>
+      <li>iPhone、iPad 請用 Safari 打開（LINE 裡面的瀏覽器不行）。</li>
+      <li>按「分享」→「加入主畫面」→「加入」。</li>
+      <li>之後從主畫面的圖示打開，就是全螢幕，紀錄會存在手機裡，沒有網路也能玩。</li>
+    </ol>
+  </div>
+
+  <div class="card" id="andCard">
     <a class="dl" id="dl" href="https://github.com/IanLin1120/board-dojo/tree/main/apk">下載最新版 APK</a>
     <div class="meta" id="meta">讀取最新版本中…</div>
   </div>
@@ -54,7 +63,7 @@ a{color:var(--accent)}
       <li>手機詢問「允許安裝未知的應用程式」時，選允許（只要第一次）。</li>
       <li>安裝完成後，之後的新版本可以在 App 的「設定 → 版本與更新」直接更新。</li>
     </ol>
-    <div class="small">這是 Android 的 App，iPhone 無法安裝。</div>
+    <div class="small">如果跳出「Play 安全防護建議掃描應用程式」，按「掃描應用程式」，掃完就能繼續安裝。這個 App 不是從 Google Play 下載的，Google 沒看過這個檔案時就會問。</div>
   </div>
 
   <div class="card" id="newsCard" hidden>
@@ -66,6 +75,8 @@ a{color:var(--accent)}
 </main>
 <script>
 (function(){
+  /* Android 把下載放最上面，其他裝置把網頁版放最上面 */
+  if(/Android/.test(navigator.userAgent)){ var m = document.querySelector('main'); m.insertBefore(document.getElementById('andCard'), document.getElementById('iosCard')); m.appendChild(document.getElementById('iosCard')); }
   function size(b){ return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB'; }
   /* 永遠抓最新的版本清單（不用快取），所以這個網址分享出去後也會一直是最新版 */
   fetch('apks.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.json(); }).then(function(L){

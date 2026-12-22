@@ -1,0 +1,23 @@
+name: 打包角色語音
+# 推到 voices-pack 分支：把國語、台語兩次合成的結果合成語音包 voices/v6，提交回同一個分支
+on:
+  push:
+    branches: [voices-pack]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取回聲音
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p out; for r in $(cat tools/voice/runs.txt); do rm -rf dl; gh run download $r -D dl -p 'v6-*' || true; find dl -name '*.ogg' -exec cp {} out/ \; ; find dl -name 'log-*.txt' -exec cp {} out/ \; ; done; ls out | wc -l
+      - name: 打包
+        run: |
+          pip install -q soundfile numpy
+          python3 tools/voice/pack.py "$PWD/out/" --need=$(cat tools/voice/need.txt); cat out/log-*.txt > voices/v6/log.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/v6; git commit -m "語音包 v6（每位角色不同音源） [skip ci]"; git push

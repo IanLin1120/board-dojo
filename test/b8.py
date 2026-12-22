@@ -1,5 +1,5 @@
 """手機專屬功能（模擬 Java 端）：橫直切換、台灣語音合成與退路、離線 Gemini 下載／講解／看圖"""
-import sys; sys.path.insert(0,'/home/claude/board-dojo/test'); from h import *
+import sys; sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); from h import *
 a=App(800,360,scale=1,init='''
 Object.assign(NB,{orient(x){(window.OR=window.OR||[]).push(x)},ttsVoices(){return JSON.stringify(["cmn-tw-x-ctc-local","cmn-tw-x-ctd-local","cmn-tw-x-cte-local"])},sayV(t){(window.SV=window.SV||[]).push(t)},
 synth(id,t,v,p,r){(window.SY=window.SY||[]).push([t,v,p,r]);const n=24000*.5|0,b=new Uint8Array(44+n*2),d=new DataView(b.buffer);const w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,24000,true);d.setUint32(28,48000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);for(let i=0;i<n;i++)d.setInt16(44+i*2,Math.sin(i/9)*5000,true);let s='';b.forEach(x=>s+=String.fromCharCode(x));setTimeout(()=>window.Vo&&Vo.wav(id,window.BADV?'':btoa(s)),40)},

@@ -4,11 +4,14 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <queries>
+        <package android:name="com.google.android.aicore" />
         <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent>
         <intent><action android:name="android.intent.action.GET_CONTENT" /><data android:mimeType="*/*" /></intent>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
@@ -22,79 +25,85 @@
             <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="boarddojo" /></intent-filter>
         </activity>
         <!-- LOOK -->
-        <activity-alias android:name="com.ian.boarddojo.L00" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="true" android:label="@string/nm0" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
+        <activity-alias android:name="com.ian.boarddojo.L00" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="true" android:label="@string/app_name" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L01" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm0" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
+        <activity-alias android:name="com.ian.boarddojo.L01" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L02" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm0" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
+        <activity-alias android:name="com.ian.boarddojo.L02" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L03" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm0" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
+        <activity-alias android:name="com.ian.boarddojo.L03" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L04" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm0" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
+        <activity-alias android:name="com.ian.boarddojo.L04" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L10" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm1" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
+        <activity-alias android:name="com.ian.boarddojo.L05" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l5" android:roundIcon="@mipmap/ic_l5">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L11" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm1" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
+        <activity-alias android:name="com.ian.boarddojo.L06" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l6" android:roundIcon="@mipmap/ic_l6">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L12" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm1" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
+        <activity-alias android:name="com.ian.boarddojo.L10" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L13" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm1" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
+        <activity-alias android:name="com.ian.boarddojo.L11" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L14" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm1" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
+        <activity-alias android:name="com.ian.boarddojo.L12" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L20" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm2" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
+        <activity-alias android:name="com.ian.boarddojo.L13" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L21" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm2" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
+        <activity-alias android:name="com.ian.boarddojo.L14" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L22" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm2" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
+        <activity-alias android:name="com.ian.boarddojo.L20" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L23" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm2" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
+        <activity-alias android:name="com.ian.boarddojo.L21" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L24" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm2" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
+        <activity-alias android:name="com.ian.boarddojo.L22" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L30" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm3" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
+        <activity-alias android:name="com.ian.boarddojo.L23" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L31" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm3" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
+        <activity-alias android:name="com.ian.boarddojo.L24" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L32" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm3" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
+        <activity-alias android:name="com.ian.boarddojo.L30" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L33" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm3" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
+        <activity-alias android:name="com.ian.boarddojo.L31" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L34" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm3" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
+        <activity-alias android:name="com.ian.boarddojo.L32" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L40" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm4" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
+        <activity-alias android:name="com.ian.boarddojo.L33" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L41" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm4" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
+        <activity-alias android:name="com.ian.boarddojo.L34" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L42" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm4" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
+        <activity-alias android:name="com.ian.boarddojo.L40" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L43" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm4" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
+        <activity-alias android:name="com.ian.boarddojo.L41" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l1" android:roundIcon="@mipmap/ic_l1">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
-        <activity-alias android:name="com.ian.boarddojo.L44" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/nm4" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
+        <activity-alias android:name="com.ian.boarddojo.L42" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l2" android:roundIcon="@mipmap/ic_l2">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.ian.boarddojo.L43" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l3" android:roundIcon="@mipmap/ic_l3">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity-alias>
+        <activity-alias android:name="com.ian.boarddojo.L44" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="false" android:label="@string/app_name" android:icon="@mipmap/ic_l4" android:roundIcon="@mipmap/ic_l4">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity-alias>
         <!-- /LOOK -->

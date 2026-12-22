@@ -1,4 +1,4 @@
-const fs=require('fs');const W=__dirname+'/../web/';const eng=['e0_search','e1_chess','e2_xq','e3_go','e4_mj'].map(f=>fs.readFileSync(W+'eng/'+f+'.js','utf8')).join('\n');const data=fs.readdirSync(W+'parts').filter(f=>/^l_data/.test(f)).sort().map(f=>fs.readFileSync(W+'parts/'+f,'utf8')).join('\n');
+const fs=require('fs');const W=__dirname+'/../web/';const eng=['e0_search','e1_chess','e2_xq','e3_go','e4_mj'].map(f=>fs.readFileSync(W+'eng/'+f+'.js','utf8')).join('\n');const data=fs.readdirSync(W+'parts').filter(f=>/^l_data(?!_nb)/.test(f)).sort().map(f=>fs.readFileSync(W+'parts/'+f,'utf8')).join('\n');
 const {LES,GoBoard,goTactic,Chess,Xiangqi,makeSearch,MJ,mjShanten,mjUke}=new Function(eng+';'+data+';return {LES,GoBoard,goTactic,Chess,Xiangqi,makeSearch,MJ,mjShanten,mjUke}')();const sp=x=>x?x.split(' '):[];let n=0,bad=0;const err=(...a)=>{bad++;console.log('✗',...a)};const ids=new Set();
 const V=process.argv[2];
 for(const g in LES)for(const l of LES[g]){if(ids.has(l.id))err('dup',l.id);ids.add(l.id);for(const [k,o] of l.b){if(k==='quiz'&&!(o.a<o.o.length))err(l.id,'quiz');if(k!=='bd'&&k!=='do')continue;n++;

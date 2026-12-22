@@ -1,6 +1,7 @@
 'use strict';
+/* 舊版 Safari 沒有 roundRect */ if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(Array.isArray(r) ? r[0] : +r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 /* ============================================================
-   日日棋院 — 核心：工具、資料儲存、主題、面板、拖曳排序（沿用日日帳本）
+   棋樂無窮 — 核心：工具、資料儲存、主題、面板、拖曳排序（沿用日日帳本）
    ============================================================ */
 const APP_NAME = '__NAME__';
 const APP_VERSION = '__VER__';
@@ -37,9 +38,9 @@ const IDB = {
 };
 
 /* ---------- 狀態 ---------- */
-const S_DEF = {autoUpd: true, theme: 'auto', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2}, live: true, warn: true, think: 1, game: ''};
+const S_DEF = {autoUpd: true, theme: 'auto', skin: 'd3', palette: 'earth', scale: 100, haptic: true, hapLv: 2, hapAll: true, sound: true, aikey: '', aimodel: 'auto', onboard: false, drop: 'double', boardSkin: 'kaya', coord: true, level: {go: 2, xq: 2, chess: 2, mj: 2, sg: 2, ot: 2, ck: 2, wz: 2, dk: 2}, live: true, warn: true, noRep: true, think: 1, game: ''};
 let S = Object.assign({}, S_DEF);
-const saveS = debounce(() => { IDB.put('kv', 'S', S).catch(() => {}); try { localStorage.setItem('bd.theme', JSON.stringify({theme: S.theme, palette: S.palette, scale: S.scale})); } catch (e) {} }, 150);
+const saveS = debounce(() => { IDB.put('kv', 'S', S).catch(() => {}); try { localStorage.setItem('bd.theme', JSON.stringify({theme: S.theme, skin: S.skin, palette: S.palette, scale: S.scale})); } catch (e) {} }, 150);
 function saveErr(e) { toast('⚠️ 儲存失敗：' + (e && e.message || e), 4000); }
 
 /* ---------- 震動、提示 ---------- */
@@ -52,8 +53,9 @@ let touchAt = 0;
 document.addEventListener('pointerdown', e => { const hit = e.target.closest && e.target.closest('button,select,input,textarea,[data-a],label,summary,canvas'); if (S.hapAll !== false || hit) { touchAt = Date.now(); buzz(hit ? 12 : 8); } }, true);
 document.addEventListener('click', e => { if (Date.now() - touchAt > 600 && e.target.closest && e.target.closest('button,select,[data-a],label,summary')) buzz(12); }, true);
 /* 落子用的重震：不受連續觸控的節流限制 */
-function thud(ms) { buzzAt = 0; buzz(ms || 34); }
-let toastT; function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.remove('undo'); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2400); }
+let thudN = 0; function thud(ms) { buzzAt = 0; thudN++; buzz(ms || 34); }
+/* 自己下、對方下、AI 對打：棋子或牌每動一步都震一下 */ const stepV = () => thud(26);
+let toastT; function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.remove('undo'); /* 牌桌上：放最上面、短一點，不擋手牌 */ const tb = !!document.querySelector('.pty'); t.classList.toggle('tb', tb); if (tb) ms = Math.min(ms || 1600, 2000); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2400); }
 /* 有「復原」按鈕的提示（刪除後 5 秒內可以救回來） */
 function toastUndo(msg, undo) { const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span><button class="tUndo">↩ 復原</button>`; t.classList.add('on', 'undo'); clearTimeout(toastT);
   t.querySelector('.tUndo').onclick = e => { e.stopPropagation(); buzz(15); t.classList.remove('on', 'undo'); clearTimeout(toastT); undo(); };
@@ -77,7 +79,7 @@ const isDark = () => S.theme === 'dark' || (S.theme === 'auto' && window.matchMe
 let palStyle;
 function applyTheme() {
   const root = document.documentElement, dark = isDark();
-  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  root.setAttribute('data-theme', dark ? 'dark' : 'light'); root.setAttribute('data-face', S.skin === 'flat' ? 'flat' : 'd3');
   const p = PALETTES[S.palette] || PALETTES.earth, vars = (dark ? p.d : p.l) || {};
   if (!palStyle) { palStyle = document.createElement('style'); document.head.appendChild(palStyle); }
   palStyle.textContent = ':root:root{' + Object.keys(vars).map(k => '--' + k + ':' + vars[k]).join(';') + '}';

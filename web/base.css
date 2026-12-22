@@ -286,9 +286,9 @@ h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
 .shWrap.center{z-index:130}#toast{z-index:140}
 
 /* ---------- 方正一點：分段按鈕的選取色塊貼滿外框、卡片底部的按鈕貼齊卡片 ---------- */
-.seg,.pTabs,.acType,.spSeg{padding:0!important;gap:0!important;overflow:hidden;border-radius:6px!important;border:1px solid var(--border-soft)}
-.seg button,.pTabs button,.acType button,.spSeg button{border-radius:0!important;box-shadow:none!important;margin:0}
-.seg button+button,.pTabs button+button,.acType button+button,.spSeg button+button{border-left:1px solid var(--border-soft)!important}
+.pTabs,.acType,.spSeg{padding:0!important;gap:0!important;overflow:hidden;border-radius:6px!important;border:1px solid var(--border-soft)}
+.pTabs button,.acType button,.spSeg button{border-radius:0!important;box-shadow:none!important;margin:0}
+.pTabs button+button,.acType button+button,.spSeg button+button{border-left:1px solid var(--border-soft)!important}
 .pTabs button.on,.acType button.on{background:var(--accent)!important;color:#fff!important}.pTabs button.on em{background:rgba(255,255,255,.22);color:#fff}
 .acType button[data-ty="out"].on{background:#a8472f!important}.acType button[data-ty="in"].on{background:#5c6b2c!important}.acType button[data-ty="tr"].on{background:#5d7f86!important}.acType button[data-ty="loss"].on{background:#7a4a8a!important}
 .shG>.btn.block,.card>.btn.cardFoot{display:flex;width:100%;margin:0!important;border:0!important;border-top:1px solid var(--border-soft)!important;border-radius:0!important;box-shadow:none!important;padding:.75rem 1rem;background:var(--surface-3)}
