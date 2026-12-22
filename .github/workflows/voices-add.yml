@@ -1,5 +1,6 @@
 name: 新角色語音
-# 推到 voices-add 分支：每位新角色分三份同時合成，放進 voices/v8 並提交回同一個分支（其他角色不動）
+# 推到 voices-add 分支：每位新角色分三份同時合成，放進 voices/v8 並提交回同一個分支（其他角色不動）。
+# 有 tools/voice/redo-add.json 時只重錄裡面列的句子，多試幾次挑最清楚的
 on:
   push:
     branches: [voices-add]
@@ -29,6 +30,7 @@ jobs:
       - name: 合成
         run: |
           set -o pipefail
+          if [ -f tools/voice/redo-add.json ]; then [ '${{ matrix.part }}' = '^[a-z]{2,}[0-9]*$' ] || { touch log-skip.txt; exit 0; }; export REDO="$PWD/tools/voice/redo-add.json" NC=14; fi
           TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 python tools/voice/gen5.py ${{ matrix.c }} '${{ matrix.part }}' | tee log-${{ matrix.c }}-${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
@@ -48,6 +50,6 @@ jobs:
         with: {pattern: 'add-*', path: out, merge-multiple: true}
       - name: 打包
         run: |
-          python3 tools/voice/add.py "$PWD/out/out/" wu ala; cat out/log-*.txt > voices/v8/log-add.txt
+          python3 tools/voice/add.py "$PWD/out/out/" wu ala; cat out/log-*.txt >> voices/v8/log-add.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add voices/v8; git commit -m "語音包 v8 加入孫悟空、阿拉丁 [skip ci]" && git push
