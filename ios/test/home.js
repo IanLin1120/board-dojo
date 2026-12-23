@@ -10,4 +10,4 @@ await T('wss',()=>new Promise((r,j)=>{const w=new WebSocket('wss://broker.emqx.i
 await T('audio',async()=>{const c=new (window.AudioContext||webkitAudioContext)();return c.state+' '+c.sampleRate});
 await T('paste',()=>{NB.copy('測試123');return new Promise(r=>setTimeout(()=>r('略過'),200))});
 buzz(20);await sleep(80);NB.vibrate2(120,200);await sleep(600);
-R.safe=getComputedStyle(document.documentElement).getPropertyValue('--sat')||'';R.err=__e;R.size=[innerWidth,innerHeight];return JSON.stringify(R);
+const cs=getComputedStyle(document.documentElement);R.safe=['--sat','--sab','--sal','--sar'].map(k=>cs.getPropertyValue(k));R.err=__e;R.size=[innerWidth,innerHeight];return JSON.stringify(R);

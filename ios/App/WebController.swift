@@ -13,6 +13,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private var saveURL: URL?, saveH: FileHandle?
     private lazy var tts = AVSpeechSynthesizer()
     private var loadedAt = Date()
+    private var loaded = false, lastIns = ""
 
     init(link: String) { self.link = link; super.init(nibName: nil, bundle: nil) }
     required init?(coder: NSCoder) { fatalError() }
@@ -38,7 +39,16 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         web.navigationDelegate = self; web.uiDelegate = self
         if #available(iOS 16.4, *) { web.isInspectable = true }
         view.addSubview(web)
-        load()
+    }
+    /// 等畫面真的排好、知道瀏海多大之後才載入，不然網頁拿到的安全區域會是 0
+    override func viewDidLayoutSubviews() { super.viewDidLayoutSubviews(); if !loaded, view.window != nil { loaded = true; load() }; insets() }
+    override func viewSafeAreaInsetsDidChange() { super.viewSafeAreaInsetsDidChange(); insets() }
+    private func insets() {
+        let i = view.safeAreaInsets, k = "\(i)"; guard loaded, k != lastIns else { return }; lastIns = k; pushInsets()
+    }
+    private func pushInsets() {
+        let i = view.safeAreaInsets
+        js("(s=>{s.setProperty('--sat','\(i.top)px');s.setProperty('--sab','\(i.bottom)px');s.setProperty('--sal','\(i.left)px');s.setProperty('--sar','\(i.right)px')})(document.documentElement.style);window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('nbinsets'))")
     }
     private func shim() -> String {
         guard let u = Bundle.main.url(forResource: "nb", withExtension: "js"), let s = try? String(contentsOf: u, encoding: .utf8) else { return "" }
@@ -53,7 +63,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             guard let s = self, s.loadedAt == at else { return }
             s.web.evaluateJavaScript("window.__ready===true") { r, _ in
-                if (r as? Bool) == true { s.store.ready(); s.test() }
+                if (r as? Bool) == true { s.store.ready(); s.pushInsets(); s.test() }
                 else if n < 60 { s.waitReady(n + 1) }
                 else if s.store.usingNew { s.store.drop(); s.load() }
             }
