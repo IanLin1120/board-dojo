@@ -335,3 +335,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .rcL>.pk{gap:.6rem}
 .rcL>.pk.on{background:color-mix(in srgb,#4a8a4f 13%,transparent)}
 .rcL>.pk .chev{display:none}
+
+/* iPhone（App 外殼和主畫面版）：橫式時讓開瀏海，左右各留安全距離。外殼會直接給數字，網頁版用系統的值 */
+html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+.mo,.mo *{-webkit-backdrop-filter:none!important}
