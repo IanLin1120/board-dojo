@@ -48,7 +48,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     }
     private func pushInsets() {
         let i = view.safeAreaInsets
-        js("(s=>{s.setProperty('--sat','\(i.top)px');s.setProperty('--sab','\(i.bottom)px');s.setProperty('--sal','\(i.left)px');s.setProperty('--sar','\(i.right)px')})(document.documentElement.style);window.dispatchEvent(new Event('resize'))")
+        js("(s=>{s.setProperty('--sat','\(i.top)px');s.setProperty('--sab','\(i.bottom)px');s.setProperty('--sal','\(i.left)px');s.setProperty('--sar','\(i.right)px')})(document.documentElement.style);window.dispatchEvent(new Event('resize'));window.dispatchEvent(new Event('nbinsets'))")
     }
     private func shim() -> String {
         guard let u = Bundle.main.url(forResource: "nb", withExtension: "js"), let s = try? String(contentsOf: u, encoding: .utf8) else { return "" }
