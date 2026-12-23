@@ -61,6 +61,7 @@ public class MainActivity extends Activity {
             public void exit(String id, int code) { js("window.NE&&NE.exit(" + JSONObject.quote(id) + "," + code + ")"); }
             public void progress(String n, long d, long t, String err) { js("window.NE&&NE.prog(" + JSONObject.quote(n) + "," + d + "," + t + "," + (err == null ? "null" : JSONObject.quote(err)) + ")"); } });
         nano = new NanoHost(new NanoHost.Sink() { public void on(String j) { js("window.NANO&&NANO.on(" + j.replace("\u2028", " ").replace("\u2029", " ") + ")"); } });
+        gac = new GAcct(this, new GAcct.Sink() { public void on(String j) { js("window.GDR&&GDR.nat(" + j.replace("\u2028", " ").replace("\u2029", " ") + ")"); } });
         web.addJavascriptInterface(new Bridge(), "NB"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         web.loadUrl("https://" + HOST + "/index.html");
     }
@@ -72,7 +73,7 @@ public class MainActivity extends Activity {
     void camera(android.webkit.PermissionRequest r) { boolean v = false, a = false; for (String x : r.getResources()) { if (android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(x)) v = true; if (android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x)) a = true; } if ((!v && !a) || r.getOrigin() == null || !HOST.equals(r.getOrigin().getHost())) { r.deny(); return; }
         ArrayList<String> need = new ArrayList<String>(); if (v && checkSelfPermission(android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) need.add(android.Manifest.permission.CAMERA); if (a && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) need.add(android.Manifest.permission.RECORD_AUDIO);
         if (need.isEmpty()) { r.grant(granted(v, a)); return; } if (camReq != null) camReq.deny(); camReq = r; camV = v; camA = a; requestPermissions(need.toArray(new String[0]), REQ_CAM); }
-    boolean camV, camA;
+    boolean camV, camA; GAcct gac;
     /** 只給已經允許的：相機（掃 QR Code）、麥克風（線上對戰的語音訊息） */
     String[] granted(boolean v, boolean a) { ArrayList<String> L = new ArrayList<String>(); if (v && checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) L.add(android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE); if (a && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) L.add(android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE); return L.toArray(new String[0]); }
     @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q != REQ_CAM || camReq == null) return; android.webkit.PermissionRequest r = camReq; camReq = null; String[] ok = granted(camV, camA); if (ok.length > 0) r.grant(ok); else r.deny(); }
@@ -122,6 +123,7 @@ public class MainActivity extends Activity {
         }
     }
     @Override protected void onActivityResult(int req, int res, Intent data) {
+        if (gac != null && gac.result(req, res, data)) return;
         if (req != REQ_FILE) { super.onActivityResult(req, res, data); return; }
         ValueCallback<Uri[]> cb = fileCb; fileCb = null; if (cb == null) return; ArrayList<Uri> out = new ArrayList<Uri>();
         if (res == RESULT_OK && data != null) { if (data.getClipData() != null) { ClipData cd = data.getClipData(); for (int i = 0; i < cd.getItemCount(); i++) if (cd.getItemAt(i).getUri() != null) out.add(cd.getItemAt(i).getUri()); } else if (data.getData() != null) out.add(data.getData()); }
@@ -129,6 +131,11 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        /* ---- Google 帳戶登入、雲端備份用的授權 ---- */
+        @JavascriptInterface public String gInfo() { return gac.info(); }
+        @JavascriptInterface public void gPick() { runOnUiThread(new Runnable() { public void run() { gac.pick(); } }); }
+        @JavascriptInterface public void gTok(final String id, final boolean ui, final String bad) { runOnUiThread(new Runnable() { public void run() { gac.token(id, ui, bad); } }); }
+        @JavascriptInterface public void gOut() { gac.out(); }
         /* ---- 外部引擎 ---- */
         @JavascriptInterface public String engInfo() { return "{\"libs\":" + eng.list(eng.libs) + ",\"files\":" + eng.list(eng.data) + ",\"dp\":" + EngineHost.dotprod() + ",\"cores\":" + Runtime.getRuntime().availableProcessors() + "}"; }
         @JavascriptInterface public String engStart(String id, String lib, String args) { try { JSONArray a = new JSONArray(args); ArrayList<String> L = new ArrayList<String>(); for (int i = 0; i < a.length(); i++) L.add(a.getString(i)); return eng.start(id, lib, L); } catch (Throwable t) { return "引擎啟動失敗：" + t.getMessage(); } }
