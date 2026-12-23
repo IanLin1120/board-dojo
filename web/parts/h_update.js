@@ -114,7 +114,7 @@ var Upd = {
   /* 設定頁的「版本與更新」卡片 */
   card() {
     const last = lsGet('bd.updLast', null), apk = this.apk();
-    const row = (a, ic, t, s, extra) => `<button class="setR" data-a="${a}" style="width:100%;text-align:left"><span style="font-size:1.3rem">${ic}</span><div class="t"><b>${t}</b><small>${s}</small>${extra || ''}</div><span class="muted">›</span></button>`;
+    const row = (a, ic, t, s, extra) => `<button class="setR" data-a="${a}" style="width:100%;text-align:left"><span class="gRi">${ic}</span><div class="t"><b>${t}</b><small>${s}</small>${extra || ''}</div><span class="chev">›</span></button>`;
     return `<div class="setR"><div class="t"><b>自動更新</b><small>${IS_APP ? '開啟時檢查，有新版就提醒下載安裝' : '開啟時檢查有沒有新版'}</small></div><button class="sw2 ${this.autoOn() ? 'on' : ''}" data-sw="autoUpd" role="switch" aria-checked="${this.autoOn()}"></button></div>` +
       row('updChk', '🔄', '檢查更新', '目前版本 v' + APP_VERSION + (IS_APP ? '・APK v' + (apk || '?') : '・網頁版'),
         `<small id="updSt">${last ? '上次檢查 ' + new Date(last.t).toLocaleString('zh-TW', {hour12: false}).slice(0, -3) + (last.v && this.gt(last.v.app, APP_VERSION) ? '・有新版本 v' + esc(last.v.app) : '') : ''}</small>`) +

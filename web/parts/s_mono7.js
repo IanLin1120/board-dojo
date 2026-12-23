@@ -4,7 +4,8 @@
    ============================================================ */
 MOD.VEH = [['car', '🏎️', '跑車'], ['bike', '🏍️', '檔車'], ['sedan', '🏮', '花轎'], ['pumpkin', '🎃', '南瓜馬車']];
 MOD.RENT = [.13, .45, 1.0, 1.75, 2.6, 3.8];
-MOD.cash0 = mk => Math.round((15000 + Math.max(0, (MOD.blen ? MOD.blen(mk) : MOD.board(mk).length) - 28) * 400) * 1.8 / 1000) * 1000;
+/* 起始資金：三種棋盤大小都一樣 */ MOD.cash0 = () => 50000;
+/* 自己還沒走完第一圈，不能收購別人的地（超級收購也不行） */ MOD.tk1 = p => p.laps < 1;
 { const mk0 = MOD.make; MOD.make = (o, ids, R) => { const g = mk0(o, ids, R), c = MOD.cash0(o.map), all = MOD.VEH.map(v => v[0]); g.ver = 4; g.o.cash = c; g.P.forEach((p, i) => { p.cash = c; p.veh = i === 0 && all.includes(o.veh) ? o.veh : all[(R() * all.length) | 0]; }); return g; }; }
 /* 連成一排的地：同一個主人、在路線上相鄰的地產有幾塊；越貴（越稀有）的地倍率越高 */
 MOD.row = (g, x) => { if (!x || x.t !== 'prop' || x.own < 0) return {k: 1, m: 1}; const n = g.T.length, same = i => g.T[i].t === 'prop' && g.T[i].own === x.own; let k = 1; for (let i = (x.i + 1) % n, c = 0; same(i) && i !== x.i && c < n; i = (i + 1) % n, c++) k++; for (let i = (x.i - 1 + n) % n, c = 0; same(i) && i !== x.i && c < n; i = (i - 1 + n) % n, c++) k++; const ng = Math.max(1, ...g.T.filter(t => t.t === 'prop').map(t => t.g + 1)), rare = x.g / Math.max(1, ng - 1); return {k, m: k < 2 ? 1 : Math.round((1 + (k - 1) * (.3 + .4 * rare)) * 10) / 10}; };

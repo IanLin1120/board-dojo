@@ -14,14 +14,14 @@ MO.RIDE = {air: {n: '飛機', i: '✈️', fee: 1000, far: 0}, hsr: {n: '高鐵'
 MOD.IT2 = [
   {id: 'calam', n: '呼叫天災', i: '🌪️', p: 5200, ok: .7, tg: 'foe', d: '對一位對手降下天災（地震、颱風或隕石），專打他的房子'},
   {id: 'missile', n: '飛彈攻擊', i: '🚀', p: 4500, ok: .75, tg: 'foeL', d: '炸掉對手一塊地兩級房子，地標也炸得到'},
-  {id: 'mega', n: '超級收購', i: '👑', p: 15000, ok: .8, tg: 'foeL', d: '連地標都能收購：付給對手那塊地價值的六成就拿下'}];
+  {id: 'mega', n: '超級收購', i: '👑', p: 15000, ok: .8, tg: 'foeL', d: '連地標都能收購：付給對手那塊地價值的六成就拿下（第一圈不能用）'}];
 { const it0 = MOD.it; MOD.it = id => it0(id) || MOD.IT2.find(x => x.id === id); }
 MOD.lagR = (g, p) => { const L = MOD.rich(g), w0 = Math.max(1, MOD.worth(g, L[0])); return L[0] === p ? 0 : Math.max(0, 1 - MOD.worth(g, p) / w0); };
 MOD.offer = (g, p, I) => { const A = g.P.filter(q => !q.out), avg = A.reduce((s, q) => s + MOD.worth(g, q), 0) / A.length, w = MOD.worth(g, p), lag = MOD.lagR(g, p);
   if (I.id === 'calam') return w < avg * .9 ? .32 : .05; if (I.id === 'missile') return .2 + (lag > .4 ? .15 : 0); if (I.id === 'mega') return lag > .55 ? .62 : lag > .35 ? .14 : .03; return 1; };
 MOD.oprice = (g, p, I) => I.id === 'mega' ? (MOD.lagR(g, p) > .55 ? 7500 : I.p) : I.p;
 { const sh0 = MO.shop; MO.shop = async p => { const g = MO.g, base = MOD.IT, add = MOD.IT2.filter(I => MO.rnd() < MOD.offer(g, p, I)).map(I => ({...I, p: MOD.oprice(g, p, I)})); if (!add.length) return sh0(p); MOD.IT = base.concat(add); try { return await sh0(p); } finally { MOD.IT = base; } }; }
-{ const tg0 = MO.target; MO.target = async (p, I) => { if (I.tg !== 'foeL') return tg0(p, I); const g = MO.g, L = g.T.filter(x => x.t === 'prop' && x.own >= 0 && x.own !== p.i && !g.P[x.own].out && !(x.angel > 0)).filter(x => I.id === 'missile' ? x.lv > 0 : p.cash >= MOD.megaC(x)); if (!L.length) { toast(I.id === 'missile' ? '對手還沒有房子可以炸' : '沒有買得起的對手地產'); return undefined; } const i = await MO.pickTile(`${I.i} ${I.n}：選對手的地`, L.map(x => x.i)); return i == null ? undefined : g.T[i]; }; }
+{ const tg0 = MO.target; MO.target = async (p, I) => { if (I.tg !== 'foeL') return tg0(p, I); const g = MO.g, L = g.T.filter(x => x.t === 'prop' && x.own >= 0 && x.own !== p.i && !g.P[x.own].out && !(x.angel > 0)).filter(x => I.id === 'missile' ? x.lv > 0 : p.cash >= MOD.megaC(x)); if (I.id === 'mega' && MOD.tk1(p)) { toast('走完第一圈才能收購'); return undefined; } if (!L.length) { toast(I.id === 'missile' ? '對手還沒有房子可以炸' : '沒有買得起的對手地產'); return undefined; } const i = await MO.pickTile(`${I.i} ${I.n}：選對手的地`, L.map(x => x.i)); return i == null ? undefined : g.T[i]; }; }
 MOD.megaC = x => Math.round(MOD.value(x) * .6 / 50) * 50;
 { const ap0 = MO.apply; MO.apply = async (p, k, T) => { const ok = await ap0(p, k, T); if (!ok) return ok; const g = MO.g;
     if (k === 'calam' && T && !T.out) { const K = ['quake', 'wind', 'meteor'][MO.rnd() * 3 | 0]; await MO.disaster(K, T); }
@@ -31,7 +31,7 @@ MOD.megaC = x => Math.round(MOD.value(x) * .6 / 50) * 50;
 { const ai0 = MO.aiItems; MO.aiItems = async p => { const g = MO.g, lv = p.i === 0 ? 3 : g.o.lv, R = MO.rnd, H = p.items.filter(k => MOD.IT2.some(I => I.id === k)); if (H.length && R() < [0, .5, .75, .95][lv]) { const L = MOD.rich(g), lead = L.find(q => q !== p && !q.out); if (lead) for (const k of H) {
       if (k === 'calam') return MO.apply(p, k, lead);
       if (k === 'missile') { const x = g.T.filter(y => y.own === lead.i && y.lv > 0 && !(y.angel > 0)).sort((a, b) => MOD.value(b) - MOD.value(a))[0]; if (x) return MO.apply(p, k, x); }
-      if (k === 'mega') { const x = g.T.filter(y => y.own === lead.i && !(y.angel > 0) && p.cash >= MOD.megaC(y) + 1500).sort((a, b) => MOD.value(b) - MOD.value(a))[0]; if (x) return MO.apply(p, k, x); } } } return ai0(p); }; }
+      if (k === 'mega' && !MOD.tk1(p)) { const x = g.T.filter(y => y.own === lead.i && !(y.angel > 0) && p.cash >= MOD.megaC(y) + 1500).sort((a, b) => MOD.value(b) - MOD.value(a))[0]; if (x) return MO.apply(p, k, x); } } } return ai0(p); }; }
 /* ---------- 房屋保險：房子被天災、世界末日、惡魔或飛彈整個毀掉時，退回一部分 ---------- */
 MOD.bval = x => Math.max(0, MOD.value(x) - MOD.value({...x, lv: 0}));
 MO.insOn = p => !!(p && p.ins && p.laps < p.ins.to);

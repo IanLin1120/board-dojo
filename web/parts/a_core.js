@@ -107,7 +107,7 @@ function sheet(o) {
 function ask(msg, okLabel, danger, noLabel) {
   return new Promise(res => { let done = false;
     const w = el(`<div class="shWrap center"><div class="shBg"></div><div class="dlg"><p></p><div class="row"><button class="btn ghost" data-a="0">取消</button><button class="btn ${danger ? 'danger' : 'pri'}" data-a="1"></button></div></div></div>`);
-    $('p', w).textContent = msg; $('[data-a="1"]', w).textContent = okLabel || '確定'; if (noLabel) $('[data-a="0"]', w).textContent = noLabel;
+    { /* 問句放大當標題，說明放在下一行 */ const m = String(msg).match(/^([^\n？?]*[？?]|[^\n]*(?=\n))\s*([\s\S]*)$/); $('p', w).innerHTML = m ? `<b class="dq">${esc(m[1])}</b>${esc(m[2])}` : esc(msg); } $('[data-a="1"]', w).textContent = okLabel || '確定'; if (noLabel) $('[data-a="0"]', w).textContent = noLabel;
     const me = {el: w, closed: false, close(v) { if (done) return; done = true; me.closed = true; const i = sheets.indexOf(me); if (i >= 0) sheets.splice(i, 1); w.classList.remove('on'); setTimeout(() => w.remove(), 220); res(!!v); }};
     $('.shBg', w).onclick = () => me.close(false); $$('button', w).forEach(b => b.onclick = () => me.close(b.dataset.a === '1'));
     document.body.append(w); w.offsetHeight; w.classList.add('on'); sheets.push(me); });

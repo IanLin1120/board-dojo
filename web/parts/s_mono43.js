@@ -11,7 +11,7 @@ MO.autoRoll = q => { if (MO.rp) return; const g = MO.g, C = MO.CD, tk = (g.tk ||
   c.item = 0; let last = performance.now(), nv = 0; const rs = q.res, end = () => { clearInterval(q.ti); MO.cdPill(''); }; q.res = v => { c.item = v && v.use ? 1 : 0; end(); rs(v); };
   const up = () => { q.left = Math.max(0, Math.ceil(c.left)); const b = MO.el && $('.moB .moR', MO.el); if (b) { if (b.dataset.cd !== q.left + '') b.dataset.cd = q.left; b.classList.toggle('hurry', c.left <= 10); } }; up();
   q.ti = setInterval(() => { const now = performance.now(), dt = Math.min(1, Math.max(0, (now - last) / 1000)); last = now; if (MO.rq !== q || !MO.el) return end(); if (MO.evOn || MO.afk) return MO.cdPill('');
-    const m = $('.moMenu', MO.el), see = sheets.some(s => s !== MO.me && !s.closed) || !!MO.lp || !!(m && !m.hidden), pz = see && c.hold > 0; c.used += dt; if (pz) c.hold = Math.max(0, c.hold - dt); else c.left -= dt; up();
+    const m = $('.moMenu', MO.el), see = sheets.some(s => s !== MO.me && !s.closed) || !!MO.lp || !!MO.sv || !!(m && !m.hidden), pz = see && c.hold > 0; c.used += dt; if (pz) c.hold = Math.max(0, c.hold - dt); else c.left -= dt; up();
     MO.cdPill(!see ? '' : pz ? `⏸ 倒數暫停，還能看 ${Math.ceil(c.hold)} 秒` : `⏱ 倒數中，剩 ${q.left} 秒`, see && !pz && c.left <= 10);
     if (!pz && c.left <= 10 && now >= nv) { const u = Math.max(0, c.left) / 10; nv = now + 100 + 600 * u; buzzAt = 0; buzz(Math.round(40 + 50 * (1 - u))); }
     if (c.left > 0) return; MO.rq = null; toast('⏱ 時間到，自動幫你擲骰'); sheets.filter(s => s !== MO.me && !s.closed).forEach(s => s.close && s.close()); q.res({aim: q.aim || 0, acc: q.aim ? .45 : 0}); }, 100); };

@@ -2,7 +2,7 @@
    大富翁 v3.6 規則：越玩越刺激（獎懲、過路費隨圈數放大）、每 4 圈一次世界末日、
    醫院獨立區塊、機會命運分散、道具屋重新洗牌、第 3 圈全員七折、關在裡面的人不會被外星人抓
    ============================================================ */
-MOD.RV = 39;
+MOD.RV = 40;
 { const mk = MOD.make; MOD.make = (o, ids, R) => { const g = mk(o, ids, R); g.rv = MOD.RV; return g; }; }
 /* 洗牌：用同一組亂數，每台手機結果一定一樣（原本用 sort 洗牌，不同瀏覽器會洗出不同結果，也洗得不均勻） */
 MO.shuf = L => { const A = L.slice(); for (let i = A.length - 1; i > 0; i--) { const j = MO.rnd() * (i + 1) | 0, t = A[i]; A[i] = A[j]; A[j] = t; } return A; };

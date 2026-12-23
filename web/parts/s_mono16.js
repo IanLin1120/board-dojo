@@ -10,6 +10,7 @@ MO.IC = (() => { const W = (b, fill) => `<svg class="moI2" viewBox="0 0 24 24" f
     log: W('<rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/>', '<rect x="5" y="3.5" width="14" height="17" rx="2.2"/>'),
     more: W('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'),
     view: W('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>', '<circle cx="12" cy="12" r="8.5"/>'),
+    sv: W('<path d="M3.5 7.2 9 5l6 2.2L20.5 5v11.8L15 19l-6-2.2L3.500 19z"/><path d="M9 5v11.800M15 7.200V19"/>', '<path d="M3.5 7.2 9 5v11.800L3.500 19zM15 7.200 20.500 5v11.800L15 19z"/>'),
     zin: W('<path d="M12 6v12M6 12h12"/>'), zout: W('<path d="M6 12h12"/>'),
     me3: W('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>', '<circle cx="12" cy="12" r="2.4"/>'),
     afk: W('<rect x="5" y="8" width="14" height="10.5" rx="3"/><path d="M12 4.5V8M9.5 12.5v1.2M14.5 12.5v1.2M3 12v3M21 12v3"/>', '<rect x="5" y="8" width="14" height="10.5" rx="3"/>'),

@@ -95,8 +95,10 @@ MN.de = T => { const g = MO.g; if (!T) return null; if (T.n != null) return T.n;
 /* 快轉追進度、回放時動畫加快 */ { const sp0 = MO.sp; MO.sp = () => MN.ff ? .04 : MO.rp ? sp0() * .75 : sp0(); }
 /* ---------- 對局記錄與回放 ---------- */
 Object.assign(MO, {
-  async keep() { const g = MO.g; if (!g || !g.g0 || MO.rp || g.kept) return; g.kept = 1; const M = MOD.MAPS[g.o.map] || {}, rec = {id: g.t0 + '', at: Date.now(), map: g.o.map, t: `${M.ic || ''} ${M.n || ''}・${g.P.map((p, i) => MO.cn(i)).join('、')}`, w: g.over && g.over.why, g0: g.g0, dec: g.dec.slice()}; MO.lastRec = rec; try { const L = (await IDB.get('kv', 'mo:recs')) || []; L.unshift(rec); await IDB.put('kv', 'mo:recs', L.slice(0, 12)); } catch (e) {} },
-  async recs() { let L = []; try { L = (await IDB.get('kv', 'mo:recs')) || []; } catch (e) {} const sh = sheet({title: '📼 大富翁對局回放', full: true}); sh.body.innerHTML = L.length ? `<div class="moOl">${L.map((r, k) => `<button data-r="${k}"><i style="background:#c0602a"></i><span><b>${esc(r.t)}</b><small>${new Date(r.at).toLocaleString('zh-TW', {hour12: false})}・${r.dec.length} 個選擇${r.w ? '・' + esc(r.w) : ''}</small></span><em>▶</em></button>`).join('')}</div>` : '<div class="moQ">還沒有記錄。每一局結束後會自動存起來（最多 12 局），可以從頭重播。</div>'; sh.body.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; sh.close(); MO.replay(L[+b.dataset.r]); }; },
+  async keep() { const g = MO.g; if (!g || !g.g0 || MO.rp || g.kept) return; g.kept = 1; const M = MOD.MAPS[g.o.map] || {}, rec = {id: g.t0 + '', at: Date.now(), map: g.o.map, t: `${M.ic || ''} ${M.n || ''}・${g.P.map((p, i) => MO.cn(i)).join('、')}`, w: g.over && g.over.why, ...MO.recX(g), g0: g.g0, dec: g.dec.slice()}; MO.lastRec = rec; try { const L = (await IDB.get('kv', 'mo:recs')) || []; L.unshift(rec); await IDB.put('kv', 'mo:recs', L.filter((r, i) => i < MO.KEEP || r.fav)); } catch (e) {} },
+  KEEP: 30,
+  /* 紀錄清單上要顯示的：我的名次、資產、圈數、是不是線上 */ recX(g) { try { const m = MO.mine(), W = g.P.map(p => p.out ? -1e9 : MOD.worth(g, p)); return {pl: W.filter(w => w > W[m]).length, as: Math.max(0, Math.round(MOD.worth(g, g.P[m]))), lap: g.o.lap, net: g.net ? 1 : 0}; } catch (e) { return {}; } },
+  recs: () => REC.sheet('mo'),
   replay(rec) { if (!rec) return toast('沒有記錄'); const g = JSON.parse(rec.g0); g.g0 = rec.g0; g.dec = []; MO.rp = {d: rec.dec}; MO.rpRec = rec; MO.afk = 0; MO.mount(g).then(() => { MO.rp && MO.banner('🎬 回放中：照當時的每一個選擇重新演一次', 2600); }); },
   rpDone() { const r = MO.rp; MO.rp = null; MO.banner('🎬 回放到這裡結束（這一局當時還沒玩完）', 3000); }
 });

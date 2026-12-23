@@ -12,7 +12,7 @@ for s in range(int(mins*60/2)):
     if c and c!=0: print('壞了',s*2,c,a.ev("__E.slice(-12)"),a.ev("MO.g&&MO.g.log.slice(-6).map(x=>x.t)")); bad+=1
     if bad>2 or a.ev("!MO.g||!!MO.g.over"): break
 print(mp,'虛擬秒',s*2,'實際',round(time.time()-t0),a.ev("MO.g?[MO.g.round,MO.g.P.map(p=>p.laps),!!MO.g.over]:0"),a.ev("__E.filter(e=>/disaster|doom/.test(e[1])&&e[1][0]!=='/').map(e=>e[1]+'@'+e[0]).join(' ')"))
-print('格數',a.ev("[MO.g.T.length,MO.L.sh]"),'小遊戲',a.ev("__E.filter(e=>e[1]==='evPlay').length"),'任務批次',a.ev("MO.g.ms&&[MO.g.ms.n,MO.g.ms.L.map(m=>MO.msNm(m.k)+m.t)]"),'完成',a.ev("MO.g.log.filter(x=>/完成任務/.test(x.t)).map(x=>x.t)"),'小遊戲收入',a.ev("MO.g.log.filter(x=>/ 分，/.test(x.t)).length"))
+print('格數',a.ev("[MO.g.T.length,MO.L.sh]"),'小遊戲',a.ev("__E.filter(e=>e[1]==='evPlay').length"),'任務批次',a.ev("MO.g.ms&&[MO.g.ms.S.map(L=>L.map(m=>MO.msNm(m.k)+m.t).join('、')),MO.g.P.map(p=>[p.mi,p.mok.join('')].join(':')),MO.g.P.map(p=>Math.round(MOD.worth(MO.g,p))),MO.g.P.map(p=>p.out?1:0)]"),'完成',a.ev("MO.g.log.filter(x=>/完成任務/.test(x.t)).length"),'前兩圈收購',a.ev("MO.g.log.filter(x=>/收購/.test(x.t)).length"),'小遊戲收入',a.ev("MO.g.log.filter(x=>/ 分，/.test(x.t)).length"))
 if RP and a.ev("!!(MO.g&&MO.g.over)"):
     A=a.ev("MO.g.P.map(p=>[Math.round(p.cash),p.laps,p.out?1:0])"); a.ev("()=>{const r=MO.lastRec;MO.close&&MO.close();MO.replay(r)}"); 
     for s in range(int(mins*60/2)):

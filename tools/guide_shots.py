@@ -1,49 +1,123 @@
-"""從 App 實際畫面擷取說明書圖片，並記下重點位置 → web/guide.json。需要先 python3 web/build.py"""
-import sys, os, json, base64, io; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'test'))
+"""拍說明書的圖 → web/guide.json。全部是示範資料。需要先 python3 web/build.py。
+用法 guide_shots.py [組別,組別…]（不寫就全部重拍）。組別：home play eng ana pz learn mj tb1 tb2 tb3 mo1 mo2 mo3 net rec set"""
+import sys, os, json, base64, io, traceback; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'test'))
 from h import *; from PIL import Image
-a = App(412, 800, eng=True, scale=1.5); a.ev('()=>{T3.shots()}'); a.pg.wait_for_function('Object.keys(T3.sn).length>=16',timeout=120000); X = "sheets.slice().forEach(x=>x.close());"; out = {}
+OUT = os.path.join(H, '..', 'web', 'guide.json'); only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
+out = json.load(open(OUT)) if only and os.path.exists(OUT) else {}
+W0, H0 = 356, 732; X = "sheets.slice().forEach(x=>x===MO.me||x.close());"; a = None
 def go(j, t=700): a.ev('async()=>{' + X + j + '}'); a.wait(t)
-def LAND(on): a.ev("()=>{PT.el&&PT.close()}"); a.pg.set_viewport_size({'width': 780, 'height': 360} if on else {'width': 412, 'height': 800}); a.wait(400)
-def CC3():
-    a.ev("()=>PT.close()"); go("PT.open('cc',{o:{n:3,long:0},lv:2});PT.tok+=9;const g=PT.H.g,R=mkRand(5);for(let i=0;i<60;i++){if(i>17&&g.turn===0)break;const p=g.turn;TB.cc.act(g,p,TB.cc.ai(g,p,3,R),R)}PT.set(TB.cc.view(g,0));const c={};PT.v.moves.forEach(m=>c[m.f]=(c[m.f]||0)+1);PT.sel=[+Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]];PT.draw()", 7000); cap('pt_cc', '.ptK'); a.ev("()=>{PT.close();PT.open('dk',{o:{rule:'an',rook:1},lv:2})}"); a.wait(6000)
-def GM():
-    go("S.drop='confirm';PT.open('gm',{o:{gr:'renju',op:'free',sz:15},lv:2});PT.tok+=9;const g=PT.H.g;g.col=[1,-1,2,-1];g.b.fill(0);g.mv=[];for(const [x,y] of [[7,7],[8,6],[6,7],[8,8],[8,9],[5,7],[7,5],[9,5],[6,8],[4,10]]){g.b[y*15+x]=g.mv.length%2?2:1;g.mv.push(y*15+x)}g.turn=0;PT.sent=null;PT.msg='';PT.set(TB.gm.view(g,0));PT.A.gm('hint',null,PT.v)", 3000); cap('pt_gm', '.ptK'); a.ev("()=>PT.close()")
-def TE():
-    LAND(1); go("PT.open('te',{o:{lim:1,bb:20},lv:2});PT.tok+=9;const g=PT.H.g;Object.assign(g,{btn:3,street:1,h:[[0,42],[5,9],[20,30],[33,44]],bd:[2,41,27],bet:[0,0,60,0],put:[60,60,120,60],s:[7940,7940,7880,7940],fold:[false,false,false,true],cur:60,turn:0,ph:'bet',la:['','過牌','下注','棄牌'],ag:2,act:[0,1,1,1],mr:60});PT.sent=null;PT.msg='';PT.set(TB.te.view(g,0));PT.A.te('hint',null,PT.v)", 7000); cap('pt_te', '.teK')
-    a.ev("()=>{CH.solo('te',{lim:1,bb:20})[0]=0;PT.hold=0;PT.done={w:2,t:'月牙 贏了 800',sub:'底池 800：月牙，同花 A 大',d:[-400,0,800,-400]};PT.msg='';PT.draw()}"); a.wait(600); cap('pt_chip', '[data-x=rebuy]'); a.ev("()=>{S.bank={};PT.close()}")
-    go("Object.assign(TN,{on:true,host:true,st:true,k:'te',o:{lim:1,bb:20},me:0,seats:[{u:myUid(),n:'小宇',c:'stu'},{u:'x',n:'阿明',c:'man'},{u:'y',n:'小美',c:'pri'},{ai:1,n:'',c:'yue'}]});PT.net={sc:[8200,7600,8000,8200]};VK.sheet()", 600); cap('ppl', '[data-k]'); a.ev("()=>{PT.net=null;TN.off()}")
-def NEW():
-    go("PT.open('n9',{o:{z:1},lv:2});PT.tok+=9;const g=PT.H.g;g.tot=84;g.turn=0;g.hands[0]=[51-48+0,37,12,26,47];g.used=[20,33,9];g.last={p:3,c:9};PT.sent=null;PT.set(TB.n9.view(g,0));PT.sel=[37];PT.draw()", 7000); cap('pt_n9', '.ptK'); a.ev("()=>PT.close()")
-    go("PT.open('ht',{o:{sp:1},lv:2});PT.tok+=9;const g=PT.H.g;g.pile=[3,18,30,26];g.n=7;g.fl=4;g.phase='slap';PT.htP=1;PT.set(TB.ht.view(g,0));PT.hs={t0:performance.now(),k:4};PT.draw()", 7000); cap('pt_ht', '.htT'); a.ev("()=>PT.close()")
-def cap(n, sel, pad=4):
-    r = a.ev('''([q,p])=>{const r0=sheets.length?sheets[sheets.length-1].el:document;let e=null;for(const s of q){const m=s.match(/^(.*)::(.*)$/);const L=m?[...r0.querySelectorAll(m[1])].filter(x=>x.textContent.includes(m[2])):[...r0.querySelectorAll(s)];e=L.find(x=>x.getBoundingClientRect().width);if(e)break}if(!e)return null;e.scrollIntoView({block:'center'});const b=e.getBoundingClientRect(),W=innerWidth,H=innerHeight;const x=Math.max(2,b.left-p),y=Math.max(2,b.top-p),r=Math.min(W-2,b.right+p),t=Math.min(H-2,b.bottom+p);return [x/W*100,y/H*100,(r-x)/W*100,(t-y)/H*100].map(v=>+v.toFixed(2))}''', [sel if isinstance(sel, list) else [sel], pad]); a.wait(250)
+def J(j, t=300): a.ev('async()=>{' + j + '}'); a.wait(t)
+def LAND(on): a.ev("()=>{PT.el&&PT.close()}"); a.pg.set_viewport_size({'width': H0, 'height': W0} if on else {'width': W0, 'height': H0}); a.wait(400)
+def cap(n, sel=None, h=310, ring=None, dy=0, y=None, pad=5, q=70):
+    """拍一塊：sel 是要放在中間的東西，h 是高度，ring 是要圈起來的東西，y 直接指定從哪裡開始，dy 微調"""
+    r = a.ev('''([s,g,p])=>{const r0=sheets.length?sheets[sheets.length-1].el:document,f=s=>{if(!s)return null;const m=s.match(/^(.*)::(.*)$/),L=m?[...r0.querySelectorAll(m[1])].filter(x=>x.textContent.includes(m[2])):[...r0.querySelectorAll(s)].concat([...document.querySelectorAll(s)]);return L.find(x=>x.getBoundingClientRect().width)||null};const e=f(s);if(s&&!e)return 0;if(e)e.scrollIntoView({block:'center'});const R=x=>{const b=x.getBoundingClientRect();return [b.left,b.top,b.width,b.height]};const q=f(g);return [e?R(e):[0,0,innerWidth,innerHeight],q?R(q):null]}''', [sel, ring, pad])
     if not r: print('找不到', n, sel); return
-    im = Image.open(io.BytesIO(a.pg.screenshot())).convert('RGB').resize((412, 800) if a.pg.viewport_size['width'] < 500 else (740, 342), Image.LANCZOS); f = io.BytesIO(); im.save(f, 'WEBP', quality=62, method=6); out[n] = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'b': r}
-def V16():
-    a.ev("()=>{window.P0=(n,c,k,nn,m,st)=>({n,c,at:1,seen:Date.now()+1e7,iv:3e5,rm:k&&{c:'1K7QMX',k,n:nn,m,s:1,st}});S.lbOk=1;S.nick='小宇';LB.live=()=>true;LB.up=async()=>{};for(const k in PGS)(S.ptSeen=S.ptSeen||{})[k]=1;S.voice=false}"); a.ev("()=>LB.load()")
-    a.ev("()=>{LB.P={A:P0('阿明','man','b2',2,4,0),B:P0('小美','pri','mj',3,4,0),C:P0('老王','cai','xq',2,2,1),D:P0('婷婷','stu')};const t=Date.now();LB.H=[['A','阿明','man','大家好，有人要玩大老二嗎？'],['B','小美','pri','我我我！等我一下'],['A','阿明','man','',{c:'1K7QMX',k:'b2',n:2,m:4,s:1,st:0}],['D','婷婷','stu','剛剛那局好刺激 😂']].map((x,i)=>({id:i,u:x[0],n:x[1],c:x[2],x:x[3],rm:x[4],at:t-6e4*(9-i)}));LB.me='72BUTDLNYYSH';LB.D.F={A:{n:'阿明',c:'man',st:'ok'},D:{n:'婷婷',c:'stu',st:'ok'},E:{n:'小明',c:'jun',st:'in'}};LB.D.un={D:2}}")
-    for t, n, q in (('room', 'lb_room', '.lbR .btn'), ('chat', 'lb_chat', '.lbK'), ('fr', 'lb_fr', '.lbY')): go(f"LB.open2('{t}')", 900); cap(n, q)
-    go("INV.room('1K7QMX','b2')", 500); a.pg.wait_for_function("document.querySelector('.ivC img')", timeout=60000); a.wait(600); cap('net_card', '.ivL')
-    go("SCAN.start=()=>{};SCAN.open();SCAN.hi=10;SCAN.lo=.6;SCAN.hw=true;SCAN.zoom(1);const c=await INV.card({t:'大老二',s:'阿明 邀你來一局',l:'房　號',b:'1K7QMX',c:PGS.b2.c,u:INV.url('1K7QMX','b2'),ids:['man','pri','cai']});c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%';$('.scV video').replaceWith(c)", 900); cap('scan', '.scP')
-    a.ev("()=>{sheets.slice().forEach(x=>x.close())}"); LAND(1); go("S.cast=['stu','bao','jie','dj'];S.ptSp='fast';S.t3d=false;PT.open('b2',{lv:2})", 2500)
-    a.ev("async()=>{for(let i=0;i<4000&&!PT.done;i++){const v=PT.v;if(v&&v.turn===0&&!PT.sent){const g=b2g(v);PT.do({c:i%3?B2.ai(g,0,1,Math.random):(v.last?null:B2.ai(g,0,1,Math.random))})}await sleep(40)}}"); a.pg.wait_for_function("document.querySelector('.ptE')", timeout=60000); a.ev('()=>{S.t3d=true;PT.draw()}'); a.wait(6000); cap('rec_end', '.ptEX')
-    a.ev("async()=>{PT.close();await sleep(600);const c=await REC.load(REC.list()[0].id);window.XR=c;await RV.open(c)}"); a.wait(800); a.ev("async()=>{sheets.slice().forEach(x=>x.close());await RP.open(XR,0);RP.play(false);const x=XR.rv.L.find(y=>y.g<3);RP.seek(x?x.f:RP.n>>1)}"); a.wait(3500); cap('rec_play', '.rpB'); LAND(0); a.ev("()=>RV.open(XR)"); a.wait(900); cap('rec_rv', ['.rvI', '.rvT'])
-if 'v16' in sys.argv: out = json.load(open(os.path.join(H, '..', 'web', 'guide.json'))); V16(); go("NET.lobby('b2')"); cap('net', '.ntG'); go('Cast.pick()', 800); cap('pt_cast', '.cpG'); V16(); json.dump(out, open(os.path.join(H, '..', 'web', 'guide.json'), 'w')); print(len(out), a.err); a.close(); sys.exit()
-go("showTab('Set')"); cap('set_drop', '[data-seg=drop]'); cap('set_upd', '#updCard'); cap('set_bak', '[data-a=exp]')
-go("setGame('go');showTab('Play');PL.setup()"); cap('play_new', '.seg')
-go("const q=PL.fresh('go',{init:{n:19},me:0,lv:4});for(const m of 'Q16 D4 Q3 D17 F17 C14'.split(' '))St.play(q.s,m);PL.start(q);", 5200); cap('play', '#plB canvas')
-go("PL.cur().rec=true;PL.render()", 4200); cap('play_rec', '[data-p=rec]'); cap('play_why', '.rec.on'); go("$('#pgPlay .pgBody').scrollTop=0"); cap('play_tenuki', '.tk')
-go("AN.st.go=null;showTab('Ana')"); cap('ana_home', '.optCard'); go("AN.demo()", 4500); cap('ana_eng', '.egB')
-go("showTab('Ana');AN.load(Rec.parse('go','(;SZ[19]KM[7.5];B[pd];W[dp];B[pq];W[dc];B[qk];W[nc];B[pf];W[pb];B[qc];W[kc];B[fq];W[cn];B[jp];W[qn];B[qo];W[pn])'),'示範棋譜');AN.go(9)", 4500); cap('ana', '.navR'); cap('ana_rev', '[data-g=rev]'); go("engSheet('go')", 500); cap('eng', '.egC:nth-of-type(2)' if False else '.egA')
-go("setGame('go');PZ.cur=null;showTab('Pz')", 1200); cap('pz_list', '.lvSeg')
-go("PZ.open(PZ.all('go').find(p=>p.type==='life'&&p.reg.length>5&&p.first==='kill'&&p.lv===1))", 600); a.ev("(async()=>{const c=PZ.cur;const s=c.s,m=c.p.reg.find(x=>x!==c.p.sol[0]&&St.legal(s,x));await PZ.play(m)})()"); a.wait(2500); cap('pz_bad', '[data-z=cont]')
-go("PZ.open(PZ.cur.p);PZ.ai()", 1500); a.tap('.sheet [data-v="+"]'); a.wait(1500); cap('pz_ai', '.trC'); cap('pz_tree', '.trR')
-a.wait(9000); go("showTab('Home')"); cap('home_day', '.dyG'); go("DLY.open('go')", 1500); cap('daily', '.pl')
-go("NET.lobby('b2')"); cap('net', '.ntG'); a.ev("()=>{TN.open('b2',{},2);TN.seats[1]={u:'x',n:'小華',c:'jiao',seen:Date.now()};TN.seats[2]={u:'y',n:'美美',c:'mi',seen:Date.now()};document.querySelector('.sheet .shBody').innerHTML='<div class=ntW><div class=lbl>把房號告訴朋友</div><div class=ntC>1K7QMX</div><div id=ntP>'+TN.seatsHTML()+'<button class=btn>▶ 開始（3 人＋1 電腦）</button></div></div>'}"); a.wait(500); cap('net_wait', '.tnS'); a.ev('()=>{TN.off()}'); go("setGame('xq');const q=PL.fresh('xq',{me:0});for(const m of ['h2e2','h9g7','h0g2'])St.play(q.s,m);q.net={code:'1K7QMX',host:true,peer:'小明'};PL.start(q);NET.q=q;NET.R={code:'1K7QMX',send(){},close(){}};NET.up=true;NET.seen=Date.now()+1e6;NET.peer='小明';PL.render()"); cap('net_play', '.ntR'); a.ev('clearInterval(NET.tm);NET.R=null;NET.q=null')
-go("setGame('go');showTab('Learn')"); cap('learn', '#lnBody .nxt'); go("[...document.querySelectorAll('#lnTools button')].find(x=>/定石/.test(x.textContent)).click()"); a.ev("document.querySelectorAll('#lnBody .pl')[1].click()"); a.wait(1500); cap('joseki', '#lnBody canvas')
-a.ev("()=>{for(const k in PGS)(S.ptSeen=S.ptSeen||{})[k]=1;S.voice=false;S.mjRec=true}"); LAND(1); go("const g=MjGame({base:3,per:1,seed:9});g.dealer=0;g.deal();g.tg=[0,0,1,0];g.wait={};for(let i=0;i<240&&g.phase!=='end';i++){if(g.phase==='draw')g.draw();else if(g.phase==='act')g.discard(mjAiDiscard(g,g.turn,2));else{const A=[1,2,3].map(j=>(g.last.p+j)%4).map(q=>{const c=mjClaims(g.hands[q],g.melds[q],g.last.k,q===(g.last.p+1)%4).filter(x=>x.a!=='hu');const r=c.length&&mjAiClaim(g,q,c,2);return r&&r.a!=='hu'?[q,r]:null}).filter(Boolean);if(A[0])g.claim(A[0][0],A[0][1]);else g.pass()}if(g.disc[0].length>5&&g.turn===0&&g.phase==='act')break}PT.open('mj',{resume:g,lv:2})", 9000); cap('mj_tb', '.ptN'); a.pg.set_viewport_size({'width': 412, 'height': 800}); a.wait(1500); a.ev("()=>{PT.mjRecs(PT.v)}"); a.wait(700); cap('mj', '.rec'); a.ev("()=>{sheets.slice().forEach(x=>x.close());S.mjRec=false}")
-go("showTab('Home')"); cap('pt_home', '[data-pty=te]'); a.ev("()=>{S.ptSp='fast';PT.open('dk',{o:{rule:'an',rook:1},lv:2})}"); a.ev("async()=>{const r=T3.R.r.render;T3.R.r.render=()=>{};for(let i=0;i<500;i++){const v=PT.v;if(v&&v.turn===0&&v.cap.flat().length>5&&v.chain<0&&v.moves.some(x=>x.x===1))break;if(v&&v.turn===0&&!PT.sent&&v.moves.length)await PT.do({m:v.moves[Math.random()*v.moves.length|0]});await sleep(40)}T3.R.r.render=r;const v=PT.v,m=v.moves.find(x=>x.x===1);if(m)PT.A.dk('cell',{dataset:{i:m.f}},v)}"); a.wait(6000); cap('pt_dk', '.ptK'); GM(); CC3(); a.ev("()=>{Cast.set(2,'laugh');PT.emoTray(true)}"); a.wait(7000); cap('pt_emo', '.emT'); a.ev('()=>{PT.close()}'); LAND(1); NEW(); TE(); go("PT.open('b2',{lv:2});PT.tok+=9;const v=PT.v;v.turn=0;v.first=false;v.last=[16,17];v.by=3;v.n=[13,6,1,9];v.lt=[0,0,1,0];PT.draw()", 7000); cap('pt_b2', '.ptK'); go("PT.open('lb',{o:{decks:2},lv:2});PT.tok+=9;const v=PT.v;Object.assign(v,{turn:-1,phase:'doubt',ask:true,rk:7,last:{p:3,n:2,rk:7},pile:6,cl:6,n:[v.hand.length,20,17,3]});PT.show=null;PT.said={3:'兩張 8'};PT.draw()", 7000); cap('pt_lb', '.ptK'); LAND(0); go('Cast.pick()', 800); cap('pt_cast', '.cpG'); go("showTab('Set')"); cap('pt_set', '[data-sw=t3d]', 40); go("AN.mjLoad({hand:MJ.parse('1123萬456筒789條東東中中白北9筒'),melds:[]})"); cap('mj_ana', ['.rec', '.mjH'])
-go("lookSheet()"); cap('look', '.lkG')
-go("PWA.ua='iPhone';PWA.ios=true;PWA.inapp=false;PWA.go()"); cap('pwa', '.pwL')
-V16()
-json.dump(out, open(os.path.join(H, '..', 'web', 'guide.json'), 'w')); print(len(out), sum(len(x['s']) for x in out.values()) // 1024, 'KB', a.err); a.close()
+    a.wait(260); v = a.pg.viewport_size; W, HH = v['width'], v['height']
+    if v['width'] > v['height']: h = HH
+    b, g = r; t = y if y is not None else b[1] + b[3] / 2 - h / 2 + dy; t = max(0, min(HH - h, t)); im = Image.open(io.BytesIO(a.pg.screenshot())).convert('RGB'); k = im.width / W; im = im.crop((0, round(t * k), im.width, round((t + h) * k))); w = 700 if W < HH else 860; im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS); f = io.BytesIO(); im.save(f, 'WEBP', quality=q, method=6); o = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'r': round(im.width / im.height, 3)}
+    if g: x0, y0, x1, y1 = max(3, g[0] - pad), max(t + 3, g[1] - pad), min(W - 3, g[0] + g[2] + pad), min(t + h - 3, g[1] + g[3] + pad); o['b'] = [round(z, 2) for z in (x0 / W * 100, (y0 - t) / h * 100, (x1 - x0) / W * 100, (y1 - y0) / h * 100)]
+    out[n] = o
+def G(name):
+    def d(f): F.append((name, f)); return f
+    return d
+F = []
+@G('home')
+def _():
+    J("S.game='';DB.stat={go2:[12,5,1],xq2:[8,6,0],pte:[9,14,0],pb2:[6,7,0]};DB.prog={};LES.go.slice(0,9).forEach(l=>DB.prog['go|'+l.id]=1);showTab('Home')", 1500); cap('home', y=0, h=350); J("setGame('go');showTab('Home')", 900); cap('tabs', y=732 - 300, h=300, ring='#tabbar')
+    J("for(const [g,M] of [['go','Q16 D4 Q3 D17 F17 C14'],['xq','h2e2 h9g7 h0g2']]){const q=PL.fresh(g,{init:g==='go'?{n:19}:undefined,me:0});for(const m of M.split(' '))St.play(q.s,m);PL.st[g]=Object.assign({an:{},J:[],open:0},q)}setGame('go');showTab('Home')", 1200); cap('cont', '.cnR', h=250, dy=30, ring='.cnR .cnX')
+@G('play')
+def _():
+    go("setGame('go');showTab('Play');PL.setup()", 900); cap('play_new', y=92, h=380); go("const q=PL.fresh('go',{init:{n:19},me:0,lv:4});for(const m of 'Q16 D4 Q3 D17 F17 C14'.split(' '))St.play(q.s,m);PL.start(q);", 5200); cap('play', '#plB canvas', h=430, dy=-24)
+    go("PL.cur().rec=true;PL.render()", 4500); cap('play_rec', '#plB canvas', h=430, dy=-60, ring='[data-p=rec]'); cap('play_why', '.rec.on', h=320); go("$('#pgPlay .pgBody').scrollTop=0"); cap('play_tenuki', '.tk', h=250); J("[...document.querySelectorAll('#pgPlay button')].find(x=>/分支/.test(x.textContent)).click()", 2500); cap('play_tree', '.trR', h=390); go("PL.more()", 700); cap('play_more', y=96, h=420); go("setGame('wz');showTab('Play');PL.setup()", 900); cap('wz_new', y=150, h=420)
+@G('eng')
+def _(): go("setGame('go');engSheet('go')", 700); cap('eng', y=90, h=400)
+@G('ana')
+def _():
+    go("setGame('go');AN.st.go=null;showTab('Ana')", 800); cap('ana_home', '.optCard', h=370, dy=70)
+    go("AN.load(Rec.parse('go','(;SZ[19]KM[7.5];B[pd];W[dp];B[pq];W[dc];B[qk];W[nc];B[pf];W[pb];B[qc];W[kc];B[fq];W[cn];B[jp];W[qn];B[qo];W[pn])'),'示範棋譜');AN.go(9)", 5000); cap('ana', '.navR', h=430, dy=-120, ring='.navR'); cap('ana_rev', '[data-g=rev]', h=260, ring='[data-g=rev]')
+@G('pz')
+def _():
+    go("setGame('go');PZ.cur=null;showTab('Pz')", 1200); cap('pz_list', '.lvSeg', h=370, dy=110)
+    go("PZ.open(PZ.all('go').find(p=>p.type==='life'&&p.reg.length>5&&p.first==='kill'&&p.lv===1))", 600); J("const c=PZ.cur;const s=c.s,m=c.p.reg.find(x=>x!==c.p.sol[0]&&St.legal(s,x));await PZ.play(m)", 2500); cap('pz_bad', '[data-z=cont]', h=420, dy=-110, ring='[data-z=cont]')
+    go("PZ.open(PZ.cur.p);PZ.ai()", 1500); a.tap('.sheet [data-v="+"]'); a.wait(1500); cap('pz_ai', '.trC', h=390, dy=-30); cap('pz_tree', '.trR', h=390); a.wait(8000); go("DLY.open('go')", 1800); cap('daily', y=80, h=350)
+@G('learn')
+def _():
+    go("setGame('go');showTab('Learn')", 900); cap('learn', y=70, h=400); go("[...document.querySelectorAll('#lnTools button')].find(x=>/定石/.test(x.textContent)).click()"); J("document.querySelectorAll('#lnBody .pl')[1].click()", 1800); cap('joseki', '#lnBody canvas', h=440)
+MJT = "const g=MjGame({base:3,per:1,seed:9});g.dealer=0;g.deal();g.tg=[0,0,1,0];g.wait={};for(let i=0;i<240&&g.phase!=='end';i++){if(g.phase==='draw')g.draw();else if(g.phase==='act')g.discard(mjAiDiscard(g,g.turn,2));else{const A=[1,2,3].map(j=>(g.last.p+j)%4).map(q=>{const c=mjClaims(g.hands[q],g.melds[q],g.last.k,q===(g.last.p+1)%4).filter(x=>x.a!=='hu');const r=c.length&&mjAiClaim(g,q,c,2);return r&&r.a!=='hu'?[q,r]:null}).filter(Boolean);if(A[0])g.claim(A[0][0],A[0][1]);else g.pass()}if(g.disc[0].length>5&&g.turn===0&&g.phase==='act')break}PT.open('mj',{resume:g,lv:2})"
+@G('mj')
+def _():
+    J("S.mjRec=true"); LAND(1); go(MJT, 9000); cap('mj_tb'); a.pg.set_viewport_size({'width': W0, 'height': H0}); a.wait(1500); J("PT.mjRecs(PT.v)", 900); cap('mj', y=60, h=440); J(X + "S.mjRec=false;PT.close()"); go("setGame('mj');AN.mjLoad({hand:MJ.parse('1123萬456筒789條東東中中白北9筒'),melds:[]})", 2500); cap('mj_ana', y=128, h=450)
+def TB(k, js, n, t=6500, o='{}'): go(f"PT.open('{k}',{{o:{o},lv:2}});PT.tok+=9;" + js, t); cap(n); J("PT.close()", 300)
+@G('tb1')
+def _():
+    go("showTab('Home')", 900); cap('pt_home', '[data-pty=te]', h=400); LAND(1)
+    TB('te', "const g=PT.H.g;Object.assign(g,{btn:3,street:1,h:[[0,42],[5,9],[20,30],[33,44]],bd:[2,41,27],bet:[0,0,60,0],put:[60,60,120,60],s:[7940,7940,7880,7940],fold:[false,false,false,true],cur:60,turn:0,ph:'bet',la:['','過牌','下注','棄牌'],ag:2,act:[0,1,1,1],mr:60});PT.sent=null;PT.msg='';PT.set(TB.te.view(g,0));PT.A.te('hint',null,PT.v)", 'pt_te', 7000, '{lim:1,bb:20}')
+    TB('b2', "const v=PT.v;v.turn=0;v.first=false;v.last=[16,17];v.by=3;v.n=[13,6,1,9];v.lt=[0,0,1,0];PT.draw()", 'pt_b2', 7000); TB('s7', "for(let i=0;i<400&&!(PT.H.g.turn===0&&i>25);i++){const g=PT.H.g,p=g.turn;try{TB.s7.act(g,p,TB.s7.ai(g,p,2,Math.random))}catch(e){break}}PT.set(TB.s7.view(PT.H.g,0))", 's7'); TB('bj', "", 'bj', 7000)
+@G('tb2')
+def _():
+    LAND(1); TB('n9', "const g=PT.H.g;g.tot=84;g.turn=0;g.hands[0]=[51-48+0,37,12,26,47];g.used=[20,33,9];g.last={p:3,c:9};PT.sent=null;PT.set(TB.n9.view(g,0));PT.sel=[37];PT.draw()", 'pt_n9', 7000, '{z:1}'); TB('ht', "const g=PT.H.g;g.pile=[3,18,30,26];g.n=7;g.fl=4;g.phase='slap';PT.htP=1;PT.set(TB.ht.view(g,0));PT.hs={t0:performance.now(),k:4};PT.draw()", 'pt_ht', 7000, '{sp:1}'); TB('om', "", 'om', 7000)
+    TB('lb', "const v=PT.v;Object.assign(v,{turn:-1,phase:'doubt',ask:true,rk:7,last:{p:3,n:2,rk:7},pile:6,cl:6,n:[v.hand.length,20,17,3]});PT.show=null;PT.said={3:'兩張 8'};PT.draw()", 'pt_lb', 7000, '{decks:2}')
+    go("CH.solo('te',{lim:1,bb:20})[0]=0;PT.open('te',{o:{lim:1,bb:20},lv:2});PT.tok+=9", 6000); J("PT.hold=0;PT.done={w:2,t:'月牙 贏了 800',sub:'底池 800：月牙，同花 A 大',d:[-400,0,800,-400]};PT.msg='';PT.draw()", 900); cap('pt_chip'); J("S.bank={};PT.close()")
+@G('tb3')
+def _():
+    J("S.ptSp='fast';PT.open('dk',{o:{rule:'an',rook:1},lv:2})"); J("const r=T3.R.r.render;T3.R.r.render=()=>{};for(let i=0;i<500;i++){const v=PT.v;if(v&&v.turn===0&&v.cap.flat().length>5&&v.chain<0&&v.moves.some(x=>x.x===1))break;if(v&&v.turn===0&&!PT.sent&&v.moves.length)await PT.do({m:v.moves[Math.random()*v.moves.length|0]});await sleep(40)}T3.R.r.render=r;const v=PT.v,m=v.moves.find(x=>x.x===1);if(m)PT.A.dk('cell',{dataset:{i:m.f}},v)", 11000); cap('pt_dk', y=140, h=470); J("PT.close()")
+    go("PT.open('cc',{o:{n:3,long:0},lv:2});PT.tok+=9;const g=PT.H.g,R=mkRand(5);for(let i=0;i<60;i++){if(i>17&&g.turn===0)break;const p=g.turn;TB.cc.act(g,p,TB.cc.ai(g,p,3,R),R)}PT.set(TB.cc.view(g,0));const c={};PT.v.moves.forEach(m=>c[m.f]=(c[m.f]||0)+1);PT.sel=[+Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0]];PT.draw()", 7000); cap('pt_cc', y=150, h=430); J("PT.close();PT.open('dk',{o:{rule:'an',rook:1},lv:2})", 5000); J("Cast.set(2,'laugh');PT.emoTray(true)", 6000); cap('pt_emo', y=300, h=432); J("PT.close()"); LAND(1); TB('xm', "", 'xm', 7000); LAND(0); go("showTab('Set')", 700); cap('pt_set', '[data-sw=t3d]', h=400, dy=90)
+MOK = "S.moO={map:'tw',veh:'cloud',bz:28,sh:'',lap:20,np:4,dice:2,lv:2,catch:1};"
+def MOG(m, t=.18, v=''):
+    from hud import MK
+    J(X + "MO.el&&MO.close()"); a.ev(MK, [m, t, v]); a.wait(5500); J("MO.g.o.lap=20;MO.g.ms=null;MO.msNew();MO.g.tk=3;MO.draw()", 500)
+@G('mo1')
+def _():
+    go(MOK + "MO.setup()", 1000); cap('mo_set', y=60, h=420, ring='.moQk'); J("MO.qkGo(sheets[sheets.length-1].body,'sh')", 1200); cap('mo_shape', '.moSh', h=300, dy=20); J("MO.qkGo(sheets[sheets.length-1].body,'veh')", 1200); cap('mo_veh', '.moVeh', h=300, dy=10); MOG('tw')
+    J("const g=MO.g;g.turn=0;MO.focus(0);MO.rq={p:g.P[0],aim:7,st:'idle',res(){}};MO.draw()", 2600); cap('mo_roll', y=732 - 390, h=390, ring='.moR'); J("MO.autoRoll(MO.rq);MO.cdS.left=9.4;MO.cdS.used=20", 900); cap('mo_time', y=732 - 230, h=230, ring='.moR'); J("clearInterval(MO.rq.ti);MO.cdPill('');MO.rq=null;MO.draw()")
+    J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own<0)||g.T.find(x=>x.t==='prop');x.own=-1;x.lv=0;g.P[0].cash=52000;MN.quiet=1;MO.prop(g.P[0],x)", 1300); cap('mo_buy', y=732 - 440, h=440); J(X, 600); J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own>0&&x.lv>1&&x.lv<5);MO.tileInfo(x.i)", 1200); cap('mo_tile', y=732 - 430, h=430)
+@G('mo2')
+def _():
+    MOG('jp'); J("MO.sp=()=>9;MO.show('ch',{n:'參加夏日祭典，拿到獎金 $2,400',g:1})", 2600); cap('mo_card', y=190, h=430); J("MO.close()"); MOG('tw'); J("const g=MO.g;g.P[0].cash=60000;MN.quiet=1;MO.shop(g.P[0])", 1500); cap('mo_shop', y=90, h=460); J(X, 500)
+    J("MO.msSheet()", 900); cap('mo_ms', y=90, h=460); J(X, 400); J("MO.info(MO.g.P[1])", 900); cap('mo_info', y=200, h=440); J(X, 400); J("MO.svOn()", 3000); cap('mo_sight', y=200, h=460, ring='[data-m=sv]'); J("MO.svOff();MO.close()"); J("MO.g=null"); J("S.nick='小宇'"); go("MN.o={map:'eu',lap:18,bz:38,sh:'star',veh:'car',dice:2,catch:1,lv:2};MN.lobby(MN.o);MN.on=true;MN.host=true;MN.up=true;MN.code='1K7QMX';MN.S=[{u:myUid(),n:'小宇',c:'stu',v:'car'},{u:'x',n:'阿明',c:'man',v:'cloud'},{u:'y',n:'小美',c:'pri',v:'pumpkin'}];MN.lob()", 1200); cap('mo_net', y=80, h=470); J("MN.on=false;MN.host=false;MN.S=[];" + X)
+@G('mo3')
+def _():
+    MOG('tw'); J("const g=MO.g,p=g.P[1],i=MO.L&&g.T.findIndex(x=>x.t==='hx');p.cell='hosp';p.skip=1;p.at='hosp';p.pos=i;const q=g.P[2];q.cell='jail';q.skip=1;q.at='jail';q.pos=g.T.findIndex(x=>x.t==='jx');for(const k of [1,2]){const [x,z]=MO.spot(k,g.P[k].pos);MO.Z.D[k].G.position.x=x;MO.Z.D[k].G.position.z=z}const G=MO.Z.hosp.position,L=MO.Z.jail.position;MO.cs={t:1e15,v:new THREE.Vector3(G.x,.8,G.z),el:.42,f:7.5,yaw:Math.PI,q:4}", 2500); cap('mo_jail', y=235, h=410)
+    MOG('eu'); J("const g=MO.g;MO.doLab=1;MO.labIn&&MO.labIn({i:2})", 200) if False else None
+    MOG('eu'); J("const g=MO.g,p=g.P[2];p.cell='lab';p.skip=1;p.at='ufo';const [x,z]=MO.spot(2,p.pos);MO.Z.D[2].G.position.set(x,(MO.gyL?MO.gyL():MO.Z.D[2].G.position.y),z);const G=MO.Z.lab.G.position;MO.cs={t:1e15,v:new THREE.Vector3(G.x,.9,G.z),el:.4,f:8,yaw:Math.PI,q:4}", 2500); cap('mo_lab', y=235, h=410)
+    MOG('cn'); J("MO.sp=()=>1;window.__d=MO.doomLava?0:0;MO.disaster&&0;const T=MO.g.T.find(x=>x.t==='prop'&&x.own>=0);MO.lava?MO.lava(T.i):0", 200) if False else None
+    J("window.__v=0;MO.doomFx('lava').then(()=>window.__v=1)", 200)
+    for i in range(60):
+        a.wait(500)
+        if a.ev("(MO.g.sc||[]).some(s=>s.k==='volc2')"): break
+    a.wait(5000); cap('mo_dis', y=235, h=410)
+    J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321)", 5200); cap('mo_mg', y=20, h=520); J(X + "MO.close()")
+    MOG('jp'); J("MO.rideFx&&0;const g=MO.g,p=g.P[0];g.turn=0;const t=g.T.findIndex(x=>x.t==='rail');p.pos=t;const [x,z]=MO.spot(0,t);MO.Z.D[0].G.position.x=x;MO.Z.D[0].G.position.z=z;MO.focus(0,true);MO.draw()", 3000); J("MN.quiet=1;MO.ride(MO.g.P[0],MO.g.T[MO.g.P[0].pos].t)", 1300); cap('mo_ride', y=732 - 470, h=470); J(X + "MO.close()")
+    MOG('kr'); J("const p=MO.g.P[3];MO.g.turn=3;MO.focus(3);MO.banner('👼 天神祝福！椒椒得到一塊蓋好三棟房子的地',9e5);MO.say&&0;FX.burst('confetti',90)", 900); cap('mo_bless', y=230, h=400); J("MO.close()")
+RCD = '''DB.recs=['go','xq','wz','chess','go'].map((g,i)=>{const s=St.make(g);return {id:'r'+i,g,t:Date.now()-i*9e6,s:{...s,mv:Array(30+i*7).fill('x')},r:{w:i%2},me:0,lv:2+i%3,net:i==2}});DB.ptr=[['te',600],['te',-1050],['te',-250],['b2',120],['dk',0],['s7',30],['om',0]].map(([k,d],i)=>({id:'p'+i,k,t:Date.now()-i*47e5,n:21+i*3,net:i==4?1:0,lv:2,w:d>0?0:1,d,fav:i==1,sc:i==0?86:null,nm:['小宇','金爺','月牙','椒椒']}));await IDB.put('kv','mo:recs',[{id:'1',at:Date.now()-3e6,map:'tw',t:'🇹🇼 台灣・小滿、金爺、月牙、椒椒',w:'20 圈跑完',pl:0,as:512300,lap:20,g0:'{}',dec:Array(88).fill(1)},{id:'2',at:Date.now()-9e7,map:'jp',t:'🇯🇵 日本・小滿、金爺、月牙、椒椒',w:'只剩一人',pl:2,as:188400,lap:15,g0:'{}',dec:Array(51).fill(1)}]);'''
+LBS = "window.P0=(n,c,k,nn,m,st)=>({n,c,at:1,seen:Date.now()+1e7,iv:3e5,rm:k&&{c:'1K7QMX',k,n:nn,m,s:1,st}});S.lbOk=1;S.nick='小宇';LB.live=()=>true;LB.up=async()=>{};await LB.load();LB.P={A:P0('阿明','man','b2',2,4,0),B:P0('小美','pri','mj',3,4,0),C:P0('老王','cai','xq',2,2,1),D:P0('婷婷','stu')};const t=Date.now();LB.H=[['A','阿明','man','大家好，有人要玩大老二嗎？'],['B','小美','pri','我我我！等我一下'],['A','阿明','man','',{c:'1K7QMX',k:'b2',n:2,m:4,s:1,st:0}],['D','婷婷','stu','剛剛那局好刺激 😂']].map((x,i)=>({id:i,u:x[0],n:x[1],c:x[2],x:x[3],rm:x[4],at:t-6e4*(9-i)}));LB.me='72BUTDLNYYSH';LB.D.F={A:{n:'阿明',c:'man',st:'ok'},D:{n:'婷婷',c:'stu',st:'ok'},E:{n:'小明',c:'jun',st:'in'}};LB.D.un={D:2}"
+@G('net')
+def _():
+    J(LBS, 400)
+    for t, n in (('room', 'lb_room'), ('chat', 'lb_chat'), ('fr', 'lb_fr')): go(f"LB.open2('{t}')", 1000); cap(n, y=70, h=460)
+    go("INV.room('1K7QMX','b2')", 500); a.pg.wait_for_function("document.querySelector('.ivC img')", timeout=60000); a.wait(800); cap('net_card', '.ivC img', h=430)
+    go("SCAN.start=()=>{};SCAN.open();SCAN.hi=10;SCAN.lo=.6;SCAN.hw=true;SCAN.zoom(1);const c=await INV.card({t:'大老二',s:'阿明 邀你來一局',l:'房　號',b:'1K7QMX',c:PGS.b2.c,u:INV.url('1K7QMX','b2'),ids:['man','pri','cai']});c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%';$('.scV video').replaceWith(c)", 900); cap('scan', '.scV', h=460)
+    go("NET.lobby('b2')", 700); cap('net', y=80, h=440); J("TN.open('b2',{},2);TN.seats[1]={u:'x',n:'阿明',c:'jiao',seen:Date.now()};TN.seats[2]={u:'y',n:'小美',c:'mi',seen:Date.now()};document.querySelector('.sheet .shBody').innerHTML='<div class=ntW><div class=lbl>把房號告訴朋友</div><div class=ntC>1K7QMX</div><div id=ntP>'+TN.seatsHTML()+'<button class=btn>▶ 開始（3 人＋1 電腦）</button></div></div>'", 700); cap('net_wait', '.ntW', h=380); J('TN.off()')
+    go("Object.assign(TN,{on:true,host:true,st:true,k:'te',o:{lim:1,bb:20},me:0,seats:[{u:myUid(),n:'小宇',c:'stu'},{u:'x',n:'阿明',c:'man'},{u:'y',n:'小美',c:'pri'},{ai:1,n:'',c:'yue'}]});PT.net={sc:[8200,7600,8000,8200]};VK.sheet()", 700); cap('ppl', '[data-k]', h=360); J("PT.net=null;TN.off()")
+@G('rec')
+def _():
+    J(RCD); go("showTab('Home');REC.sheet()", 1200); cap('rec_all', y=96, h=470); J("document.querySelector('.sheet [data-f=te]').click()", 700); cap('rec_list', y=96, h=430); J(X + "DB.ptr=[];DB.recs=[];await IDB.put('kv','mo:recs',[])")
+    LAND(1); go("S.cast=['stu','bao','jie','dj'];S.ptSp='fast';S.t3d=false;PT.open('b2',{lv:2})", 2500); a.ev("async()=>{for(let i=0;i<4000&&!PT.done;i++){const v=PT.v;if(v&&v.turn===0&&!PT.sent){const g=b2g(v);PT.do({c:i%3?B2.ai(g,0,1,Math.random):(v.last?null:B2.ai(g,0,1,Math.random))})}await sleep(40)}}"); a.pg.wait_for_function("document.querySelector('.ptE')", timeout=60000); J('S.t3d=true;PT.draw()', 6000); cap('rec_end')
+    J("PT.close();await sleep(600);const c=await REC.load(REC.list()[0].id);window.XR=c;await RV.open(c)", 1200); J(X + "await RP.open(XR,0);RP.play(false);const x=XR.rv.L.find(y=>y.g<3);RP.seek(x?x.f:RP.n>>1)", 4000); cap('rec_play'); LAND(0); J("RV.open(XR)", 1200); cap('rec_rv', y=80, h=430)
+@G('set')
+def _():
+    go("S.aikey='';S.palette='earth';showTab('Set')", 900); cap('set_drop', '[data-seg=drop]', h=340, dy=90); cap('set_look', '[data-look-v=d3]', h=430, dy=110); cap('set_hap', '[data-seg=hapLv]', h=220); cap('set_ai', '#sA', h=330, dy=-20); go("ORI.sheet()", 700); cap('set_ori', y=80, h=430)
+    go("showTab('Set');GDR.st={acct:'xiaoyu@example.com',nm:'小宇',last:Date.now()-18e4,sz:214000,dev:'d',auto:true};GDR.can=()=>true;GDR.native=()=>true;GDR.draw()", 700); cap('set_gd', '.gdBox', h=330); J("GDR.st.acct=''"); cap('set_bak', '[data-a=exp]', h=210, dy=30); cap('set_upd', '#updCard', h=330); go("PWA.ua='iPhone';PWA.ios=true;PWA.inapp=false;PWA.go()", 700); cap('pwa', y=70, h=420)
+def fresh():
+    global a
+    if a: a.close()
+    a = App(W0, H0, eng=True, scale=2); J("S.sound=false;S.voice=false;S.nxSec='0';S.lbOk=1;for(const k in PGS)(S.ptSeen=S.ptSeen||{})[k]=1;S.ori={}")
+T3S = 0
+for n, f in F:
+    if only and n not in only: continue
+    fresh()
+    try: f()
+    except Exception: print('✗', n); traceback.print_exc(limit=2)
+    print(n, len(out), [e[:200] for e in a.err if 'GL Driver' not in e][:3], flush=True); json.dump(out, open(OUT, 'w'))
+if a: a.close()
+print(len(out), sum(len(x['s']) for x in out.values()) // 1024, 'KB')
