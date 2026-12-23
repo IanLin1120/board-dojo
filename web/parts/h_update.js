@@ -34,6 +34,9 @@ var Upd = {
       const v = await this.getJson('version.json'); lsSet('bd.updLast', {v, t: Date.now()});
       /* App：每個版本都下載安裝新的 APK，不再只換介面。網頁版：重新整理就是最新版 */
       const apk = this.apk(), nv = v.apkName || v.app;
+      if (IOSA) { if (!this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION); if (manual) toast('已經是最新版本 v' + APP_VERSION); return; }
+        this.say('有新版本 v' + v.app); const z = lsGet('bd.updZ', null); if (!manual && z && z.v === v.app && Date.now() - z.t < 12 * 3600e3) return;
+        this.dialog('🎉 有新版本 v' + esc(v.app), (v.notes ? `<div class="updN">${v.notes.split('；').map(esc).join('<br>')}</div>` : '') + '按「更新」會下載新的介面，大約 10 MB，好了會自動重新打開。不用接電腦，對局紀錄和設定都會保留。', [['⬇ 更新', () => self.iosUpd(v.app)], ['稍後', () => lsSet('bd.updZ', {v: v.app, t: Date.now()})]]); return; }
       if (!IS_APP) { if (!this.gt(v.app, APP_VERSION)) { this.say('已經是最新版本 v' + APP_VERSION); if (manual) toast('已經是最新版本 v' + APP_VERSION); return; }
         this.say('有新版本 v' + v.app);
         if (manual) this.dialog('有新版本 v' + esc(v.app), (v.notes ? esc(v.notes) + '<br><br>' : '') + '網頁版請開啟 GitHub 上的最新網頁版，或重新下載 HTML 檔。', [['🌐 開啟最新網頁版', () => openUrl(GH.pages)], ['稍後', null]]); return; }
@@ -45,6 +48,9 @@ var Upd = {
         [[this.native() ? '⬇ 下載並安裝' : '⬇ 下載最新版 APK', () => self.installLatest()], ['稍後', () => lsSet('bd.updZ', {v: nv, t: Date.now()})]]);
     } catch (e) { const m = e instanceof TypeError ? '網路連線失敗' : e.message; this.say('無法檢查更新：' + m); if (manual) toast('無法檢查更新：' + m, 3500); }
   },
+  iosUpd(v) { this.instAt = Date.now(); this.dialog('⬇ 更新到 v' + esc(v), '<div class="small muted">下載中，請不要關掉 App…</div><div class="prog ind" style="margin-top:8px"><i style="width:30%"></i></div>', [['在背景繼續', null]]); NB.webUpd(v); },
+  /* iPhone 外殼回報：空字串是成功 */
+  onIos(e) { this.instAt = 0; if (e) { this.dialog('更新沒有完成', esc(e), [['知道了', null]]); return; } const busy = (typeof MO !== 'undefined' && MO.el) || PT.el; if (busy) { this.dialog('✓ 新版已經下載好', '這一局玩完，下次打開 App 就是新版。', [['知道了', null]]); return; } NB.reload(); },
   async releases() {
     this.dialog('⬇ 下載 APK', '<div id="relL" class="small muted">讀取 GitHub 版本清單中…</div>', [['關閉', null]]);
     try { const L = await this.getJson('apks.json'), apk = this.apk(), box = $('#relL'); if (!box) return; box.className = '';
@@ -115,10 +121,10 @@ var Upd = {
   card() {
     const last = lsGet('bd.updLast', null), apk = this.apk();
     const row = (a, ic, t, s, extra) => `<button class="setR" data-a="${a}" style="width:100%;text-align:left"><span class="gRi">${ic}</span><div class="t"><b>${t}</b><small>${s}</small>${extra || ''}</div><span class="chev">›</span></button>`;
-    return `<div class="setR"><div class="t"><b>自動更新</b><small>${IS_APP ? '開啟時檢查，有新版就提醒下載安裝' : '開啟時檢查有沒有新版'}</small></div><button class="sw2 ${this.autoOn() ? 'on' : ''}" data-sw="autoUpd" role="switch" aria-checked="${this.autoOn()}"></button></div>` +
-      row('updChk', '🔄', '檢查更新', '目前版本 v' + APP_VERSION + (IS_APP ? '・APK v' + (apk || '?') : '・網頁版'),
+    return `<div class="setR"><div class="t"><b>自動更新</b><small>${IOSA ? '開啟時檢查，有新版按一下就換好，不用接電腦' : IS_APP ? '開啟時檢查，有新版就提醒下載安裝' : '開啟時檢查有沒有新版'}</small></div><button class="sw2 ${this.autoOn() ? 'on' : ''}" data-sw="autoUpd" role="switch" aria-checked="${this.autoOn()}"></button></div>` +
+      row('updChk', '🔄', '檢查更新', '目前版本 v' + APP_VERSION + (IOSA ? '・iPhone App v' + (apk || '?') : IS_APP ? '・APK v' + (apk || '?') : '・網頁版'),
         `<small id="updSt">${last ? '上次檢查 ' + new Date(last.t).toLocaleString('zh-TW', {hour12: false}).slice(0, -3) + (last.v && this.gt(last.v.app, APP_VERSION) ? '・有新版本 v' + esc(last.v.app) : '') : ''}</small>`) +
-      (IS_APP ? row('updApk', '⬇', '下載 APK 到手機', '可選最新版或任一舊版本') : row('updWeb', '🌐', '開啟線上最新網頁版', 'GitHub Pages 上永遠是最新版')) +
+      (IS_APP && !IOSA ? row('updApk', '⬇', '下載 APK 到手機', '可選最新版或任一舊版本') : row('updWeb', '🌐', '開啟線上最新網頁版', 'GitHub Pages 上永遠是最新版')) +
       row('updShare', '📤', '分享這個 App', '傳最新版 APK 下載網址');
   }
 };

@@ -6,9 +6,9 @@
    4. 每次開新局，電腦的角色和交通工具自動隨機
    ============================================================ */
 /* ---------- 單、雙 ---------- 目標用 -1（單）、-2（雙）表示，紀錄、線上、回放都走原本的路 */
-MOD.PAR = {c0: .4, c1: .32, d: .42, sk: 1.5};
-/* 天生容易擲出兩顆一樣的角色 */
-MOD.DBL = {man: .04, cai: .1, dj: .1, wu: .1};
+/* 兩顆一樣會多走一次。v3.19：選雙時從 42% 降到 30%，也不再有天生容易擲出一樣的角色（他們平均多走 4～10%），改成經過起點的獎金 */
+MOD.PAR = {c0: .4, c1: .32, d: .3, sk: 1.5};
+MOD.DBL = {};
 for (const k in MOD.DBL) if (MOD.SK[k]) MOD.SK[k][1] += `；擲出兩顆一樣的機率多 ${Math.round(MOD.DBL[k] * 100)}%`;
 /* 選雙、指針停得多準時，兩顆一樣的機率 */
 MOD.dblP = (p, acc, par) => { const B = MOD.DBL[p.id] || 0, c = MOD.PAR.c0 + MOD.PAR.c1 * acc; return par === -2 ? c * Math.min(.8, MOD.PAR.d + B * MOD.PAR.sk) + (1 - c) * (1 / 6 + B * 5 / 6) : par === -1 ? (1 - c) * (1 / 6) : 1 / 6 + B * 5 / 6; };
@@ -26,9 +26,9 @@ MO.dkBox = (P, n) => { const k = P.dk | 0; if (!k || n !== 2 && k < 2) return ''
 { const ar = MO.autoRoll; MO.autoRoll = q => { const r = ar(q), p = q && q.p; if (p && p.i === MO.mine() && !MO.afk && !MO.rp && !MN.ff && p.dk && q.nd !== 1) { if (p.dk === 2) { [[0, 260], [420, 260], [840, 420]].forEach(([t, ms]) => setTimeout(() => { if (MO.rq === q) thud(ms); }, t)); try { if (S.sound !== false) [0, .22, .44].forEach(t => Sfx.n(880, t, .16, 'square', .045, 660)); } catch (e) {} } else thud(60); } return r; }; }
 
 /* ---------- 玩家狀態 ---------- [圖示, 名稱, 說明, 剩多久, 好壞] */
-MO.stL = p => { const g = MO.g, f = p.fx || {}, L = [], t = n => `剩 ${n} 回合`, at = {hosp: ['🏥', '住院中', '這回合休息，還要付醫藥費'], ufo: ['🛸', '在外星人研究中心', '被抓走研究，暫時不能行動'], lab: ['🛸', '在外星人研究中心', '被抓走研究，暫時不能行動']}[p.at] || ['🚔', '坐牢中', '暫時不能擲骰'];
+MO.stL = p => { const g = MO.g, f = p.fx || {}, L = [], t = n => `剩 ${n} 回合`, at = {hosp: ['🏥', '住院中', '這回合休息，還要付醫藥費'], ufo: ['🛸', '在外星人研究中心', '被抓走研究，暫時不能行動'], lab: ['🛸', '在外星人研究中心', '被抓走研究，暫時不能行動']}[p.at] || ['🚔', '坐牢中', p.cmp ? `出來補發 $${n$(MOD.cmpV(p))} 和一張道具` : '暫時不能擲骰'];
   if (p.out) return [['💀', '破產', '已經出局', '', -1]]; if (p.skip > 0) L.push([...at, t(p.skip), -1]); if (f.turtle > 0) L.push(['🐢', '烏龜', '每次只能走 1 格', t(f.turtle), -1]); if (f.freeze > 0) L.push(['🧊', '地產冷凍', '自己的地收不到過路費', t(f.freeze), -1]); if (f.poor > 0) L.push(['👻', '窮神附身', '付錢多 30%，收錢少一半', t(f.poor), -1]); if (f.cursed) L.push(['🌑', '被詛咒', '下次擲骰一定踩到別人的地', '下次', -1]); if (p.hd) L.push(['💤', '閒錢警告', `現金太多沒投資，下次課 ${Math.round(MOD.HD.r[Math.min(3, p.hd)] * 100)}%`, '下次起點', -1]); if (p.loan) L.push(['🏦', '銀行貸款', `借了 $${n$(p.loan)}，結算時從資產扣掉`, '', -1]);
-  if (f.fortune > 0) L.push(['🧧', '財神附身', '自己的地過路費多 50%', t(f.fortune), 1]); if (p.shield > 0) L.push(['🛡️', '防護罩', '可以免付一次過路費', '1 次', 1]); if (MO.insOn && MO.insOn(p)) L.push(['☂️', '房屋保險', '房子整棟毀掉時賠六成', `剩 ${Math.max(1, p.ins.to - p.laps)} 圈`, 1]); if (f.bonus) L.push(['💵', '加薪', '下次經過起點領兩倍', '下次起點', 1]); if (p.fly) L.push(['✈️', '可以搭飛機', '下回合飛到任何一格', '下回合', 1]); if (f.remote) L.push(['🎮', '遙控骰子', '這次擲骰直接指定點數', '這次', 1]); if (f.dbl) L.push(['✖️', '加倍骰', '這次走兩倍的格數', '這次', 1]); if (f.shoe) L.push(['👟', '跳躍鞋', '這次多走 3 格', '這次', 1]); if (MOD.rvOn && MOD.rvOn(p)) L.push(['✨', '東山再起', '過路費有上限，買地打七折', '這一圈', 1]); return L; };
+  if (f.fortune > 0) L.push(['🧧', '財神附身', '自己的地過路費多 50%', t(f.fortune), 1]); if (p.shield > 0) L.push(['🛡️', '防護罩', '免付一次過路費，還能收購那塊地（第一圈也行）', '1 次', 1]); if (MO.insOn && MO.insOn(p)) L.push(['☂️', '房屋保險', '房子整棟毀掉時賠六成', `剩 ${Math.max(1, p.ins.to - p.laps)} 圈`, 1]); if (f.bonus) L.push(['💵', '加薪', '下次經過起點領兩倍', '下次起點', 1]); if (p.fly) L.push(['✈️', '可以搭飛機', '下回合飛到任何一格', '下回合', 1]); if (f.remote) L.push(['🎮', '遙控骰子', '這次擲骰直接指定點數', '這次', 1]); if (f.dbl) L.push(['✖️', '加倍骰', '這次走兩倍的格數', '這次', 1]); if (f.shoe) L.push(['👟', '跳躍鞋', '這次多走 3 格', '這次', 1]); if (MOD.rvOn && MOD.rvOn(p)) L.push(['✨', '東山再起', '過路費有上限，買地打七折', '這一圈', 1]); return L; };
 MO.stBox = p => { const L = MO.stL(p); return `<div class="iS"><div class="iSh"><b>狀態</b><small>${L.length ? `${L.length} 項` : ''}</small></div>${L.length ? `<ul>${L.map(([i, n, d, t, k]) => `<li class="${k > 0 ? 'gd' : 'bd'}"><i>${i}</i><span><b>${n}</b><small>${d}</small></span>${t ? `<em>${t}</em>` : ''}</li>`).join('')}</ul>` : '<p>狀態正常，沒有任何效果</p>'}</div>`; };
 
 /* ---------- 開新局：電腦的角色和交通工具自動隨機 ---------- */

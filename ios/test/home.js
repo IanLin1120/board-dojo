@@ -1,0 +1,13 @@
+window.__e=[];addEventListener('error',e=>__e.push(String(e.message)));addEventListener('unhandledrejection',e=>__e.push('P '+(e.reason&&e.reason.message||e.reason)));
+S.onboard=true;S.autoUpd=false;S.haptic=true;S.hapLv=2;saveS();sheets.slice().forEach(s=>s.close());showTab('Home');
+const R={app:IS_APP,ios:IOSA,ver:APP_VERSION,shell:NB.version(),sec:isSecureContext,subtle:!!(window.crypto&&crypto.subtle),md:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),gl2:!!document.createElement('canvas').getContext('webgl2'),wasm:typeof WebAssembly,sw:'serviceWorker' in navigator,origin:location.origin,ua:navigator.userAgent};
+const T=(n,f)=>Promise.race([Promise.resolve().then(f),new Promise((r,j)=>setTimeout(()=>j(new Error('逾時')),12000))]).then(v=>{R[n]=v},e=>{R[n]='ERR '+e.message});
+await T('idb',async()=>{await IDB.put('kv','ios:t',{a:1});const v=await IDB.get('kv','ios:t');await IDB.del('kv','ios:t');return v&&v.a===1});
+await T('ls',()=>{localStorage.setItem('z','1');return localStorage.getItem('z')==='1'});
+await T('worker',()=>new Promise((r,j)=>{const w=new Worker(URL.createObjectURL(new Blob(['postMessage(1)'],{type:'text/javascript'})));w.onmessage=()=>r(true);w.onerror=e=>j(new Error(e.message))}));
+await T('pages',async()=>{const v=await(await fetch(GH.pages+'version.json?t='+Date.now(),{cache:'no-store'})).json();return v.app});
+await T('wss',()=>new Promise((r,j)=>{const w=new WebSocket('wss://broker.emqx.io:8084/mqtt','mqtt');w.onopen=()=>{w.close();r(true)};w.onerror=()=>j(new Error('連不上'))}));
+await T('audio',async()=>{const c=new (window.AudioContext||webkitAudioContext)();return c.state+' '+c.sampleRate});
+await T('paste',()=>{NB.copy('測試123');return new Promise(r=>setTimeout(()=>r('略過'),200))});
+buzz(20);await sleep(80);NB.vibrate2(120,200);await sleep(600);
+R.safe=getComputedStyle(document.documentElement).getPropertyValue('--sat')||'';R.err=__e;R.size=[innerWidth,innerHeight];return JSON.stringify(R);

@@ -12,7 +12,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const IS_APP = typeof window.NB === 'object' && !!window.NB; const NB = window.NB || {};
+const IS_APP = typeof window.NB === 'object' && !!window.NB; const NB = window.NB || {}; /* iPhone 的 App 外殼（ios/）：有原生震動，更新時只換介面 */ const IOSA = IS_APP && NB.os === 'ios';
 const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };

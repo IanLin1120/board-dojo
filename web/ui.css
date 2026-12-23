@@ -117,7 +117,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .mtG{position:absolute;z-index:38;left:50%;top:61%;width:min(92%,34rem);transform:translate(-50%,-50%) scale(1.06);text-align:center;pointer-events:none;opacity:0;transition:opacity .6s,transform 1.2s}.mtG.on{opacity:1;transform:translate(-50%,-50%)}
 .mtG span{display:inline-block;padding:.5rem 1.2rem;font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;font-weight:900;font-size:1.45rem;line-height:1.55;letter-spacing:.06em;color:#fff6d2;text-shadow:0 0 4px #7a4a00,0 1px 3px #5a3400,0 0 18px rgba(255,214,110,.95),0 0 40px rgba(255,190,70,.7)}
 .mtG.ev span{color:#ffd9d2;text-shadow:0 0 4px #2a0000,0 1px 3px #200,0 0 16px rgba(255,50,30,.95),0 0 44px rgba(150,0,30,.85)}
-.mo.land .mtT{top:46%}.mo.land .mtT i{width:4.6rem;height:4.6rem}.mo.land .mtG{top:66%}
+.mo.land .mtT{top:46%}.mo.land .mtT i{width:4.6rem;height:4.6rem}
 /* ---------- 世界末日：畫面全部留給災難 ---------- */
 .imL{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .55s}.imL.off{opacity:0}
 #mo7.imm .moT,#mo7.imm .moPs,#mo7.imm .moZ,#mo7.imm .moMs,#mo7.imm .mtC,#mo7.imm .moB,#mo7.imm .moH,#mo7.imm .moSay,#mo7.imm .moPin,#mo7.imm .moMk,#mo7.imm .moFx{opacity:0!important;pointer-events:none;transition:opacity .35s}#mo7 .moT,#mo7 .moPs,#mo7 .moZ,#mo7 .moB{transition:opacity .35s}
@@ -163,7 +163,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .nudge{animation:ndg .34s}@keyframes ndg{0%,100%{translate:0 0}20%{translate:-7px 0}45%{translate:6px 0}70%{translate:-4px 0}88%{translate:2px 0}}
 /* 神靈在場：收起旁邊的按鈕，台詞放在下方，不擋到臉 */
 #mo7.gods .moZ,#mo7.gods .mtC,#mo7.gods .moMs{opacity:0;pointer-events:none;transition:opacity .3s}
-#mo7:not(.land) .mtG{top:auto;bottom:calc(3.6rem + var(--sab,0px));transform:translate(-50%,0) scale(1.06)}#mo7:not(.land) .mtG.on{transform:translate(-50%,0)}
+#mo7 .mtG{transform:translate(-50%,0) scale(1.05)}#mo7 .mtG.on{transform:translate(-50%,0)}#mo7 .mtG span{padding:.1rem .3rem;font-size:1.16rem;line-height:1.4;text-wrap:balance}
 /* ---------- 擲骰：單、雙 ---------- */
 #mo7 .moAh{align-items:stretch;gap:.45rem}
 .moPar{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;flex:1;min-width:0}
