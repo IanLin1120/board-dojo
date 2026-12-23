@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: [god, man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu, wu, ala]
+        c: [god]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,41 +37,8 @@ jobs:
             out/*.ogg
             log-*.txt
           retention-days: 7
-  nan:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        c: [niu, ma]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - name: 下載開源模型
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin librosa 'setuptools<81'
-          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
-          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia tts-models/vits-mms-nan asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
-          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"
-          git clone -q https://github.com/myshell-ai/OpenVoice ov; mkdir -p ovc
-          for f in config.json checkpoint.pth; do curl -sSfL -o ovc/$f https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/$f; done; ls -la . ovc
-      - name: 合成
-        run: |
-          set -o pipefail
-          TTS="$HOME/tts/" OUT="$PWD/out/" OV="$HOME/tts/ov" OVC="$HOME/tts/ovc" NT=4 python tools/voice/gen_talk.py ${{ matrix.c }} | tee log-${{ matrix.c }}.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: talk-${{ matrix.c }}
-          path: |
-            out/*.ogg
-            log-*.txt
-          retention-days: 7
   pack:
-    needs: [gen, nan]
+    needs: [gen]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -80,6 +47,6 @@ jobs:
         with: {pattern: 'talk-*', path: out, merge-multiple: true}
       - name: 打包
         run: |
-          python3 tools/voice/pack_talk.py "$PWD/out/out/"; cat out/log-*.txt > voices/t1/log.txt
+          python3 tools/voice/pack_talk.py "$PWD/out/out/"; cat out/log-*.txt >> voices/t1/log.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add voices/t1; git commit -m "大富翁對話與天神惡魔語音 t1 [skip ci]" && git push

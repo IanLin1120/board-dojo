@@ -38,10 +38,15 @@ GOD = {
 'beel': dict(sid=102, pitch=.72, speed=.86, fx='evil', L='貪心的味道，真香。|全部，都給我吃掉！|聽見了嗎？我的蒼蠅大軍。'),
 'yama': dict(sid=94, pitch=.7, speed=.78, fx='evil', L='堂下何人，報上名來！|善惡到頭，終須有報！|生死簿上，寫得清清楚楚！'),
 }
+# 系統提醒（清楚親切的女聲，不加特效）
+SYS = '輪到你囉！|換你了，請擲骰！|該你出手囉！'
 def rows(c):
     """展開成 [(代號, 字幕, 白話字或 None, 情緒)]"""
     return [(f'{k}{j}', x.split('#')[0], (x.split('#') + [None])[1], EM_OF[k]) for k in CAT for j, x in enumerate(T[c].get(k, '').split('|')) if x]
+def web():
+    """給 App 用的字幕"""
+    return {'c': {c: {k: [x.split('#')[0] for x in T[c].get(k, '').split('|') if x] for k in CAT} for c in T}, 'god': {g: q['L'].split('|') for g, q in GOD.items()}, 'sys': SYS.split('|')}
 if __name__ == '__main__':
-    import json, collections
+    import json, collections, os; json.dump(web(), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'web', 'talk.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     for c in T: print(c, len(rows(c)), end='　')
     A = [r[1] for c in T for r in rows(c)]; print('\n共', len(A), '句，重複', [x for x, n in collections.Counter(A).items() if n > 1])

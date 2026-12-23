@@ -35,6 +35,8 @@ if who == 'god':
             em = 'n' if q['fx'] == 'holy' else 'sly'; r, rt, sr = gen5.ref(g, em); B = gen5.best(t, r, rt, sr, q['speed'], NC, 3)
             if not B or B[3] < .8: B = gen5.plain(g, t) or B
             enc(fx(B[1], B[2], q['fx']), B[2], f); print(g, f'say{j}', t, '相似', round(B[3], 2), flush=True)
+    gen5.CH['sys'] = (43, 1.05, 1.02, 1.0)
+    for j, t in enumerate(talk.SYS.split('|')): gen5.make('sys', f'say{j}', t, 'joy', NC)
 elif lines.V[who].get('nan'):
     import nan6; nan6.main([who])
 else:
