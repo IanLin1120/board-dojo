@@ -2,17 +2,23 @@
    大富翁 v3.11（五）：國家地圖的模型（房子、樹、車、人、動物）與共用材質
    ============================================================ */
 GEO.uN = {value: 0};   /* 夜晚程度 */
+GEO.uWd = {value: {x: 0, y: 0, z: 1, w: 0, set(x, y, z, w) { this.x = x; this.y = y; this.z = z; this.w = w; }}};   /* 颱風中心、半徑、強度 */
 /* 一個材質畫全部小模型：頂點色 × 每個實例自己的顏色；窗戶在著色器裡算，晚上會亮 */
-GEO.mat = () => { if (GEO.gm) return GEO.gm; const m = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .82, metalness: 0}); m.envMapIntensity = .55; m.onBeforeCompile = s => { s.uniforms.uNk = GEO.uN; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aF;attribute vec3 iR;varying vec3 vGf;varying vec3 vGp;varying vec3 vGn;varying float vGs;').replace('#include <color_vertex>', `vColor=color;
+GEO.mat = () => { if (GEO.gm) return GEO.gm; const m = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .82, metalness: 0}); m.envMapIntensity = .55; m.onBeforeCompile = s => { s.uniforms.uNk = GEO.uN; s.uniforms.uWd = GEO.uWd; s.uniforms.uTm = MO.uT3(); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aF;attribute vec3 iR;uniform vec4 uWd;uniform float uTm;varying vec3 vGf;varying vec3 vGp;varying vec3 vGn;varying float vGs;').replace('#include <color_vertex>', `vColor=color;
 #ifdef USE_INSTANCING_COLOR
 vColor.rgb*=aF.x>1.5?iR:mix(vec3(1.),instanceColor.rgb,aF.x);
 #endif
 vGf=aF;vGn=normal;vGp=position;vGs=0.;
 #ifdef USE_INSTANCING
 vGp*=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vGs=fract(dot(instanceMatrix[3].xz,vec2(12.9898,78.233)));
-#endif`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNk;varying vec3 vGf;varying vec3 vGp;varying vec3 vGn;varying float vGs;float gLit;').replace('#include <color_fragment>', `#include <color_fragment>
+#endif`).replace('#include <project_vertex>', `vec4 mvPosition=vec4(transformed,1.);
+#ifdef USE_INSTANCING
+mvPosition=instanceMatrix*mvPosition;
+if(aF.z<-.5){vec4 o=instanceMatrix*vec4(0.,0.,0.,1.);vec2 d=o.xz-uWd.xy;float l=length(d),s=uWd.w*smoothstep(uWd.z,uWd.z*.15,l),h=max(0.,position.y-.04);vec2 t=vec2(-d.y,d.x)/max(l,.01);float g=sin(uTm*(1.6+s*9.)+o.x*3.+o.z*2.);mvPosition.xz+=t*s*(1.+g*.22)*h*h*7.+vec2(g*.05,cos(uTm*1.3+o.z*3.)*.04)*h*(1.-s);mvPosition.y-=s*h*h*2.4;}
+#endif
+mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uNk;varying vec3 vGf;varying vec3 vGp;varying vec3 vGn;varying float vGs;float gLit;').replace('#include <color_fragment>', `#include <color_fragment>
 gLit=0.;if(vGf.y>.5&&abs(vGn.y)<.5){vec2 g=vec2((abs(vGn.x)>abs(vGn.z)?vGp.z:vGp.x)/.052+.5,vGp.y/.072);vec2 f=fract(g),id=floor(g);float h=fract(sin(dot(id,vec2(41.3,17.7))+vGs*91.7+vGn.x*3.+vGn.z*7.)*4375.5);float w=step(.2,f.x)*step(f.x,.8)*step(.26,f.y)*step(f.y,.8)*step(.02,vGp.y);float a=smoothstep(.3,.8,max(fwidth(g.x),fwidth(g.y)));w=mix(w,.32,a);h=mix(h,.5,a);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.1,.17,.25),vec3(.3,.45,.58),h),w*.82);gLit=w*mix(step(h,.6),.6,a);}`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-totalEmissiveRadiance+=mix(vec3(1.,.66,.3),vec3(.62,.82,1.),step(.86,fract(vGs*7.3)))*gLit*uNk*.85+diffuseColor.rgb*(vGf.z*(.22+uNk*1.7)+uNk*.1);`); }; m.customProgramCacheKey = () => 'geoP'; return GEO.gm = m; };
+totalEmissiveRadiance+=mix(vec3(1.,.66,.3),vec3(.62,.82,1.),step(.86,fract(vGs*7.3)))*gLit*uNk*.85+diffuseColor.rgb*(max(vGf.z,0.)*(.22+uNk*1.7)+uNk*.1);`); }; m.customProgramCacheKey = () => 'geoP'; return GEO.gm = m; };
 /* 積木：把形狀直接疊進同一份頂點資料。f = [染色(0 不染、1 主色、2 屋頂色), 有沒有窗, 發光] */
 GEO.gb = () => { const P = [], N = [], C = [], F = [], I = [], cl = new THREE.Color(), v = (x, y, z, a, b, c, f, k) => { P.push(x, y, z); N.push(a, b, c); C.push(cl.r * k, cl.g * k, cl.b * k); F.push(f[0], f[1], f[2]); return P.length / 3 - 1; }, Z = [0, 0, 0];
   const q4 = (a, b, c, d, f, k) => { const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = d[0] - a[0], wy = d[1] - a[1], wz = d[2] - a[2]; let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l; const i = v(...a, nx, ny, nz, f, k || 1); v(...b, nx, ny, nz, f, k || 1); v(...c, nx, ny, nz, f, k || 1); v(...d, nx, ny, nz, f, k || 1); I.push(i, i + 1, i + 2, i, i + 2, i + 3); };
@@ -24,7 +30,7 @@ GEO.gb = () => { const P = [], N = [], C = [], F = [], I = [], cl = new THREE.Co
     quad: (a, b, c, d, cc, f, k) => { cl.set(cc); q4(a, b, c, d, f || Z, k); return o; }, both: (a, b, c, d, cc, f, k) => { cl.set(cc); q4(a, b, c, d, f || Z, k); q4(d, c, b, a, f || Z, (k || 1) * .8); return o; },
     geo() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('aF', new THREE.Float32BufferAttribute(F, 3)); g.setIndex(I); return g; }}; return o; };
 /* ---------- 模型庫（y=0 是地面，車頭朝 +z） ---------- */
-{ const W = [1, 1, 0], T = [1, 0, 0], RF = [2, 0, 0], E = [0, 0, 1], tk = (b, h, r, c) => b.cyl(r * .7, r, h, 0, 0, 0, c || '#6b4c30', null, 6);
+{ const W = [1, 1, 0], T = [1, 0, 0], SW = [1, 0, -1], RF = [2, 0, 0], E = [0, 0, 1], tk = (b, h, r, c) => b.cyl(r * .7, r, h, 0, 0, 0, c || '#6b4c30', null, 6);
 GEO.PR = {
   gable: b => b.box(.23, .14, .2, 0, 0, 0, '#ffffff', W).gable(.28, .11, .25, 0, .14, 0, '#ffffff', RF, ['#ffffff', T]).box(.035, .09, .035, .06, .17, -.05, '#8a6a58').box(.05, .075, .012, 0, 0, .1, '#6b4630'),
   hip: b => b.box(.24, .13, .21, 0, 0, 0, '#ffffff', W).hip(.31, .1, .28, 0, .125, 0, '#ffffff', RF, .4).box(.03, .018, .13, 0, .215, 0, '#ffffff', RF).box(.055, .08, .012, 0, 0, .104, '#5a4030'),
@@ -41,13 +47,13 @@ GEO.PR = {
   barn: b => b.box(.24, .13, .3, 0, 0, 0, '#a83a2c').gable(.27, .11, .32, 0, .13, 0, '#d8dce0', null, ['#a83a2c']).box(.1, .1, .012, 0, 0, .15, '#f2ece0').cyl(.05, .05, .24, .2, 0, -.05, '#dfe4e8', null, 10).ico(.05, .2, .24, -.05, '#c8ced4'),
   neo: b => { b.box(.22, .5, .22, 0, 0, 0, '#ffffff', W, {tx: .84, tz: .84}); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([s, t]) => b.box(.014, .5, .014, s * .108, 0, t * .108, '#ffffff', [2, 0, 1], {})); return b.box(.2, .014, .2, 0, .5, 0, '#ffffff', [2, 0, 1]).cyl(.003, .005, .12, 0, .51, 0, '#cfe8ff', null, 5); },
   /* 樹 */
-  broad: b => { tk(b, .13, .022); return b.ico(.105, 0, .21, 0, '#ffffff', T, 1, .92, 1, 1, .12).ico(.07, .075, .165, .03, '#eef4dc', T, 1, .9, 1, 0, .1).ico(.066, -.07, .175, -.035, '#e4ecd0', T, 1, .9, 1, 0, .1); },
-  conif: b => { tk(b, .07, .018); return b.cyl(.02, .1, .13, 0, .055, 0, '#dfe8d8', T, 8, {dk: .62}).cyl(.012, .078, .12, 0, .14, 0, '#ffffff', T, 8, {dk: .66}).cyl(0, .052, .11, 0, .225, 0, '#ffffff', T, 8, {dk: .7}); },
-  palm: b => { b.cyl(.011, .017, .14, 0, 0, 0, '#a8845a', null, 6).cyl(.009, .011, .13, .012, .135, 0, '#a8845a', null, 6); for (let i = 0; i < 7; i++) { const a = i * .8976, c = Math.cos(a), s = Math.sin(a), x = .012, y = .268, m = [x + c * .075, y + .028, s * .075], e = [x + c * .15, y - .035, s * .15], w = .024; b.both([x, y, 0], [m[0] - s * w, m[1], m[2] + c * w], e, [m[0] + s * w, m[1], m[2] - c * w], '#ffffff', T, .8 + (i % 3) * .12); } return b.ico(.014, .02, .255, .012, '#8a5a2a', null, 1, 1, 1, 0); },
-  acacia: b => { b.cyl(.012, .02, .15, 0, 0, 0, '#7a5c3c', null, 6).box(.012, .09, .012, .03, .12, 0, '#7a5c3c', null, {sh: 0}); return b.ico(.15, .01, .235, 0, '#ffffff', T, 1.15, .28, 1, 1, .1).ico(.09, -.05, .27, .03, '#f0f4dc', T, 1.1, .3, 1, 0, .1); },
-  gum: b => { b.cyl(.011, .02, .2, 0, 0, 0, '#d9cdb8', null, 6); return b.ico(.085, .03, .25, 0, '#ffffff', T, 1.1, .8, 1, 1, .14).ico(.06, -.055, .2, .02, '#eef2e0', T, 1.1, .75, 1, 0, .12); },
+  broad: b => { tk(b, .13, .022); return b.ico(.105, 0, .21, 0, '#ffffff', SW, 1, .92, 1, 1, .12).ico(.07, .075, .165, .03, '#eef4dc', SW, 1, .9, 1, 0, .1).ico(.066, -.07, .175, -.035, '#e4ecd0', SW, 1, .9, 1, 0, .1); },
+  conif: b => { tk(b, .07, .018); return b.cyl(.02, .1, .13, 0, .055, 0, '#dfe8d8', SW, 8, {dk: .62}).cyl(.012, .078, .12, 0, .14, 0, '#ffffff', SW, 8, {dk: .66}).cyl(0, .052, .11, 0, .225, 0, '#ffffff', SW, 8, {dk: .7}); },
+  palm: b => { b.cyl(.011, .017, .14, 0, 0, 0, '#a8845a', null, 6).cyl(.009, .011, .13, .012, .135, 0, '#a8845a', null, 6); for (let i = 0; i < 7; i++) { const a = i * .8976, c = Math.cos(a), s = Math.sin(a), x = .012, y = .268, m = [x + c * .075, y + .028, s * .075], e = [x + c * .15, y - .035, s * .15], w = .024; b.both([x, y, 0], [m[0] - s * w, m[1], m[2] + c * w], e, [m[0] + s * w, m[1], m[2] - c * w], '#ffffff', SW, .8 + (i % 3) * .12); } return b.ico(.014, .02, .255, .012, '#8a5a2a', null, 1, 1, 1, 0); },
+  acacia: b => { b.cyl(.012, .02, .15, 0, 0, 0, '#7a5c3c', null, 6).box(.012, .09, .012, .03, .12, 0, '#7a5c3c', null, {sh: 0}); return b.ico(.15, .01, .235, 0, '#ffffff', SW, 1.15, .28, 1, 1, .1).ico(.09, -.05, .27, .03, '#f0f4dc', SW, 1.1, .3, 1, 0, .1); },
+  gum: b => { b.cyl(.011, .02, .2, 0, 0, 0, '#d9cdb8', null, 6); return b.ico(.085, .03, .25, 0, '#ffffff', SW, 1.1, .8, 1, 1, .14).ico(.06, -.055, .2, .02, '#eef2e0', SW, 1.1, .75, 1, 0, .12); },
   cactus: b => b.cyl(.024, .028, .2, 0, 0, 0, '#5a8f52', null, 8).ico(.024, 0, .2, 0, '#5a8f52', null, 1, 1, 1, 0).cyl(.016, .016, .08, .055, .1, 0, '#5a8f52', null, 7).box(.05, .02, .02, .035, .095, 0, '#5a8f52').cyl(.015, .015, .06, -.05, .13, 0, '#5a8f52', null, 7).box(.045, .02, .02, -.03, .125, 0, '#5a8f52'),
-  bush: b => b.ico(.045, 0, .03, 0, '#ffffff', T, 1.2, .8, 1, 1, .2).ico(.03, .045, .02, .02, '#f0ecd8', T, 1.1, .8, 1, 0, .2),
+  bush: b => b.ico(.045, 0, .03, 0, '#ffffff', SW, 1.2, .8, 1, 1, .2).ico(.03, .045, .02, .02, '#f0ecd8', SW, 1.1, .8, 1, 0, .2),
   neon: b => b.cyl(.008, .014, .13, 0, 0, 0, '#8fa8d8', null, 6).ico(.075, 0, .2, 0, '#ffffff', [1, 0, .7], 1, 1.15, 1, 0),
   /* 人：走路、戴帽子 */
   man: b => b.box(.02, .06, .022, -.014, 0, 0, '#3a4256').box(.02, .06, .022, .014, 0, 0, '#3a4256').cyl(.022, .032, .068, 0, .055, 0, '#ffffff', T, 8).box(.014, .055, .016, -.036, .062, .004, '#ffffff', T).box(.014, .055, .016, .036, .062, .004, '#ffffff', T).ico(.031, 0, .15, 0, '#f0c8a4', null, 1, 1.05, 1).ico(.033, 0, .158, -.006, '#ffffff', RF, 1.02, .86, 1, 1),
