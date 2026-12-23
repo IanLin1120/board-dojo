@@ -84,11 +84,11 @@ Object.assign(MO, {
     if (k === 'wind') { const x = B.length ? B[MO.rnd() * Math.min(3, B.length) | 0] : null; await MO.dv(k, x && [x], T); if (!x) { await MO.w(300); return cost(MOD.amt(g, 1000), '颱風吹壞了屋頂'); } await MO.dvPad(k, x); await down(x, 1); MO.banner(`🌀 颱風掃過${esc(x.n)}，降一級`, 2200); return MO.w(800); }
     if (k === 'meteor') { const x = B[0]; await MO.dv(k, x && [x], T); if (!x) { await MO.w(300); return cost(MOD.amt(g, 1800), '隕石砸壞了座駕'); } await MO.dvPad(k, x); await down(x, 2); MO.banner(`☄️ 隕石砸中${esc(x.n)}，連降兩級`, 2400); return MO.w(900); }
     if (k === 'ufo') { if (Z) { MO.dv(k, null, T); await MO.dvUfo(T); }
-      T.skip = 1; T.at = 'ufo'; MO.log(T.i, `${MO.cn(T.i)}被外星人抓走，停一回合`); MO.banner(`🛸 ${who}被外星人抓走了！停一回合`, 2400); return MO.w(900); }
+      T.skip = 1; T.at = 'ufo'; MO.log(T.i, `${MO.cn(T.i)}被外星人抓去研究中心，停一回合`); MO.banner(`🛸 ${who}被抓去外星人研究中心，停一回合`, 2600); await MO.labIn(T); MO.draw(); return MO.w(700); }
     if (k === 'crash') { if (Z) await MO.dvCrash(T);
       MO.banner(`🚑 ${who}突然被車撞到，送醫院休息一回合`, 2400); MO.log(T.i, `${MO.cn(T.i)}出車禍送醫院`); await MO.w(800); return MO.lock(T, 'hosp'); } }
 });
 /* 存原本的函式再包一層 */
 { const sc0 = MO.scene; MO.scene = async () => { await sc0(); if (MO.Z && MO.Z.tiles) MO.stones(); MO.dzPlan(MO.g); };
-  const tu0 = MO.turn; MO.turn = async p => { if (p.skip > 0 && p.at === 'ufo') { p.skip--; if (!p.skip) p.rel = 1; MO.banner(`🛸 ${esc(MO.cn(p.i))}還在外星人的飛碟上，休息一回合`); MO.log(p.i, `${MO.cn(p.i)}在飛碟上休息`); await MO.w(1500); return; } await tu0(p); await MO.dzCheck(); };
+  const tu0 = MO.turn; MO.turn = async p => { if (p.skip > 0 && p.at === 'ufo') { p.skip--; if (!p.skip) p.rel = 1; MO.focus(p.i); MO.banner(`👽 ${esc(MO.cn(p.i))}在外星人研究中心做檢查，休息一回合`); MO.log(p.i, `${MO.cn(p.i)}在外星人研究中心休息`); await MO.w(1500); return; } await tu0(p); await MO.dzCheck(); };
   const pay0 = MO.pay; MO.pay = async (p, a, to, why) => { const v = await pay0(p, a, to, why); if (to && to !== 'pot' && v > 0) MO.coins(p.i, to.i, v); return v; }; }
