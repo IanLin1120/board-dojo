@@ -1,0 +1,8 @@
+"""角色技能平衡：很多局全部電腦，算每位角色平均分到幾成資產（四人局的理想是 25%）和勝率。skbal.py 局數 圈數 [JSON 覆寫：{"P":{...},"A":{...},"cap":30000}] [種子]"""
+import sys, json, time
+from h import App; from sim import JS
+def run(n, lap, ov, ids=None, np=4, lv=3):
+    a=App(300,400,scale=1); a.ev("()=>{const R=setTimeout.bind(window),ch=new MessageChannel(),q=[];ch.port1.onmessage=()=>{const f=q.shift();if(f)f()};window.setTimeout=(f,d,...a)=>{if((d||0)<=400){q.push(()=>f(...a));ch.port2.postMessage(0);return 0}return R(f,d,...a)};S.sound=false;S.haptic=false;Sfx.play=()=>{};Sfx.n=()=>{};window.requestAnimationFrame=f=>window.setTimeout(()=>f(performance.now()),0);MO.pip=()=>{};MO.msPip&&(MO.msPip=()=>{});MO.draw=()=>{};{const L={},l0=MO.lay;MO.lay=g=>{const k=g.o.map+g.T.length;return L[k]||(L[k]=l0(g))}};MO.say=()=>{};if(window.MT||typeof MT!=='undefined'){MT.conv=async()=>{};MT.god=()=>{}}window.toast=()=>{}}")
+    a.ev("o=>{if(o.P)Object.assign(MOD.skP,o.P);if(o.A)MOD.skA=o.A;if(o.B)MOD.skB=Object.assign(MOD.skB,o.B);if(o.cap)MOD.SKCAP=o.cap;if(o.x)eval(o.x)}",ov); r=a.ev(JS,dict(n=n,lap=lap,np=np,maps=['tw','jp','eu','us','af','kr','sea'],lv=lv,ids=ids or [])); e=[x for x in a.err if 'GL Driver' not in x][:2]; a.close(); return r['ST'],r['bad'],e
+if __name__=='__main__':
+    n,lap=int(sys.argv[1]),int(sys.argv[2]); ov=json.loads(sys.argv[3]) if len(sys.argv)>3 else {}; t=time.time(); T,bad,e=run(n,lap,ov); json.dump(T,open(f'/tmp/sk_{sys.argv[4] if len(sys.argv)>4 else 0}.json','w')); print(round(time.time()-t),'秒 異常',bad,e); print(' '.join(f"{k}:{T['wr'][k]/v:.3f}/{T['win'].get(k,0)/v:.2f}({v})" for k,v in sorted(T['app'].items(),key=lambda x:-T['wr'][x[0]]/x[1])))

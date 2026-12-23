@@ -1,7 +1,7 @@
 /* ============================================================
    大富翁 v3.9：天罰、天神祝福、逆轉天命——金額都跟著圈數和差距走，次數有上限
    ============================================================ */
-MOD.RV = 40;
+MOD.RV = 41;
 /* 第一名領先多少：跟「其他人的平均」比，不是只跟第二名比（兩個人一起有錢時也罰得到） */
 MOD.ahead = g => { const L = MOD.rich(g).filter(q => !q.out); if (L.length < 2) return {L, r: 1}; const o = L.slice(1).reduce((s, q) => s + Math.max(0, MOD.worth(g, q)), 0) / (L.length - 1); return {L, r: MOD.worth(g, L[0]) / Math.max(1, o)}; };
 /* 天罰：第 3 圈起，領先平均 1.4 倍以上才會；越領先機率越高（每人走完一次最多約三成六）；兩次至少隔一圈（15 圈以上的長局隔兩圈）；一局上限 2＋圈數÷5；15% 躲得過 */
@@ -46,7 +46,7 @@ MO.bolt = async c => { const Z = MO.Z; if (!Z) return; const G = new THREE.Group
 /* 祝福：金色光柱照在他身上，金幣和星星落下來 */
 MO.grace = async i => { const Z = MO.Z, d = Z && Z.D[i]; if (!d) return; MO.focus(i); await MO.w(350); const m = MO.addM(MO.splT(), '#ffd98a', 0), b = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 4.6), m); Z.s.add(b); await MO.anim(1300, k => { const v = d.G.position; b.position.set(v.x, 3.25, v.z); if (Z.yaw != null) b.rotation.y = Z.yaw; m.opacity = .6 * Math.min(1, k * 4) * Math.min(1, (1 - k) * 4); if (Math.random() < .35) MO.fxA(v.x + (Math.random() - .5) * .9, 3.4, v.z + (Math.random() - .5) * .9, Math.random() < .5 ? '🪙' : '✨', 1, {sp: .15, up: -1.4, s: .34, life: 1.2}); }); Z.s.remove(b); b.geometry.dispose(); m.dispose(); };
 /* ---------- 阿拉丁的技能：神燈三願。一局最多三次 ---------- */
-{ const ps = MO.pass; MO.pass = async (p, exact) => { await ps(p, exact); const g = MO.g; if (p.id !== 'ala' || p.out || (p.wsN || 0) >= 3 || p.laps >= g.o.lap || MO.rnd() >= MOD.skP.ala) return; p.wsN = (p.wsN || 0) + 1; MO.skFx(p); MO.focus(p.i, true); MO.grace(p.i); MO.say(p.i, 'nice'); const nm = esc(MO.cn(p.i)), no = `第 ${p.wsN} 個願望`, U = g.T.filter(x => x.own === p.i && x.lv < 4), q = MO.rnd();
+{ const ps = MO.pass; MO.pass = async (p, exact) => { await ps(p, exact); const g = MO.g; if (p.id !== 'ala' || p.out || (p.wsN || 0) >= MOD.skP.ala2 || p.laps >= g.o.lap || MO.rnd() >= MOD.skP.ala) return; p.wsN = (p.wsN || 0) + 1; MO.skFx(p); MO.focus(p.i, true); MO.grace(p.i); MO.say(p.i, 'nice'); const nm = esc(MO.cn(p.i)), no = `第 ${p.wsN} 個願望`, U = g.T.filter(x => x.own === p.i && x.lv < 4), q = MO.rnd();
   if (q < .4 && U.length) { const x = U[MO.rnd() * U.length | 0]; MO.banner(`🧞 神燈精靈實現${nm}的${no}：${esc(x.n)}免費升一級`, 2200); MO.log(p.i, `🧞 ${MO.cn(p.i)}許願：${x.n}升一級`); await MO.w(700); await MO.up(p, x, true); }
   else if (q < .65 && p.items.length < 3) { const I = MOD.IT[MO.rnd() * MOD.IT.length | 0]; p.items.push(I.id); MO.banner(`🧞 神燈精靈實現${nm}的${no}：得到「${I.i} ${I.n}」`, 2200); MO.log(p.i, `🧞 ${MO.cn(p.i)}許願：得到${I.n}`); MO.draw(); await MO.w(900); }
   else { const v = MOD.skAmt(p); MO.banner(`🧞 神燈精靈實現${nm}的${no}：金幣雨 +$${n$(v)}`, 2200); await MO.earn(p, v, ''); MO.log(p.i, `🧞 ${MO.cn(p.i)}許願：得到 $${n$(v)}`); } }; }

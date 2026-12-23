@@ -111,7 +111,7 @@ Object.assign(MO, {
 });
 
 /* ---------- 手勢：一指移動；兩指同時可以縮放、轉方向；兩指一起左右滑也是轉方向、上下滑改高低角度 ---------- */
-MO.turnBy = a => { MO.ry = (MO.ry || 0) + a; if (MO.mY != null) MO.mY += a; const Z = MO.Z; if (Z) Z.fast = performance.now(); MO.btns(); };
+MO.turnBy = a => { MO.ry = (MO.ry || 0) + a; if (MO.sv) MO.sv.rr = (MO.sv.rr || 0) + a; if (MO.mY != null) MO.mY += a; const Z = MO.Z; if (Z) Z.fast = performance.now(); MO.btns(); };
 MO.tiltBy = a => { MO.tl = Math.max(-.42, Math.min(.72, (MO.tl || 0) + a)); const Z = MO.Z; if (Z) Z.fast = performance.now(); MO.btns(); };
 MO.ctl = () => { const Z = MO.Z, c = Z.cv, P = new Map(); let G = null, moved = 0, sx = 0, sy = 0, multi = 0; Z.rotOn = 1; c.style.touchAction = 'none';
   const two = () => { const [a, b] = [...P.values()]; return {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, a: Math.atan2(b[1] - a[1], b[0] - a[0]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2}; }, wr = a => ((a + Math.PI) % 6.2832 + 6.2832) % 6.2832 - Math.PI;
@@ -120,12 +120,12 @@ MO.ctl = () => { const Z = MO.Z, c = Z.cv, P = new Map(); let G = null, moved = 
   const step = () => { if (!G || P.size !== 2) return; G.q = 0; const q = two(), s = G.s, l = G.l, on = G.on, tw = Math.abs(wr(q.a - s.a)), dz = Math.abs(q.d - s.d), dt = tw * s.d / 2, cx = Math.abs(q.x - s.x), cy = Math.abs(q.y - s.y), dc = Math.hypot(cx, cy), zs = () => { on.z = 1; G.z = MO.zm; G.d = q.d; };
     if (!on.z && !on.r && !on.h && !on.v) { const m = Math.max(dz, dt, dc); if (m > 11) { if (m === dz) zs(); else if (m === dt) on.r = 1; else if (cx > cy) on.h = 1; else on.v = 1; } } else if (on.z && !on.r && tw > .2) on.r = 1; else if (on.r && !on.z && Math.abs(Math.log(q.d / s.d)) > .2) zs(); else if (on.h && !on.v && cy > 26) on.v = 1; else if (on.v && !on.h && cx > 26) on.h = 1;
     if (on.z) MO.zoom(G.z * G.d / q.d, 1); if (on.r) MO.turnBy(wr(q.a - l.a)); if (on.h) MO.turnBy(-(q.x - l.x) * .0095); if (on.v) MO.tiltBy((q.y - l.y) * .006); G.l = q; };
-  c.addEventListener('pointerdown', e => { if (!P.size) { moved = 0; multi = 0; } P.set(e.pointerId, [e.clientX, e.clientY]); sx = e.clientX; sy = e.clientY; if (P.size > 1) multi = 1; start(); try { c.setPointerCapture(e.pointerId); } catch (x) {} });
+  c.addEventListener('pointerdown', e => { if (!P.size) { moved = 0; multi = 0; } P.set(e.pointerId, [e.clientX, e.clientY]); sx = e.clientX; sy = e.clientY; if (P.size > 1) multi = 1; MO.tch = P.size; start(); try { c.setPointerCapture(e.pointerId); } catch (x) {} });
   c.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; P.set(e.pointerId, [e.clientX, e.clientY]);
     if (G && P.size === 2) { moved = 1; if (!G.q) { G.q = 1; requestAnimationFrame(step); } return; }
     if (P.size !== 1 || multi) return; if (Math.hypot(e.clientX - sx, e.clientY - sy) > 8) moved = 1; if (!moved) return; if (e.buttons === 2 || e.shiftKey) { MO.turnBy(-dx * .0095); MO.tiltBy(dy * .006); return; }
     const k = Z.cp.distanceTo(Z.tgt) / Z.h * 2.2; Z.fast = performance.now(); if (!MO.man) { MO.man = Z.tgt.clone(); MO.mY = Z.yaw; } const Y = Z.yaw != null ? Z.yaw : Math.PI, rx = -Math.cos(Y), rz = Math.sin(Y), fx = Math.sin(Y), fz = Math.cos(Y); MO.man.x -= dx * k * rx - dy * k * 1.3 * fx; MO.man.z -= dx * k * rz - dy * k * 1.3 * fz; const B = MO.sv ? MO.sv.b : MO.L ? MO.L.b : [-Z.E, Z.E, -Z.E, Z.E]; MO.man.x = Math.max(B[0], Math.min(B[1], MO.man.x)); MO.man.z = Math.max(B[2], Math.min(B[3], MO.man.z)); MO.btns(); });
-  const up = e => { P.delete(e.pointerId); start(); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('click', e => { if (moved) e.stopImmediatePropagation(); }, true); c.addEventListener('contextmenu', e => e.preventDefault());
+  MO.tch = 0; const up = e => { P.delete(e.pointerId); MO.tch = P.size; start(); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('click', e => { if (moved) e.stopImmediatePropagation(); }, true); c.addEventListener('contextmenu', e => e.preventDefault());
   c.addEventListener('wheel', e => { e.preventDefault(); MO.zoom(MO.zm * (e.deltaY > 0 ? 1.12 : .89), 1); }, {passive: false}); };
 MO.btns = () => { const b = MO.el && $('[data-m=me3]', MO.el); if (b) b.classList.toggle('on', !!MO.man || Math.abs(MO.ry || 0) > .06 || Math.abs(MO.tl || 0) > .03); };
 MO.vReset = () => { MO.ry = 0; MO.tl = 0; MO.man = null; MO.mY = null; MO.btns(); };

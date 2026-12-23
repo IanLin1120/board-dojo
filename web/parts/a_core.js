@@ -34,6 +34,7 @@ const IDB = {
   keys(st) { return IDB.run(st, 'readonly', (s, m) => s ? s.getAllKeys() : [...m.keys()]); },
   put(st, k, v) { return IDB.run(st, 'readwrite', (s, m) => s ? s.put(v, k) : void m.set(k, v)); },
   del(st, k) { return IDB.run(st, 'readwrite', (s, m) => s ? s.delete(k) : void m.delete(k)); },
+  /* 一次刪很多筆：放在同一個交易，不會讓後面的讀寫排隊等 */ dels(st, ks) { return IDB.run(st, 'readwrite', (s, m) => { let r; ks.forEach(k => { r = s ? s.delete(k) : void m.delete(k); }); return r; }); },
   clear(st) { return IDB.run(st, 'readwrite', (s, m) => s ? s.clear() : void m.clear()); }
 };
 

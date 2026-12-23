@@ -22,14 +22,20 @@ MOD.KEEP = {
     const Q = T.filter(x => x.t === 'prop'), ng = Math.min(6, Math.max(4, Math.round(np / 3))), GS = Array.from({length: ng}, (_, j) => Math.floor(np / ng) + (j >= ng - np % ng ? 1 : 0)); let g = 0, c = 0; Q.forEach(x => { x.g = g; if (++c >= GS[g]) { g++; c = 0; } }); return T; }; MOD.bl0 = null; }
 
 /* ---------- 角色技能：數字集中在這裡，說明文字也從這裡產生 ---------- */
-MOD.SKCAP = 15000;
-MOD.skP = {jun: .15, gin: 1.25, jiao: .4, yo: .35, yue: .5, niu: .7, niu2: .3, mi: .6, bao: .75, pri: .8, jie: 1.16, stu: .15, stu2: .3, dj: .5, cai: 1.1, ma: .5, wang: .55, bo: .08, shi: .3, gu: .12, wu: .2, ala: .6};
-/* 領固定金額的技能：[第一圈的錢, 每多跑一圈多多少]，最多 $15,000 */
-MOD.skA = {man: [800, 500], lulu: [1000, 600], bo: [2000, 700], shi: [500, 350], ala: [1500, 900]};
-MOD.skAmt = (p, r) => { const a = MOD.skA[p.id] || [500, 300], v = Math.min(MOD.SKCAP, a[0] + a[1] * (p.laps || 0)); return Math.round(v * (r == null ? 1 : .6 + .8 * r) / 10) * 10 > MOD.SKCAP ? MOD.SKCAP : Math.round(v * (r == null ? 1 : .6 + .8 * r) / 10) * 10; };
-{ const P = MOD.skP, A = MOD.skA, pc = v => Math.round(v * 100) + '%', zh = v => Math.round(v * 100) / 10 + ' 折', gr = k => `$${n$(A[k][0])}，每多跑一圈多 $${n$(A[k][1])}，最多 $${n$(MOD.SKCAP)}`;
-  MOD.SK = {man: ['元氣滿滿', `擲出兩顆一樣的點數就拿錢（${gr('man')}）`], jun: ['偷偷練習', `控制骰子的成功率 +${pc(P.jun)}`], gin: ['老牌主持', `經過起點多領 ${pc(P.gin - 1)}`], jiao: ['蛤？不給！', `付過路費時 ${pc(P.jiao)} 機率只付一半`], yo: ['睡出好運', `機會、命運抽到好事的機率 +${pc(P.yo)}`], yue: ['人家不是故意的', `被別人的道具攻擊時，${pc(P.yue)} 機率躲掉`], niu: ['力氣大', `蓋房子、升級打 ${zh(P.niu)}，還有 ${pc(P.niu2)} 機率多蓋一級`], mi: ['撒嬌殺價', `道具屋買東西打 ${zh(P.mi)}`], bao: ['抱一下就好', `要進醫院、監獄時 ${pc(P.bao)} 機率馬上被抱出來`], pri: ['公主不排隊', `買地打 ${zh(P.pri)}，收購別人的地也打 9 折`], jie: ['輕聲一句', `別人停在她有房子的地，過路費多 ${pc(P.jie - 1)}`], stu: ['認真班長', `道具成功率 +${pc(P.stu)}，萬一失敗也全額退錢；經過起點 ${pc(P.stu2)} 機率得到一張道具`], dj: ['舞池旋風', `經過起點時 ${pc(P.dj)} 機率，隨機一塊自己的地免費升一級`], cai: ['夜市叫賣', `所有過路費多收 ${pc(P.cai - 1)}`], ma: ['阿嬤的私房錢', `可以貸款兩次，而且只要還 ${pc(P.ma)}`], wang: ['快嘴虧人', `抽到壞事時 ${pc(P.wang)} 機率推給下一位`], lulu: ['全場站起來', `有人停在她的大樓或地標，其他人每人都要付門票（${gr('lulu')}）`], bo: ['慢慢存', `經過起點領現金 ${pc(P.bo)} 的利息（上限 ${gr('bo')}），閒錢稅的安全額度多五成`], shi: ['搖尾巴撿到', `每回合 ${pc(P.shi)} 機率撿到錢（平均 ${gr('shi')}）`], gu: ['水晶球', `機會、命運先看兩張選比較好的那張，只有 ${pc(P.gu)} 機率看錯`], wu: ['七十二變', `停在別人的地時，${pc(P.wu)} 機率變成地主的樣子，過路費全免`], ala: ['神燈三願', `經過起點時 ${pc(P.ala)} 機率實現一個願望：一張道具、一塊地免費升一級，或拿錢（${gr('ala')}），一局最多三次`]}; }
-{ const td = MOD.tkD; MOD.tkD = (g, p) => { const d = td(g, p); return p.id === 'pri' ? Math.round(d * 90) / 100 : d; }; }
+/* v3.13：全部升級。拿錢的技能都用同一個「獎金」：第一圈 $3,000，每多跑一圈多 $5,000，最多 $30,000；機率用幾千局模擬調到每個人差不多強 */
+MOD.SKCAP = 30000; MOD.skA = [3000, 5000];
+MOD.skP = {jun: .2, jun2: .3, gin: 2, jiao: .65, yo: .45, yo2: .8, yue: .75, niu: .5, niu2: .45, mi: .4, bao: .9, pri: .6, pri2: .75, jie: 1.35, stu: .2, stu2: .6, dj: .85, cai: 1.25, ma: .4, wang: .85, bo: .25, shi: .3, gu: .05, gu2: .6, wu: .33, ala: .8, ala2: 8, lulu: .65};
+/* 經過起點時，另外有多少機率拿到獎金 */ MOD.skB = {gin: .55, yue: .6, mi: .6, bao: .7, stu: .45, ma: .7, pri: .3};
+MOD.skAmt = p => Math.min(MOD.SKCAP, MOD.skA[0] + MOD.skA[1] * (p.laps || 0));
+MO.skPay = async (p, why) => { MO.skFx(p); await MO.earn(p, MOD.skAmt(p), why); };
+MOD.skWhy = {gin: '主持得好，收到大紅包', yue: '有人送禮物', mi: '撒嬌討到零用錢', bao: '討到奶粉錢', stu: '領到獎學金', ma: '翻出私房錢', pri: '收到皇室津貼'};
+{ const P = MOD.skP, B = MOD.skB, pc = v => Math.round(v * 100) + '%', zh = v => Math.round(v * 100) / 10 + ' 折', M = `（$${n$(MOD.skA[0])} 起，每圈多 $${n$(MOD.skA[1])}，最多 $${n$(MOD.SKCAP)}）`, go = k => `經過起點 ${pc(B[k])} 機率拿獎金${M}`;
+  MOD.SK = {man: ['元氣滿滿', `擲出兩顆一樣的點數就拿獎金${M}，只用一顆骰子時擲出 6 也算`], jun: ['偷偷練習', `控制骰子的成功率 +${pc(P.jun)}，擲中想要的點數時 ${pc(P.jun2)} 機率拿獎金${M}`], gin: ['老牌主持', `經過起點的薪水${P.gin === 2 ? '加倍' : '多領 ' + pc(P.gin - 1)}，還有 ${pc(B.gin)} 機率拿獎金${M}`], jiao: ['蛤？不給！', `付過路費時 ${pc(P.jiao)} 機率只付一半`], yo: ['睡出好運', `機會、命運抽到好事的機率 +${pc(P.yo)}，抽到好事時 ${pc(P.yo2)} 機率再拿獎金${M}`], yue: ['人家不是故意的', `被別人的道具攻擊時 ${pc(P.yue)} 機率躲掉；${go('yue')}`], niu: ['力氣大', `蓋房子、升級打 ${zh(P.niu)}，還有 ${pc(P.niu2)} 機率多蓋一級`], mi: ['撒嬌殺價', `道具屋買東西打 ${zh(P.mi)}；${go('mi')}`], bao: ['抱一下就好', `要進醫院、監獄時 ${pc(P.bao)} 機率馬上被抱出來；${go('bao')}`], pri: ['公主不排隊', `買地打 ${zh(P.pri)}，收購別人的地再打 ${zh(P.pri2)}；${go('pri')}`], jie: ['輕聲一句', `別人停在她有房子的地，過路費多 ${pc(P.jie - 1)}`], stu: ['認真班長', `道具成功率 +${pc(P.stu)}，失敗也全額退錢；經過起點 ${pc(P.stu2)} 機率得到道具，${pc(B.stu)} 機率拿獎金${M}`], dj: ['舞池旋風', `經過起點時 ${pc(P.dj)} 機率，隨機一塊自己的地免費升一級`], cai: ['夜市叫賣', `所有過路費多收 ${pc(P.cai - 1)}`], ma: ['阿嬤的私房錢', `可以貸款兩次，只要還 ${pc(P.ma)}；${go('ma')}`], wang: ['快嘴虧人', `抽到壞事時 ${pc(P.wang)} 機率推給下一位，推掉就拿獎金${M}`], lulu: ['全場站起來', `有人停在她有房子的地，${pc(P.lulu)} 機率開演唱會，大家合買門票${M}`], bo: ['慢慢存', `經過起點領現金 ${pc(P.bo)} 的利息（上限 $${n$(MOD.skA[0])}，每圈多 $${n$(MOD.skA[1])}，最多 $${n$(MOD.SKCAP)}），閒錢稅的安全額度多五成`], shi: ['搖尾巴撿到', `每回合 ${pc(P.shi)} 機率撿到獎金${M}，每圈最多一次`], gu: ['水晶球', `機會、命運先看兩張選比較好的那張，只有 ${pc(P.gu)} 機率看錯；抽完 ${pc(P.gu2)} 機率拿獎金${M}`], wu: ['七十二變', `停在別人的地時，${pc(P.wu)} 機率變成地主的樣子，過路費全免`], ala: ['神燈三願', `經過起點時 ${pc(P.ala)} 機率實現願望：一張道具、免費升一級，或獎金${M}，一局最多 ${P.ala2} 次`]}; }
+/* 經過起點的獎金 */
+{ const ps = MO.pass; MO.pass = async (p, exact) => { await ps(p, exact); const b = MOD.skB[p.id]; if (b && !p.out && MO.g && !MO.g.over && MO.rnd() < b) await MO.skPay(p, MOD.skWhy[p.id]); }; }
+/* 悠悠抽到好事、仙姑抽完卡的獎金 */
+{ const cd = MO.card; MO.card = async (p, k) => { let gd = null; const sh = MO.show; MO.show = function (a, c) { gd = c && c.g; return sh.apply(this, arguments); }; try { await cd(p, k); } finally { MO.show = sh; } if (p.out || !MO.g || MO.g.over) return; if (p.id === 'yo' && gd && MO.rnd() < MOD.skP.yo2) await MO.skPay(p, '睡醒發現好運'); if (p.id === 'gu' && MO.rnd() < MOD.skP.gu2) await MO.skPay(p, '收到算命錢'); }; }
+{ const td = MOD.tkD; MOD.tkD = (g, p) => { const d = td(g, p); return p.id === 'pri' ? Math.round(d * MOD.skP.pri2 * 100) / 100 : d; }; }
 /* 技能發動：角色頭上跳出技能名稱，玩家卡片也亮一下 */
 MO.skFx = p => { const e = MO.el; if (!e || !p) return; const c = $(`[data-pc="${p.i}"]`, e); if (c) { c.classList.remove('sk'); void c.offsetWidth; c.classList.add('sk'); setTimeout(() => c.classList.remove('sk'), 1500); } MO.float(p.i, `✨${MOD.SK[p.id][0]}`, 'sk'); };
 
@@ -51,7 +57,7 @@ MOD.aiTake = (g, p, x, lv, R, c) => { if (x.lv >= 5) return false; const left = 
 /* ---------- 閒錢稅：錢多又整圈都不投資，才會被罰 ---------- */
 MO.invest = (p, v) => { if (v > 0) p.inv = (p.inv || 0) + v; };
 /* 安全額度：起始資金，或「別人地上最貴過路費的一半」，看哪個高。留這麼多現金都不算囤錢 */
-MOD.safe = (g, p) => { let m = 0; for (const x of g.T) if (x.t === 'prop' && x.own >= 0 && x.own !== p.i) m = Math.max(m, MOD.rent(g, x)); const v = Math.max(g.o.cash, m / 2) * (p.id === 'bo' ? 1.5 : 1); return Math.ceil(v / 1000) * 1000; };
+MOD.safe = (g, p) => { let m = 0; for (const x of g.T) if (x.t === 'prop' && x.own >= 0 && x.own !== p.i) m = Math.max(m, MOD.rent(g, x)); const v = Math.max(g.o.cash, m / 2) * (p.id === 'bo' ? 1.5 : 1) + MOD.skAmt(p); /* 技能獎金變多了，安全額度也跟著加一份，才不會剛拿到就被課稅 */ return Math.ceil(v / 1000) * 1000; };
 MOD.HD = {min: .1, r: [0, .1, .2, .3]};
 MOD.hdTax = (g, p, k) => Math.round(Math.max(0, p.cash - MOD.safe(g, p)) * MOD.HD.r[Math.min(3, k)] / 10) * 10;
 MO.hoard = async p => { const g = MO.g, inv = p.inv || 0, safe = MOD.safe(g, p); p.inv = 0; if (p.out || p.laps >= g.o.lap) return; if (p.cash <= safe || inv >= p.cash * MOD.HD.min) { p.hd = 0; return; }

@@ -1,5 +1,5 @@
 """拍說明書的圖 → web/guide.json。全部是示範資料。需要先 python3 web/build.py。
-用法 guide_shots.py [組別,組別…]（不寫就全部重拍）。組別：home play eng ana pz learn mj tb1 tb2 tb3 mo1 mo2 mo3 net rec set"""
+用法 guide_shots.py [組別,組別…]（不寫就全部重拍）。組別：home play eng ana pz learn mj tb1 tb2 tb3 mo1 mo2 mo3 mo4 net rec set"""
 import sys, os, json, base64, io, traceback; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'test'))
 from h import *; from PIL import Image
 OUT = os.path.join(H, '..', 'web', 'guide.json'); only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
@@ -68,7 +68,7 @@ def MOG(m, t=.18, v=''):
     J(X + "MO.el&&MO.close()"); a.ev(MK, [m, t, v]); a.wait(5500); J("MO.g.o.lap=20;MO.g.ms=null;MO.msNew();MO.g.tk=3;MO.draw()", 500)
 @G('mo1')
 def _():
-    go(MOK + "MO.setup()", 1000); cap('mo_set', y=60, h=420, ring='.moQk'); J("MO.qkGo(sheets[sheets.length-1].body,'sh')", 1200); cap('mo_shape', '.moSh', h=300, dy=20); J("MO.qkGo(sheets[sheets.length-1].body,'veh')", 1200); cap('mo_veh', '.moVeh', h=300, dy=10); MOG('tw')
+    go(MOK + "MO.setup()", 1000); cap('mo_set', y=60, h=420, ring='.moQk'); J("MO.qkGo(sheets[sheets.length-1].body,'who')", 1300); cap('mo_who', y=112, h=470, ring='.moWd'); J("MO.qkGo(sheets[sheets.length-1].body,'sh')", 1200); cap('mo_shape', '.moSh', h=300, dy=20); J("MO.qkGo(sheets[sheets.length-1].body,'veh')", 1200); cap('mo_veh', '.moVeh', h=300, dy=10); MOG('tw')
     J("const g=MO.g;g.turn=0;MO.focus(0);MO.rq={p:g.P[0],aim:7,st:'idle',res(){}};MO.draw()", 2600); cap('mo_roll', y=732 - 390, h=390, ring='.moR'); J("MO.autoRoll(MO.rq);MO.cdS.left=9.4;MO.cdS.used=20", 900); cap('mo_time', y=732 - 230, h=230, ring='.moR'); J("clearInterval(MO.rq.ti);MO.cdPill('');MO.rq=null;MO.draw()")
     J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own<0)||g.T.find(x=>x.t==='prop');x.own=-1;x.lv=0;g.P[0].cash=52000;MN.quiet=1;MO.prop(g.P[0],x)", 1300); cap('mo_buy', y=732 - 440, h=440); J(X, 600); J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own>0&&x.lv>1&&x.lv<5);MO.tileInfo(x.i)", 1200); cap('mo_tile', y=732 - 430, h=430)
 @G('mo2')
@@ -81,14 +81,22 @@ def _():
     MOG('eu'); J("const g=MO.g;MO.doLab=1;MO.labIn&&MO.labIn({i:2})", 200) if False else None
     MOG('eu'); J("const g=MO.g,p=g.P[2];p.cell='lab';p.skip=1;p.at='ufo';const [x,z]=MO.spot(2,p.pos);MO.Z.D[2].G.position.set(x,(MO.gyL?MO.gyL():MO.Z.D[2].G.position.y),z);const G=MO.Z.lab.G.position;MO.cs={t:1e15,v:new THREE.Vector3(G.x,.9,G.z),el:.4,f:8,yaw:Math.PI,q:4}", 2500); cap('mo_lab', y=235, h=410)
     MOG('cn'); J("MO.sp=()=>1;window.__d=MO.doomLava?0:0;MO.disaster&&0;const T=MO.g.T.find(x=>x.t==='prop'&&x.own>=0);MO.lava?MO.lava(T.i):0", 200) if False else None
-    J("window.__v=0;MO.doomFx('lava').then(()=>window.__v=1)", 200)
+    J("IM.ok0=IM.ok;IM.ok=()=>false;window.__v=0;MO.doomFx('lava').then(()=>window.__v=1)", 200)
     for i in range(60):
         a.wait(500)
         if a.ev("(MO.g.sc||[]).some(s=>s.k==='volc2')"): break
-    a.wait(5000); cap('mo_dis', y=235, h=410)
+    a.wait(5000); cap('mo_dis', y=235, h=410); J("IM.ok=IM.ok0")
     J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321)", 5200); cap('mo_mg', y=20, h=520); J(X + "MO.close()")
     MOG('jp'); J("MO.rideFx&&0;const g=MO.g,p=g.P[0];g.turn=0;const t=g.T.findIndex(x=>x.t==='rail');p.pos=t;const [x,z]=MO.spot(0,t);MO.Z.D[0].G.position.x=x;MO.Z.D[0].G.position.z=z;MO.focus(0,true);MO.draw()", 3000); J("MN.quiet=1;MO.ride(MO.g.P[0],MO.g.T[MO.g.P[0].pos].t)", 1300); cap('mo_ride', y=732 - 470, h=470); J(X + "MO.close()")
     MOG('kr'); J("const p=MO.g.P[3];MO.g.turn=3;MO.focus(3);MO.banner('👼 天神祝福！椒椒得到一塊蓋好三棟房子的地',9e5);MO.say&&0;FX.burst('confetti',90)", 900); cap('mo_bless', y=230, h=400); J("MO.close()")
+@G('mo4')
+def _():
+    MOG('tw'); J("MT.open()", 900); cap('mo_chat', y=732 - 400, h=400); J(X, 400)
+    # 世界末日用虛擬時鐘拍，才拍得到想要的那一格
+    from vt import VA
+    v = VA(356, 732, scale=2, p=a.p); v.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;MO.start({map:'tw',lap:20,dice:2,np:4,lv:2,catch:1});0"); v.wait(5000); v.on(); v.step(1500, 50); v.ev("()=>{MO.tok++;MO.turn=async()=>{};IM.hap=()=>{};MO.doomFx('twist')}"); v.step(2400, 33)
+    D = v.ev("(()=>{__T.pic();return [MO.Z.cv.toDataURL('image/png'),IM.cv.toDataURL('image/png')]})()"); I = [Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGBA') for d in D]; im = I[0]; o = I[1].resize(im.size); im.paste(o, (0, 0), o); v.close()
+    k = im.width / 356; im = im.convert('RGB').crop((0, round(120 * k), im.width, round(610 * k))); im = im.resize((700, round(700 * im.height / im.width)), Image.LANCZOS); b = io.BytesIO(); im.save(b, 'WEBP', quality=70, method=6); out['mo_doom'] = {'s': 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode(), 'r': round(im.width / im.height, 3)}
 RCD = '''DB.recs=['go','xq','wz','chess','go'].map((g,i)=>{const s=St.make(g);return {id:'r'+i,g,t:Date.now()-i*9e6,s:{...s,mv:Array(30+i*7).fill('x')},r:{w:i%2},me:0,lv:2+i%3,net:i==2}});DB.ptr=[['te',600],['te',-1050],['te',-250],['b2',120],['dk',0],['s7',30],['om',0]].map(([k,d],i)=>({id:'p'+i,k,t:Date.now()-i*47e5,n:21+i*3,net:i==4?1:0,lv:2,w:d>0?0:1,d,fav:i==1,sc:i==0?86:null,nm:['小宇','金爺','月牙','椒椒']}));await IDB.put('kv','mo:recs',[{id:'1',at:Date.now()-3e6,map:'tw',t:'🇹🇼 台灣・小滿、金爺、月牙、椒椒',w:'20 圈跑完',pl:0,as:512300,lap:20,g0:'{}',dec:Array(88).fill(1)},{id:'2',at:Date.now()-9e7,map:'jp',t:'🇯🇵 日本・小滿、金爺、月牙、椒椒',w:'只剩一人',pl:2,as:188400,lap:15,g0:'{}',dec:Array(51).fill(1)}]);'''
 LBS = "window.P0=(n,c,k,nn,m,st)=>({n,c,at:1,seen:Date.now()+1e7,iv:3e5,rm:k&&{c:'1K7QMX',k,n:nn,m,s:1,st}});S.lbOk=1;S.nick='小宇';LB.live=()=>true;LB.up=async()=>{};await LB.load();LB.P={A:P0('阿明','man','b2',2,4,0),B:P0('小美','pri','mj',3,4,0),C:P0('老王','cai','xq',2,2,1),D:P0('婷婷','stu')};const t=Date.now();LB.H=[['A','阿明','man','大家好，有人要玩大老二嗎？'],['B','小美','pri','我我我！等我一下'],['A','阿明','man','',{c:'1K7QMX',k:'b2',n:2,m:4,s:1,st:0}],['D','婷婷','stu','剛剛那局好刺激 😂']].map((x,i)=>({id:i,u:x[0],n:x[1],c:x[2],x:x[3],rm:x[4],at:t-6e4*(9-i)}));LB.me='72BUTDLNYYSH';LB.D.F={A:{n:'阿明',c:'man',st:'ok'},D:{n:'婷婷',c:'stu',st:'ok'},E:{n:'小明',c:'jun',st:'in'}};LB.D.un={D:2}"
 @G('net')
