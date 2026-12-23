@@ -29,7 +29,7 @@ const MN = { on: false, host: false, R: null, code: '', S: [], Q: {}, W: null, q
     if (o.t === 'mg' && !MN.host) return MN.begin(o);
     if (o.t === 'mo') { if (MN.S[o.i]) { if (o.own) MN.S[o.i].own = o.own; else delete MN.S[o.i].own; } return; }
     if (o.t === 'md' && g && MN.st) { if (o.n >= g.dec.length && MN.Q[o.n] === undefined) MN.Q[o.n] = o.v; return; }
-    if (o.t === 'mr' && g && MN.st && (MN.host || MN.own(o.p) === myUid())) { if (g.dec[o.n] !== undefined) MN.send({t: 'md', n: o.n, v: g.dec[o.n]}); return; }
+    if (o.t === 'mr' && g && MN.st && (MN.host || MN.own(o.p) === myUid())) { const v = g.dec[o.n] !== undefined ? g.dec[o.n] : MN.mv ? MN.mv[o.n] : undefined; if (v !== undefined) MN.send({t: 'md', n: o.n, v}); return; }
     if (o.t === 'mh' && !MN.host && MN.st && g && o.n > g.dec.length + 6 && !MN.W) { /* 我落後太多（可能斷線過）：請房主補 */ if (Date.now() - (MN.lq || 0) > 15000) { MN.lq = Date.now(); MN.send({t: 'mq'}); } }
     if (o.t === 'mx' && MN.st && !MN.host) { const i = MN.S.findIndex(s => s && s.u === o.u); if (i === 0) toast('房主離開了，房間關閉', 3000); }
   },
