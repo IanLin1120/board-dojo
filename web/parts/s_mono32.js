@@ -1,0 +1,18 @@
+/* ============================================================
+   大富翁 v3.11（一）：地產卡片的收購價、格子復原的保險
+   ============================================================ */
+/* 地產卡片：升級費、收購價、手上現金排成一列；不能收購時說明原因 */
+{ const ti = MO.tileInfo; MO.tileInfo = i => { const r = ti(i), g = MO.g, x = g && g.T[i], sh = sheets[sheets.length - 1]; if (!x || x.t !== 'prop' || !sh || !sh.body) return r; const last = $('.small:last-child', sh.body); if (!last) return r; const me = g.P[MO.mine()] || g.P[0], own = x.own >= 0, mine = own && x.own === me.i, top = x.lv >= 5, c = !own ? 0 : mine ? Math.round(MOD.value(x) * MOD.tkM(g) / 50) * 50 : MOD.tkC(g, me, x), box = (t, v, k) => `<div class="${k || ''}"><small>${t}</small><b data-fit="1">${v}</b></div>`, dc = mine ? 1 : own ? MOD.tkD(g, me) * (MOD.rvOn(me) ? .7 : 1) : 1;
+    const A = [box('升一級', top ? '已最高' : '$' + n$(MOD.bcost(g, x, mine ? me : null))), own ? box(mine ? '別人收購價' : '收購價', top ? '不能收購' : '$' + n$(c), top ? 'off' : 'tk') : box('地價', '$' + n$(MOD.buyPrice(g, x, me)), 'tk'), box('你的現金', '$' + n$(me.cash))];
+    const no = !own ? '停在這塊地就能買下' : top ? '已經是地標，不能再升級，也不能被收購' : mine ? `地價加房子的 ${Math.round(MOD.tkM(g) * 10) / 10} 倍；對方停在這裡、付完過路費後可以收購` : `地價加房子的 ${Math.round(MOD.tkM(g) * 10) / 10} 倍${dc < 1 ? `，你有 ${Math.round(dc * 100) / 10} 折` : ''}；停在這裡、付完過路費後可以收購${me.cash < c ? `，現在還差 $${n$(c - me.cash)}` : ''}`;
+    last.outerHTML = `<div class="moRl">升級和收購</div><div class="moRt moTk">${A.join('')}</div><div class="small">${no}</div>`; if (MO.fit) requestAnimationFrame(() => MO.fit(sh.body)); return r; }; }
+/* 運鏡還沒結束就離開、重新進來時，鏡頭方向還沒有值，格子的角度會變成無效值而整片消失。
+   進場一律從乾淨的鏡頭開始；而且每一格隨時檢查，位置或角度壞掉就馬上恢復 */
+{ const mt = MO.mount, cl = MO.close; MO.mount = g => { MO.cs = null; MO.pk3 = null; return mt(g); }; MO.close = (...a) => { MO.cs = null; MO.pk3 = null; return cl(...a); }; }
+{ const cm = MO.cam; MO.cam = function (k) { const Z = MO.Z; if (Z && !isFinite(Z.yaw == null ? NaN : Z.yaw)) { Z.yaw = MO.fp != null && MO.g && MO.g.P[MO.fp] && MO.view !== 'a' ? MO.yawOf(MO.fp) : Math.PI; } if (!isFinite(MO.ry || 0)) MO.ry = 0; return cm.call(this, isFinite(k) ? k : .1); }; }
+const stuck = (G, f) => { const y = G.position.y, z = G.rotation.z, off = Math.abs(y) > .01 || f && Math.abs(z) > .004, u = G.userData; if (!off) { u.hq = null; return 0; } if (u.hq && u.hq[0] === y && u.hq[1] === z) { if (++u.hq[2] >= 8) { G.position.y = 0; if (f) G.rotation.z = 0; u.hq = null; return 1; } } else u.hq = [y, z, 0]; return 0; };
+MO.heal = () => { const Z = MO.Z, L = MO.L; if (!Z || !Z.tg || !L) return 0; let n = 0; Z.tg.forEach((G, i) => { const p = G.position, r = G.rotation, q = L.P[i]; if (!q) return; if (!isFinite(p.x + p.y + p.z)) { p.set(q[0], 0, q[1]); n++; } if (!isFinite(r.x + r.y + r.z)) { r.set(0, MO.tgR(i, isFinite(Z.yaw) ? Z.yaw : Math.PI), 0); n++; } if (!isFinite(G.scale.x + G.scale.y + G.scale.z)) { G.scale.set(1, 1, 1); n++; } if (!G.visible) { G.visible = true; n++; } if (!G.parent) { Z.s.add(G); n++; }
+    /* 停在不是原位的地方超過 2 秒沒有動，就是卡住了，放回原位 */ n += stuck(G, true); }); (Z.pads || []).forEach(G => { if (!isFinite(G.position.y)) { G.position.y = 0; n++; } if (!isFinite(G.rotation.z)) { G.rotation.z = 0; n++; } if (!G.parent) { Z.s.add(G); n++; } n += stuck(G); }); return n; };
+{ const tk = MO.tick3; MO.tick3 = dt => { tk(isFinite(dt) ? dt : .016); const Z = MO.Z; if (Z && (Z.hlT = (Z.hlT || 0) + (dt || .016)) > .25) { Z.hlT = 0; MO.heal(); } }; }
+/* 手機記憶體吃緊、顯示卡重設之後：環境光重新產生，畫面才不會變暗 */
+{ const sc = MO.scene; MO.scene = async () => { await sc(); const Z = MO.Z; if (Z && Z.cv) Z.cv.addEventListener('webglcontextrestored', () => setTimeout(() => { if (MO.Z !== Z) return; try { T3.envC = null; T3.envOn(Z.s, Z.r, .34); Z.r.shadowMap.needsUpdate = true; } catch (e) {} }, 60)); }; }

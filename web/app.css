@@ -925,3 +925,10 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 @media (orientation:landscape) and (max-height:480px){.moVeh{grid-template-columns:repeat(6,1fr)}}
 /* v3.9：LINE 按鈕在新按鈕樣式下底色被蓋掉，白字看不到 */
 .btn.ivL{background-color:#06b34c!important;background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.1) 100%)!important;color:#fff!important;border-color:transparent;text-shadow:0 1px 1px rgba(0,40,15,.4);--ke:#04803a}
+.moTk{grid-template-columns:repeat(3,minmax(0,1fr))}
+.moTk b{font-size:.98rem}
+.moTk .tk{background:linear-gradient(180deg,#e9f7ea,#cfeccf);box-shadow:inset 0 0 0 1.5px #6bb06f}
+.moTk .tk b{color:#1c7a34}
+.moTk .off b{color:#8a7a66;font-size:.86rem}
+:root[data-theme=dark] .moTk .tk{background:rgba(90,190,110,.2)}
+:root[data-theme=dark] .moTk .tk b{color:#8fe0a0}

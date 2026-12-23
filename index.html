@@ -1287,6 +1287,13 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 @media (orientation:landscape) and (max-height:480px){.moVeh{grid-template-columns:repeat(6,1fr)}}
 /* v3.9：LINE 按鈕在新按鈕樣式下底色被蓋掉，白字看不到 */
 .btn.ivL{background-color:#06b34c!important;background-image:linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 46%,rgba(0,0,0,.1) 100%)!important;color:#fff!important;border-color:transparent;text-shadow:0 1px 1px rgba(0,40,15,.4);--ke:#04803a}
+.moTk{grid-template-columns:repeat(3,minmax(0,1fr))}
+.moTk b{font-size:.98rem}
+.moTk .tk{background:linear-gradient(180deg,#e9f7ea,#cfeccf);box-shadow:inset 0 0 0 1.5px #6bb06f}
+.moTk .tk b{color:#1c7a34}
+.moTk .off b{color:#8a7a66;font-size:.86rem}
+:root[data-theme=dark] .moTk .tk{background:rgba(90,190,110,.2)}
+:root[data-theme=dark] .moTk .tk b{color:#8fe0a0}
 
 :root[data-face=d3]{--kh:rgba(255,255,255,.8);--ke:#b89e73;--kd:rgba(110,75,35,.16);--pl1:#fffaf0;--pl2:#efe2ca;--pe:#c7ae85;--pe2:#a88c60;--wl1:#dfceae;--wl2:#eadcc1;--ws:rgba(95,62,25,.3);--amb:rgba(88,58,24,.26);--r:14px;--r-sm:11px}
 :root[data-face=d3][data-theme=dark]{--kh:rgba(255,232,195,.17);--ke:#120c07;--kd:rgba(0,0,0,.3);--pl1:#3d3225;--pl2:#291f15;--pe:#140d07;--pe2:#0c0704;--wl1:#17110b;--wl2:#211911;--ws:rgba(0,0,0,.6);--amb:rgba(0,0,0,.5)}
@@ -8337,7 +8344,7 @@ const ENG_SRC = "/* ============ 通用搜尋（西洋棋、象棋共用）：�
    棋樂無窮 — 核心：工具、資料儲存、主題、面板、拖曳排序（沿用日日帳本）
    ============================================================ */
 const APP_NAME = '棋樂無窮';
-const APP_VERSION = '3.10.0';
+const APP_VERSION = '3.10.1';
 const APP_VER = APP_VERSION;
 /* 線上更新來源（GitHub Pages） */
 const GH = {repo: 'https://github.com/IanLin1120/board-dojo', pages: 'https://ianlin1120.github.io/board-dojo/'};
@@ -17082,6 +17089,25 @@ MO.doomFx = async k => { const Z = MO.Z, g = MO.g; if (!Z || !Z.s) return MO.w(1
     if (o) { MO.anim(520, q => o.m.userData.grow(1 - (1 - q) ** 3)).then(() => { if (o.m.userData.rk) o.m.userData.rk.visible = true; }); if (o.melt) { const m = o.melt; MO.anim(8000, q => m.material.uniforms.uC.value = q).then(() => { gl.G.remove(m); m.geometry.dispose(); m.material.dispose(); }); } }
     await MO.anim(3000, q => { const rr = q * 17; dim(.34); tiles((pp, j) => { const d = Math.hypot(pp.x - c.x, pp.z - c.z), w = Math.max(0, 1 - Math.abs(d - rr) / 2.6) * (1 - q); return [w * .8 + Math.sin(q * 50 + j) * .03 * (1 - q), w * .1]; }); }); rest(); MO.plume(c, {n: 16, w: .3, up: .6, l: 3, s0: .15, s1: .7, c0: '#6d635a', c1: '#aaa198', a: .42, loop: 1}).e.userData.keep = 1; const ev0 = Z.ev ? Z.ev.v : 0; await MO.anim(1300, q => { if (Z.ev) Z.ev.v = ev0 * (1 - q); }); }
   rest(); /* 一直冒的煙，過一陣子停掉 */ const kp = (Z.em3 || []).filter(x => x.e && x.e.userData.keep); setTimeout(() => kp.forEach(x => { const u = x.e.material.uniforms; let a = 1; x.f0 = 1; x.end = x.t; }), 40000); MO.cs = null; MO.pk3 = null; Z.ev = null; };
+
+/* ============================================================
+   大富翁 v3.11（一）：地產卡片的收購價、格子復原的保險
+   ============================================================ */
+/* 地產卡片：升級費、收購價、手上現金排成一列；不能收購時說明原因 */
+{ const ti = MO.tileInfo; MO.tileInfo = i => { const r = ti(i), g = MO.g, x = g && g.T[i], sh = sheets[sheets.length - 1]; if (!x || x.t !== 'prop' || !sh || !sh.body) return r; const last = $('.small:last-child', sh.body); if (!last) return r; const me = g.P[MO.mine()] || g.P[0], own = x.own >= 0, mine = own && x.own === me.i, top = x.lv >= 5, c = !own ? 0 : mine ? Math.round(MOD.value(x) * MOD.tkM(g) / 50) * 50 : MOD.tkC(g, me, x), box = (t, v, k) => `<div class="${k || ''}"><small>${t}</small><b data-fit="1">${v}</b></div>`, dc = mine ? 1 : own ? MOD.tkD(g, me) * (MOD.rvOn(me) ? .7 : 1) : 1;
+    const A = [box('升一級', top ? '已最高' : '$' + n$(MOD.bcost(g, x, mine ? me : null))), own ? box(mine ? '別人收購價' : '收購價', top ? '不能收購' : '$' + n$(c), top ? 'off' : 'tk') : box('地價', '$' + n$(MOD.buyPrice(g, x, me)), 'tk'), box('你的現金', '$' + n$(me.cash))];
+    const no = !own ? '停在這塊地就能買下' : top ? '已經是地標，不能再升級，也不能被收購' : mine ? `地價加房子的 ${Math.round(MOD.tkM(g) * 10) / 10} 倍；對方停在這裡、付完過路費後可以收購` : `地價加房子的 ${Math.round(MOD.tkM(g) * 10) / 10} 倍${dc < 1 ? `，你有 ${Math.round(dc * 100) / 10} 折` : ''}；停在這裡、付完過路費後可以收購${me.cash < c ? `，現在還差 $${n$(c - me.cash)}` : ''}`;
+    last.outerHTML = `<div class="moRl">升級和收購</div><div class="moRt moTk">${A.join('')}</div><div class="small">${no}</div>`; if (MO.fit) requestAnimationFrame(() => MO.fit(sh.body)); return r; }; }
+/* 運鏡還沒結束就離開、重新進來時，鏡頭方向還沒有值，格子的角度會變成無效值而整片消失。
+   進場一律從乾淨的鏡頭開始；而且每一格隨時檢查，位置或角度壞掉就馬上恢復 */
+{ const mt = MO.mount, cl = MO.close; MO.mount = g => { MO.cs = null; MO.pk3 = null; return mt(g); }; MO.close = (...a) => { MO.cs = null; MO.pk3 = null; return cl(...a); }; }
+{ const cm = MO.cam; MO.cam = function (k) { const Z = MO.Z; if (Z && !isFinite(Z.yaw == null ? NaN : Z.yaw)) { Z.yaw = MO.fp != null && MO.g && MO.g.P[MO.fp] && MO.view !== 'a' ? MO.yawOf(MO.fp) : Math.PI; } if (!isFinite(MO.ry || 0)) MO.ry = 0; return cm.call(this, isFinite(k) ? k : .1); }; }
+const stuck = (G, f) => { const y = G.position.y, z = G.rotation.z, off = Math.abs(y) > .01 || f && Math.abs(z) > .004, u = G.userData; if (!off) { u.hq = null; return 0; } if (u.hq && u.hq[0] === y && u.hq[1] === z) { if (++u.hq[2] >= 8) { G.position.y = 0; if (f) G.rotation.z = 0; u.hq = null; return 1; } } else u.hq = [y, z, 0]; return 0; };
+MO.heal = () => { const Z = MO.Z, L = MO.L; if (!Z || !Z.tg || !L) return 0; let n = 0; Z.tg.forEach((G, i) => { const p = G.position, r = G.rotation, q = L.P[i]; if (!q) return; if (!isFinite(p.x + p.y + p.z)) { p.set(q[0], 0, q[1]); n++; } if (!isFinite(r.x + r.y + r.z)) { r.set(0, MO.tgR(i, isFinite(Z.yaw) ? Z.yaw : Math.PI), 0); n++; } if (!isFinite(G.scale.x + G.scale.y + G.scale.z)) { G.scale.set(1, 1, 1); n++; } if (!G.visible) { G.visible = true; n++; } if (!G.parent) { Z.s.add(G); n++; }
+    /* 停在不是原位的地方超過 2 秒沒有動，就是卡住了，放回原位 */ n += stuck(G, true); }); (Z.pads || []).forEach(G => { if (!isFinite(G.position.y)) { G.position.y = 0; n++; } if (!isFinite(G.rotation.z)) { G.rotation.z = 0; n++; } if (!G.parent) { Z.s.add(G); n++; } n += stuck(G); }); return n; };
+{ const tk = MO.tick3; MO.tick3 = dt => { tk(isFinite(dt) ? dt : .016); const Z = MO.Z; if (Z && (Z.hlT = (Z.hlT || 0) + (dt || .016)) > .25) { Z.hlT = 0; MO.heal(); } }; }
+/* 手機記憶體吃緊、顯示卡重設之後：環境光重新產生，畫面才不會變暗 */
+{ const sc = MO.scene; MO.scene = async () => { await sc(); const Z = MO.Z; if (Z && Z.cv) Z.cv.addEventListener('webglcontextrestored', () => setTimeout(() => { if (MO.Z !== Z) return; try { T3.envC = null; T3.envOn(Z.s, Z.r, .34); Z.r.shadowMap.needsUpdate = true; } catch (e) {} }, 60)); }; }
 
 /* ============================================================
    牌桌對局紀錄：每一步自己看得到的畫面都存起來，可以回放，也可以讓 AI 檢討哪裡能打得更好
