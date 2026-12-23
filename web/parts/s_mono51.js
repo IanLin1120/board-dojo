@@ -34,7 +34,7 @@ Object.assign(MO.vmk, {
 /* ---------- 技能 ----------
    汐汐「人魚之歌」：擲出雙數，有機會撈到珍珠（獎金，每圈最多一次）；付過路費時唱首歌，有機會只付一半
    芊芊「護花使者」：付過路費時，最有錢的對手搶著幫她付一半；經過起點有機會收到禮物 */
-Object.assign(MOD.skP, {mer: .55, mer2: .35, qian: .6}); MOD.skB.qian = .5; MOD.skWhy.qian = '收到愛慕者的禮物';
+Object.assign(MOD.skP, {mer: .55, mer2: .35, qian: .48}); MOD.skB.qian = .5; MOD.skWhy.qian = '收到愛慕者的禮物';
 { const P = MOD.skP, pc = v => Math.round(v * 100) + '%', M = `（$${n$(MOD.skA[0])} 起，每圈多 $${n$(MOD.skA[1])}，最多 $${n$(MOD.SKCAP)}）`; MOD.SK.mer = ['人魚之歌', `擲出雙數時 ${pc(P.mer)} 機率撈到大珍珠，換成獎金${M}，每圈最多一次；付過路費時 ${pc(P.mer2)} 機率用歌聲換到半價`]; MOD.SK.qian = ['護花使者', `付過路費時 ${pc(P.qian)} 機率，最有錢的對手搶著幫她付一半；經過起點 ${pc(MOD.skB.qian)} 機率收到禮物${M}`]; }
 /* 擲完骰子：雙數撈珍珠 */
 MO.skRoll = async (p, D) => { if (p.id !== 'mer' || p.meL === p.laps || D.reduce((a, b) => a + b, 0) % 2 || MO.rnd() >= MOD.skP.mer) return; p.meL = p.laps; if (MO.Z) { const d = MO.Z.D[p.i], v = d && d.G.position; if (v) MO.fx(v.x, .5, v.z, '💧', 10, {sp: .9, up: 1.1, s: .24}); } await MO.skPay(p, '撈到一顆大珍珠'); };

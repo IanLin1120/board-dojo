@@ -164,8 +164,6 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 /* 神靈在場：收起旁邊的按鈕，台詞放在下方，不擋到臉 */
 #mo7.gods .moZ,#mo7.gods .mtC,#mo7.gods .moMs{opacity:0;pointer-events:none;transition:opacity .3s}
 #mo7:not(.land) .mtG{top:auto;bottom:calc(3.6rem + var(--sab,0px));transform:translate(-50%,0) scale(1.06)}#mo7:not(.land) .mtG.on{transform:translate(-50%,0)}
-/* 站在街上：只留右邊的按鈕，畫面全部給風景 */
-#mo7.street .moPs,#mo7.street .mtC,#mo7.street .moMs{opacity:0;pointer-events:none}
 /* ---------- 擲骰：單、雙 ---------- */
 #mo7 .moAh{align-items:stretch;gap:.45rem}
 .moPar{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;flex:1;min-width:0}
@@ -263,3 +261,49 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .mgO.d3.low:not(.go) .mgP{opacity:0}
 /* 紅色警示出現時先收起「12 步內」，骰子區才不會長高、頂到「看地圖」按鈕 */
 #mo7:not(.land) .moB:has(.moDk.hot) .moRd{display:none}
+/* ---------- v3.16：司機的對話框、說話的等待時間 ---------- */
+.drB{position:absolute;z-index:37;left:50%;top:40%;transform:translate(-50%,-100%) scale(.7);transform-origin:50% 100%;opacity:0;transition:opacity .16s,transform .22s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.drB.on{opacity:1;transform:translate(-50%,-100%)}
+.drB span{position:relative;display:block;max-width:min(78vw,19rem);padding:.55rem .95rem;border-radius:16px;font-size:1.12rem;font-weight:900;line-height:1.4;text-align:center;color:#fff3d6;background:linear-gradient(180deg,#2a2230,#15111a);border:2px solid #d9a53a;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.drB span::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:8px solid transparent;border-top-color:#d9a53a;border-bottom:0}
+.drB.h span{animation:drS .34s 2}@keyframes drS{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg)}70%{transform:rotate(2deg)}}
+.mtCd{position:relative;overflow:hidden;margin:0 0 .6rem;padding:.5rem .8rem;border-radius:12px;text-align:center;background:rgba(200,150,70,.16)}.mtCd[hidden]{display:none}
+.mtCd i{position:absolute;inset:0;transform-origin:0 50%;background:rgba(224,164,60,.34);animation:mtCd var(--t) linear forwards}@keyframes mtCd{from{transform:scaleX(var(--p))}to{transform:scaleX(0)}}
+.mtCd b{position:relative;font-size:.95rem}
+.mtQ.wait button,.moJn.wait .btn{opacity:.45;filter:grayscale(.5)}
+#mo7 .mtC i:not([hidden]){display:grid;place-items:center;position:absolute;right:-.28rem;top:-.28rem;min-width:1.15rem;height:1.15rem;padding:0 .2rem;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:900;color:#fff;background:#c8602a;box-shadow:0 0 0 2px #fff8ea}
+/* ---------- 小遊戲四人比賽 ---------- */
+.mgRc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.35rem;margin:.1rem .95rem .5rem}
+.mgO.d3 .mgRc{margin:.42rem 0 0}
+.mgRc>div{display:flex;align-items:center;gap:.3rem;min-width:0;padding:.14rem .3rem .14rem .16rem;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(150,100,40,.28)}
+.mgRc>div.me{background:#fff;box-shadow:inset 0 0 0 1.5px #d9962e}
+.mgRc>div.ok{background:#e3f4dc}
+.mgRc .a{position:relative;flex:none;width:1.72rem;height:1.72rem;border-radius:50%;background:#fff6e4;box-shadow:0 0 0 2px var(--pc)}
+.mgRc .a img,.mgRc .a svg{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.mgRc .a em{position:absolute;right:-.3rem;bottom:-.22rem;min-width:.98rem;height:.98rem;display:grid;place-items:center;border-radius:50%;background:#7a5a34;color:#fff;font:900 .66rem/1 system-ui;font-style:normal}
+.mgRc .r1 .a em{background:#e8a21c}
+.mgRc .b{flex:1;min-width:0;display:block}
+.mgRc .b b{display:block;font-size:.76rem;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums;color:#5a3a16;white-space:nowrap}
+.mgRc .b i{display:block;height:5px;margin-top:.12rem;border-radius:5px;background:rgba(120,78,30,.2);overflow:hidden}
+.mgRc .b u{display:block;height:100%;border-radius:5px;background:var(--pc);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s ease-out}
+.mgO.d3.rcd .mgP{top:calc(8.3rem + var(--sat,0px))}
+.mo.land .mgO.d3.rcd .mgHd{width:18.5rem}
+.mo.land .mgO.d3.rcd .mgP{top:calc(7.1rem + var(--sat,0px));width:18.5rem}
+.mgO.d3.rcd.low .mgP{top:auto}
+.mo.land .mgO.d3.rcd.low .mgP{top:calc(7.1rem + var(--sat,0px))}
+.mgR.sm span{display:block;text-align:center}
+.mgR.sm small{display:block;font-size:.46em;margin-top:.3rem}
+.mgL .a{position:relative;overflow:visible}
+.mgL .a img,.mgL .a svg{border-radius:50%}
+.mgL .a em{position:absolute;left:-.42rem;top:-.36rem;width:1.36rem;height:1.36rem;display:grid;place-items:center;border-radius:50%;background:#a08a6c;color:#fff;font:900 .84rem/1 system-ui;font-style:normal;box-shadow:0 0 0 2px #fff}
+.mgL .a em.p1{background:#e8a21c}.mgL .a em.p2{background:#8f9fb0}.mgL .a em.p3{background:#c07a44}
+:root[data-theme=dark] .mgRc>div{background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(232,184,110,.35)}
+:root[data-theme=dark] .mgRc>div.me{background:rgba(255,226,170,.2);box-shadow:inset 0 0 0 1.5px #e0a84a}
+:root[data-theme=dark] .mgRc>div.ok{background:rgba(110,190,90,.28)}
+:root[data-theme=dark] .mgRc .b b{color:#f6e8d0}
+/* 物價漲幅 */
+.pxU{display:inline-block;margin-left:.28rem;padding:0 .32rem;border-radius:999px;background:#c8472e;color:#fff;font:900 .66rem/1.45 system-ui;font-style:normal;vertical-align:.06em;font-variant-numeric:tabular-nums}
+/* 選單按鈕：金額放第二段，橫式一排放不下就換行 */
+.btnCol .btn .amt{white-space:nowrap}
+@media (orientation:landscape) and (max-height:520px){.btnCol .btn{white-space:normal;line-height:1.25}.btnCol .btn span{display:inline-block;white-space:nowrap}}
+@media (orientation:landscape) and (max-height:520px){.btnCol:has(>:nth-child(4)) .btn{padding:.3rem .4rem;font-size:.92rem;flex-direction:column;gap:0}}

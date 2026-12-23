@@ -2,7 +2,7 @@
    大富翁 v3.6 規則：越玩越刺激（獎懲、過路費隨圈數放大）、每 4 圈一次世界末日、
    醫院獨立區塊、機會命運分散、道具屋重新洗牌、第 3 圈全員七折、關在裡面的人不會被外星人抓
    ============================================================ */
-MOD.RV = 43;
+MOD.RV = 44;
 { const mk = MOD.make; MOD.make = (o, ids, R) => { const g = mk(o, ids, R); g.rv = MOD.RV; return g; }; }
 /* 洗牌：用同一組亂數，每台手機結果一定一樣（原本用 sort 洗牌，不同瀏覽器會洗出不同結果，也洗得不均勻） */
 MO.shuf = L => { const A = L.slice(); for (let i = A.length - 1; i > 0; i--) { const j = MO.rnd() * (i + 1) | 0, t = A[i]; A[i] = A[j]; A[j] = t; } return A; };
@@ -12,18 +12,18 @@ MOD.ESC = 1.16;
 MOD.esc = g => Math.pow(MOD.ESC, Math.min(30, MOD.top(g)));
 MOD.amt = (g, v) => { const x = v * MOD.esc(g), u = x >= 20000 ? 500 : x >= 4000 ? 100 : 50; return v >= 50 ? Math.max(10, Math.round(x / u) * u) : Math.round(x / 10) * 10; };
 /* 過路費：第 4 圈起再往上加；起點薪水的成長放慢，錢才不會只進不出 */
-MOD.RK = {r0: 4, r: .04, s: .7};
+MOD.RK = {r0: 4, r: 0, s: .7};
 { const rn = MOD.rent; MOD.rent = (g, x, payer) => { const r = rn(g, x, payer); if (!r || payer && MOD.rvOn(payer)) return r; return Math.round(r * (1 + Math.max(0, MOD.top(g) - MOD.RK.r0) * MOD.RK.r) / 10) * 10; }; }
 { const sl = MOD.salary; MOD.salary = (g, p, e) => Math.round(sl(g, p, e) * Math.pow(MOD.boost(g), MOD.RK.s - 1) / 10) * 10; }
 /* ---------- 機會、命運：金額照圈數放大，卡片上直接寫這次的金額；後面幾圈多幾張大的 ---------- */
-{ const A = MOD.amt, pct = (g, p, base, r) => Math.round(Math.max(A(g, base), p.cash * r * Math.min(1.8, 1 + MOD.top(g) * .05)) / 10) * 10, $ = v => '$' + n$(v), lv = (g, p) => g.T.filter(x => x.own === p.i).reduce((a, x) => a + (x.lv || 0), 0);
+{ const A = MOD.amt, W = (g, v) => MOD.win(g, v), ea = (g, v) => Math.round(W(g, v) / Math.max(1, g.P.filter(q => !q.out).length - 1) / 10) * 10, own = (g, p) => g.T.filter(x => x.own === p.i).length, pct = (g, p, base, r) => Math.round(Math.max(A(g, base), p.cash * r * Math.min(1.8, 1 + MOD.top(g) * .05)) / 10) * 10, $ = v => '$' + n$(v), lv = (g, p) => g.T.filter(x => x.own === p.i).reduce((a, x) => a + (x.lv || 0), 0);
   MOD.CARDS = {ch: [
-      {n: g => `中了統一發票二獎，得到 ${$(A(g, 2000))}`, g: 1, f: g => ({cash: A(g, 2000)})}, {n: '股票大賺一筆', g: 1, f: (g, p) => ({cash: pct(g, p, 1000, .08)})}, {n: '前進到起點', g: 1, f: () => ({to: 0})}, {n: '撿到一張道具', g: 1, f: () => ({item: 1})}, {n: g => `朋友還錢 ${$(A(g, 1200))}`, g: 1, f: g => ({cash: A(g, 1200)})}, {n: g => `大家請你喝飲料，每人給你 ${$(A(g, 300))}`, g: 1, f: g => ({each: A(g, 300)})}, {n: '前進 3 格', g: 1, f: () => ({step: 3})},
-      {n: g => `直播爆紅，廠商贊助 ${$(A(g, 3500))}`, g: 1, lo: 6, f: g => ({cash: A(g, 3500)})}, {n: g => `每塊地都漲租，每塊收 ${$(A(g, 350))}`, g: 1, lo: 4, f: (g, p) => ({cash: A(g, 350) * g.T.filter(x => x.own === p.i).length})},
+      {n: g => `中了統一發票二獎，得到 ${$(W(g, 2000))}`, g: 1, f: g => ({cash: W(g, 2000)})}, {n: '股票大賺一筆', g: 1, f: (g, p) => ({cash: Math.max(W(g, 1000), Math.min(50000, pct(g, p, 1000, .08)))})}, {n: '前進到起點', g: 1, f: () => ({to: 0})}, {n: '撿到一張道具', g: 1, f: () => ({item: 1})}, {n: g => `朋友還錢 ${$(W(g, 1200))}`, g: 1, f: g => ({cash: W(g, 1200)})}, {n: g => `大家請你喝飲料，每人給你 ${$(ea(g, 1200))}`, g: 1, f: g => ({each: ea(g, 1200)})}, {n: '前進 3 格', g: 1, f: () => ({step: 3})},
+      {n: g => `直播爆紅，廠商贊助 ${$(W(g, 3500))}`, g: 1, lo: 6, f: g => ({cash: W(g, 3500)})}, {n: '每塊地都漲租，地越多收越多', g: 1, lo: 4, f: (g, p) => ({cash: W(g, 350 * own(g, p))})},
       {n: g => `超速罰款 ${$(A(g, 800))}`, g: 0, f: g => ({cash: -A(g, 800), pot: 1})}, {n: g => `手機摔壞了，換新的花 ${$(A(g, 1000))}`, g: 0, f: g => ({cash: -A(g, 1000)})}, {n: '後退 3 格', g: 0, f: () => ({step: -3})}, {n: g => `請大家喝飲料，每人 ${$(A(g, 300))}`, g: 0, f: g => ({each: -A(g, 300)})}, {n: '闖紅燈，進監獄', g: 0, f: () => ({jail: 1})}, {n: '錢包掉了，現金少了一截', g: 0, f: (g, p) => ({cash: -Math.min(p.cash * .3, pct(g, p, 500, .08))})},
       {n: '股市崩盤，現金大縮水', g: 0, lo: 6, f: (g, p) => ({cash: -pct(g, p, 1500, .18)})}],
     fa: [
-      {n: g => `中了樂透頭彩 ${$(A(g, 5000))}`, g: 1, f: g => ({cash: A(g, 5000)})}, {n: '政府發紓困金，越窮領越多', g: 1, f: (g, p) => ({cash: A(g, MOD.poor(g, p) ? 6000 : 1500)})}, {n: '你的城市舉辦慶典，自選一塊地過路費兩倍三回合', g: 1, f: () => ({fest: 1})}, {n: '免費升級一塊地', g: 1, f: () => ({up: 1})}, {n: '飛到機場', g: 1, f: g => ({to: Math.max(0, g.T.findIndex(x => x.t === 'air'))})}, {n: g => `收到遺產 ${$(A(g, 3000))}`, g: 1, f: g => ({cash: A(g, 3000)})},
+      {n: g => `中了樂透頭彩 ${$(W(g, 5000))}`, g: 1, f: g => ({cash: W(g, 5000)})}, {n: '政府發紓困金，越窮領越多', g: 1, f: (g, p) => ({cash: W(g, MOD.poor(g, p) ? 6000 : 1500)})}, {n: '你的城市舉辦慶典，自選一塊地過路費兩倍三回合', g: 1, f: () => ({fest: 1})}, {n: '免費升級一塊地', g: 1, f: () => ({up: 1})}, {n: '飛到機場', g: 1, f: g => ({to: Math.max(0, g.T.findIndex(x => x.t === 'air'))})}, {n: g => `收到遺產 ${$(W(g, 3000))}`, g: 1, f: g => ({cash: W(g, 3000)})},
       {n: g => `房屋稅：每一級房子 ${$(A(g, 250))}`, g: 0, f: (g, p) => ({cash: -A(g, 250) * lv(g, p), pot: 1})}, {n: '食物中毒，送醫院', g: 0, f: () => ({hosp: 1})}, {n: '颱風，你的一塊地少一級', g: 0, f: () => ({down: 1})}, {n: '投資失利，現金縮水', g: 0, f: (g, p) => ({cash: -Math.min(p.cash * .4, pct(g, p, 1200, .15))})}, {n: g => `被詐騙集團騙走 ${$(A(g, 2000))}`, g: 0, f: g => ({cash: -A(g, 2000)})}, {n: g => `捐款做公益，給最窮的人 ${$(A(g, 1500))}`, g: 0, f: g => ({give: A(g, 1500)})},
       {n: g => `金融海嘯，賠掉 ${$(A(g, 4000))}`, g: 0, lo: 7, f: g => ({cash: -A(g, 4000), pot: 1})}]};
   const dr = MOD.draw; MOD.draw = (g, p, k, R) => { const all = MOD.CARDS[k], t = MOD.top(g) + 1; MOD.CARDS[k] = all.filter(c => !c.lo || t >= c.lo); let c; try { c = dr(g, p, k, R); } finally { MOD.CARDS[k] = all; } return {...c, n: typeof c.n === 'function' ? c.n(g) : c.n}; }; }
@@ -56,7 +56,9 @@ MO.shop = async (p, sale) => { const g = MO.g; if (p.items.length >= 3) { if (!s
 /* 第 3 圈：不管站在哪裡，每個人都能買一輪（七折） */
 MO.saleDay = async () => { const g = MO.g; g.sale = 1; Sfx.play('combo'); MO.flash('#ffd27a'); MO.banner('🎊 第 3 圈全員特賣！道具七折，每個人都能買', 2800); MO.log(-1, '第 3 圈全員特賣，道具七折'); MO.evOn = 1; await MO.w(1300); try { const N = g.P.length; for (let d = 1; d <= N; d++) { const p = g.P[(g.turn + d) % N]; if (p.out) continue; if (p.items.length >= 3) { MO.banner(`🎒 ${esc(MO.cn(p.i))}的道具欄滿了，這次不用買`, 1200); await MO.w(500); continue; } await MO.shop(p, 1); } } finally { MO.evOn = 0; } MO.draw(); };
 /* ---------- 世界末日：每 4 圈隨機挑一圈；最後一次最慢在倒數第 3 圈；兩次至少隔 2 圈 ---------- */
-MOD.dmPlan = g => { if (g.dm && g.dm.L) return; const last = g.o.lap - 2, L = [], cur = MOD.top(g) + 1; let prev = -9; for (let a = 1; a <= last; a += 4) { const lo = Math.max(a, a === 1 ? 3 : a, prev + 2), hi = Math.min(a + 3, last); if (lo > hi) continue; const v = lo + (MO.rnd() * (hi - lo + 1) | 0); L.push(v); prev = v; } g.dm = {n: g.dm && g.dm.n || 0, L: L.filter(v => v >= cur)}; };
+/* 前五圈不會有世界末日；10 圈以內的短局不受這個限制，第 3 圈起就可能發生 */
+MOD.dm0 = g => g.o.lap > 10 ? 6 : 3;
+MOD.dmPlan = g => { if (g.dm && g.dm.L) return; const last = g.o.lap - 2, L = [], cur = MOD.top(g) + 1, s0 = MOD.dm0(g); let prev = -9; for (let a = s0; a <= last; a += 4) { const lo = Math.max(a, prev + 2), hi = Math.min(a + 3, last); if (lo > hi) continue; const v = lo + (MO.rnd() * (hi - lo + 1) | 0); L.push(v); prev = v; } g.dm = {n: g.dm && g.dm.n || 0, L: L.filter(v => v >= cur)}; };
 MOD.dmGo = (g, top) => { const D = g.dm, now = top + 1; if (!D || !D.L.length) return MO.dmF ? (MO.dmF = 0, true) : false; const at = D.L[0]; if (now < at) return false; if (now === at && at < g.o.lap - 2 && MO.rnd() > .3) return false; while (D.L.length && D.L[0] <= now) D.L.shift(); return true; };
 /* ---------- 關在監獄、醫院、飛碟裡的人不會再被外星人抓、也不會出車禍 ---------- */
 MOD.roam = p => !!p && !p.out && !p.cell && !(p.skip > 0);

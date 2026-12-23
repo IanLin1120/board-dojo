@@ -73,8 +73,8 @@ def _():
     J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own<0)||g.T.find(x=>x.t==='prop');x.own=-1;x.lv=0;g.P[0].cash=52000;MN.quiet=1;MO.prop(g.P[0],x)", 1300); cap('mo_buy', y=732 - 440, h=440); J(X, 600); J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own>0&&x.lv>1&&x.lv<5);MO.tileInfo(x.i)", 1200); cap('mo_tile', y=732 - 430, h=430)
 @G('mo2')
 def _():
-    MOG('jp'); J("MO.sp=()=>9;MO.show('ch',{n:'參加夏日祭典，拿到獎金 $2,400',g:1})", 2600); cap('mo_card', y=190, h=430); J("MO.close()"); MOG('tw'); J("const g=MO.g;g.P[0].cash=60000;MN.quiet=1;MO.shop(g.P[0])", 1500); cap('mo_shop', y=90, h=460); J(X, 500)
-    J("MO.msSheet()", 900); cap('mo_ms', y=90, h=460); J(X, 400); J("MO.info(MO.g.P[1])", 900); cap('mo_info', y=200, h=440); J(X, 400); J("MO.svOn()", 3000); cap('mo_sight', y=200, h=460, ring='[data-m=sv]'); J("MO.svOff();MO.close()"); J("MO.g=null"); J("S.nick='小宇'"); go("MN.o={map:'eu',lap:18,bz:38,sh:'star',veh:'car',dice:2,catch:1,lv:2};MN.lobby(MN.o);MN.on=true;MN.host=true;MN.up=true;MN.code='1K7QMX';MN.S=[{u:myUid(),n:'小宇',c:'stu',v:'car'},{u:'x',n:'阿明',c:'man',v:'cloud'},{u:'y',n:'小美',c:'pri',v:'pumpkin'}];MN.lob()", 1200); cap('mo_net', y=80, h=470); J("MN.on=false;MN.host=false;MN.S=[];" + X)
+    MOG('jp'); J("MO.sp=()=>9;MO.show('ch',{n:'參加夏日祭典，拿到獎金 $6,800',g:1})", 2600); cap('mo_card', y=190, h=430); J("MO.close()"); MOG('tw'); J("const g=MO.g;g.P[0].cash=60000;MN.quiet=1;MO.shop(g.P[0])", 1500); cap('mo_shop', y=90, h=460); J(X, 500)
+    J("MO.msSheet()", 900); cap('mo_ms', y=90, h=460); J(X, 400); J("MO.info(MO.g.P[1])", 900); cap('mo_info', y=200, h=440); J(X, 400); J("MO.svOn()", 3000); J("const Z=MO.Z,L=Z.geo.userData.lms,p=L[3]||L[0],q=GEO.fl(Z.geoGeo,p[0],p[1]),k=Z.geoK;MO.svDown(q[0]*k+.2,q[1]*k+.1)", 3500); cap('mo_sight', y=200, h=460, ring='[data-m=sv]'); J("MO.svOff();MO.close()"); J("MO.g=null"); J("S.nick='小宇'"); go("MN.o={map:'eu',lap:18,bz:38,sh:'star',veh:'car',dice:2,catch:1,lv:2};MN.lobby(MN.o);MN.on=true;MN.host=true;MN.up=true;MN.code='1K7QMX';MN.S=[{u:myUid(),n:'小宇',c:'stu',v:'car'},{u:'x',n:'阿明',c:'man',v:'cloud'},{u:'y',n:'小美',c:'pri',v:'pumpkin'}];MN.lob()", 1200); cap('mo_net', y=80, h=470); J("MN.on=false;MN.host=false;MN.S=[];" + X)
 @G('mo3')
 def _():
     MOG('tw'); J("const g=MO.g,p=g.P[1],i=MO.L&&g.T.findIndex(x=>x.t==='hx');p.cell='hosp';p.skip=1;p.at='hosp';p.pos=i;const q=g.P[2];q.cell='jail';q.skip=1;q.at='jail';q.pos=g.T.findIndex(x=>x.t==='jx');for(const k of [1,2]){const [x,z]=MO.spot(k,g.P[k].pos);MO.Z.D[k].G.position.x=x;MO.Z.D[k].G.position.z=z}const G=MO.Z.hosp.position,L=MO.Z.jail.position;MO.cs={t:1e15,v:new THREE.Vector3(G.x,.8,G.z),el:.42,f:7.5,yaw:Math.PI,q:4}", 2500); cap('mo_jail', y=235, h=410)
@@ -86,7 +86,7 @@ def _():
         a.wait(500)
         if a.ev("(MO.g.sc||[]).some(s=>s.k==='volc2')"): break
     a.wait(5000); cap('mo_dis', y=235, h=410); J("IM.ok=IM.ok0")
-    J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321)", 16000); cap('mo_mg', y=0, h=560); J(X + "MO.close()")
+    J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321,MO.g.P.map((q,i)=>({q,me:i===0,v:i?MG.ai('tw',2):null})))", 16000); cap('mo_mg', y=0, h=560); J(X + "MO.close()")
     MOG('jp'); J("MO.rideFx&&0;const g=MO.g,p=g.P[0];g.turn=0;const t=g.T.findIndex(x=>x.t==='rail');p.pos=t;const [x,z]=MO.spot(0,t);MO.Z.D[0].G.position.x=x;MO.Z.D[0].G.position.z=z;MO.focus(0,true);MO.draw()", 3000); J("MN.quiet=1;MO.ride(MO.g.P[0],MO.g.T[MO.g.P[0].pos].t)", 1300); cap('mo_ride', y=732 - 470, h=470); J(X + "MO.close()")
     MOG('kr'); J("const p=MO.g.P[3];MO.g.turn=3;MO.focus(3);MO.banner('👼 天神祝福！椒椒得到一塊蓋好三棟房子的地',9e5);MO.say&&0;FX.burst('confetti',90)", 900); cap('mo_bless', y=230, h=400); J("MO.close()")
 @G('mo4')

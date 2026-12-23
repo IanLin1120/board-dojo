@@ -1,0 +1,37 @@
+/* ============================================================
+   大富翁 v3.16（五）：小遊戲改成四個人同場比賽
+   1. 先比分數；都拿到滿分（或同分）就比誰先完成
+   2. 上方一排看得到每個人目前的進度，線上對戰的朋友也是即時的
+   3. 名次獎金隨圈數增加：第一名 $10,000 起、最多 $50,000，最少也有 $5,000
+   選擇紀錄裡存的是「1 億 ＋ 分數 × 100000 ＋ 花的毫秒」，線上和回放算出來才會一樣
+   ============================================================ */
+MG.TT = {tw: 27, tpe: 32, jp: 24, kr: 30, cn: 38, eu: 34, us: 32, sea: 23, af: 28, au: 25, vc: 44};
+MG.enc = (s, t) => 1e8 + Math.round(Math.max(0, Math.min(100, s))) * 100000 + Math.round(Math.max(0, Math.min(99.99, t)) * 1000);
+MG.dec = v => { v = Math.max(0, Math.round(+v || 0)); if (v < 1e8) return [Math.min(100, v), 99]; v -= 1e8; return [Math.min(100, Math.floor(v / 100000)), (v % 100000) / 1000]; };
+/* 電腦的表現：先看有沒有全部完成，再看花多久。FT 是很熟練的人大概要幾秒 */
+MG.FT = {tw: 14, tpe: 20, jp: 13, kr: 22, cn: 23, eu: 20, us: 21, sea: 17, af: 18, au: 21, vc: 30};
+MG.ai = (k, lv) => { const T = MG.TT[k] || 26, a = MO.rnd(), b = MO.rnd(), c = MO.rnd(), f = MG.FT[k] || T * .6; return a < [.12, .28, .46][lv - 1] ? MG.enc(100, Math.min(T - .2, f * ([1.32, 1.16, 1.03][lv - 1] + b * .45))) : MG.enc(Math.max(12, Math.min(96, [42, 56, 69][lv - 1] + (b + c - 1) * 40)), T * (.86 + c * .14)); };
+/* 名次獎金 */
+MG.PZ = [1, .7, .5, .35, .25, .2];
+MG.prize = (g, r) => { const L = MOD.top(g), N = Math.max(8, (g.o.lap || 15) - 2), top = 10000 + 40000 * Math.min(1, L / N); return Math.max(5000, Math.min(50000, Math.round(top * (MG.PZ[r] || .2) / 500) * 500)); };
+MG.rank = R => { R.slice().sort((a, b) => b.s - a.s || a.t - b.t || a.q.i - b.q.i).forEach((r, j) => { r.r = j; }); return R; };
+MG.sec = t => t >= 99 ? '' : `${t.toFixed(1)} 秒`;
+/* 畫面上方的四人進度：cells 是每個人一格，電腦照事先決定好的成績慢慢前進 */
+MG.race = (box, RC, sd) => { if (!RC || !RC.length) return null; const hd = $('.mgHd', box), row = el(`<div class="mgRc n${RC.length}">${RC.map(r => `<div data-i="${r.q.i}" class="${r.me ? 'me' : ''}" style="--pc:${MO.PC[r.q.i]}"><span class="a">${chib(r.q.id, 'n')}<em></em></span><span class="b"><b></b><i><u></u></i></span></div>`).join('')}</div>`); hd.append(row); box.classList.add('rcd'); const C = [...row.children], P = RC.map((r, j) => { const rn = GEO.rn((sd ^ (j * 7919 + 13)) >>> 0), n = 5 + (rn() * 3 | 0), at = Array.from({length: n}, () => .1 + rn() * .86).sort((a, b) => a - b); at[n - 1] = 1; return {s: 0, e: 0, f: r.v == null ? null : MG.dec(r.v), at, w: ''}; }); let tk = 0, ls = -1, lt = 0;
+  const o = {RC, P, net(i, s, t) { const j = RC.findIndex(r => r.q.i === i); if (j >= 0 && !RC[j].me) { P[j].s = Math.max(0, Math.min(100, +s || 0)); if (t) P[j].e = +t || 0; } },
+    step(t, sc, ft, now) { RC.forEach((r, j) => { const p = P[j]; if (r.me) { p.s = sc; p.e = ft || 0; } else if (p.f) { const [s, e] = p.f; p.s = t >= e ? s : s * p.at.filter(a => t >= a * e).length / p.at.length; p.e = t >= e ? e : 0; } });
+      if (now - tk > 180) { tk = now; const K = P.map((p, j) => j).sort((a, b) => Math.round(P[b].s) - Math.round(P[a].s) || (P[a].e || 1e3) - (P[b].e || 1e3) || a - b); K.forEach((j, r) => { const p = P[j], s = Math.round(p.s), h = `${r}|${s}|${p.e ? 1 : 0}`; if (h === p.w) return; p.w = h; const c = C[j]; $('em', c).textContent = r + 1; c.classList.toggle('r1', r === 0 && s > 0); c.classList.toggle('ok', !!p.e); $('b', c).textContent = p.e ? `${s >= 100 ? '完成' : s + ' 分'}` : s; $('u', c).style.transform = `scaleX(${Math.max(.001, s / 100)})`; }); }
+      if (MN.on && MO.g && MO.g.net) { const s = Math.round(sc); if ((s !== ls && now - lt > 900) || (ft && !o.sent)) { ls = s; lt = now; if (ft) o.sent = 1; MN.send({t: 'mp', i: MO.mine(), s, e: ft ? +ft.toFixed(2) : 0}); } } },
+    /* 結束時先告訴你目前第幾名 */ place(sc, ft) { const m = Math.round(sc); return 1 + RC.filter((r, j) => { if (r.me) return false; const [s, e] = P[j].f || [Math.round(P[j].s), P[j].e || 1e3]; return s > m || (s === m && e < ft); }).length; }};
+  return o; };
+{ const m0 = MN.msg; MN.msg = o => { if (o && o.t === 'mp') { const c = MG.cur; if (c && c.rc && MN.S.some((s, i) => s && s.u === o.u && i === o.i)) c.rc.net(o.i, o.s, o.e); return; } return m0.call(MN, o); }; }
+
+/* ---------- 其他三個人也在場上 ----------
+   攤位旁、河上、海浪上都看得到對手；得分就跳一下，衝浪和木頭人會照進度往前 */
+MG.rcP = i => { const c = MG.cur && MG.cur.rc; if (!c) return null; const j = c.RC.findIndex(r => r.q.i === i); return j < 0 ? null : c.P[j]; };
+{ const joy = (X, D, y0, up) => { const p = MG.rcP(D.i); D._s = D._s || 0; if (p && p.s > D._s + .5) { D._s = p.s; D._j = .75; X.fx(D.x, D.y + D.sc * 2.6, D.z, ['✨', '⭐'], 4, {s: .22}); } D._j = Math.max(0, (D._j || 0) - 1 / 60); const w = p && p.e; D.mood = D._j || w ? 'joy' : 'n'; D.y = y0 + (D._j ? Math.abs(Math.sin(D._j * 8.4)) * up : w ? Math.abs(Math.sin(X.t * 5)) * up * .5 : 0); };
+  const wrap = (k, f) => { const V0 = MG.V[k]; MG.V[k] = (X, v0, land) => { const V = V0(X, v0, land); if (!X.rv.length || !(sheets[sheets.length - 1] || {}).el || !$('.mgRc', sheets[sheets.length - 1].el)) return V; let go; try { go = f(X, land, V); } catch (e) { console.info('小遊戲對手', k, e.message); } if (go) { const s0 = V.sync; V.sync = function (v, dt) { const r = s0.apply(this, arguments); go(v, dt); return r; }; } return V; }; };
+  /* 夜市：一排站在攤位前 */ wrap('tw', (X, land) => { const M = X.rv.slice(0, 3).map((i, j) => X.doll(i, .42, [.35, 1.2, 2.05][j], -.62, 3.05 + (j % 2) * .12, Math.PI + [.12, -.1, -.35][j])); return () => M.forEach(D => joy(X, D, -.62, .22)); });
+  /* 翻燈籠：直式排在下面，橫式沒有位置就不放 */ wrap('cn', (X, land) => { if (land) return null; const M = X.rv.slice(0, 3).map((i, j) => X.doll(i, .42, [-.2, .72, 1.6][j], -3.95, 1.1, [.05, -.12, -.25][j], {hx: .12})); return () => M.forEach(D => joy(X, D, -3.95, .2)); });
+  /* 水上市場：後面三艘小船 */ wrap('sea', (X, land) => { const M = X.rv.slice(0, 3).map((i, j) => { const x = land ? [-3.5, 3.6, 1.2][j] : [-2.15, 2.25, .1][j], z = land ? [-1.9, -2.1, -3.6][j] : [-2.6, -2.9, -4.2][j], G = X.put([['s', .62, '#a8683a', 0, .1, 0, 1.75, .52, .7], ['s', .52, '#5a3520', 0, .27, 0, 1.75, .32, .68], ['k', .16, .5, '#a8683a', 1.12, .2, 0, 14, 0, -.9], ['k', .16, .5, '#a8683a', -1.12, .2, 0, 14, 0, .9]], x, 0, z, .9); return {D: X.doll(i, .38, x - .2, .28, z, .2, {hx: .1}), G, x, z, j}; }); return () => M.forEach(e => { const y = Math.sin(X.t * 1.5 + e.j * 2) * .05; e.G.position.y = y; e.G.rotation.z = Math.sin(X.t * 1.7 + e.j) * .035; joy(X, e.D, .27 + y, .2); }); });
+  /* 衝浪：比自己前面還是後面，看目前的分數差 */ wrap('au', (X, land) => { const M = X.rv.slice(0, 3).map((i, j) => { const x = [-2.55, 2.55, -3.9][j], b = X.put([['s', .34, MO.PC[i], 0, .02, 0, 1, .16, 3.4], ['s', .1, '#ffffff', 0, .06, 0, .8, .2, 9]], x, 0, -3); return {D: X.doll(i, .46, x, .12, -3, Math.PI, {hx: .28}), b, x, z: -3.4, j, sp: 0}; }); return (v, dt) => { const me = MG.cur ? MG.cur.A.sc : 0; M.forEach(e => { const p = MG.rcP(e.D.i), d = p ? Math.max(-34, Math.min(70, p.s - me)) : 0, z = -4.7 - e.j * .5 - d * .075; e.z += (z - e.z) * Math.min(1, dt * 1.6); const x = e.x + Math.sin(X.t * .7 + e.j * 2) * .22, y = Math.sin(e.z * .62 + X.t * 3.6) * .13 + Math.sin(x * .8 + e.z * .3 + X.t * 1.4) * .07; e.b.position.set(x, y + .06, e.z); e.b.rotation.z = Math.sin(X.t * 1.3 + e.j) * .12; joy(X, e.D, y + .15, .2); e.D.x = x; e.D.z = e.z; e.D.rz = e.b.rotation.z; e.D.f = q => { q.aL.rotation.z = -1.3 + Math.sin(X.t * 4 + e.j) * .15; q.aR.rotation.z = 1.3 + Math.sin(X.t * 4 + e.j) * .15; }; e.sp += dt; if (e.sp > .16) { e.sp = 0; X.puff(x, y + .05, e.z + .9, '#ffffff', 1, .5); } }); }; }); }

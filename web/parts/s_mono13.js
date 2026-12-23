@@ -47,12 +47,12 @@ MO.rumble = k => { if (S.sound === false) return; try { const N = Sfx.n; if (k =
 Object.assign(MO, {
   async doom() { const g = MO.g, A = g.P.filter(p => !p.out); if (A.length < 2) return; g.dm = g.dm || {}; g.dm.n = (g.dm.n || 0) + 1; MO.evOn = 1; const k0 = ['wave', 'lava', 'comet', 'twist'][MO.rnd() * 4 | 0], k = MO.doomK || k0, [ic, nm, why] = MO.DOOM[k];
     /* 先把結果算好（用同一組亂數，線上和回放都一樣），再播動畫 */ const keep = new Set(); A.forEach(p => { const own = g.T.filter(x => x.t === 'prop' && x.own === p.i && x.lv > 0), n = Math.min(own.length, 1 + (MO.rnd() < .5 ? 1 : 0)); for (let j = 0; j < n; j++) { const C = own.filter(x => !keep.has(x.i)); keep.add(C[MO.rnd() * C.length | 0].i); } });
-    const W = A.map(p => MOD.worth(g, p)), avg = W.reduce((a, b) => a + b, 0) / W.length, chg = A.map((p, j) => { if (W[j] >= avg) return -Math.round(Math.max(0, p.cash) / 2 / 10) * 10; const d = Math.min(1, (avg - W[j]) / Math.max(1, avg)), f = .25 + .25 * d; return Math.round(Math.max(p.cash, MOD.amt(g, 5000)) * f / 10) * 10; });
+    const W = A.map(p => MOD.worth(g, p)), avg = W.reduce((a, b) => a + b, 0) / W.length, chg = A.map((p, j) => -Math.round(Math.max(0, p.cash) * (W[j] >= avg ? MOD.DM[0] : MOD.DM[1]) / 10) * 10);
     MO.banner(`${ic} 世界末日！${nm} ${ic}`, 3200); MO.log(-1, `${ic} 世界末日：${nm}，${why}`); MO.draw(); await MO.w(500);
     await MO.doomFx(k);
     const down = g.T.filter(x => x.t === 'prop' && x.own >= 0 && x.lv > 0 && !keep.has(x.i)); down.forEach(x => { x.lv = 0; x.gold = x.fest = 0; }); await Promise.all(down.map((x, j) => new Promise(r => setTimeout(r, j * 60)).then(() => MO.build(x, 'down')))); thud(40);
-    A.forEach((p, j) => { p.cash += chg[j]; MO.log(p.i, `${MO.cn(p.i)}${chg[j] < 0 ? `財產減半，少了 $${n$(-chg[j])}` : `得到重建補助 $${n$(chg[j])}`}`); });
-    MO.draw(); MO.banner(`🏚️ 大部分房子都毀了（每人留下 1～2 棟）<br>💸 有錢人的現金減半，落後的人拿到重建補助`, 3400); Sfx.play(chg[0] < 0 ? 'lose' : 'coin'); await MO.w(3000);
+    A.forEach((p, j) => { p.cash += chg[j]; MO.log(p.i, `${MO.cn(p.i)}的現金少了 $${n$(-chg[j])}`); });
+    MO.draw(); MO.banner(`🏚️ 大部分房子都毀了（每人留下 1～2 棟）<br>💸 有錢的人現金少 ${MOD.DM[0] * 100}%，其他人少 ${MOD.DM[1] * 100}%`, 3400); Sfx.play(chg[0] < 0 ? 'lose' : 'coin'); await MO.w(3000);
     MO.evOn = 0; MO.view = 'f'; if (MO.focus) MO.focus(g.turn); MO.draw(); }
 });
 /* 世界末日的時機改在 s_mono14 */

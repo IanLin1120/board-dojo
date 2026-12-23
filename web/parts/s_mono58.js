@@ -1,0 +1,17 @@
+/* ============================================================
+   大富翁 v3.16（六）：物價看得見
+   每多一圈，地價、升級費、過路費 +5%：格子上的價格跟著改、上方圈數旁邊有漲幅、換圈時會公告
+   ============================================================ */
+/* 現在的地價（沒有角色折扣） */
+MOD.mk = x => MOD.buyPrice(MO.g, x);
+MOD.pxT = g => `+${Math.round((MOD.px(g) - 1) * 100)}%`;
+/* 只重畫價格那一小條，再局部更新貼圖，換圈時才不會卡一下 */
+MO.prY = [176, 27];
+MO.prTxt = (z, t, X, Y, nt) => { const p = '$' + n$(MOD.mk(t)), F = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif'; z.font = `900 24px ${F}`; z.lineJoin = 'round'; const px = X + 110 + MO.ctrX(z, p), py = Y + 188; z.strokeStyle = nt ? 'rgba(0,0,0,.85)' : new THREE.Color(MO.tcol(t)).lerp(new THREE.Color('#1c0a00'), .78).getStyle(); z.lineWidth = nt ? 5 : 5.5; z.strokeText(p, px, py); z.fillStyle = nt ? '#ffe9b4' : '#fff4dc'; z.fillText(p, px, py); };
+/* 畫格子時先把價格底下的底色留一份 */
+MO.prKeep = (o, z, t, i, X, Y) => { const c = z.canvas, k = z.getTransform().a, x0 = Math.round((X + 26) * k), y0 = Math.round((Y + MO.prY[0]) * k), w = Math.round(168 * k), h = Math.round(MO.prY[1] * k); if (!o.b) { o.b = document.createElement('canvas'); o.k = k; o.c = c; o.L = []; o.b.width = w * 6; o.b.height = h * Math.ceil(MO.g.T.length / 6); o.q = o.b.getContext('2d'); } const dx = i % 6 * w, dy = (i / 6 | 0) * h; o.q.drawImage(c, x0, y0, w, h, dx, dy, w, h); o.L.push({t, X, Y, x0, y0, w, h, dx, dy}); };
+MO.prUp = () => { const Z = MO.Z, g = MO.g, A = Z && (Z.atl || (Z.atl = MO.atl0)); if (!A || !A.pr || !g || A.pk === MOD.px(g)) return; A.pk = MOD.px(g); for (const [o, tx, nt] of [[A.pr[0], A.tx, 0], [A.pr[1], A.gx, 1]]) { if (!o.b) continue; const z = o.c.getContext('2d'); o.L.forEach(e => { z.save(); z.setTransform(1, 0, 0, 1, 0, 0); z.drawImage(o.b, e.dx, e.dy, e.w, e.h, e.x0, e.y0, e.w, e.h); z.beginPath(); z.rect(e.x0, e.y0, e.w, e.h); z.clip(); z.setTransform(o.k, 0, 0, o.k, 0, 0); z.textAlign = 'center'; z.textBaseline = 'middle'; MO.prTxt(z, e.t, e.X, e.Y, nt); z.restore(); });
+    /* 一列一列送進顯示卡，最後一列才重算縮圖 */ try { const R = new Map(); o.L.forEach(e => R.set(e.y0, e.h)); const Y = [...R], gm = tx.generateMipmaps; Y.forEach(([y0, h], j) => { const s = document.createElement('canvas'); s.width = o.c.width; s.height = h; s.getContext('2d').drawImage(o.c, 0, y0, s.width, h, 0, 0, s.width, h); const t = new THREE.CanvasTexture(s); tx.generateMipmaps = gm && j === Y.length - 1; Z.r.copyTextureToTexture(t, tx, null, new THREE.Vector2(0, o.c.height - y0 - h)); t.dispose(); }); tx.generateMipmaps = gm; } catch (e) { tx.needsUpdate = true; } } };
+/* 上方圈數框：漲幅小標 */
+{ const dr = MO.draw; MO.draw = function () { const r = dr.apply(this, arguments), g = MO.g, e = MO.el; if (!g || !e) return r; const s = $('.moT b', e); if (s) { const v = MOD.px(g); let u = $('.pxU', s); if (v > 1) { if (!u) { u = el('<em class="pxU"></em>'); s.append(u); } const t = `物價${MOD.pxT(g)}`; if (u.textContent !== t) u.textContent = t; } else if (u) u.remove(); } try { MO.prUp(); } catch (x) { console.info('格子價格', x.message); } return r; };
+  /* 有人先跑進新的一圈：公告漲價 */ const tu = MO.turn; MO.turn = async p => { const g = MO.g, a = MOD.px(g); await tu(p); if (MO.g !== g || !g || g.over || !MO.el) return; const b = MOD.px(g); if (b <= a) return; const L = MOD.top(g) + 1, mx = b >= 1 + MOD.IXM; MO.log(-1, `📈 第 ${L} 圈：地價、升級費、過路費比開局高 ${Math.round((b - 1) * 100)}%${mx ? '（漲到頂了）' : ''}`); MO.draw(); if (g.dm && g.dm.on) return; MO.banner(`📈 第 ${L} 圈物價上漲<br><small>地價、升級費、過路費比開局高 ${Math.round((b - 1) * 100)}%${mx ? '，已經到頂' : ''}</small>`, 1900); await MO.w(700); }; }
