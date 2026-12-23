@@ -179,11 +179,12 @@ const MO = { G: {n: '大富翁', c: '#c0602a', d: '環遊世界買地蓋房子�
   logOpen() { if (MO.lp) { MO.lp.remove(); MO.lp = null; return; } MO.lp = el('<div class="hlP moLp"><div class="hlH"><b class="grow">🗂️ 這一局發生的事</b><button class="ic" data-x aria-label="關閉">' + XI + '</button></div><div class="hlB"></div></div>'); MO.lp.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-x]')) { MO.lp.remove(); MO.lp = null; } }); MO.el.append(MO.lp); MO.logDraw(); },
   logDraw() { const b = MO.lp && $('.hlB', MO.lp); if (!b) return; let r = -1; b.innerHTML = MO.g.log.slice().reverse().map(x => { const h = x.r !== r ? `<div class="moLr">第 ${x.r} 圈</div>` : ''; r = x.r; return h + `<div class="moLi" style="--pc:${x.i >= 0 ? MO.PC[x.i] : '#ffd75a'}">${esc(x.t)}</div>`; }).join(''); },
   rules() { const sh = sheet({title: '📜 大富翁怎麼玩', full: true, foot: '<button class="btn pri">知道了</button>'}); sh.foot.onclick = () => sh.close(); const g = MO.g, S1 = (t, L) => `<div class="h3">${t}</div><ol class="ptR">${L.map(x => `<li>${x}</li>`).join('')}</ol>`; sh.body.innerHTML = S1('基本玩法', [
-    '輪流擲骰前進。停在<b>沒人的地</b>可以買；停在<b>自己的地</b>可以升級，錢夠就能一次蓋好幾級，最高是地標；停在<b>別人的地</b>要付過路費。整組顏色都是你的、或好幾塊地連在一起，過路費更高。',
+    '輪流擲骰前進。停在<b>沒人的地</b>可以買；停在<b>自己的地</b>可以升級，最高是地標；停在<b>別人的地</b>要付過路費。整組顏色都是你的、或好幾塊地連在一起，過路費更高。',
     '付完過路費可以<b>收購</b>那塊地，用免租卡、減租卡、防護罩、冷凍地產或角色技能免付、少付的時候也一樣；只有地標不能收購，自己走完第一圈之後才能開始收購。價錢是地價加房子的 1.4 倍。前三圈收購的地不能馬上升級，第 4 圈起收購後可以順便升級一次。電腦也會收購你的地。',
     '<b>擲骰儀表板</b>：先選想要的點數，按「擲骰」後指針左右跑，再按「停！」。停得越中間越容易擲中，連續停在正中央會越來越準。',
     '<b>單、雙</b>：選了之後，擲出單或雙的機率會變高，但不保證；選「雙」時兩顆一樣的機率也比較高，小滿、阿財、閃閃、孫悟空又比別人高一點。兩顆一樣可以再擲一次，<b>連續三次一樣就會被關</b>，選「單」也可能剛好碰上。',
-    '<b>經過起點</b>領薪水，經過越多次領越多；剛好停在起點領兩倍，還能選一棟免費升級。每次經過起點，也可以選自己的地付錢加蓋，最多 3 次。',
+    '<b>經過起點</b>領薪水，經過越多次領越多；剛好停在起點領兩倍，還能選一棟免費升級。每次經過起點，也可以選自己的地付錢加蓋。',
+    '<b>一次能蓋幾級照圈數開放</b>：第 1、2 圈只能買地，第 3 圈起買地可以同時蓋 1 級，第 5 圈起 2 級、第 7 圈起 3 級、第 9 圈起 4 級（建築本身有那麼多級才行）。踩到自己的地從第 2 圈起可以升級，一次能升的級數一樣；經過起點能加蓋的次數也一樣，最多 3 次。',
     `有人跑完 ${g ? g.o.lap : 20} 圈，這一輪走完就結算：<b>現金＋地產－貸款</b>最多的人獲勝。其他人都破產會提早結束。`,
     '<b>看地圖</b>：一指拖動；兩指張合是縮放，<b>兩指轉動或一起左右滑是換方向</b>，一起上下滑是調高低角度。按右下角的定位鍵回到預設視角。'])
   + S1('越玩越刺激', [
@@ -207,7 +208,7 @@ const MO = { G: {n: '大富翁', c: '#c0602a', d: '環遊世界買地蓋房子�
     '可以<b>貸款一次</b>（結算時從資產扣回），或把地賣回銀行拿回一半；還是不夠就破產。前 5 圈有銀行紓困。',
     '別人快破產時，你可以<b>資助</b>他一次。第一位破產的人可以<b>復活</b>一次（剩不到 3 圈就不行）。',
     '<b>翻身規則</b>：差距變大時，落後的人經過起點領比較多、收購打折；遙遙領先的人蓋房貴三成。大家差不多時是公平模式。',
-    `<b>👼 天神祝福</b>：資產在後半段的人每次輪到都有機會得到，落後越多越常來。可能送一塊蓋好三棟房子的地，或一大筆錢，<b>圈數越後面給越多</b>；一局每人最多 ${g ? MOD.BL.cap(g) : 9} 次。天神和惡魔<b>每一圈合起來最多出現兩次</b>。第 6 圈起，落後的人付不出錢時，${Math.round(MOD.SV.p * 100)}% 機率天神出手，這筆錢直接免付。`,
+    `<b>👼 天神祝福</b>：資產在後半段的人每次輪到都有機會得到，落後越多越常來。可能送一塊蓋好三棟房子的地，或一大筆錢，<b>圈數越後面給越多</b>；一局每人最多 ${g ? MOD.BL.cap(g) : 9} 次。天神和惡魔<b>第 3 圈起才會出現，一圈最多兩次</b>，有些圈一次都不會來。第 6 圈起，落後的人付不出錢時，${Math.round(MOD.SV.p * 100)}% 機率天神出手，這筆錢直接免付。`,
     `<b>🌠 逆轉天命</b>：最後${g && MOD.FT.laps(g) > 1 ? '兩' : '一'}圈還不到第一名一半的人，每次輪到有 ${Math.round(MOD.FT.p * 100)}% 機率發動（最後一名 ${Math.round((MOD.FT.p + MOD.FT.last) * 100)}%），補上一大截差距，其中一半由第一名付，運氣好還會拿回防護罩；第一名有 ${Math.round(MOD.FT.miss * 100)}% 機率躲過。每人一局一次。`])
   + `<div class="h3">角色技能</div><div class="moSk">${CAST.map(c => `<div><span>${chib(c.id, 'n')}</span><b>${c.n}・${MOD.SK[c.id][0]}</b><small>${MOD.SK[c.id][1]}</small></div>`).join('')}</div><div class="h3">道具一覽</div><div class="moSk it">${MOD.IT.concat(MOD.IT2 || []).map(I => `<div><span>${I.i}</span><b>${I.n}・$${n$(I.p)}・${Math.round(MO.okB(I.id) * 100)}%</b><small>${I.d}</small></div>`).join('')}</div>`; },
   tileInfo(i) { const g = MO.g, x = g.T[i]; if (!x) return; const sh = sheet({title: `${x.t === 'prop' ? '🏠' : MOD.ICON[x.t]} ${MOD.tname(x)}`}); sh.body.innerHTML = x.t === 'prop' ? `${MO.thead(x)}<div class="moQ">${x.own >= 0 ? `主人：<b>${esc(MO.cn(x.own))}</b>・${MOD.LVN[x.lv]}・現在過路費 <b>$${n$(MOD.rent(g, x))}</b>` : `還沒有人買，現在地價 $${n$(MOD.buyPrice(g, x))}`}${x.gold > 0 ? '・黃金地契' : ''}${x.fest > 0 ? '・慶典中' : ''}${x.angel > 0 ? '・天使保護' : ''}</div><div class="moRl">各級過路費</div>${MO.tinfo(x)}<div class="small">${x.lv >= 5 ? '已經是地標，不能再升級' : `升一級要 $${n$(MOD.bcost(g, x))}`}・同組：${MOD.group(g, x.g).map(y => esc(y.n) + (y.own >= 0 ? `（${esc(MO.cn(y.own))}）` : '')).join('、')}</div>` : `<div class="moQ">${{go: '經過領薪水；剛好停在這裡領兩倍，還能選一棟免費升級', jail: '被送進來要停一回合', jx: '出獄的人從這裡出發；停在門口只是路過', hosp: '被送進來要停一回合', hx: '出院的人從這裡出發；停在門口只是路過。被送進醫院要停一回合，並付醫藥費', air: '踩到可以馬上搭飛機到任何一格（$1,000）', hsr: '踩到可以馬上搭高鐵，往前 20 格內任選（$600）', rail: '踩到可以馬上搭火車，往前 10 格內任選（$300）', ins: '可以投保房屋保險，保 6 圈，房子整棟被毀時賠 6 成', park: '休息一下，什麼事都不會發生', ch: '抽一張機會卡，圈數越多金額越大', fa: '抽一張命運卡，圈數越多金額越大', shop: '剛好停在這裡才能買道具，每次都重新洗牌', tax: '繳現金的 8% 進彩池', pol: '停在這裡會被抓去監獄', lot: `試手氣，四分之一機會贏走彩池（現在 $${n$(g.pot)}）`, ev: x.t === 'ev' ? MO.evTx() : ''}[x.t]}</div>`; }

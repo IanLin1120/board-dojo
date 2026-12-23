@@ -307,3 +307,10 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .btnCol .btn .amt{white-space:nowrap}
 @media (orientation:landscape) and (max-height:520px){.btnCol .btn{white-space:normal;line-height:1.25}.btnCol .btn span{display:inline-block;white-space:nowrap}}
 @media (orientation:landscape) and (max-height:520px){.btnCol:has(>:nth-child(4)) .btn{padding:.3rem .4rem;font-size:.92rem;flex-direction:column;gap:0}}
+/* 還沒開放的加蓋級數 */
+.moCap{margin:.1rem 0 .1rem;padding:.38rem .7rem;border-radius:12px;background:rgba(226,170,70,.2);color:#7a4a18;font-size:.84rem;font-weight:700;text-align:center}
+:root[data-theme=dark] .moCap{color:#ffdca0}
+/* 選項很多時排成兩欄，按鈕不會被擠到畫面外 */
+.moPy{display:flow-root}
+@media (orientation:portrait){.sheet .btnCol:has(>[data-c]:nth-child(5)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.sheet .btnCol:has(>[data-c]:nth-child(5))>.btn{flex-direction:column;gap:0;line-height:1.25;padding:.5rem .3rem}.sheet .btnCol:has(>[data-c]:nth-child(5))>.btn:last-child,.sheet .btnCol:has(>[data-c]:nth-child(6))>.btn:first-child:nth-last-child(6){grid-column:1/-1}}
+@media (orientation:landscape) and (max-height:520px){.moCap{margin:-1.72rem auto .15rem;width:max-content;padding:.12rem .8rem;font-size:.8rem}}
