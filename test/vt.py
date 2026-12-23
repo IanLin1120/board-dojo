@@ -3,7 +3,7 @@
 from h import App
 INI="""(()=>{const T={on:0,t:0,r:[],s:[],id:1e6},P=performance.now.bind(performance),R=window.requestAnimationFrame.bind(window),S=window.setTimeout.bind(window),C=window.clearTimeout.bind(window);window.__T=T;
 performance.now=()=>T.on?T.t:P();window.requestAnimationFrame=f=>{if(!T.on)return R(n=>T.on?T.r.push(f):f(n));T.r.push(f);return ++T.id};window.setTimeout=(f,d,...a)=>{if(!T.on)return S(f,d,...a);const id=++T.id;T.s.push({id,at:T.t+(d||0),f:()=>f(...a)});return id};window.clearTimeout=i=>{T.s=T.s.filter(e=>e.id!==i);C(i)};
-const mt=()=>new Promise(r=>S(r,0));T.start=()=>{T.t=P();T.on=1;const Z=MO.Z,r0=Z.r.render.bind(Z.r);T.dr=()=>r0(Z.s,Z.cam);Z.r.render=()=>{}};T.step=async(ms,n)=>{for(let k=0;k<n;k++){T.t+=ms;const d=T.s.filter(e=>e.at<=T.t).sort((a,b)=>a.at-b.at);T.s=T.s.filter(e=>e.at>T.t);for(const e of d){try{e.f()}catch(x){console.error('vt '+x+(x.stack||''))}await mt()}const q=T.r;T.r=[];for(const f of q){try{f(T.t)}catch(x){console.error('vt '+x+(x.stack||''))}}await mt()}};T.pic=()=>{T.dr();return 1}})();"""
+const mt=()=>new Promise(r=>S(r,0));T.start=()=>{T.t=P();T.on=1;const Z=MO.Z,r0=T.r0=Z.r.render.bind(Z.r);T.dr=()=>r0(Z.s,Z.cam);Z.r.render=()=>{}};T.step=async(ms,n)=>{for(let k=0;k<n;k++){T.t+=ms;const d=T.s.filter(e=>e.at<=T.t).sort((a,b)=>a.at-b.at);T.s=T.s.filter(e=>e.at>T.t);for(const e of d){try{e.f()}catch(x){console.error('vt '+x+(x.stack||''))}await mt()}const q=T.r;T.r=[];for(const f of q){try{f(T.t)}catch(x){console.error('vt '+x+(x.stack||''))}}await mt()}};T.pic=()=>{T.dr();return 1}})();"""
 class VA(App):
     def __init__(s,w=356,h=732,scale=2,**k): super().__init__(w,h,scale=scale,init=INI,**k)
     def on(s): s.wait(300); s.ev("__T.start();0"); s.wait(300)

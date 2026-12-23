@@ -86,7 +86,7 @@ def _():
         a.wait(500)
         if a.ev("(MO.g.sc||[]).some(s=>s.k==='volc2')"): break
     a.wait(5000); cap('mo_dis', y=235, h=410); J("IM.ok=IM.ok0")
-    J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321)", 5200); cap('mo_mg', y=20, h=520); J(X + "MO.close()")
+    J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321)", 16000); cap('mo_mg', y=0, h=560); J(X + "MO.close()")
     MOG('jp'); J("MO.rideFx&&0;const g=MO.g,p=g.P[0];g.turn=0;const t=g.T.findIndex(x=>x.t==='rail');p.pos=t;const [x,z]=MO.spot(0,t);MO.Z.D[0].G.position.x=x;MO.Z.D[0].G.position.z=z;MO.focus(0,true);MO.draw()", 3000); J("MN.quiet=1;MO.ride(MO.g.P[0],MO.g.T[MO.g.P[0].pos].t)", 1300); cap('mo_ride', y=732 - 470, h=470); J(X + "MO.close()")
     MOG('kr'); J("const p=MO.g.P[3];MO.g.turn=3;MO.focus(3);MO.banner('👼 天神祝福！椒椒得到一塊蓋好三棟房子的地',9e5);MO.say&&0;FX.burst('confetti',90)", 900); cap('mo_bless', y=230, h=400); J("MO.close()")
 @G('mo4')

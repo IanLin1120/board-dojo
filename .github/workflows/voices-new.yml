@@ -1,0 +1,56 @@
+name: 新角色語音（報牌、台詞、對話一次做完）
+# 推到 voices-new 分支：每位新角色分四份同時合成，放進 voices/v8（報牌與台詞）和 voices/t1（大富翁對話），提交回同一個分支；其他角色的檔案不動
+on:
+  push:
+    branches: [voices-new]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [mer, qian]
+        part: ['^[a-z]{2,}[0-9]*$', '^[mxbt][0-9]+$', '^[cpn][0-9]', talk]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型（sherpa-onnx 官方發布頁）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 合成
+        run: |
+          set -o pipefail; export TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 NC=6; L=log-${{ matrix.c }}-${{ strategy.job-index }}.txt
+          if [ '${{ matrix.part }}' = talk ]; then export OUT="$PWD/talk/"; mkdir -p talk; python tools/voice/gen_talk.py ${{ matrix.c }} | tee $L; else python tools/voice/gen5.py ${{ matrix.c }} '${{ matrix.part }}' | tee $L; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-${{ matrix.c }}-${{ strategy.job-index }}
+          path: |
+            out/*.ogg
+            talk/*.ogg
+            log-*.txt
+          retention-days: 7
+  pack:
+    needs: [gen]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'new-*', path: dl, merge-multiple: true}
+      - name: 打包
+        run: |
+          pip install -q soundfile numpy; find dl -maxdepth 2 | head -20
+          python3 tools/voice/add.py "$PWD/dl/out/" mer qian; python3 tools/voice/pack_talk.py "$PWD/dl/talk/"
+          cat dl/log-*.txt >> voices/v8/log-add.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/v8 voices/t1; git commit -m "語音包加入汐汐、芊芊 [skip ci]" && git push

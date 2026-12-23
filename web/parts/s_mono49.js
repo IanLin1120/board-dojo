@@ -8,7 +8,7 @@
 /* ---------- 單、雙 ---------- 目標用 -1（單）、-2（雙）表示，紀錄、線上、回放都走原本的路 */
 MOD.PAR = {c0: .4, c1: .32, d: .42, sk: 1.5};
 /* 天生容易擲出兩顆一樣的角色 */
-MOD.DBL = {man: .06, cai: .1, dj: .1, wu: .1};
+MOD.DBL = {man: .04, cai: .1, dj: .1, wu: .1};
 for (const k in MOD.DBL) if (MOD.SK[k]) MOD.SK[k][1] += `；擲出兩顆一樣的機率多 ${Math.round(MOD.DBL[k] * 100)}%`;
 /* 選雙、指針停得多準時，兩顆一樣的機率 */
 MOD.dblP = (p, acc, par) => { const B = MOD.DBL[p.id] || 0, c = MOD.PAR.c0 + MOD.PAR.c1 * acc; return par === -2 ? c * Math.min(.8, MOD.PAR.d + B * MOD.PAR.sk) + (1 - c) * (1 / 6 + B * 5 / 6) : par === -1 ? (1 - c) * (1 / 6) : 1 / 6 + B * 5 / 6; };
@@ -34,8 +34,8 @@ MO.stBox = p => { const L = MO.stL(p); return `<div class="iS"><div class="iSh">
 /* ---------- 開新局：電腦的角色和交通工具自動隨機 ---------- */
 /* 專屬座駕：這些角色優先坐自己的 */
 MOD.VOWN = {wu: 'cloud', ala: 'carpet'};
-MO.crewRoll = all => { const c = MO.crew(), old = new Set(c), a = MO.shuf(CAST.map(x => x.id)), fresh = a.filter(x => !old.has(x)).concat(a.filter(x => old.has(x))), n = []; if (!all) n.push(c[0]); for (const x of fresh) { if (n.length >= 4) break; if (!n.includes(x)) n.push(x); } S.moO = {...(S.moO || {}), cs: n}; if (all && MO.setO) { const V = MOD.VEH.filter(v => !v[3]).map(v => v[0]); MO.setO.veh = MOD.VOWN[n[0]] || V[Math.random() * V.length | 0]; } saveS(); return n; };
+MO.crewRoll = all => { const c = MO.crew(), old = new Set(c), a = MO.shuf(CAST.map(x => x.id)), fresh = a.filter(x => !old.has(x)).concat(a.filter(x => old.has(x))), n = []; if (!all) n.push(c[0]); for (const x of fresh) { if (n.length >= 4) break; if (!n.includes(x)) n.push(x); } S.moO = {...(S.moO || {}), cs: n}; if (all && MO.setO) { const V = MOD.VEH.filter(v => !v[3]).map(v => v[0]); MO.setO.veh = MOD.VOWN[n[0]] || V[Math.random() * V.length | 0]; MO.setO.vw = n[0]; } saveS(); return n; };
 /* 換成孫悟空就自動配筋斗雲；換回別人就還原成原本選的 */
-MO.vehOwn = B => { const o = MO.setO; if (!o) return; const w = MOD.VOWN[MO.crew()[0]]; if (w) { if (!Object.values(MOD.VOWN).includes(o.veh)) o.v0 = o.veh; o.veh = w; } else if (o.v0 && Object.values(MOD.VOWN).includes(o.veh)) { o.veh = o.v0; delete o.v0; } else if (MOD.VEH.some(v => v[0] === o.veh && v[3])) o.veh = 'car'; MO.vehUp(B); };
+MO.vehOwn = B => { const o = MO.setO; if (!o) return; const w = MOD.VOWN[MO.crew()[0]]; o.vw = MO.crew()[0]; if (w) { if (!Object.values(MOD.VOWN).includes(o.veh)) o.v0 = o.veh; o.veh = w; } else if (o.v0 && Object.values(MOD.VOWN).includes(o.veh)) { o.veh = o.v0; delete o.v0; } else if (MOD.VEH.some(v => v[0] === o.veh && v[3])) o.veh = 'car'; MO.vehUp(B); };
 MO.vehUp = B => { const o = MO.setO, v = B && $('.moVeh', B); if (!o || !v) return; v.outerHTML = MO.vehPick(o.veh); const q = $('.moQk [data-q=veh] small', B); if (q) q.textContent = (MOD.vn(o.veh) || [])[2] || ''; };
 { const mk = MOD.make; MOD.make = (o, ids, R) => { const g = mk(o, ids, R), N = MOD.VEH.filter(v => !v[3]).map(v => v[0]); g.P.forEach((p, i) => { const w = MOD.VOWN[p.id], x = MOD.VEH.find(v => v[0] === p.veh); if (i && w) p.veh = w; else if (x && x[3] && x[3] !== p.id) p.veh = N[R() * N.length | 0]; }); return g; }; }

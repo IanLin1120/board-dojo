@@ -218,3 +218,48 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .iS ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 .moDk q{quotes:none}#mo7.land .moDk q{display:none}#mo7 .moAh{margin-bottom:.12rem}
 .bkFn{display:block!important;border:0!important;padding:.4em 0 0!important;font-size:.74em;white-space:nowrap;font-weight:700;color:var(--pm);text-align:center}
+
+/* ---------- v3.15 小遊戲 3D 舞台：整個畫面都是場景，上面浮一張分數卡 ---------- */
+.mo.mg3>:not(.moV):not(.mgO):not(.moFx){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.mgO.d3{padding:0;background:none;display:block;transition:opacity .3s}
+.mgO.d3::before{content:"";position:absolute;inset:0;background:#fff7ea;opacity:1;transition:opacity .6s ease .05s;pointer-events:none;z-index:4}
+.mgO.d3.rdy::before{opacity:0}
+.mgO.d3 .mgB{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;transform:none;overflow:visible}
+.mgO.d3 .mgC{position:absolute;inset:0;margin:0;border-radius:0;box-shadow:none}
+.mgO.d3 .mgHd{position:absolute;z-index:5;top:calc(.55rem + var(--sat,0px));left:50%;width:min(calc(100% - 1.2rem - var(--sal,0px) - var(--sar,0px)),25rem);transform:translateX(-50%);padding:.42rem .8rem .6rem;border-radius:20px;background:linear-gradient(180deg,#fffdf7,#f6e9cf);box-shadow:0 6px 18px rgba(30,16,4,.32),inset 0 0 0 1.5px #e6bf6a,inset 0 2px 0 rgba(255,255,255,.9);color:#4a3018;pointer-events:none}
+.mgO.d3 .mgH{padding:0;gap:.5rem}
+.mgH b{display:flex;align-items:center;gap:.45rem;white-space:nowrap}
+.mgS{white-space:nowrap;flex:none}
+.mgH b i{font-style:normal;font-size:1.25em;line-height:1}
+.mgO.d3 .mgH b{font-size:1.14rem;letter-spacing:.02em}
+.mgO.d3 .mgS em{font-size:1.6rem;line-height:1.1;color:#c4561a}
+.mgO.d3 .mgT{margin:.32rem 0 0;height:8px;background:rgba(120,78,30,.18);box-shadow:inset 0 1px 2px rgba(80,40,10,.25)}
+.mgO.d3 .mgF{display:none}
+.mgP{position:absolute;left:0;right:0;display:none;pointer-events:none}
+.mgO.d3 .mgP{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.28rem;top:calc(5.75rem + var(--sat,0px));z-index:2}
+.mgP i{font-style:normal;width:1.72rem;height:1.72rem;border-radius:50%;display:grid;place-items:center;font-size:.95rem;line-height:1;background:rgba(255,250,238,.55);box-shadow:inset 0 0 0 1.5px rgba(200,150,60,.55);filter:grayscale(.75);opacity:.75}
+.mgP i.c{background:linear-gradient(180deg,#fffdf6,#ffe9b4);box-shadow:inset 0 0 0 2px #e6ab35,0 2px 5px rgba(40,20,0,.25);filter:none;opacity:1}
+.mgP i.y{background:linear-gradient(180deg,#c9f7cf,#5fc779);box-shadow:inset 0 0 0 2px #2f9a50,0 2px 5px rgba(0,40,10,.25);filter:none;opacity:1}
+.mgP i.m{background:linear-gradient(180deg,#fff0bd,#f0bd52);box-shadow:inset 0 0 0 2px #c98a1e;filter:none;opacity:1}
+.mgP i.n{background:linear-gradient(180deg,#ffd0c6,#e8705c);box-shadow:inset 0 0 0 2px #b8402c;filter:none;opacity:1}
+.mgP i.o{opacity:.4}
+.mgP b{flex:0 0 auto;padding:.3rem .95rem;border-radius:999px;font-size:1.12rem;font-weight:900;color:#4a3018;background:linear-gradient(180deg,#fffdf6,#f3e2bd);box-shadow:0 4px 12px rgba(30,16,4,.3),inset 0 0 0 2px #e2b964}
+.mgP b.ok{color:#fff;background:linear-gradient(180deg,#6ed486,#2f9a50);box-shadow:0 4px 12px rgba(0,40,10,.35),inset 0 0 0 2px #c9f7cf}
+.mgP b.bad{color:#fff;background:linear-gradient(180deg,#ff8a6e,#d43a26);box-shadow:0 4px 14px rgba(80,0,0,.45),inset 0 0 0 2px #ffd0c6;animation:mgShake .3s linear infinite}
+.mgP b.warn{color:#5a3400;background:linear-gradient(180deg,#ffe58a,#f5b32e);box-shadow:0 4px 12px rgba(60,30,0,.35),inset 0 0 0 2px #fff6d0}
+@keyframes mgShake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.mgO.d3 .mgR{font-size:7rem;z-index:3}
+.mgO.d3:not(.rdy) .mgP{opacity:0}
+.mgO.d3 .mgR.sm{font-size:3rem}
+.mgO.d3 .mgI{bottom:calc(9% + var(--sab,0px));z-index:5}
+/* 橫式：分數卡放左上角，中間的場景不被擋住 */
+.mo.land .mgO.d3 .mgHd{top:calc(.5rem + var(--sat,0px));left:calc(.6rem + var(--sal,0px));transform:none;padding:.3rem .8rem .5rem;width:15.5rem}
+.mo.land .mgO.d3 .mgP{top:calc(4.9rem + var(--sat,0px));left:calc(.6rem + var(--sal,0px));right:auto;width:17.5rem;justify-content:flex-start}
+.mo.land .mgO.d3 .mgR{font-size:5rem}
+:root[data-theme=dark] .mgO.d3 .mgHd{background:linear-gradient(180deg,#4a3626,#33241a);color:#f6e8d0;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 0 1.5px #b8893a}
+:root[data-theme=dark] .mgO.d3 .mgS em{color:#ffc27a}
+.mgO.d3.low .mgP{top:auto;bottom:calc(9% + var(--sab,0px))}
+.mo.land .mgO.d3.low .mgP{top:calc(4.9rem + var(--sat,0px));bottom:auto}
+.mgO.d3.low:not(.go) .mgP{opacity:0}
+/* 紅色警示出現時先收起「12 步內」，骰子區才不會長高、頂到「看地圖」按鈕 */
+#mo7:not(.land) .moB:has(.moDk.hot) .moRd{display:none}

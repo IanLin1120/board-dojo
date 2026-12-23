@@ -5,7 +5,9 @@ a=App(W,H,scale=1.6); a.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;
 for i in range(60):
     if a.ev("!!MO.rq&&MO.g.turn===0"): break
     a.wait(1000)
-a.wait(1500); a.shot('ev0'); a.tap('.moMs'); a.wait(700); a.shot('ev1'); a.ev("sheets[sheets.length-1].close();0"); a.wait(400)
+a.wait(1500); a.shot('ev0'); 
+if not a.ev("!!document.querySelector('.mgO')"): a.tap('.moMs'); a.wait(700); a.shot('ev1'); a.ev("sheets[sheets.length-1].close();0"); a.wait(400)
+else: a.shot('ev1'); a.ev("sheets[sheets.length-1].close();0"); a.wait(9000)
 c0=a.ev("MO.g.P.map(p=>p.cash)"); a.ev("()=>{const g=MO.g,q=MO.rq,t=g.T.findIndex(x=>x.t==='ev');window.__t=t;const p=g.P[0];g.evt=null;(async()=>{MO.rq=null;clearInterval(q.ti);p.pos=t;MO.place&&MO.place(0);await MO.land(p);window.__done=1})()}")
 for i in range(20):
     a.wait(500)
@@ -15,6 +17,9 @@ import random
 for i in range(int(__import__("os").environ.get("CL","200"))):
     if not a.ev("!!document.querySelector('.mgO canvas')"): break
     a.pg.mouse.click(r[0]+r[2]*random.uniform(.15,.85),r[1]+r[3]*random.uniform(.2,.9)); a.wait(700)
+for i in range(60):   # 沒有顯示卡時跑得慢，直接讓時間到
+    if not a.ev("!!document.querySelector('.mgO canvas')"): break
+    a.ev("MG.cur&&(MG.cur.A.end=MG.cur.A.live||MG.cur.A.end);0"); a.wait(500)
 a.wait(1300); a.shot('ev3'); print('成績表',a.ev("!!document.querySelector('.mgL')"),a.ev("document.querySelector('.mgL')&&document.querySelector('.mgL').innerText.replace(/\\n+/g,' ')"))
 for i in range(20):
     a.wait(500)
