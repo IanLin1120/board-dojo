@@ -93,15 +93,19 @@ if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListen
 
 /* ---------- 底部面板、對話框 ---------- */
 const sheets = [];
+/* 關閉的 ✕：畫成線條，永遠在按鈕正中央 */
+const XI = '<svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg>';
+/* 要做決定的視窗：點旁邊或按返回都不會關，只會晃一下提醒，要按按鈕才算 */
+const shNudge = w => { const s = w.querySelector('.sheet,.dlg'); if (!s) return; s.classList.remove('nudge'); void s.offsetWidth; s.classList.add('nudge'); buzz(18); };
 function sheet(o) {
-  const w = el(`<div class="shWrap"><div class="shBg"></div><div class="sheet ${o.full ? 'full' : ''}"><div class="shHead"><b class="shTitle"></b><span class="shTools row"></span><button class="ic shX" aria-label="關閉">✕</button></div><div class="shBody"></div>${o.foot ? '<div class="shFoot"></div>' : ''}</div></div>`);
+  const w = el(`<div class="shWrap"><div class="shBg"></div><div class="sheet ${o.full ? 'full' : ''}"><div class="shHead"><b class="shTitle"></b><span class="shTools row"></span><button class="ic shX" aria-label="關閉">${XI}</button></div><div class="shBody"></div>${o.foot ? '<div class="shFoot"></div>' : ''}</div></div>`);
   $('.shTitle', w).textContent = o.title || '';
   const body = $('.shBody', w); if (typeof o.html === 'string') body.innerHTML = o.html; else if (o.html) body.append(o.html);
   if (o.foot) $('.shFoot', w).innerHTML = o.foot;
   const me = {el: w, body, foot: $('.shFoot', w), tools: $('.shTools', w), closed: false,
     title(t) { $('.shTitle', w).textContent = t; },
     close() { if (me.closed) return; me.closed = true; const i = sheets.indexOf(me); if (i >= 0) sheets.splice(i, 1); w.classList.remove('on'); setTimeout(() => w.remove(), 260); if (o.onClose) o.onClose(); }};
-  $('.shBg', w).onclick = () => me.close(); $('.shX', w).onclick = () => me.close();
+  if (o.hold) { me.back = () => { shNudge(w); return true; }; } $('.shBg', w).onclick = () => o.hold ? shNudge(w) : me.close(); $('.shX', w).onclick = () => me.close();
   /* 先讓呼叫的地方把內容放進去、畫好，下一個畫格才開始滑上來，避免滑動時畫面破碎閃爍 */
   document.body.append(w); sheets.push(me); requestAnimationFrame(() => requestAnimationFrame(() => { if (!me.closed) w.classList.add('on'); })); return me;
 }

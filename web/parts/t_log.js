@@ -5,7 +5,7 @@
 const HLOG = { el: null, c: null, i: 0, tk: 0,
   close() { if (HLOG.el) HLOG.el.remove(); HLOG.el = null; HLOG.c = null; },
   list: () => REC.list().filter(x => x.k === PT.k && x.t >= (PT.t0 || 0)),
-  open() { if (HLOG.el) return HLOG.close(); if (!PT.el) return; const e = HLOG.el = el('<div class="hlP" role="dialog" aria-label="這一桌的牌局紀錄"><div class="hlH"><button class="ic" data-h="back" aria-label="回到清單" hidden>‹</button><b class="grow">🗂️ 這一桌的牌局</b><button class="ic" data-h="x" aria-label="關閉">✕</button></div><div class="hlB"></div></div>');
+  open() { if (HLOG.el) return HLOG.close(); if (!PT.el) return; const e = HLOG.el = el('<div class="hlP" role="dialog" aria-label="這一桌的牌局紀錄"><div class="hlH"><button class="ic" data-h="back" aria-label="回到清單" hidden>‹</button><b class="grow">🗂️ 這一桌的牌局</b><button class="ic" data-h="x" aria-label="關閉">' + XI + '</button></div><div class="hlB"></div></div>');
     /* 浮窗裡的點擊不要傳到牌桌（不會出牌、不會跳過動畫） */ ['pointerdown', 'pointerup', 'touchstart', 'mousedown'].forEach(t => e.addEventListener(t, x => x.stopPropagation()));
     e.addEventListener('click', HLOG.click); e.addEventListener('input', x => { x.stopPropagation(); if (x.target.dataset.h === 'f') { HLOG.i = +x.target.value; HLOG.frame(); } }); PT.el.append(e); HLOG.c = null; HLOG.draw(); thud(14); },
   click(x) { x.stopPropagation(); const b = x.target.closest('[data-h]'); if (!b) return; const a = b.dataset.h; if (a === 'x') return HLOG.close(); if (a === 'back') { HLOG.c = null; return HLOG.draw(); } if (a === 'o') return HLOG.load(b.dataset.id, +b.dataset.n); if (a === 'p' || a === 'n') { HLOG.i = Math.max(0, Math.min(HLOG.c.F.length - 1, HLOG.i + (a === 'p' ? -1 : 1))); HLOG.frame(); } if (a === 'end') { HLOG.i = HLOG.c.F.length - 1; HLOG.frame(); } },

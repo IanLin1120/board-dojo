@@ -51,4 +51,4 @@ t0=CmapSubtable.newSubtable(4); t0.platformID=0; t0.platEncID=3; t0.language=0; 
 f['cmap'].tables=[t0,v,t4,t]
 for r in f['name'].names: r.string='BDIcon' if r.nameID in(1,4,6) else 'Regular'
 f['hhea'].ascent=int(U*.9); f['hhea'].descent=int(-U*.2); f['OS/2'].sTypoAscender=int(U*.9); f['OS/2'].sTypoDescender=int(-U*.2); f['OS/2'].usWinAscent=int(U*1.1); f['OS/2'].usWinDescent=int(U*.3)
-f.flavor='woff2'; b=io.BytesIO(); f.save(b); d=b.getvalue(); open(f'{H}/../web/icon.woff2.b64','w').write(base64.b64encode(d).decode()); print(len(inv),'個圖示',len(d),'bytes')
+f.flavor='woff2'; b=io.BytesIO(); f.save(b); d=b.getvalue(); open(f'{H}/../web/icon.woff2.b64','w').write(base64.b64encode(d).decode()); print(len(inv),'個圖示',len(d),'bytes'); import subprocess; subprocess.run([sys.executable,f'{H}/icon_center.py'])
