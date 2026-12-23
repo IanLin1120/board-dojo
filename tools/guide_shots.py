@@ -109,7 +109,7 @@ def _():
     go("Object.assign(TN,{on:true,host:true,st:true,k:'te',o:{lim:1,bb:20},me:0,seats:[{u:myUid(),n:'小宇',c:'stu'},{u:'x',n:'阿明',c:'man'},{u:'y',n:'小美',c:'pri'},{ai:1,n:'',c:'yue'}]});PT.net={sc:[8200,7600,8000,8200]};VK.sheet()", 700); cap('ppl', '[data-k]', h=360); J("PT.net=null;TN.off()")
 @G('rec')
 def _():
-    J(RCD); go("showTab('Home');REC.sheet()", 1200); cap('rec_all', y=96, h=470); J("document.querySelector('.sheet [data-f=te]').click()", 700); cap('rec_list', y=96, h=430); J(X + "DB.ptr=[];DB.recs=[];await IDB.put('kv','mo:recs',[])")
+    J(RCD); go("showTab('Home');REC.sheet()", 1200); cap('rec_all', y=96, h=470); J("document.querySelector('.sheet [data-f=te]').click()", 700); cap('rec_list', y=96, h=430, ring='[data-pk]'); J(X + "DB.ptr=[];DB.recs=[];await IDB.put('kv','mo:recs',[])")
     LAND(1); go("S.cast=['stu','bao','jie','dj'];S.ptSp='fast';S.t3d=false;PT.open('b2',{lv:2})", 2500); a.ev("async()=>{for(let i=0;i<4000&&!PT.done;i++){const v=PT.v;if(v&&v.turn===0&&!PT.sent){const g=b2g(v);PT.do({c:i%3?B2.ai(g,0,1,Math.random):(v.last?null:B2.ai(g,0,1,Math.random))})}await sleep(40)}}"); a.pg.wait_for_function("document.querySelector('.ptE')", timeout=60000); J('S.t3d=true;PT.draw()', 6000); cap('rec_end')
     J("PT.close();await sleep(600);const c=await REC.load(REC.list()[0].id);window.XR=c;await RV.open(c)", 1200); J(X + "await RP.open(XR,0);RP.play(false);const x=XR.rv.L.find(y=>y.g<3);RP.seek(x?x.f:RP.n>>1)", 4000); cap('rec_play'); LAND(0); J("RV.open(XR)", 1200); cap('rec_rv', y=80, h=430)
 @G('set')

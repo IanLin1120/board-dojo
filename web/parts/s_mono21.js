@@ -22,10 +22,10 @@ MOD.KEEP = {
     const Q = T.filter(x => x.t === 'prop'), ng = Math.min(6, Math.max(4, Math.round(np / 3))), GS = Array.from({length: ng}, (_, j) => Math.floor(np / ng) + (j >= ng - np % ng ? 1 : 0)); let g = 0, c = 0; Q.forEach(x => { x.g = g; if (++c >= GS[g]) { g++; c = 0; } }); return T; }; MOD.bl0 = null; }
 
 /* ---------- 角色技能：數字集中在這裡，說明文字也從這裡產生 ---------- */
-/* v3.13：全部升級。拿錢的技能都用同一個「獎金」：第一圈 $5,000，每多跑一圈多 $3,000，最多 $50,000；機率用幾千局模擬調到每個人差不多強 */
-MOD.SKCAP = 50000; MOD.skA = [5000, 3000];
-MOD.skP = {jun: .18, jun2: .3, gin: 2, jiao: .62, yo: .45, yo2: .8, yue: .75, niu: .5, niu2: .45, mi: .4, bao: .9, pri: .57, pri2: .75, jie: 1.32, stu: .2, stu2: .6, dj: .85, cai: 1.26, ma: .4, wang: .85, bo: .32, shi: .3, gu: .05, gu2: .6, wu: .33, ala: .8, ala2: 8, lulu: .65};
-/* 經過起點時，另外有多少機率拿到獎金 */ MOD.skB = {gin: .55, yue: .6, mi: .8, bao: .7, stu: .5, ma: .8, pri: .3};
+/* v3.13：全部升級。拿錢的技能都用同一個「獎金」：第一圈 $4,000，每多跑一圈多 $4,000，最多 12 倍；機率用幾千局模擬調到每個人差不多強 */
+MOD.SKCAP = 48000; MOD.skA = [4000, 4000];
+MOD.skP = {jun: .18, jun2: .3, gin: 2, jiao: .62, yo: .45, yo2: .8, yue: .75, niu: .5, niu2: .45, mi: .4, bao: .9, pri: .57, pri2: .75, jie: 1.32, stu: .2, stu2: .6, dj: .85, cai: 1.23, ma: .4, wang: .85, bo: .32, shi: .36, gu: .05, gu2: .6, wu: .33, ala: .8, ala2: 8, lulu: .65};
+/* 經過起點時，另外有多少機率拿到獎金 */ MOD.skB = {gin: .55, yue: .6, mi: .8, bao: .9, stu: .5, ma: .8, pri: .45};
 MOD.skAmt = p => Math.min(MOD.SKCAP, MOD.skA[0] + MOD.skA[1] * (p.laps || 0));
 MO.skPay = async (p, why) => { MO.skFx(p); await MO.earn(p, MOD.skAmt(p), why); };
 MOD.skWhy = {gin: '主持得好，收到大紅包', yue: '有人送禮物', mi: '撒嬌討到零用錢', bao: '討到奶粉錢', stu: '領到獎學金', ma: '翻出私房錢', pri: '收到皇室津貼'};

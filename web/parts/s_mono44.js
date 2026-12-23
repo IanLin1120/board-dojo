@@ -30,7 +30,7 @@ MO.svBtn = () => { const b = MO.el && $('[data-m=sv]', MO.el); if (b) { b.classL
 
 /* ---------- 開新的一局：快速按鈕 ---------- */
 MO.QK = [['map', '地圖'], ['who', '角色'], ['bz', '棋盤'], ['sh', '形狀'], ['veh', '交通'], ['lap', '圈數'], ['np', '人數'], ['ori', '方向']];
-MO.qkV = o => ({map: (MMAP[o.map] || MMAP.tw).n, who: MO.crewN(0), bz: `${o.bz} 格`, sh: o.sh === 'rnd' ? '隨機' : o.sh ? MO.SHN[o.sh] : '隨地圖', veh: (MOD.vn(o.veh) || [])[2] || '', lap: `${o.lap} 圈`, np: `${o.np} 人`, ori: ORI.of('mo') === 'l' ? '橫式' : '直式'});
+MO.qkV = o => ({map: o.mr ? '隨機' : (MMAP[o.map] || MMAP.tw).n, who: MO.crewN(0), bz: `${o.bz} 格`, sh: o.sh === 'rnd' ? '隨機' : o.sh ? MO.SHN[o.sh] : '隨地圖', veh: (MOD.vn(o.veh) || [])[2] || '', lap: `${o.lap} 圈`, np: `${o.np} 人`, ori: ORI.of('mo') === 'l' ? '橫式' : '直式'});
 MO.qkBox = o => { const V = MO.qkV(o); return `<div class="moQk">${MO.QK.map(([k, n]) => `<button data-q="${k}"><b>${n}</b><small>${esc(V[k])}</small></button>`).join('')}</div>`; };
 MO.qkGo = (B, k) => { const t = $(`[data-s="${k}"]`, B); if (!t) return; thud(10); const y = t.getBoundingClientRect().top - B.getBoundingClientRect().top + B.scrollTop - 56; B.scrollTo({top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); };
 /* 往下捲過那排按鈕之後，標題正下方接一排滿版的分頁，跟標題連成一塊，並標出現在在哪一區 */
