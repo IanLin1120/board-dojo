@@ -21,7 +21,7 @@ for c in ids:
         e = 'joy' if c == 'sys' else (EM_T if s == 't' else EM_V).get(ev(k), 'n'); f = f'{O}{c}_{k}.ogg'
         if os.path.exists(f): os.remove(f)
         if s == 'c':   # 牌名很短：Kokoro 唸，挑聲調最準的
-            import gen6; gen6.oldclip = lambda *a: None; gen6.O = O; gen6.one(c, k, t)
+            import gen6; gen6.oldclip = lambda *a: None; gen6.O = O; q = gen5.CH[c]; gen5.CH[c] = (q[0], q[1] * (1.07 if c in gen5.FLOOR else 1), *q[2:]); gen6.one(c, k, t); gen5.CH[c] = q   # 女角的報牌調高一點，不會聽起來像男生
         else: gen5.make(c, k, t, e, NC)
         if os.path.exists(f): put(f, 'god' if c == 'sys' else c, f'{"v" if s == "c" else s}_{"sys_" if c == "sys" else ""}{k}')
         else: print('沒錄到', c, s, k, t)

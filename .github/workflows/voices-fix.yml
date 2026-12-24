@@ -1,8 +1,8 @@
-name: 補錄讀音有改的句子（f1）
-# 推到 voices-fix 分支：照 tools/voice/redo23.json 分工重錄，打包成 voices/f1b，提交回同一個分支；原本的語音包不動
+name: 補錄讀音或音高有改的句子（f2）
+# 推到 voices-fix2 分支：照 tools/voice/redo24.json 分工重錄，打包成 voices/f2b，提交回同一個分支；原本的語音包不動
 on:
   push:
-    branches: [voices-fix]
+    branches: [voices-fix2]
 permissions:
   contents: write
   actions: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: ['yue bao', 'wang lulu', 'shi gin']
+        c: ['lulu', 'gu', 'qian', 'jiao yue mi pri', 'man stu dj mer sys']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +27,7 @@ jobs:
           curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
       - name: 合成
         run: |
-          set -o pipefail; TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 NC=12 REDO=redo23b.json python tools/voice/gen_fix.py ${{ matrix.c }} 2>&1 | tee log-${{ strategy.job-index }}.txt
+          set -o pipefail; TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 NC=14 REDO=redo24.json python tools/voice/gen_fix.py ${{ matrix.c }} 2>&1 | tee log-${{ strategy.job-index }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,6 +46,6 @@ jobs:
         with: {pattern: 'fix-*', path: dl, merge-multiple: true}
       - name: 打包
         run: |
-          find dl | head -20; python3 tools/voice/pack_fix.py "$PWD/dl/out/fix" f1b; cat dl/log-*.txt > voices/f1b/log.txt
+          find dl | head -20; python3 tools/voice/pack_fix.py "$PWD/dl/out/fix" f2b; cat dl/log-*.txt > voices/f2b/log.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add voices/f1b; git commit -m "語音包 f1：第二批 [skip ci]" && git push
+          git add voices/f2b; git commit -m "語音包 f2：補錄 [skip ci]" && git push
