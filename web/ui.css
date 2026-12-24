@@ -502,3 +502,9 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 .gnCv b{font-size:min(2.6rem,11vw);font-weight:900;letter-spacing:.14em;text-indent:.14em;line-height:1.2}.gnCv small{font-size:1rem;font-weight:700;opacity:.78;max-width:18rem;line-height:1.5}
 .gnSk{position:absolute;right:calc(.9rem + env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:59;height:2.4rem;min-width:4.6rem;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,16,12,.42);color:#fff;font:inherit;font-weight:800;font-size:.9rem;opacity:0;transition:opacity .4s;pointer-events:none}
 .gnSk.on{opacity:.92;pointer-events:auto}
+
+/* ---------- v3.21 大廳最上面兩張：線上大廳、對局紀錄 ---------- */
+#homeBody .hbG{grid-template-columns:1fr 1fr;margin-bottom:.2rem}.hbG .gmA{position:relative}.hb-net .gmA{background:radial-gradient(circle at 50% 34%,#6fc08a,#2c7a58 52%,#103a2c)}.hb-rec .gmA{background:radial-gradient(circle at 50% 34%,#d68f4c,#8a4520 54%,#3d1a0b)}.hbW{position:relative;width:min(94%,9.4rem);aspect-ratio:4/3;flex:none;display:block;align-self:flex-end}.hbA{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hbF{position:absolute;bottom:-3%;width:38%;height:50%;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 3px 3px rgba(4,22,15,.45))}.hbF.l{left:-1%}.hbF.r{right:-1%}.hbF :is(svg,img){width:100%;height:100%;object-fit:contain}
+.hbG [data-lbn]{position:absolute;right:.5rem;top:.5rem;z-index:3;margin:0;min-width:1.5rem;height:1.5rem;display:grid;place-items:center;font-size:.82rem;box-shadow:0 0 0 2px #fff6e2,0 3px 6px rgba(0,0,0,.35)}.hbG [data-lbn][hidden]{display:none}
+/* 每日五題：上緣不要多一條色帶，跟其他卡片一致 */ #homeBody .card.dy{border-top-width:1px;padding-top:.7rem}
+.hb-rec .hbW{align-self:center}#homeBody .gmT small{text-wrap:balance}
