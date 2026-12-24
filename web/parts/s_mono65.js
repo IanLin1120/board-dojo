@@ -5,7 +5,7 @@
    2. 個人天災也是越後面越重；有錢人被選中的機率高很多
    3. 好事壞事交錯：世界末日之後一定先等到天神；不會連續兩次壞事；神、魔、末日之間至少隔三輪
    ============================================================ */
-MOD.RV = 50;
+MOD.RV = 51;
 MOD.FO = {gap: 3, pend: 2, ev: .05, evB: .14, sm: .15, dz: 1.5, woe: .35};
 MOD.foG = g => g.fo = g.fo || {tn: 0, l: '', t: -99, b: -99};   /* tn 全部人一共走了幾次；l 上一件大事 good／bad／doom；t 上一件大事的時間；b 上一次壞事（含個人天災）的時間 */
 MOD.foN = g => Math.max(1, g.P.filter(p => !p.out).length);
@@ -53,7 +53,7 @@ MOD.DML = [{t: '第一波', st: 1, c: [.25, .08, .35, 0], h: [[.55, 1], [.25, 1]
 MOD.dmL = g => MOD.DML[Math.min(MOD.DML.length, Math.max(1, g.dm && g.dm.n || 1)) - 1];
 MO.doomWho = async p => { const g = MO.g, nm = esc(MO.cn(p.i)); if (MO.Z) { MO.focus(p.i); const v = MO.Z.D[p.i].G.position; for (let j = 0; j < 5; j++) setTimeout(() => { if (MO.Z && MO.el) MO.fx(v.x, .5 + j * .12, v.z, j % 2 ? '💀' : '🌑', 5, {sp: .7, up: 1.1, s: .3, life: 1.3}); }, j * 260); } MO.flash('#2a0f3a'); Sfx.play('lose'); MO.vib('jinx'); MO.banner(`🌑 ${nm}一直又窮又衰，怨氣爆發了！<br>忍不住下了詛咒…<b>世界末日要來了</b>`, 3200); MO.log(p.i, `🌑 ${MO.cn(p.i)}的怨氣爆發，下了詛咒，引來世界末日`); MO.draw(); await MO.w(600); MO.say(p.i, 'mad'); await MO.w(2300); };
 MO.doom = MO.insWrap(async () => { const g = MO.g, A = g.P.filter(p => !p.out); if (A.length < 2) return; MOD.dmPlan(g); const D = g.dm; D.n = (D.n || 0) + 1; const E = MOD.dmL(g), cz = D.who >= 0 && g.P[D.who] && !g.P[D.who].out ? g.P[D.who] : null; if (cz) await MO.doomWho(cz);
-  MO.evOn = 1; const k0 = ['wave', 'lava', 'comet', 'twist'][MO.rnd() * 4 | 0], k = MO.doomK || k0, [ic, nm, why] = MO.DOOM[k], q = MOD.gapQ(g), pw = '★'.repeat(E.st) + '☆'.repeat(4 - E.st);
+  MO.evOn = 1; const k0 = MOD.DMK[MO.rnd() * MOD.DMK.length | 0], k = MO.doomK || k0, [ic, nm, why] = MO.DOOM[k], q = MOD.gapQ(g), pw = '★'.repeat(E.st) + '☆'.repeat(4 - E.st);
   MO.banner(`${ic} 世界末日！${nm} ${ic}<br><small>第 ${D.n} 次　${E.t}　威力 ${pw}</small>`, 3200); MO.log(-1, `${ic} 第 ${D.n} 次世界末日：${nm}（${E.t}），${why}`); MO.draw(); await MO.w(500);
   /* 遙遙落後的人先拿第一名一棟房子（地標除外） */ let gift = null; if (q) { gift = g.T.filter(x => x.t === 'prop' && x.own === q.T.i && x.lv > 0 && x.lv < 5 && !(x.angel > 0)).sort((x, y) => MOD.value(y) - MOD.value(x))[0] || null; if (gift) { g.bal = g.bal || {}; g.bal.d = (g.bal.d || 0) + 1; gift.own = q.P.i; MO.banner(`🏠 末日來臨前，${esc(MO.cn(q.P.i))}先拿到${esc(MO.cn(q.T.i))}的<b>${esc(gift.n)}</b>（${MOD.LVN[gift.lv]}）`, 3000); MO.log(q.P.i, `🏠 末日前：${MO.cn(q.P.i)}拿到${MO.cn(q.T.i)}的${gift.n}`); if (MO.Z) MO.pk3 = {t: performance.now() + 2200, v: MO.tpos(gift.i)}; await MO.build(gift, 'take'); MO.draw(); await MO.w(1900); } }
   /* 先把結果算好（用同一組亂數，線上和回放都一樣），再播動畫 */ const W = A.map(p => MOD.worth(g, p)), avg = W.reduce((a, b) => a + b, 0) / W.length, ty = A.map((p, j) => q && p === q.P ? 3 : q && p === q.T ? 2 : W[j] >= avg ? 0 : 1), hit = [];

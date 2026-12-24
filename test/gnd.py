@@ -5,7 +5,7 @@ K=sys.argv[1]; AT=[float(x) for x in sys.argv[2].split(',')]; W,H=map(int,(sys.a
 a=VA(W,H,scale=sc); a.ev("S.voice=false;S.sound=false;0"+(";S.ori={mo:'l'};ORI.set(1);0" if W>H else "")); a.ev(MK,[mp,.18,'']); a.wait(3500); a.on(); a.step(600)
 a.ev("()=>{const T=__T,d0=T.dr;T.dr=()=>{const X=GND.X;if(X&&X.v)T.r0(X.s,X.cam);else d0()};window.__sd=1;const c=console.info;console.info=(...a)=>{(window.__inf=window.__inf||[]).push(a.join(' ').slice(0,500));c(...a)};0}")
 JS={'god':"GND.play('god',{nm:'天神',k:'%s',good:1})",'dev':"GND.play('dev',{nm:'惡魔',k:'%s'})"}
-k,_,v=K.partition(':'); js=JS[k]%v if k in JS else f"GND.play('{k}',{{nm:'{ {'quake':'地震','wind':'颱風','meteor':'隕石','wave':'大海嘯','lava':'火山爆發','comet':'彗星撞地球','twist':'超級龍捲風'}.get(k,k)}',sub:'台中',T:MO.g.P[0],sd:3}})"
+k,_,v=K.partition(':'); js=JS[k]%v if k in JS else f"GND.play('{k}',{{nm:'{ {'quake':'地震','wind':'颱風','meteor':'隕石','wave':'大海嘯','lava':'火山爆發','comet':'彗星撞地球','twist':'超級龍捲風','cold':'超級寒流','alien':'外星人入侵地球','war':'世界大戰'}.get(k,k)}',sub:'台中',T:MO.g.P[0],sd:3}})"
 t0=time.time(); a.ev("()=>{window.__dn=0;"+js+".then(r=>{window.__dn=r?1:2}).catch(e=>{window.__dn='x '+(e.stack||e)});0}")
 for i in range(60):
     a.step(100,33)

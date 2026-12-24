@@ -7,7 +7,7 @@ def pump(n=1):
     for _ in range(n):
         for s,d in ((A,B),(B,A)):
             L=s.ev("(()=>{const o=window.__out||[];window.__out=[];return o})()")
-            if L: d.ev("L=>L.forEach(s=>window.__h&&window.__h.msg(JSON.parse(s)))", L)
+            if L: d.ev("L=>L.forEach(s=>window.__h&&window.__h.msg({...JSON.parse(s),k1:'k'}))", L)
         A.wait(120)
 A.ev("MN.o={map:'tw',lap:5,dice:2,catch:1,lv:2,veh:'car',bz:38,sh:'heart'};MN.sz=3;MN.link('1ABCDE',true);MN.S=[{u:myUid(),n:'阿房',c:'man',v:'sedan'}];1")
 B.ev("S.nick='小B';S.moO={veh:'pumpkin'};MN.link('1ABCDE',false);1")

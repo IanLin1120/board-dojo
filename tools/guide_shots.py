@@ -77,8 +77,8 @@ def _():
     MOG('ck'); J("document.querySelectorAll('.moSay,.moBn').forEach(e=>e.remove());MO.focus(1)", 2200); cap('mo_sm', y=90, h=500); J(X + "MO.close()")
 @G('mo2')
 def _():
-    MOG('jp'); J("MO.sp=()=>9;MO.show('ch',{n:'參加夏日祭典，拿到獎金 $6,800',g:1})", 2600); cap('mo_card', y=190, h=430); J("MO.close()"); MOG('tw'); J("const g=MO.g;g.P[0].cash=60000;MN.quiet=1;MO.shop(g.P[0])", 1500); cap('mo_shop', y=90, h=460); J(X, 500)
-    J("MO.msSheet()", 900); cap('mo_ms', y=90, h=460); J(X, 400); J("MO.info(MO.g.P[1])", 900); cap('mo_info', y=200, h=440); J(X, 400); J("MO.svOn()", 3000); J("const Z=MO.Z,L=Z.geo.userData.lms,p=L[3]||L[0],q=GEO.fl(Z.geoGeo,p[0],p[1]),k=Z.geoK;MO.svDown(q[0]*k+.2,q[1]*k+.1)", 3500); cap('mo_sight', y=200, h=460, ring='[data-m=sv]'); J("MO.svOff();MO.close()"); J("MO.g=null"); J("S.nick='小宇'"); go("MN.o={map:'eu',lap:18,bz:38,sh:'star',veh:'car',dice:2,catch:1,lv:2};MN.lobby(MN.o);MN.on=true;MN.host=true;MN.up=true;MN.code='1K7QMX';MN.S=[{u:myUid(),n:'小宇',c:'stu',v:'car'},{u:'x',n:'阿明',c:'man',v:'cloud'},{u:'y',n:'小美',c:'pri',v:'pumpkin'}];MN.lob()", 1200); cap('mo_net', y=80, h=470); J("MN.on=false;MN.host=false;MN.S=[];" + X)
+    MOG('jp'); J("MO.sp=()=>9;MO.show('ch',{n:'參加夏日祭典，拿到獎金 $5,000',g:1})", 2600); cap('mo_card', y=190, h=430); J("MO.close()"); MOG('tw'); J("const g=MO.g;g.P[0].cash=60000;MN.quiet=1;MO.shop(g.P[0])", 1500); cap('mo_shop', y=90, h=460); J(X, 500)
+    J("MO.msSheet()", 900); cap('mo_ms', y=90, h=460); J(X, 400); J("MO.info(MO.g.P[1])", 900); cap('mo_info', y=200, h=440); J(X, 400); J("MO.svOn()", 3000); J("const Z=MO.Z,L=Z.geo.userData.lms,p=L[3]||L[0],q=GEO.fl(Z.geoGeo,p[0],p[1]),k=Z.geoK;MO.svDown(q[0]*k+.2,q[1]*k+.1)", 3500); cap('mo_sight', y=200, h=460, ring='[data-m=sv]'); J("MO.svOff();MO.close()"); J("MO.g=null"); J("S.nick='小宇'"); go("MN.o={map:'eu',lap:18,bz:38,sh:'star',veh:'car',dice:2,catch:1,lv:2};MN.lobby(MN.o);MN.on=true;MN.host=true;MN.up=true;MN.code='1K7QMX';MN.S=[{u:myUid(),n:'小宇',c:'stu',v:'car'},{u:'x',n:'阿明',c:'man',v:'scoot'},{u:'y',n:'小美',c:'pri',v:'pumpkin'}];MN.lob()", 1200); cap('mo_net', y=80, h=470); J("MN.on=false;MN.host=false;MN.S=[];" + X)
 @G('mo3')
 def _():
     MOG('eu'); J("const g=MO.g;MO.doLab=1;MO.labIn&&MO.labIn({i:2})", 200) if False else None
@@ -90,7 +90,7 @@ def _():
     MOG('tw'); J("MT.open()", 900); cap('mo_chat', y=732 - 400, h=400); J(X, 400)
     # 天災、末日、天神都在實景舞台上演，用虛擬時鐘推到想要的那一刻再拍
     from vt import VA
-    for n, mp, js, t in (('mo_dis', 'tw', "GND.play('quake',{nm:'地震',T:MO.g.P[0],sd:3})", 5.6), ('mo_doom', 'tw', "GND.play('lava',{nm:'火山爆發',sd:3})", 15), ('mo_bless', 'tw', "GND.play('god',{nm:'天使',k:'angel',T:MO.g.P[0],sd:3})", 5.4)):
+    for n, mp, js, t in (('mo_dis', 'tw', "GND.play('quake',{nm:'地震',T:MO.g.P[0],sd:3})", 5.6), ('mo_doom', 'jp', "GND.play('alien',{nm:'外星人入侵地球',sd:3})", 8.4), ('mo_bless', 'tw', "GND.play('god',{nm:'天使',k:'angel',T:MO.g.P[0],sd:3})", 5.4)):
         v = VA(356, 732, scale=2, p=a.p); v.ev("([m])=>{IDB.del('kv','mo:save');S.voice=false;S.sound=false;S.gnd=true;MO.start({map:m,lap:20,dice:2,np:4,lv:2,catch:1})}", [mp]); v.wait(5000); v.on(); v.step(1500, 50); v.ev("()=>{MO.tok++;MO.turn=async()=>{};const T=__T,d0=T.dr;T.dr=()=>{const X=GND.X;if(X&&X.v)T.r0(X.s,X.cam);else d0()}}"); v.ev("js=>{eval(js);0}", js)
         for _k in range(400):
             v.step(66, 33)

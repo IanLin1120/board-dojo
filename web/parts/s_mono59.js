@@ -18,7 +18,7 @@ MO.catchUp = async i => { const Z = MO.Z, d = Z && Z.D[i]; if (!d || MO.sv || IM
 
 /* ---------- 火車、高鐵：鏡頭在車尾後上方，車頭永遠朝畫面前方 ---------- */
 MO.RAIL = {hsr: {v: 8.2, a: .16, b: .24, lo: 2600, hi: 8200}, rail: {v: 5.6, a: .16, b: .22, lo: 2600, hi: 7000}};
-{ const r0 = MO.rideFx; MO.rideFx = async function (p, from, to, k) { const K = MO.RAIL[k], Z = MO.Z; if (!K || !Z) return r0.apply(this, arguments);
+{ const r0 = MO.rideFx; MO.rideFx = async function (p, from, to, k) { const K = MO.RAIL[k], Z = MO.Z; if (!K || !Z) return r0.apply(this, arguments); if (MO.railGo) return MO.railGo(p, from, to, k);
   /* 任務「搭車」照算 */ MO.msAdd(p, 'ride'); const g = MO.g, N = g.T.length, d = Z.D[p.i], V = MO.veh3(k), hs = k === 'hsr', gap = 1.32, steps = ((to - from) % N + N) % N || N, gy = i => MO.gy ? MO.gy(i) : .9, mod = i => (i % N + N) % N, ctr = i => { const t = MO.tile(mod(i)); return new THREE.Vector3(t.x, gy(mod(i)) + .08, t.z); };
   /* 路線：前後各多接幾格，車廂才有路可以排；用圓滑的曲線過彎，車子才不會一格一格折 */
   const P = []; for (let i = -3; i <= steps + 2; i++) P.push(ctr(from + i)); const C = new THREE.CatmullRomCurve3(P, false, 'centripetal'), M = P.length * 14, S = [0], Q = [C.getPoint(0)]; for (let i = 1; i <= M; i++) { const v = C.getPoint(i / M); S.push(S[i - 1] + v.distanceTo(Q[i - 1])); Q.push(v); }

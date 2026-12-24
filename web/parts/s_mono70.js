@@ -1,0 +1,67 @@
+/* ============================================================
+   大富翁 v3.25（二）：座駕技能，和十位角色的新技能
+   · 每種座駕有一個專屬技能，跟角色技能疊加
+   · 控制骰子：角色最多 +20%，座駕最多 +15%，合起來最多 +35%
+   · 機率都用同一組亂數，線上每支手機、回放算出來的都一樣
+   ============================================================ */
+/* ---------- 座駕技能 ----------
+   ctl 控骰；dbl 兩顆一樣；ang 躲惡魔；cash 經過別人時拿走現金；land 經過起點搶地；toll [機率, 付幾成]；rent [機率, 多收幾成（銀行出）]
+   up 經過起點免費升級；go [機率, 獎金倍數]；glide 停在別人的地時多滑一格；item 經過起點拿道具；card 壞牌換好牌；jail 逃過監獄醫院 */
+MOD.VKD = {
+  car: {n: '甩尾過彎', glide: .28}, bike: {n: '雙缸引擎', dbl: .11}, rick: {n: '識途老車伕', ctl: .12}, pumpkin: {n: '午夜魔法', up: .32}, scoot: {n: '省錢騎乘', toll: [.28, .5]}, classic: {n: '懷舊收藏', go: [.6, .7]},
+  cloud: {n: '火眼金睛', ang: .7, glide: .26}, carpet: {n: '隨風控向', ctl: .15}, chick: {n: '雙黃蛋', dbl: .12}, paper: {n: '滿分航線', ctl: .13}, throne: {n: '莊家抽水', cash: .45}, chili: {n: '嗆辣推進', ctl: .1, jail: .5}, bed: {n: '夢裡收租', rent: [.4, .5]}, bunny: {n: '蹦蹦跳', glide: .3}, digger: {n: '挖牆腳', land: .15, up: .28}, yarn: {n: '貓咪尋寶', item: .5}, pram: {n: '小天使守護', ang: .7, up: .2}, swan: {n: '天鵝湖魔法', up: .32}, heel: {n: '迷倒眾生', cash: .45}, sbus: {n: '學生半票', toll: [.3, .5]}, disc: {n: '雙拍混音', dbl: .14}, stall: {n: '邊走邊賣', go: [.6, .8]}, trike: {n: '菜市場人脈', card: .5}, horn: {n: '疲勞轟炸', land: .15, rent: [.25, .5]}, stage: {n: '粉絲應援', rent: [.5, .5]}, xq: {n: '運籌帷幄', ctl: .15}, dogh: {n: '忠犬看門', ang: .7, item: .42}, lotus: {n: '佛光普照', ang: .7, card: .4},
+  shell: {n: '珍珠滿載', go: [.6, .8]}, limo: {n: '禮物塞滿車', item: .5}, toad: {n: '招財進寶', cash: .45}, dino: {n: '精密齒輪', ctl: .12}, bat: {n: '夜色滑翔', glide: .3}, moon: {n: '月下竊地', land: .15, item: .2}, ship: {n: '海上打劫', cash: .65}, cake: {n: '糖果雨', item: .5}};
+MOD.CTM = [.2, .15, .35];   /* 控骰上限：角色、座駕、合計 */
+MOD.vk = p => p && MOD.VKD[p.veh] || {};
+MOD.skP.jun = .2; MOD.CTL = {jun: .18, stu: .16, gu: .18, mi: .12, yo: .15, bo: .14};
+MOD.ctlC = p => Math.min(MOD.CTM[0], MOD.CTL[p.id] || 0); MOD.ctlV = p => Math.min(MOD.CTM[1], MOD.vk(p).ctl || 0); MOD.ctlX = p => Math.min(MOD.CTM[2], MOD.ctlC(p) + MOD.ctlV(p));
+MOD.ctl = (g, p, acc) => Math.min(.92, .12 + .6 * acc * acc + (p.combo || 0) * .05 + MOD.ctlX(p) + (MOD.poor(g, p) ? .1 : 0));
+{ const pc = MOD.parC; MOD.parC = (p, a) => Math.min(.92, pc(p, a) + MOD.ctlX(p) * .5); const db = MOD.dbB; MOD.dbB = p => db(p) + (MOD.vk(p).dbl || 0); }
+
+/* ---------- 說明文字 ---------- */
+MOD.vkT = (k, g) => { const V = MOD.VKD[k]; if (!V) return ''; const pc = v => Math.round(v * 100) + '%', L = []; if (V.ctl) L.push(`控制骰子的成功率 +${pc(V.ctl)}`); if (V.dbl) L.push(`兩顆一樣的機率 +${pc(V.dbl)}`); if (V.ang) L.push(`惡魔來的時候 ${pc(V.ang)} 機率躲掉`); if (V.glide) L.push(`停在別人的地時 ${pc(V.glide)} 機率多滑一格`); if (V.toll) L.push(`付過路費時 ${pc(V.toll[0])} 機率只付${V.toll[1] === .5 ? '一半' : Math.round(V.toll[1] * 10) + ' 成'}`); if (V.rent) L.push(`收過路費時 ${pc(V.rent[0])} 機率多收 ${pc(V.rent[1])}（銀行出）`); if (V.cash) L.push(`經過別人身邊時 ${pc(V.cash)} 機率拿走一些現金，每圈一次`); if (V.land) L.push(`經過起點時 ${pc(V.land)} 機率搶走對手一塊低級的地`); if (V.up) L.push(`經過起點時 ${pc(V.up)} 機率免費升級一塊地`); if (V.go) L.push(`經過起點時 ${pc(V.go[0])} 機率拿獎金`); if (V.item) L.push(`經過起點時 ${pc(V.item)} 機率撿到道具`); if (V.card) L.push(`抽到壞的機會、命運時 ${pc(V.card)} 機率換成好的`); if (V.jail) L.push(`要進監獄、醫院時 ${pc(V.jail)} 機率逃掉`); return L.join('；'); };
+Object.assign(MOD.skP, {jun2: .24, stu3: .28, yo: .3, yo2: .42, gu: .05, gu2: .5, mi: .5, mi2: .3, bo: .15, yue2: .36, bao2: .42, wang2: .35, ma2: .3, niu2: .65});
+Object.assign(MOD.skB, {yue: 0, mi: .3, bao: .3, stu: .2, ma: .45});
+MO.skTx2 = () => { const P = MOD.skP, B = MOD.skB, C = MOD.CTL, pc = v => Math.round(v * 100) + '%', zh = v => Math.round(v * 100) / 10 + ' 折', M = `（$${n$(MOD.skA[0])} 起，每圈多 $${n$(MOD.skA[1])}，最多 $${n$(MOD.SKCAP)}）`, go = k => B[k] ? `；經過起點 ${pc(B[k])} 機率拿獎金${M}` : '', ct = k => `控制骰子的成功率 +${pc(C[k])}`;
+  Object.assign(MOD.SK, {jun: ['偷偷練習', `${ct('jun')}，擲中想要的點數時 ${pc(P.jun2)} 機率拿獎金${M}`], stu: ['認真班長', `${ct('stu')}，擲中想要的點數時 ${pc(P.stu3)} 機率免費升級自己的一塊地；道具成功率 +${pc(P.stu)}${go('stu')}`], yo: ['睡出好運', `${ct('yo')}；機會、命運抽到好事的機率 +${pc(P.yo)}，抽到好事時 ${pc(P.yo2)} 機率再拿獎金${M}`], gu: ['水晶球', `${ct('gu')}；機會、命運先看兩張再挑好的，${pc(P.gu2)} 機率收到算命錢${M}`], mi: ['貓掌一撥', `${ct('mi')}；快要停在別人的地時 ${pc(P.mi2)} 機率伸掌把骰子撥一點，改停旁邊；道具屋 ${zh(P.mi)}${go('mi')}`], bo: ['看三步', `${ct('bo')}；經過起點時，手上的現金生 ${pc(P.bo)} 利息`],
+    yue: ['人家不是故意的', `付過路費時 ${pc(P.yue2)} 機率眨眨眼只付四成；被別人的道具攻擊時 ${pc(P.yue)} 機率躲掉`], bao: ['抱一下就好', `付過路費時 ${pc(P.bao2)} 機率一哭就只收三成；要進醫院、監獄時 ${pc(P.bao)} 機率馬上被抱出來${go('bao')}`], wang: ['快嘴虧人', `付過路費時 ${pc(P.wang2)} 機率講到對方頭昏，只付一半；抽到壞牌時 ${pc(P.wang)} 機率推給下一位，還拿通告費${M}`], ma: ['厝邊隔壁', `收到過路費時 ${pc(P.ma2)} 機率，厝邊來幫忙，那塊地免費升一級；可以貸款兩次，利息打 ${zh(P.ma)}${go('ma')}`]}); };
+MO.skTx2();
+
+/* ---------- 角色的新技能 ---------- */
+MO.skUpOne = async (p, why, lim) => { const g = MO.g, L = g.T.filter(x => x.t === 'prop' && x.own === p.i && x.lv < (lim || 4)); if (!L.length) return false; const x = L[MO.rnd() * L.length | 0]; MO.banner(`${why}：<b>${esc(x.n)}</b>免費升一級`, 1900); MO.log(p.i, `${MO.cn(p.i)}的${x.n}免費升一級`); await MO.up(p, x, true); return true; };
+/* 擲中想要的點數（貓掌撥過的話先說一聲） */
+MO.skHit = async (p, D, aim) => { if (p.nud) { delete p.nud; MO.skFx(p); MO.skPuff(p, '🐾', 9); MO.banner(`🐾 ${esc(MO.cn(p.i))}伸掌一撥，骰子變成 ${D.join('、')}`, 1700); await MO.w(700); } if (!(aim > 0) || D.reduce((a, b) => a + b, 0) !== aim) return; if (p.id === 'stu' && MO.rnd() < MOD.skP.stu3) { MO.skFx(p); MO.skPuff(p, '📚', 8); await MO.skUpOne(p, `📚 ${esc(MO.cn(p.i))}算得剛剛好`); } };
+/* 糯米：會停在別人的地，就把其中一顆撥一點 */
+{ const rl = MOD.roll; MOD.roll = (g, p, aim, acc, R) => { const D = rl(g, p, aim, acc, R); delete p.nud; if (p.id !== 'mi' || p.fx && (p.fx.cursed || p.fx.turtle > 0 || p.fx.dbl || p.fx.shoe)) return D; const N = g.T.length, s = D.reduce((a, b) => a + b, 0), foe = x => x && x.t === 'prop' && x.own >= 0 && x.own !== p.i && MOD.rent(g, x, p) > 0, at = n => g.T[(p.pos + n) % N]; if (!foe(at(s)) || R() >= MOD.skP.mi2) return D; const c = []; D.forEach((v, i) => { for (const d of [1, -1]) if (v + d >= 1 && v + d <= 6 && !foe(at(s + d))) c.push([i, d]); }); if (!c.length) return D; const [i, d] = c[R() * c.length | 0], E = D.slice(); E[i] += d; p.nud = 1; return E; }; }
+{ const R10 = v => Math.round(v / 10) * 10, tl = MO.skToll; MO.skToll = async (p, x, r, O) => { const nm = esc(MO.cn(p.i)), cut = async (k, f, e, t, say) => { if (MO.rnd() >= MOD.skP[k]) return; MO.skFx(p); r = R10(r * f); MO.skPuff(p, e, 11); MO.banner(`${e} ${nm}${t}`, 2000); MO.log(p.i, `${MO.cn(p.i)}用技能，過路費只付 $${n$(r)}`); MO.say(p.i, say); await MO.w(900); };
+    if (p.id === 'yue') await cut('yue2', .4, '💗', '眨眨眼：「人家不是故意的～」只付四成', 'laugh'); if (p.id === 'bao') await cut('bao2', .3, '🍼', `哇一聲哭出來，${esc(MO.cn(O.i))}趕快哄，只收三成`, 'cry'); if (p.id === 'wang') await cut('wang2', .5, '📢', `講到${esc(MO.cn(O.i))}頭昏，只付一半`, 'taunt');
+    /* 座駕：只付幾成 */ const V = MOD.vk(p), W = MOD.vk(O); if (V.toll && r > 0 && MO.rnd() < V.toll[0]) { r = R10(r * V.toll[1]); MO.vkFx(p, `過路費只付${V.toll[1] === .5 ? '一半' : Math.round(V.toll[1] * 10) + ' 成'}`); await MO.w(800); }
+    r = await tl(p, x, r, O); if (O.out || !(r > 0)) return r; /* 座駕：多收一份 */ if (W.rent && MO.rnd() < W.rent[0]) { MO.vkFx(O, '多收一份過路費'); await MO.earn(O, Math.max(10, R10(r * W.rent[1])), W.n); }
+    if (O.id === 'ma' && x.lv < 4 && MO.rnd() < MOD.skP.ma2) { MO.skFx(O); MO.skPuff(O, '🥬', 8); MO.banner(`🏠 厝邊隔壁來幫忙，${esc(MO.cn(O.i))}的<b>${esc(x.n)}</b>免費升一級`, 2000); MO.log(O.i, `${MO.cn(O.i)}的${x.n}免費升一級`); await MO.up(O, x, true); } return r; }; }
+
+/* ---------- 座駕技能生效的地方 ---------- */
+MO.vkFx = (p, t, ms) => { const V = MOD.vk(p), v = MOD.vn(p.veh) || [], e = MO.el, c = e && $(`[data-pc="${p.i}"]`, e); if (c) { c.classList.remove('sk'); void c.offsetWidth; c.classList.add('sk'); setTimeout(() => c.classList.remove('sk'), 1500); } MO.float(p.i, `${v[1] || '🛞'}${V.n || ''}`, 'sk'); MO.skPuff(p, MO.VTR[p.veh] || '✨', 8); MO.banner(`${v[1] || '🛞'} ${esc(MO.cn(p.i))}的${esc(v[2] || '')}「${esc(V.n || '')}」：${t}`, ms || 1900); MO.log(p.i, `${MO.cn(p.i)}的${v[2] || ''}「${V.n || ''}」：${String(t).replace(/<[^>]+>/g, '')}`); };
+/* 停在別人的地：多滑一格（一次擲骰最多一次） */
+{ const ld = MO.land; MO.land = async (p, ...a) => { const g = MO.g, V = MOD.vk(p), x = g.T[p.pos]; if (V.glide && !p.out && !p.cell && !p.gld && x && x.t === 'prop' && x.own >= 0 && x.own !== p.i && !g.P[x.own].out && MOD.rent(g, x, p) > 0 && MO.rnd() < V.glide) { p.gld = 1; try { MO.vkFx(p, `從${esc(x.n)}滑過去，多走一格`, 1600); await MO.w(500); await MO.move(p, 1); if (!p.out) await MO.land(p, ...a); } finally { delete p.gld; } return; } return ld(p, ...a); }; }
+/* 經過別人：拿走一些現金（每圈一次） */
+MOD.vkCash = (g, p, q) => Math.round(Math.min(q.cash * .14, MOD.skAmt(p) * .6) / 10) * 10;
+{ const mv = MO.move; MO.move = async (p, s) => { const g = MO.g, V = MOD.vk(p), from = p.pos; await mv(p, s); if (!V.cash || p.out || p.cell || p.vcL === p.laps || !g || g.over) return; const N = g.T.length, dir = s < 0 ? -1 : 1, C = new Set(); for (let q = from, k = 0; k < Math.abs(s) && q !== p.pos; k++) { q = (q + dir + N) % N; C.add(q); } const L = g.P.filter(q => q !== p && !q.out && !q.cell && C.has(q.pos) && q.cash >= 500).sort((a, b) => b.cash - a.cash || a.i - b.i); if (!L.length) return; p.vcL = p.laps; if (MO.rnd() >= V.cash) return; const q = L[0], v = MOD.vkCash(g, p, q); if (v < 10) return; MO.vkFx(p, `從${esc(MO.cn(q.i))}身邊拿走 <b>$${n$(v)}</b>`); MO.say(q.i, 'mad'); q.cash -= v; p.cash += v; if (MO.Z && MO.coins) MO.coins(q.i, p.i, v); MO.float(q.i, `-$${n$(v)}`, 'dn'); setTimeout(() => MO.float(p.i, `+$${n$(v)}`, 'up'), 350); Sfx.play('coin'); MO.draw(); await MO.w(1100); }; }
+/* 經過起點 */
+MOD.vkLand = (g, p) => { const own = i => g.T.filter(x => x.t === 'prop' && x.own === i); for (const q of MOD.rich(g)) { if (q === p || q.out) continue; const A = own(q.i); if (A.length < 3) continue; const L = A.filter(x => x.lv <= 1 && !(x.angel > 0)).sort((a, b) => a.lv - b.lv || MOD.value(b) - MOD.value(a) || a.i - b.i); if (L.length) return L[0]; } return null; };
+{ const ps = MO.pass; MO.pass = async (p, exact) => { await ps(p, exact); const g = MO.g, V = MOD.vk(p); if (p.out || !g || g.over) return; if (V.go && MO.rnd() < V.go[0]) { MO.vkFx(p, '拿到獎金', 1500); await MO.earn(p, Math.max(10, Math.round(MOD.skAmt(p) * V.go[1] / 10) * 10), V.n); }
+    if (V.up && MO.rnd() < V.up) { const L = g.T.some(x => x.t === 'prop' && x.own === p.i && x.lv < 4); if (L) { MO.vkFx(p, '免費升級', 900); await MO.w(600); await MO.skUpOne(p, V.n); } }
+    if (V.item && p.items.length < 3 && MO.rnd() < V.item) { const I = MOD.IT[MO.rnd() * MOD.IT.length | 0]; p.items.push(I.id); MO.vkFx(p, `撿到「${I.i} ${I.n}」`); MO.draw(); await MO.w(700); }
+    if (V.land && MO.rnd() < V.land) { const x = MOD.vkLand(g, p); if (x) { const O = g.P[x.own]; x.own = p.i; x.gold = x.fest = 0; MO.vkFx(p, `把${esc(MO.cn(O.i))}的<b>${esc(x.n)}</b>搶過來了`, 2400); MO.say(O.i, 'mad'); MO.say(p.i, 'taunt'); if (MO.Z) MO.pk3 = {t: performance.now() + 1800, v: MO.tpos(x.i)}; await MO.build(x, 'take'); MO.draw(); await MO.w(1200); } } }; }
+/* 監獄、醫院 */
+{ const lk = MO.lock; MO.lock = async (p, k) => { const V = MOD.vk(p); if (V.jail && !p.out && MOD.lockN(MO.g, p, k) < 2 && MO.rnd() < V.jail) { MO.vkFx(p, `一溜煙就逃走了，不用進${k === 'hosp' ? '醫院' : '監獄'}`); MO.say(p.i, 'laugh'); await MO.w(1000); return; } return lk(p, k); }; }
+/* 壞牌換好牌 */
+{ const dr = MOD.draw; MOD.draw = (g, p, k, R) => { let c = dr(g, p, k, R); const V = MOD.vk(p); if (V.card && !c.g && R() < V.card) { for (let i = 0; i < 12 && !c.g; i++) c = dr(g, p, k, R); if (c.g) p.vkc = 1; } return c; }; const cd = MO.card; MO.card = async (p, k) => { const sh = MO.show; MO.show = async function (...a) { if (p.vkc) { delete p.vkc; MO.vkFx(p, '壞運變好運', 1500); await MO.w(700); } return sh.apply(this, a); }; try { return await cd(p, k); } finally { MO.show = sh; delete p.vkc; } }; }
+/* 惡魔來的時候躲掉（夜伯爵本來就不怕） */
+{ const jx = MO.jinx; MO.jinx = async function () { const g = MO.g, L = g.P.filter(p => !p.out && !p.angB && p.id !== 'bi' && MOD.vk(p).ang && MO.rnd() < MOD.vk(p).ang); L.forEach(p => { p.angB = 1; }); try { return await jx.apply(this, arguments); } finally { for (const p of L) { delete p.angB; if (!p.out && MO.g === g && MO.el !== null) { MO.vkFx(p, '惡魔找不到他，躲過一劫', 1700); await MO.w(900); } } } }; }
+
+/* ---------- 誰坐哪一台 ---------- 電腦大多坐自己的，偶爾坐公開的 */
+MOD.VAI = .75;
+MOD.vehOk = (k, id) => { const v = MOD.VEH.find(x => x[0] === k); return !!v && (!v[3] || v[3] === id); };
+{ const mk = MOD.make; MOD.make = (o, ids, R) => { const g = mk(o, ids, R), N = MOD.VPUB; g.P.forEach((p, i) => { const w = MOD.VOWN[p.id]; if (i) p.veh = w && R() < MOD.VAI ? w : N[R() * N.length | 0]; else p.veh = MOD.vehOk(o.veh, p.id) ? o.veh : w || N[0]; }); return g; }; }
+/* 開局選座駕：上面一整條是專屬座駕，下面六台是大家都能用的；選到哪一台就說明它的技能 */
+MO.vehPick = v => { const c0 = MO.crew()[0], w = MOD.VOWN[c0], pic = (k, i) => window.FACE && FACE['v_' + k] ? `<img src="${FACE['v_' + k]}" alt="">` : `<i>${i}</i>`, V = MOD.vn(v) || [], ow = w && MOD.VEH.find(x => x[0] === w), who = (CAST.find(x => x.id === c0) || {}).n || ''; return `<div class="moVeh v25" data-k="veh">${ow ? `<button data-v="${w}" class="own ${v === w ? 'on' : ''}">${pic(w, ow[1])}<span><small>${esc(who)}專屬</small><b>${ow[2]}</b><em>${MOD.VKD[w].n}</em></span></button>` : ''}${MOD.VEH.filter(x => !x[3]).map(([k, i, n]) => `<button data-v="${k}" class="${v === k ? 'on' : ''}">${pic(k, i)}<b>${n}</b><em>${MOD.VKD[k].n}</em></button>`).join('')}<p class="vkD"><b>${V[2] || ''}「${(MOD.VKD[v] || {}).n || ''}」</b>${MOD.vkT(v)}</p></div>`; };

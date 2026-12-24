@@ -35,6 +35,7 @@
 - 語音：`tools/voice/`，推到 `voices-build` 分支會在 GitHub Actions 合成並打包成 `voices/v5`
 - 網頁版離線與安裝：`web/sw.js`（另外放一份在根目錄 `sw.js`，兩份要一致）、`u_pwa.js`
 - App 圖示：`tools/look/make.py` 產生 `web/look.json` 與 Android 資源；舊版的桌面捷徑別名（`L00`～`L44`）不能刪，否則已安裝的人桌面圖示會消失
+- 線上安全：`o_sec.js`（簽章、清洗、限流、入場計算、公平亂數）；每支手機自己檢查收到的東西，測試在 `test/sec25.py`、`test/sec25b.py`
 - 線上功能：`o_net.js`（房間、旁觀）、`u_lobby.js`（大廳、好友、私訊）、`u_safe.js`（發言審核字詞）、`u_inv.js`（邀請卡、QR Code、掃描）；訊息經公開 MQTT 中繼站，沒有自己的伺服器，也沒有管理員權限
 - `tools/gen/`：題庫產生與驗證；`test/`：自動測試；`tools/voice/`：角色台詞與語音合成；`voices/`：App 下載的語音包；`tools/look/chess3d.py`：西洋棋子算圖
 - 本機建置：`ANDROID_JAR=… KS=… KS_PASS=… KEY_ALIAS=boarddojo KEY_PASS=… tools/build_apk.sh`

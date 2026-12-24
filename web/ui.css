@@ -638,6 +638,38 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 
 /* v3.24：對局紀錄一次清空 */
 .rcZ{margin:1.3rem 0 .4rem;text-align:center}.rcZ .btn{width:100%;height:2.9rem;font-size:1rem}.rcZ small{display:block;margin-top:.5rem;color:var(--mut,#8a7560);font-size:.84rem}
-/* 專屬座駕是第七台：直式放正中間，橫式一排排滿 */
-.moVeh>:nth-child(7):last-child{grid-column:2}
-@media (orientation:landscape) and (max-height:480px){.moVeh:has(>:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}.moVeh>:nth-child(7):last-child{grid-column:auto}}
+
+/* v3.25：座駕選單。上面一整條是專屬座駕，下面六台一樣大，最下面說明選到的技能 */
+.moVeh.v25{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:.5rem}
+.moVeh.v25 button{justify-content:flex-start;padding:.4rem .3rem .5rem}
+.moVeh.v25 button>b{width:100%;text-align:center;white-space:nowrap;overflow:hidden;font-size:.9rem;line-height:1.3}
+.moVeh.v25 em{font-style:normal;font-size:.74rem;font-weight:700;line-height:1.3;opacity:.72;white-space:nowrap}
+.moVeh.v25 .own{grid-column:1/-1;flex-direction:row;justify-content:center;gap:.9rem;padding:.45rem .9rem;border-color:rgba(214,160,60,.6);background:linear-gradient(180deg,#fffdf6,#fbeccb)}
+.moVeh.v25 .own img{width:7rem;max-width:36%}.moVeh.v25 .own i{font-size:2.8rem}
+.moVeh.v25 .own span{display:flex;flex-direction:column;align-items:flex-start;gap:.08rem;min-width:0;text-align:left}
+.moVeh.v25 .own small{padding:.05rem .5rem;border-radius:99px;background:#c8862a;color:#fff;font-size:.72rem;font-weight:800;line-height:1.5}
+.moVeh.v25 .own b{font-size:1.12rem;line-height:1.35}.moVeh.v25 .own em{font-size:.86rem}
+.moVeh.v25 .own.on{border-color:#c0602a;background:linear-gradient(180deg,#fff3e2,#ffdcb4)}
+.moVeh.v25 .vkD{grid-column:1/-1;margin:.1rem 0 0;padding:.55rem .8rem;border-radius:14px;background:rgba(192,96,42,.1);font-size:.9rem;line-height:1.55;min-height:4.1em;display:flex;flex-direction:column;justify-content:center}.moVeh.v25 .vkD b{display:block;font-size:.95rem}
+:root[data-theme=dark] .moVeh.v25 .own{background:linear-gradient(180deg,#54402f,#44331f)}:root[data-theme=dark] .moVeh.v25 .own.on{background:linear-gradient(180deg,#6b4526,#573318)}:root[data-theme=dark] .moVeh.v25 .vkD{background:rgba(255,190,120,.12)}
+@media (orientation:landscape) and (max-height:480px){.moVeh.v25{grid-template-columns:repeat(6,minmax(0,1fr))}.moVeh.v25 .own img{width:6.4rem}}
+
+/* v3.25：俯瞰視角。直式時面板只留一顆「回到擲骰」，卡片縮短，地圖才夠大 */
+#mo7 .ovB{display:none}#mo7.ov .moB>*:not(.ovB){display:none!important}#mo7.ov .ovB{display:block;width:100%;min-height:3rem;font-size:1.05rem}#mo7.ov.land .moB{top:auto!important;height:auto!important;min-height:0!important;padding:.45rem!important}#mo7.ov.land .ovB{min-height:2.5rem}#mo7.ov .moRdL{display:none}
+.moRdL{position:absolute;bottom:calc(.45rem + var(--sab,0px));z-index:4;pointer-events:none;padding:.35rem .45rem;border-radius:14px;background:rgba(255,250,238,.88);color:#4a2f1a;box-shadow:0 4px 14px rgba(40,20,0,.28)}.moRdL .moRd2{grid-template-columns:minmax(0,1fr);gap:0}.moRdL .moRd2>i{display:none}.moRdL .moRd2.no>p{text-align:center}.moRdL .moRd2 p{height:1.35rem;grid-template-columns:2.9rem repeat(12,minmax(0,1fr));gap:0}.moRdL .moRd2 p b{font-size:.8rem}.moRdL .moRd2 p b.s2{font-size:.68rem}.moRdL .moRd2 p b.s3{font-size:.56rem}.moRdL .moRd2 s{height:1.15rem;font-size:.86rem}
+#mo7.ov:not(.land) .moPs .moK,#mo7.ov:not(.land) .moPs .moI,#mo7.ov:not(.land) .moPs .moX,#mo7.ov:not(.land) .moMs,#mo7.ov:not(.land) .mtC{display:none!important}
+#mo7.ov .moMk{z-index:3}.moMk .mk.go span{display:grid;place-items:center;font-size:1.35rem;line-height:1;background:linear-gradient(180deg,#f3fff6,#c9f2d6)}.moMk .mk.go b{font-size:.82rem;padding:.08rem .55rem}
+/* 前方 12 步：一人一排 */
+.moRd2{display:grid;grid-template-columns:2.5rem minmax(0,1fr);align-items:center;gap:.4rem;font-variant-numeric:tabular-nums}
+.moRd2>i{display:flex;flex-direction:column;align-items:center;gap:.05rem;font-style:normal;font-size:1.25rem;line-height:1.1}.moRd2>i u{text-decoration:none}.moRd2>i small{font-size:.7rem;font-weight:800;line-height:1.25;white-space:nowrap}
+.moRd2>div{display:grid;gap:.2rem;min-width:0}.moRd2 p{margin:0;display:grid;grid-template-columns:3.3rem repeat(12,minmax(0,1fr));gap:.1rem;align-items:center;height:1.6rem;padding:0 .3rem 0 0;border-radius:9px;background:color-mix(in srgb,var(--pc) 11%,rgba(255,252,244,.8));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 26%,transparent)}
+.moRd2 p b{display:flex;align-items:center;justify-content:center;height:100%;padding:0 .2rem;border-radius:9px;background:var(--pc);color:#fff;font-size:.92rem;font-weight:800;line-height:1.06;text-align:center;overflow-wrap:anywhere;text-shadow:0 1px 1px rgba(60,30,0,.35)}.moRd2 p b.s2{font-size:.74rem}.moRd2 p b.s3{font-size:.6rem}
+.moRd2 s{text-decoration:none;display:grid;place-items:center;height:1.3rem;border-radius:7px;font-size:.98rem;font-weight:800;line-height:1}.moRd2 s.on{background:#fffdf7;color:color-mix(in srgb,var(--pc) 62%,#2b1500);box-shadow:0 1px 2px rgba(90,50,10,.28)}.moRd2 s:not(.on)::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--pc);opacity:.28}
+.moRd2.no{grid-template-columns:auto 1fr}.moRd2.no p{display:block;height:auto;background:none;box-shadow:none;font-size:.95rem;font-weight:700}
+#mo7:not(.land) .moB:has(.moDk.hot) .moRd2{display:none}
+/* 道具全空的時候縮矮，把位置讓給地圖 */
+#mo7:not(.land) .moIt3:not(:has(button)) .moSl{min-height:1.8rem!important;height:1.8rem!important;padding:0 .3rem!important}
+/* v3.25 超級寒流：螢幕上的冰花、溫度計 */
+.gnIce{position:absolute;inset:0;width:100%;height:100%;z-index:57;pointer-events:none;--p:0;background:radial-gradient(ellipse at center,transparent calc(78% - var(--p)*34%),rgba(214,238,255,calc(var(--p)*.62)) 112%)}
+.gnTm{position:absolute;left:50%;top:calc(1rem + env(safe-area-inset-top));transform:translateX(-50%);z-index:58;display:flex;align-items:center;gap:.55rem;height:2.5rem;padding:0 1.1rem;border-radius:999px;background:rgba(14,26,42,.55);border:1px solid rgba(255,255,255,.32);color:#fff;pointer-events:none;font-variant-numeric:tabular-nums}
+.gnTm i{font-style:normal;font-size:.86rem;font-weight:700;opacity:.8}.gnTm b{font-size:1.24rem;font-weight:900;min-width:4.6rem;text-align:center}.gnTm.c b{color:#a8e4ff}
