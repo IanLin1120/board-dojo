@@ -63,6 +63,7 @@ function toastUndo(msg, undo) { const t = $('#toast'); t.innerHTML = `<span>${es
   toastT = setTimeout(() => t.classList.remove('on', 'undo'), 5000); }
 function busy(msg) { $('#busyT').textContent = msg || ''; $('#busy').classList.toggle('on', msg != null && msg !== false); }
 function openUrl(u) { if (IS_APP && NB.openUrl) NB.openUrl(u); else window.open(u, '_blank', 'noopener'); }
+/* 大數字縮短：清單和小格子用，超過百萬才縮，最多 7 個字 */ const nS = v => { v = +v || 0; const a = Math.abs(v), f = (x, u) => (x >= 1000 ? Math.floor(x) : x >= 100 ? x.toFixed(0) : Math.floor(x * 10) / 10) + u; return a >= 1e8 ? (v < 0 ? '−' : '') + f(a / 1e8, '億') : a >= 1e6 ? (v < 0 ? '−' : '') + f(a / 1e4, '萬') : v.toLocaleString('en-US'); };
 async function copyText(t) { try { if (IS_APP && NB.copy) NB.copy(t); else await navigator.clipboard.writeText(t); toast('已複製'); } catch (e) { toast('無法複製'); } }
 
 /* ---------- 主題配色（與網頁擷取相同：底色維持大地色，只換重點色） ---------- */

@@ -9,7 +9,7 @@ const GSH = __GUIDE__;   /* {名稱: {s: 圖片, r: 寬高比, b: [x, y, w, h] �
 /* 內容：[圖示, 章名, 一句話, 頁…]；頁＝{t 標題, s 圖, live 互動示範, x 說明, b 重點, g 自動產生的表格} */
 const BKC = () => [
   ['🏠', '開始使用', '認識首頁，選一種喜歡的落子方式。', [
-    {t: '首頁', s: 'home', x: '點一種棋，再選教學、實戰、AI 分析或殘局。往下還有歡樂牌桌、線上大廳、對局紀錄和每日五題。', b: ['卡片下方的橫條是學習進度', '右上角是設定，左上角點圖示可以換 App 圖示']},
+    {t: '首頁', s: 'home', x: '點一種棋，再選教學、實戰、分析或殘局。往下還有牌桌、大廳和紀錄。', b: ['卡片下方的橫條是學習進度', '右上角是設定，左上角點圖示可以換 App 圖示']},
     {t: '六個分頁', s: 'tabs', x: '畫面最下方可以在選棋、教學、實戰、AI 分析、殘局之間切換。', b: ['教學：課程和定石', '實戰：和 AI 或朋友對局', 'AI 分析：檢討自己的棋局', '殘局：分級題庫和自製題目']},
     {t: '落子方式', live: 'drop', x: '先在這裡試下一手，選最順手的一種。之後可以在「設定 → 下棋操作」更改。'},
     {t: '繼續對局', s: 'cont', x: '還沒下完的棋會留在首頁的「繼續對局」，按一下就接著下。', b: ['不想下了，按右邊的「結束」清掉', '清掉不算輸贏']}]],
@@ -17,7 +17,7 @@ const BKC = () => [
     {t: '開新局', s: 'play_new', x: '選 AI 強度、你執哪一方，圍棋還能選路數和讓子。', b: ['選「AI 對打」可以看兩個 AI 下', '開局方式可以選自由，或指定有名的開局', '可以選「一定下到底」，AI 不會提早認輸']},
     {t: '看形勢', s: 'play', x: '最上面的長條是雙方勝率，會隨著每一手變化。上一手好不好，下方會直接說明。'},
     {t: 'AI 推薦', s: 'play_rec', x: '按「💡 推薦」，棋盤上的 A、B、C 就是 AI 的前三名，每一手都標出勝率。'},
-    {t: '為什麼這樣下', s: 'play_why', x: '點開推薦卡片，會說明這一手的理由、後面會怎麼發展，還能在棋盤上一步一步播放。'},
+    {t: '為什麼這樣下', s: 'play_why', x: '點開推薦卡片，會說明理由和後續發展，還能一步一步播放。'},
     {t: '分支圖', s: 'play_tree', x: '每一手往下長出不同的下法。綠色對你有利，紅色對你不利，點任何一支就能看後續。'},
     {t: '脫先教練', s: 'play_tenuki', x: '圍棋專用。告訴你現在是「急所，要應」還是「可以脫先」，先自己判斷，再看答案。'},
     {t: '五子棋的規則', s: 'wz_new', x: '可以選無禁手、禁雙三、連珠、剛好五顆、韓式、越南式，或自己決定。', b: ['公平開局有一手交換、Swap2、天元等', '禁手的位置會標紅色 ✕，AI 也會遵守']},
@@ -33,10 +33,10 @@ const BKC = () => [
   ['🧩', '殘局', '九種棋、四個等級，下錯也能繼續。', [
     {t: '選題目', s: 'pz_list', x: '先選新手到大師四個等級，再用標籤挑類型。打勾代表已經答對。'},
     {t: '親手解一題', live: 'pz', x: '紅圈是這一題的目標。點棋盤就可以下。'},
-    {t: '下錯也能繼續', s: 'pz_bad', x: '下錯時會說明哪裡有問題。按「繼續下，看會怎樣」，可以和 AI 接著下，親眼看到後果。'},
+    {t: '下錯也能繼續', s: 'pz_bad', x: '下錯時會說明哪裡有問題。按「繼續下，看會怎樣」，可以和 AI 接著下，看到後果。'},
     {t: 'AI 解說', s: 'pz_ai', x: '用「下一手」一手一手看原因：這一手的目的，以及改下別處會怎樣。'},
     {t: '變化樹', s: 'pz_tree', x: '所有的下法畫成一棵樹，點任何一支，棋盤就走到那裡，再展開對方的回應。'},
-    {t: 'AI 每日五題', s: 'daily', x: '每種棋每天五題，由手機上的 AI 現場出題，難度會配合你平常選的等級。', b: ['五題全對會累積連續天數', '過去 30 天的題目都能回頭做']}]],
+    {t: 'AI 每日五題', s: 'daily', x: '每種棋每天五題，由手機現場出題，難度配合你平常的等級。', b: ['五題全對會累積連續天數', '過去 30 天的題目都能回頭做']}]],
   ['📘', '教學定石', '從第一步到大師。', [
     {t: '課程地圖', s: 'learn', x: '新手、中階、高手、大師四個等級，照順序學，或挑想看的直接開始。'},
     {t: '定石', s: 'joseki', x: '棋盤上的字母是接下來的分支，顏色是評價。下在定石以外，AI 會說明會發生什麼事。'},
@@ -74,12 +74,12 @@ const BKC = () => [
     {t: '機會與命運', s: 'mo_card', x: '停在這兩種格子就抽一張卡，有獎金、罰款、免費升級，也可能前進或後退。獎金第 1 圈至少 $4,000，每多一圈多一倍，最多 12 倍。'},
     {t: '道具屋', s: 'mo_shop', x: '每次停下來都會重新洗牌，出現八張道具。最多帶三張，輪到你時點一下就能使用。', b: ['成功率最低 75%，失敗退回一半的錢', '第 3 圈每個人都能用七折買一輪']},
     ...BKG.items(),
-    {t: '火車與飛機', s: 'mo_ride', x: '停在車站或機場，付車資就能馬上搭。火車和高鐵的畫面會跟著車頭轉。', b: ['火車：往前 10 格以內', '高鐵：往前 20 格以內', '飛機：任何一格']},
+    {t: '火車與飛機', s: 'mo_ride', x: '停在車站或機場，付車資就能馬上搭。畫面會跟在車子後面，朝前進的方向看。', b: ['火車：往前 10 格以內', '高鐵：往前 20 格以內', '飛機：任何一格', '警車、救護車、飛碟載人時也是跟車視角']},
     {t: '監獄與醫院', s: 'mo_jail', x: '被送進去會停一回合，出來時從門口出發。只是停在門口沒有關係。', b: ['比別人多跑一圈以上，容易被警察攔下來關兩回合，出來會補發薪水和道具', '被關的時候不會被車撞，也不會遭天罰', '免罪卡會自動使用', '彩券行有四分之一機會贏走彩池']},
     {t: '天災', s: 'mo_dis', x: '火山、地震、颱風、海嘯、隕石隨時會來，路線每次都不一樣。被打中的房子會降級或倒塌。', b: ['車禍的駕駛是飆哥，撞完還會嗆你兩句', '房屋保險可以賠回六成', '平安符會自動擋掉一次']},
-    {t: '世界末日', s: 'mo_doom', x: '前五圈不會發生，之後大約每 4 圈一次（10 圈的局會提早）。鏡頭會帶你到現場：被海嘯淹沒、被岩漿噴到、看隕石砸在眼前，或被龍捲風捲上天。', b: ['大部分的房子會被毀，每人留下一到兩棟', '資產高於平均的人現金剩三成，其他人剩一半', '戴耳機、開震動最有感覺']},
+    {t: '世界末日', s: 'mo_doom', x: '前五圈不會發生，之後大約每 4 圈一次。鏡頭會帶你站到現場。', b: ['大部分的房子會被毀，每人留下一到兩棟', '資產高於平均的人現金剩三成，其他人剩一半', '戴耳機、開震動最有感覺']},
     {t: '外星研究中心', s: 'mo_lab', x: '被飛碟抓走的人會送到這裡檢查，休息一回合，再送回原來的位置。'},
-    {t: '特色小遊戲', s: 'mo_mg', x: '停在特色格，四個人同場比賽同一關。先比分數，都完成就比誰快，上方看得到每個人的進度。', b: ['第一名 $8,000 起，每多一圈多一倍，最多 $50,000', '前三回合是正常節奏，之後會變難，例如棒球會有變化球', '重重震一下就是出手的時機，連震兩下代表小心', '沒有人停到，也會每兩圈辦一次']},
+    {t: '特色小遊戲', s: 'mo_mg', x: '停在特色格，四個人同場比賽。先比分數，再比誰快。', b: ['第一名 $8,000 起，每多一圈多一倍，最多 $50,000', '前三回合是正常節奏，之後會變難，例如棒球會有變化球', '重重震一下就是出手的時機，連震兩下代表小心', '沒有人停到，也會每兩圈辦一次']},
     {t: '特色任務', s: 'mo_ms', x: '每個人的任務和獎金都一樣，每個至少 $15,000，越後面越高。每跑完 3 圈會再新增三個任務。', b: ['累積完成 3、6、9… 個，每次再加 $50,000', '不用同一批都做完，沒做完的會留著']},
     {t: '看下方地圖', s: 'mo_sight', x: '按 ＋ 上方的地圖按鈕，會先收起棋盤，讓你好好欣賞城市。', b: ['點兩下想看的地方，會飛過去從斜上方看', '一指拖曳移動，兩指縮放和轉方向，鏡頭不會自己動', '再按一次地圖按鈕回到遊戲']},
     {t: '看大家的資產', s: 'mo_info', x: '點上方的玩家卡片，看現金、地產、貸款、目前的狀態和手上的地。左上角的房子圖示是全部地產一覽。', b: ['狀態會寫效果和剩幾回合', '資產＝現金＋地產－貸款，結算時比的就是資產']},
@@ -89,28 +89,40 @@ const BKC = () => [
     {t: '交通工具', s: 'mo_veh', x: '跑車、檔車、人力車、南瓜馬車、筋斗雲、飛天魔毯。整局都坐同一種，配色和特效會配合角色。', b: ['汐汐專屬：貝殼海馬車', '芊芊專屬：護花跑車，有人幫她開車']},
     {t: '線上與回放', s: 'mo_net', x: '開房間把房號傳給朋友，最多四個人，每個人的畫面都同步。對局中可以傳文字，或按住錄語音訊息。', b: ['按「分享到大廳」，大家都看得到房間；「邀請好友」會傳到好友的聊天室', '至少兩位真人才能開始，空位由電腦補', '可以和別人選一樣的角色', '玩完的局會存進「對局紀錄」']}]],
   ['🌐', '線上對戰', '不用註冊，傳房號就能一起玩。', [
-    {t: '線上大廳', s: 'lb_room', x: '看得到大家公開的房間，大富翁也在這裡。按「加入」坐下，按「旁觀」在旁邊看，但看不到任何人的手牌。開局後大廳會自動收起來。'},
+    {t: '大廳與伺服器', s: 'lb_sv', x: '每一台最多 100 人。右上角的燈號：綠燈可以進，黃燈快滿了，紅燈已滿。', b: ['人滿會自動開新的一台', '好友在不同台也能聊天、一起玩']},
+    {t: '我的檔案', s: 'pf_edit', x: '點左上角的頭像，換照片或角色，寫 50 字以內的自介。', b: ['可以決定所有人或只有好友看得到照片和連結']},
+    {t: '社群連結', s: 'pf_view', x: '點一下就打開對方的帳號，直接加好友。', b: ['在 IG、FB 等軟體按「分享」，選「棋樂無窮」就會自動加進來', '也可以貼上網址，會自動辨識是哪一套']},
+    {t: '線上大廳', s: 'lb_room', x: '看得到大家公開的房間。按「加入」坐下，按「旁觀」在旁邊看，但看不到別人的手牌。'},
     {t: '開房間', s: 'net', x: '選遊戲、決定要不要公開和開放旁觀，就會得到六碼房號和 QR Code。'},
     {t: '邀請卡', s: 'net_card', x: '自動畫好一張有 QR Code 的邀請卡，可以傳到 LINE、只傳連結，或存到相簿。'},
     {t: '掃描加入', s: 'scan', x: '按「掃描加入」，對準朋友的 QR Code。可以縮放、點畫面重新對焦，也能從相簿選圖片。'},
-    {t: '等人入座', s: 'net_wait', x: '朋友輸入房號就會坐下，按「開始」後空位由電腦補。', b: ['斷線會自動重連，電腦先接手', '房主離開會指定新的房主']},
-    {t: '對局中', live: 'net', x: '你走一步，朋友那邊馬上收到。線上對戰時，所有遊戲的 AI 提示都會關閉，大家公平。'},
+    {t: '等人入座', s: 'net_wait', x: '朋友輸入房號就會坐下，空位由電腦補。', b: ['斷線會自動重連，電腦先接手', '房主離開會指定新的房主']},
+    {t: '對局中', live: 'net', x: '你走一步，朋友馬上收到。線上對戰時 AI 提示都會關閉。'},
     {t: '請人離開', s: 'ppl', x: '從「⋯ → 這一桌的人」提議請某人離開，超過一半的人同意就通過。'},
     {t: '大廳聊天', s: 'lb_chat', x: '可以貼房號，別人按一下就進房。髒話、網址和電話都送不出去，也可以封鎖別人。'},
-    {t: '好友與私訊', s: 'lb_fr', x: '輸入代碼或掃 QR Code 加好友。私訊有加密，對方不在線上時，會等你們同時上線再送出。'}]],
+    {t: '好友', s: 'lb_fr', x: '輸入代碼或掃 QR Code 加好友。對方同意後就能聊天、看到誰在線上。'},
+    {t: '傳照片、影片、對局', s: 'dm', x: '按「＋」傳照片、影片、對局或高光短片，也能邀他一起玩。', b: ['文字離線也收得到；照片和影片要兩個人都在線上才會傳', '影片最大 60 MB，傳送內容都有加密', '收到的對局可以回放，也能存進自己的紀錄']},
+    {t: '好友紀念卡', s: 'fc', x: '成為好友滿 100 天、每一週年會自動跳出紀念卡，平常也能從好友檔案打開。', b: ['可以存成圖片，或做成有音樂的影片']},
+    {t: '攻略討論', s: 'fo_list', x: '不會解就發「求解」，想考人就「出題」。可以照遊戲、作者和類型找，新的在最上面。', b: ['文章可以附棋局或圖片', '點頭像旁的「⋯」可以只看他的文章、隱藏或封鎖']},
+    {t: '試走與回答', s: 'fo_view', x: '直接在文章的棋盤上試走，再按「用這個走法回答」。點別人的走法，會一步一步演給你看。'},
+    {t: '通知', s: 'ntf', x: '自己選要通知哪些事、哪些好友。打開「關掉 App 也通知」，手機通知欄就會即時顯示。', b: ['Android 會常駐一個小圖示來接收', '收不到的話，按「允許在背景執行」', 'iPhone 只在 App 開著時提醒']}]],
+  ['✨', '高光短片', 'AI 幫你剪出最精彩的時刻。', [
+    {t: '每個人的高光', s: 'hl', x: '從對局紀錄點一局，選「高光時刻」。先點人，再點任何一刻，就會跳到那裡回放。', b: ['大富翁要 3.20 版以後玩的局才有']},
+    {t: '做成短片', s: 'hl_film', x: '自動剪成有音樂的直式影片，可以存到手機、傳給好友，或分享到 LINE、IG。', b: ['分享時選 IG 的「動態」「限時動態」就能發新貼文']},
+    {t: '週、月、年回顧', s: 'hl_home', x: '把這段時間的戰績和最精彩的幾步剪成一支影片。'}]],
   ['📚', '紀錄檢討', '每一局都會自動存下來。', [
     {t: '對局紀錄', s: 'rec_all', x: '從首頁打開，先看總勝率和每種遊戲玩了幾局。點一種遊戲，才會列出那一種的對局。', b: ['棋類、牌桌、大富翁都在這裡', '按「選取」可以一次刪很多局，「選這一天」會勾選當天全部', '收藏的局不會被整批選到']},
     {t: '找到那一局', s: 'rec_list', x: '照日期排好，可以只看贏的、輸的或收藏的。點一局就能回放、檢討、收藏或刪除。', b: ['收藏的對局不會被自動清掉', '大富翁規則更新後，舊的對局不能回放']},
     {t: '一局結束', s: 'rec_end', x: '結算畫面可以再來一局、離開，或按右上角 ✕ 先看牌桌。'},
-    {t: '回放', s: 'rec_play', x: '畫面和遊玩時一樣，下方換成播放按鈕，可以拖曳進度、調速度。檢討過的局，播到失誤的地方會自動停。', b: ['右下角的眼睛：攤開大家的牌', '上方的學士帽：AI 檢討這一局', '大富翁的回放可以暫停和加速']},
+    {t: '回放', s: 'rec_play', x: '下方是播放按鈕，可以拖曳進度、調速度。檢討過的局，播到失誤會自動停。', b: ['右下角的眼睛：攤開大家的牌', '上方的學士帽：AI 檢討這一局', '大富翁的回放可以暫停和加速']},
     {t: 'AI 檢討', s: 'rec_rv', x: '只用你當時看得到的牌來判斷，標出失誤和好棋，說明原因，並建議更好的選擇。'}]],
   ['⚙️', '設定備份', '調成你喜歡的樣子，換手機也不怕。', [
-    {t: '下棋操作', s: 'set_drop', x: '落子方式、音效、座標和棋盤材質都在這裡。棋盤材質有榧木、胡桃、青瓷、宣紙、墨石。'},
+    {t: '下棋操作', s: 'set_drop', x: '落子方式、音效、座標和五種棋盤材質都在這裡。'},
     {t: '外觀', s: 'set_look', x: '立體或平面的介面、深色或淺色主題、八種重點顏色，還有四種文字大小。'},
     {t: 'App 圖示', live: 'look', x: '七款圖示可以選，手機桌面的圖示會一起換。'},
     {t: '震動', s: 'set_hap', x: '有關閉、弱、中、強四種。也可以選只有按鈕和落子才震動。'},
     {t: '直式與橫式', s: 'set_ori', x: '牌桌和大富翁可以每個遊戲分開選，棋盤遊戲固定直式。'},
-    {t: '看圖和講解', s: 'set_ai', x: '下棋和分析本來就離線。想用 Gemini 看照片或講解，可以用手機內建的離線版，或填入自己的金鑰。'},
+    {t: '看圖和講解', s: 'set_ai', x: '下棋和分析都是離線的。看照片或講解可以用 Gemini：手機內建的離線版，或自己的金鑰。'},
     {t: 'Google 登入備份', s: 'set_gd', x: '登入後，資料會自動存到你自己的 Google 雲端硬碟。換手機登入同一個帳號，按「還原」就全部回來。', b: ['大富翁、牌桌、棋類紀錄都包含在內', '每支手機各存一份，兩邊的紀錄可以合併', '點帳號可以換帳號或登出']},
     {t: '匯出與匯入', s: 'set_bak', x: '不想登入也沒關係。按「匯出備份」存成檔案，換手機後再「匯入備份」。'},
     {t: '更新', s: 'set_upd', x: '有新版會自動提醒，按「下載並安裝」就會升級，紀錄和設定都會保留。', b: ['跳出 Play 安全防護時，按「掃描應用程式」就能繼續']},
@@ -129,7 +141,7 @@ const GLive = {
   /* 親手解一題 */
   pz(b) { const p = PZD.go.find(x => x.lv === 1 && x.type === 'life' && x.reg.length < 7) || PZD.go[0], s0 = () => St.make('go', p.init); let s = s0(), T; b.innerHTML = `<div class="cfmH gs"></div><div class="gl"></div>`; const say = h => { $('.gs', b).innerHTML = h; }; const mk = () => { s = s0(); T = Table($('.gl', b), {s: () => s, can: () => !s.i, noHover: true, view: () => PZ.view(p, 'go'), deco: () => ({marks: s.i ? [] : [{i: St.ix(s, p.tgt), t: 'ring', c: '#d2603a'}]}), play: mv => { const ok = mv === p.sol[0]; St.play(s, mv); clack(); T.draw(true); thud(ok ? 70 : 40); b.classList.remove('yes', 'no'); void b.offsetWidth; b.classList.add(ok ? 'yes' : 'no'); say(ok ? `🎉 答對了！<b>${mv}</b> 就是眼位的要點` : `❌ ${mv} 不行，對方會搶下 <b>${p.sol[0]}</b>。再試一次`); if (!ok) setTimeout(() => document.body.contains(b) && mk(), 1700); }}); T.draw(); }; mk(); say(`親手解一題：<b>${PZ.goal({...p, g: 'go'})}</b>（紅圈是目標）`); },
   /* 兩支手機輪流落子 */
-  net(b) { b.innerHTML = '<div class="gnt"><div><small>你</small><canvas></canvas></div><span class="gnA">✉️</span><div><small>朋友</small><canvas></canvas></div></div><div class="cfmH gs"></div>'; const C = $$('canvas', b), z = Math.min(170, (b.clientWidth - 70) / 2), V = C.map(c => BoardView(c, {small: true, size: z})), M = ['h2e2', 'h9g7', 'h0g2', 'i9h9', 'i0h0', 'g6g5', 'c3c4', 'b9c7'], s = St.make('xq'); let k = 0; const A = $('.gnA', b); const tick = () => { if (k >= M.length) { k = 0; s.mv = []; s.i = 0; } const w = k % 2; St.play(s, M[k++]); const d = St.draw(s); V[w].set(d, {}, true); A.className = 'gnA'; void A.offsetWidth; A.className = 'gnA ' + (w ? 'l' : 'r'); setTimeout(() => document.body.contains(b) && V[1 - w].set(d, {}, true), 620); $('.gs', b).textContent = (w ? '朋友' : '你') + '走了一步，另一邊馬上收到'; }; const d0 = St.draw(s); V.forEach(v => v.set(d0)); const t = setInterval(tick, 1700); return () => clearInterval(t); },
+  net(b) { b.innerHTML = '<div class="gnt"><div><small>你</small><canvas></canvas></div><span class="gnA">✉️</span><div><small>朋友</small><canvas></canvas></div></div><div class="cfmH gs"></div>'; const C = $$('canvas', b), z = Math.floor(Math.min(170, (b.clientWidth - 92) / 2)), V = C.map(c => BoardView(c, {small: true, size: z})), M = ['h2e2', 'h9g7', 'h0g2', 'i9h9', 'i0h0', 'g6g5', 'c3c4', 'b9c7'], s = St.make('xq'); let k = 0; const A = $('.gnA', b); const tick = () => { if (k >= M.length) { k = 0; s.mv = []; s.i = 0; } const w = k % 2; St.play(s, M[k++]); const d = St.draw(s); V[w].set(d, {}, true); A.className = 'gnA'; void A.offsetWidth; A.className = 'gnA ' + (w ? 'l' : 'r'); setTimeout(() => document.body.contains(b) && V[1 - w].set(d, {}, true), 620); $('.gs', b).textContent = (w ? '朋友' : '你') + '走了一步，另一邊馬上收到'; }; const d0 = St.draw(s); V.forEach(v => v.set(d0)); const t = setInterval(tick, 1700); return () => clearInterval(t); },
   /* 引擎賽跑 */
   eng(b) { const L = [['內建引擎', 2, '#9a8f7e'], ['Fairy-Stockfish', 4, '#5a7a44'], ['Stockfish・Pikafish・KataGo・Edax・Rapfi', 5, '#b3542f']]; b.innerHTML = `<div class="gEn">${L.map(x => `<div><small>${x[0]}</small><span><i style="--w:${x[1] * 20}%;background:${x[2]}"></i></span></div>`).join('')}</div><div class="cfmH gs">棋力示意：同樣的思考時間，看得越遠越準</div>`; const t = setInterval(() => { const e = $('.gEn', b); if (e) { e.classList.remove('go'); void e.offsetWidth; e.classList.add('go'); } }, 3600); $('.gEn', b).classList.add('go'); return () => clearInterval(t); },
   /* 定石一步一步長出來 */
@@ -154,7 +166,7 @@ const BK = {el: null, i: 0, P: null, L: new Map(), busy: 0, stop: null,
     const tx = `<div class="bkTx"><p>${p.x || ''}</p>${p.b ? `<ul>${p.b.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
     if (p.k === 'grid') return `${hd}<h2>${p.t}</h2><ul class="bkGr">${p.g}</ul>${ft}`;
     if (p.k === 'live') return `${hd}<h2>${p.t}</h2><div class="bkLv bkTry"></div>${tx}${ft}`;
-    const g = GSH[p.s]; return `${hd}<h2>${p.t}</h2><figure class="bkFg">${g ? `<div class="bkm" data-r="${g.r}"><img alt="${esc(p.t)}" src="${g.s}" draggable="false">${g.b ? `<i class="bkr" style="left:${g.b[0]}%;top:${g.b[1]}%;width:${g.b[2]}%;height:${g.b[3]}%"></i>` : ''}</div>` : ''}</figure>${tx}${ft}`; },
+    const g = GSH[p.s]; return `${hd}<h2>${p.t}</h2><figure class="bkFg">${g ? `<div class="bkm" data-r="${g.r}"><img alt="${esc(p.t)}" src="${g.s}" draggable="false"><em class="bkZ">${ik('search')}</em>${g.b ? `<i class="bkr" style="left:${g.b[0]}%;top:${g.b[1]}%;width:${g.b[2]}%;height:${g.b[3]}%"></i>` : ''}</div>` : ''}</figure>${tx}${ft}`; },
   /* 扉頁上的小目錄：同一系列（道具一覽 1、2…）只列一次 */
   ix(p, i) { const s = new Set(), L = p.L.map((x, k) => [x.t.replace(/ \d+$/, ''), i + 1 + k]).filter(([t]) => !s.has(t) && s.add(t)); return L.map(([t, n]) => `<button data-go="${n}">${t}</button>`).join(''); },
   /* ---------- 尺寸 ---------- */
@@ -163,7 +175,7 @@ const BK = {el: null, i: 0, P: null, L: new Map(), busy: 0, stop: null,
   leaf(i) { if (i < 0 || i >= BK.P.length) return null; let l = BK.L.get(i); if (l) return l; const p = BK.P[i], e = el(`<div class="bkLf" data-i="${i}"><div class="bkPg k-${p.k}"><div class="bki">${BK.html(i)}</div><i class="bkg"></i><i class="bkc"></i><i class="bks"></i></div></div>`); l = {i, p, e, g: e.firstElementChild, n: $('.bki', e), crl: $('.bkc', e), shd: $('.bks', e)}; e.style.visibility = 'hidden'; BK.S.append(e); BK.L.set(i, l); BK.fit(l); $$('img', e).forEach(m => m.decode && m.decode().catch(() => {})); return l; },
   /* 自動調整：先試大字，圖片放得下理想大小就用它，不行再縮小字 */
   fit(l) { const n = l.n, fg = $('.bkFg', n), im = $('.bkm', n), lv = $('.bkLv', n); n.style.removeProperty('--fs'); const over = () => n.scrollHeight > n.clientHeight + 1; if (!im) { for (const f of [1.1, 1.05, 1, .95, .9, .86, .82, .78].concat(BK.row || BK.w < 340 ? [.74, .7, .66, .62] : [])) { n.style.setProperty('--fs', f); if (!over()) break; } if (lv) l.lvh = lv.clientHeight; return; }
-    const r = +im.dataset.r || 1; for (const f of [1.12, 1.06, 1, .95, .9, .86, .82]) { n.style.setProperty('--fs', f); im.style.width = im.style.height = '0px'; const w = fg.clientWidth, h = fg.clientHeight, ih = w / r, k = Math.min(ih, h); im.style.height = Math.floor(k) + 'px'; im.style.width = Math.floor(k * r) + 'px'; if (!over() && (k >= ih * .9 || f <= .9 && k >= ih * .7)) break; } },
+    const r = +im.dataset.r || 1; for (const f of [1.12, 1.06, 1, .95, .9, .86, .82]) { n.style.setProperty('--fs', f); im.style.width = im.style.height = '0px'; const w = fg.clientWidth, h = fg.clientHeight, ih = w / r, k = Math.min(ih, h); im.style.height = Math.floor(k) + 'px'; im.style.width = Math.floor(k * r) + 'px'; /* 整頁的直式截圖：夠大就好，不必佔滿寬度 */ if (!over() && (k >= Math.min(ih * .9, BK.h * .54) || f <= .9 && k >= Math.min(ih * .7, BK.h * .5))) break; } },
   /* 擺好現在這一頁（和對面那頁）、下面一頁 */
   rest() { const i = BK.i, S = BK.sp, keep = new Set(), put = (k, left, z) => { const l = BK.leaf(k); if (!l) return; keep.add(k); l.e.className = 'bkLf' + (left ? ' lf' : ''); l.e.style.cssText = `visibility:visible;z-index:${z}`; l.g.style.cssText = left ? `transform:translate3d(${-BK.w}px,0,0)` : ''; l.crl.style.cssText = l.shd.style.cssText = ''; };
     if (S) { put(i - 1, 1, 3); put(i, 0, 3); [i - 3, i - 2, i + 1, i + 2].forEach(k => { if (BK.leaf(k)) keep.add(k); }); } else { put(i, 0, 3); [i - 1, i + 1].forEach(k => { if (BK.leaf(k)) keep.add(k); }); }
@@ -189,10 +201,11 @@ const BK = {el: null, i: 0, P: null, L: new Map(), busy: 0, stop: null,
   go(dir, to) { if (matchMedia('(prefers-reduced-motion:reduce)').matches) { const j = Math.max(0, Math.min(BK.P.length - 1, to != null ? to : BK.i + dir * (BK.sp ? 2 : 1))); BK.quiet(); BK.i = BK.sp ? j + j % 2 : j; BK.rest(); BK.live(); return; } const T = BK.grab(dir, to); if (T) BK.fly(T, true); },
   /* 紙張摩擦的沙沙聲 */
   snd() { if (S.sound === false) return; try { const C = Sfx.c(), n = C.sampleRate * .34 | 0, B = BK.nb || (BK.nb = (() => { const b = C.createBuffer(1, n, C.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { const t = i / n; l = l * .55 + (Math.random() * 2 - 1) * .45; d[i] = l * Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 1.6 * (.55 + .45 * Math.sin(t * 34)); } return b; })()), s = C.createBufferSource(), f = C.createBiquadFilter(), g = C.createGain(), a = C.currentTime; s.buffer = B; s.playbackRate.value = .9 + Math.random() * .25; f.type = 'bandpass'; f.Q.value = .7; f.frequency.setValueAtTime(1500, a); f.frequency.linearRampToValueAtTime(3600, a + .3); g.gain.value = .32; s.connect(f); f.connect(g); g.connect(C.destination); s.start(); } catch (e) {} },
+  /* 點圖片放大看整個畫面 */ zoom(m) { const w = el(`<div class="mdV bkV"><div class="mdB"><div>${m.innerHTML}</div></div></div>`), r = +m.dataset.r || 1; w.style.setProperty('--r', r); document.body.append(w); requestAnimationFrame(() => w.classList.add('on')); const me = {el: w, close() { const i = sheets.indexOf(me); if (i >= 0) sheets.splice(i, 1); w.classList.remove('on'); setTimeout(() => w.remove(), 220); }}; sheets.push(me); w.onclick = () => me.close(); buzz(8); },
   /* ---------- 手勢 ---------- */
   hands() { const s = $('.bkW', BK.el); let d = null; s.addEventListener('pointerdown', e => { if (BK.busy || d || e.button) return; if (e.target.closest('.bkTry,button,a,input')) { if (e.target.closest('.bkTry')) return; } const r = BK.S.getBoundingClientRect(); d = {id: e.pointerId, x: e.clientX, y: e.clientY, r, t: performance.now(), px: e.clientX, v: 0, btn: !!e.target.closest('button,a')}; });
     s.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, now = performance.now(); if (!d.T) { if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.1) return; d.T = BK.grab(dx < 0 ? 1 : -1, null, d.y < d.r.top + d.r.height * .4); if (!d.T) { d = null; return; } try { s.setPointerCapture(e.pointerId); } catch (x) {} d.x = e.clientX; buzz(5); d.lt = now; } d.v = d.v * .6 + (e.clientX - d.px) / Math.max(1, now - (d.lt || now - 8)) * .4; d.px = e.clientX; d.lt = now; const T = d.T, k = e.clientX - d.x, W = BK.w, g = BK.sp ? 1.15 : 1.7, x = T.dir > 0 ? W + Math.min(0, k) * g : -W + Math.max(0, k) * g; d.nx = x; d.ny = T.cy + (e.clientY - d.y) * .35 * Math.min(1, Math.abs(k) / 60); if (!d.q) { d.q = requestAnimationFrame(() => { if (!d || !d.T) return; d.q = 0; BK.pose(d.T, Math.max(-W, Math.min(W, d.nx)), d.ny); }); } });
-    const up = e => { if (!d || e.pointerId !== d.id) return; const q = d; d = null; if (q.q) cancelAnimationFrame(q.q); if (q.T) { const p = q.T.dir > 0 ? (BK.w - q.T.x) / (2 * BK.w) : (q.T.x + BK.w) / (2 * BK.w), v = -q.v * q.T.dir; BK.fly(q.T, e.type !== 'pointercancel' && (v > .35 || p > .33 && v > -.25), true); return; } if (q.btn || e.type === 'pointercancel' || performance.now() - q.t > 450 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 9) return; const x = (e.clientX - q.r.left) / q.r.width; if (x > .72) BK.go(1); else if (x < .28) BK.go(-1); };
+    const up = e => { if (!d || e.pointerId !== d.id) return; const q = d; d = null; if (q.q) cancelAnimationFrame(q.q); if (q.T) { const p = q.T.dir > 0 ? (BK.w - q.T.x) / (2 * BK.w) : (q.T.x + BK.w) / (2 * BK.w), v = -q.v * q.T.dir; BK.fly(q.T, e.type !== 'pointercancel' && (v > .35 || p > .33 && v > -.25), true); return; } if (q.btn || e.type === 'pointercancel' || performance.now() - q.t > 450 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 9) return; const im = e.target.closest('.bkm') || document.elementFromPoint(e.clientX, e.clientY)?.closest('.bkm'); if (im) return BK.zoom(im); const x = (e.clientX - q.r.left) / q.r.width; if (x > .72) BK.go(1); else if (x < .28) BK.go(-1); };
     s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); },
   keys(e) { if (!BK.el || sheets[sheets.length - 1] !== BK.me) return; if (/^(ArrowRight|PageDown| )$/.test(e.key)) { e.preventDefault(); BK.go(1); } else if (/^(ArrowLeft|PageUp)$/.test(e.key)) { e.preventDefault(); BK.go(-1); } },
   open(at) { if (BK.el) return; BK.build(); const n = BK.P.length; BK.i = Math.max(0, Math.min(n - 1, at != null ? (BK.C[at] || {at: 0}).at : S.bkP || 0)); BK.L = new Map(); BK.bl = null; BK.busy = 0; const e = BK.el = el(`<div class="bok" role="dialog" aria-label="說明書"><div class="bkT"><span></span><b></b><button class="btn" data-b="x" aria-label="關閉說明書"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bkW"><div class="bkS"><i class="bkEd"></i><i class="bkSpn"></i></div></div><div class="bkBr"><i></i></div><div class="bkN"><button class="btn" data-b="p" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>上一頁</span></button><button class="btn" data-b="t"><span>目錄</span><em class="bkPn"><b></b><small></small></em></button><button class="btn pri" data-b="n" aria-label="下一頁"><span>下一頁</span><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.500 6.500"/></svg></button></div></div>`); document.body.append(e); BK.S = $('.bkS', e); const me = BK.me = {el: e, closed: false, close() { if (me.closed) return; me.closed = true; const i = sheets.indexOf(me); if (i >= 0) sheets.splice(i, 1); BK.quiet(); removeEventListener('resize', BK.rs); removeEventListener('keydown', BK.keys); e.classList.remove('on'); BK.el = null; setTimeout(() => e.remove(), 260); }}; sheets.push(me); BK.size(); if (BK.sp) BK.i += BK.i % 2; BK.rest(); BK.hands(); requestAnimationFrame(() => requestAnimationFrame(() => { e.classList.add('on'); BK.live(); }));

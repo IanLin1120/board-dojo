@@ -1,5 +1,5 @@
 """拍說明書的圖 → web/guide.json。全部是示範資料。需要先 python3 web/build.py。
-用法 guide_shots.py [組別,組別…]（不寫就全部重拍）。組別：home play eng ana pz learn mj tb1 tb2 tb3 mo1 mo2 mo3 mo4 net rec set"""
+用法 guide_shots.py [組別,組別…]（不寫就全部重拍）。組別：home play eng ana pz learn mj tb1 tb2 tb3 mo1 mo2 mo3 mo4 net soc hl rec set"""
 import sys, os, json, base64, io, traceback; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'test'))
 from h import *; from PIL import Image
 OUT = os.path.join(H, '..', 'web', 'guide.json'); only = sys.argv[1].split(',') if len(sys.argv) > 1 else None
@@ -8,14 +8,15 @@ W0, H0 = 356, 732; X = "sheets.slice().forEach(x=>x===MO.me||x.close());"; a = N
 def go(j, t=700): a.ev('async()=>{' + X + j + '}'); a.wait(t)
 def J(j, t=300): a.ev('async()=>{' + j + '}'); a.wait(t)
 def LAND(on): a.ev("()=>{PT.el&&PT.close()}"); a.pg.set_viewport_size({'width': H0, 'height': W0} if on else {'width': W0, 'height': H0}); a.wait(400)
-def cap(n, sel=None, h=310, ring=None, dy=0, y=None, pad=5, q=70):
-    """拍一塊：sel 是要放在中間的東西，h 是高度，ring 是要圈起來的東西，y 直接指定從哪裡開始，dy 微調"""
+def cap(n, sel=None, h=310, ring=None, dy=0, y=None, pad=5, q=64):
+    """拍整個畫面（不裁切）：sel 是要捲到中間的東西，ring 是要圈起來的東西；h、dy、y 是以前裁切用的，現在不看"""
     r = a.ev('''([s,g,p])=>{const r0=sheets.length?sheets[sheets.length-1].el:document,f=s=>{if(!s)return null;const m=s.match(/^(.*)::(.*)$/),L=m?[...r0.querySelectorAll(m[1])].filter(x=>x.textContent.includes(m[2])):[...r0.querySelectorAll(s)].concat([...document.querySelectorAll(s)]);return L.find(x=>x.getBoundingClientRect().width)||null};const e=f(s);if(s&&!e)return 0;if(e)e.scrollIntoView({block:'center'});const R=x=>{const b=x.getBoundingClientRect();return [b.left,b.top,b.width,b.height]};const q=f(g);return [e?R(e):[0,0,innerWidth,innerHeight],q?R(q):null]}''', [sel, ring, pad])
     if not r: print('找不到', n, sel); return
-    a.wait(260); v = a.pg.viewport_size; W, HH = v['width'], v['height']
-    if v['width'] > v['height']: h = HH
-    b, g = r; t = y if y is not None else b[1] + b[3] / 2 - h / 2 + dy; t = max(0, min(HH - h, t)); im = Image.open(io.BytesIO(a.pg.screenshot())).convert('RGB'); k = im.width / W; im = im.crop((0, round(t * k), im.width, round((t + h) * k))); w = 700 if W < HH else 860; im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS); f = io.BytesIO(); im.save(f, 'WEBP', quality=q, method=6); o = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'r': round(im.width / im.height, 3)}
-    if g: x0, y0, x1, y1 = max(3, g[0] - pad), max(t + 3, g[1] - pad), min(W - 3, g[0] + g[2] + pad), min(t + h - 3, g[1] + g[3] + pad); o['b'] = [round(z, 2) for z in (x0 / W * 100, (y0 - t) / h * 100, (x1 - x0) / W * 100, (y1 - y0) / h * 100)]
+    a.wait(320); v = a.pg.viewport_size; W, HH = v['width'], v['height']; b, g = r
+    if sel or ring:   # 捲動之後位置會變，重新量
+        g = a.ev('''s=>{if(!s)return null;const r0=sheets.length?sheets[sheets.length-1].el:document,e=[...r0.querySelectorAll(s)].concat([...document.querySelectorAll(s)]).find(x=>x.getBoundingClientRect().width);if(!e)return null;const b=e.getBoundingClientRect();return [b.left,b.top,b.width,b.height]}''', ring)
+    im = Image.open(io.BytesIO(a.pg.screenshot())).convert('RGB'); w = 470 if W < HH else 860; im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS); f = io.BytesIO(); im.save(f, 'WEBP', quality=q, method=6); o = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'r': round(im.width / im.height, 3)}
+    if g: x0, y0, x1, y1 = max(3, g[0] - pad), max(3, g[1] - pad), min(W - 3, g[0] + g[2] + pad), min(HH - 3, g[1] + g[3] + pad); o['b'] = [round(z, 2) for z in (x0 / W * 100, y0 / HH * 100, (x1 - x0) / W * 100, (y1 - y0) / HH * 100)]
     out[n] = o
 def G(name):
     def d(f): F.append((name, f)); return f
@@ -46,7 +47,7 @@ def _():
 MJT = "const g=MjGame({base:3,per:1,seed:9});g.dealer=0;g.deal();g.tg=[0,0,1,0];g.wait={};for(let i=0;i<240&&g.phase!=='end';i++){if(g.phase==='draw')g.draw();else if(g.phase==='act')g.discard(mjAiDiscard(g,g.turn,2));else{const A=[1,2,3].map(j=>(g.last.p+j)%4).map(q=>{const c=mjClaims(g.hands[q],g.melds[q],g.last.k,q===(g.last.p+1)%4).filter(x=>x.a!=='hu');const r=c.length&&mjAiClaim(g,q,c,2);return r&&r.a!=='hu'?[q,r]:null}).filter(Boolean);if(A[0])g.claim(A[0][0],A[0][1]);else g.pass()}if(g.disc[0].length>5&&g.turn===0&&g.phase==='act')break}PT.open('mj',{resume:g,lv:2})"
 @G('mj')
 def _():
-    J("S.mjRec=true"); LAND(1); go(MJT, 9000); cap('mj_tb'); a.pg.set_viewport_size({'width': W0, 'height': H0}); a.wait(1500); J("PT.mjRecs(PT.v)", 900); cap('mj', y=60, h=440); J(X + "S.mjRec=false;PT.close()"); go("setGame('mj');AN.mjLoad({hand:MJ.parse('1123萬456筒789條東東中中白北9筒'),melds:[]})", 2500); cap('mj_ana', y=128, h=450)
+    J("S.mjRec=true"); LAND(1); go(MJT, 9000); cap('mj_tb'); J("PT.tok+=9"); a.pg.set_viewport_size({'width': W0, 'height': H0}); a.wait(1500); J("PT.mjRecs(PT.v)", 900); cap('mj', y=60, h=440); J(X + "S.mjRec=false;PT.close()"); go("setGame('mj');AN.mjLoad({hand:MJ.parse('1123萬456筒789條東東中中白北9筒'),melds:[]})", 2500); cap('mj_ana', y=128, h=450)
 def TB(k, js, n, t=6500, o='{}'): go(f"PT.open('{k}',{{o:{o},lv:2}});PT.tok+=9;" + js, t); cap(n); J("PT.close()", 300)
 @G('tb1')
 def _():
@@ -88,7 +89,7 @@ def _():
     a.wait(5000); cap('mo_dis', y=235, h=410); J("IM.ok=IM.ok0")
     J("MO.close()"); MOG('tw'); J("MO.g.o.map='tw';MG.run('tw',4321,MO.g.P.map((q,i)=>({q,me:i===0,v:i?MG.ai('tw',2):null})))", 16000); cap('mo_mg', y=0, h=560); J(X + "MO.close()")
     MOG('jp'); J("MO.rideFx&&0;const g=MO.g,p=g.P[0];g.turn=0;const t=g.T.findIndex(x=>x.t==='rail');p.pos=t;const [x,z]=MO.spot(0,t);MO.Z.D[0].G.position.x=x;MO.Z.D[0].G.position.z=z;MO.focus(0,true);MO.draw()", 3000); J("MN.quiet=1;MO.ride(MO.g.P[0],MO.g.T[MO.g.P[0].pos].t)", 1300); cap('mo_ride', y=732 - 470, h=470); J(X + "MO.close()")
-    MOG('kr'); J("const p=MO.g.P[3];MO.g.turn=3;MO.focus(3);MO.banner('👼 天神祝福！椒椒得到一塊蓋好三棟房子的地',9e5);MO.say&&0;FX.burst('confetti',90)", 900); cap('mo_bless', y=230, h=400); J("MO.close()")
+    MOG('kr'); J("const p=MO.g.P[3];MO.g.turn=3;MO.focus(3,true);window.__T0=MO.descend(true).then(()=>0).catch(()=>0)", 5200); J("MO.banner('👼 天神祝福！椒椒得到一塊蓋好三棟房子的地',9e5);FX.burst('confetti',90)", 700); cap('mo_bless', y=230, h=400); J("MO.close()")
 @G('mo4')
 def _():
     MOG('tw'); J("MT.open()", 900); cap('mo_chat', y=732 - 400, h=400); J(X, 400)
@@ -96,9 +97,9 @@ def _():
     from vt import VA
     v = VA(356, 732, scale=2, p=a.p); v.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;MO.start({map:'tw',lap:20,dice:2,np:4,lv:2,catch:1});0"); v.wait(5000); v.on(); v.step(1500, 50); v.ev("()=>{MO.tok++;MO.turn=async()=>{};IM.hap=()=>{};MO.doomFx('twist')}"); v.step(2400, 33)
     D = v.ev("(()=>{__T.pic();return [MO.Z.cv.toDataURL('image/png'),IM.cv.toDataURL('image/png')]})()"); I = [Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGBA') for d in D]; im = I[0]; o = I[1].resize(im.size); im.paste(o, (0, 0), o); v.close()
-    k = im.width / 356; im = im.convert('RGB').crop((0, round(120 * k), im.width, round(610 * k))); im = im.resize((700, round(700 * im.height / im.width)), Image.LANCZOS); b = io.BytesIO(); im.save(b, 'WEBP', quality=70, method=6); out['mo_doom'] = {'s': 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode(), 'r': round(im.width / im.height, 3)}
+    im = im.convert('RGB'); im = im.resize((470, round(470 * im.height / im.width)), Image.LANCZOS); b = io.BytesIO(); im.save(b, 'WEBP', quality=64, method=6); out['mo_doom'] = {'s': 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode(), 'r': round(im.width / im.height, 3)}
 RCD = '''DB.recs=['go','xq','wz','chess','go'].map((g,i)=>{const s=St.make(g);return {id:'r'+i,g,t:Date.now()-i*9e6,s:{...s,mv:Array(30+i*7).fill('x')},r:{w:i%2},me:0,lv:2+i%3,net:i==2}});DB.ptr=[['te',600],['te',-1050],['te',-250],['b2',120],['dk',0],['s7',30],['om',0]].map(([k,d],i)=>({id:'p'+i,k,t:Date.now()-i*47e5,n:21+i*3,net:i==4?1:0,lv:2,w:d>0?0:1,d,fav:i==1,sc:i==0?86:null,nm:['小宇','金爺','月牙','椒椒']}));await IDB.put('kv','mo:recs',[{id:'1',at:Date.now()-3e6,map:'tw',t:'🇹🇼 台灣・小滿、金爺、月牙、椒椒',w:'20 圈跑完',pl:0,as:512300,lap:20,g0:'{}',dec:Array(88).fill(1)},{id:'2',at:Date.now()-9e7,map:'jp',t:'🇯🇵 日本・小滿、金爺、月牙、椒椒',w:'只剩一人',pl:2,as:188400,lap:15,g0:'{}',dec:Array(51).fill(1)}]);'''
-LBS = "window.P0=(n,c,k,nn,m,st)=>({n,c,at:1,seen:Date.now()+1e7,iv:3e5,rm:k&&{c:'1K7QMX',k,n:nn,m,s:1,st}});S.lbOk=1;S.nick='小宇';LB.live=()=>true;LB.up=async()=>{};await LB.load();LB.P={A:P0('阿明','man','b2',2,4,0),B:P0('小美','pri','mj',3,4,0),C:P0('老王','cai','xq',2,2,1),D:P0('婷婷','stu')};const t=Date.now();LB.H=[['A','阿明','man','大家好，有人要玩大老二嗎？'],['B','小美','pri','我我我！等我一下'],['A','阿明','man','',{c:'1K7QMX',k:'b2',n:2,m:4,s:1,st:0}],['D','婷婷','stu','剛剛那局好刺激 😂']].map((x,i)=>({id:i,u:x[0],n:x[1],c:x[2],x:x[3],rm:x[4],at:t-6e4*(9-i)}));LB.me='72BUTDLNYYSH';LB.D.F={A:{n:'阿明',c:'man',st:'ok'},D:{n:'婷婷',c:'stu',st:'ok'},E:{n:'小明',c:'jun',st:'in'}};LB.D.un={D:2}"
+LBS = "window.P0=(n,c,k,nn,m,st)=>({n,c,at:1,seen:Date.now()+1e7,iv:3e5,rm:k&&{c:'1K7QMX',k,n:nn,m,s:1,st}});S.lbOk=1;S.nick='小宇';LB.live=()=>true;LB.up=async()=>{};await LB.load();LB.P={A:P0('阿明','man','b2',2,4,0),B:P0('小美','pri','mj',3,4,0),C:P0('老王','cai','xq',2,2,1),D:P0('婷婷','stu')};const t=Date.now();LB.H=[['A','阿明','man','大家好，有人要玩大老二嗎？'],['B','小美','pri','我我我！等我一下'],['A','阿明','man','',{c:'1K7QMX',k:'b2',n:2,m:4,s:1,st:0}],['D','婷婷','stu','剛剛那局好刺激 😂']].map((x,i)=>({id:i,u:x[0],n:x[1],c:x[2],x:x[3],rm:x[4],at:t-6e4*(9-i)}));LB.me='72BUTDLNYYSH';LB.D.F={A:{n:'阿明',c:'man',st:'ok'},D:{n:'婷婷',c:'stu',st:'ok'},E:{n:'小明',c:'jun',st:'in'}};LB.D.un={D:2};LB.sv=1;LB.SV={1:{n:5,at:Date.now()}};Object.values(LB.P).forEach(p=>{p.v=2;p.b=''});LB.num=i=>({1:5,2:78,3:100})[i]||0"
 @G('net')
 def _():
     J(LBS, 400)
@@ -107,6 +108,18 @@ def _():
     go("SCAN.start=()=>{};SCAN.open();SCAN.hi=10;SCAN.lo=.6;SCAN.hw=true;SCAN.zoom(1);const c=await INV.card({t:'大老二',s:'阿明 邀你來一局',l:'房　號',b:'1K7QMX',c:PGS.b2.c,u:INV.url('1K7QMX','b2'),ids:['man','pri','cai']});c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 68%';$('.scV video').replaceWith(c)", 900); cap('scan', '.scV', h=460)
     go("NET.lobby('b2')", 700); cap('net', y=80, h=440); J("TN.open('b2',{},2);TN.seats[1]={u:'x',n:'阿明',c:'jiao',seen:Date.now()};TN.seats[2]={u:'y',n:'小美',c:'mi',seen:Date.now()};document.querySelector('.sheet .shBody').innerHTML='<div class=ntW><div class=lbl>把房號告訴朋友</div><div class=ntC>1K7QMX</div><div id=ntP>'+TN.seatsHTML()+'<button class=btn>▶ 開始（3 人＋1 電腦）</button></div></div>'", 700); cap('net_wait', '.ntW', h=380); J('TN.off()')
     go("Object.assign(TN,{on:true,host:true,st:true,k:'te',o:{lim:1,bb:20},me:0,seats:[{u:myUid(),n:'小宇',c:'stu'},{u:'x',n:'阿明',c:'man'},{u:'y',n:'小美',c:'pri'},{ai:1,n:'',c:'yue'}]});PT.net={sc:[8200,7600,8000,8200]};VK.sheet()", 700); cap('ppl', '[data-k]', h=360); J("PT.net=null;TN.off()")
+@G('soc')
+def _():
+    J(LBS + ";LB.sv=1;LB.SV={1:{n:5,at:Date.now()},2:{n:78,at:Date.now()},3:{n:100,at:Date.now()}};Object.values(LB.P).forEach(p=>{p.v=2;p.b=''});const D=864e5;Object.assign(LB.D.F.D,{at:Date.now()-99*D,pl:36,hi:Date.now()-3e5,b:'週末都在下棋，歡迎來挑戰！',ln:SOC.clean([{k:'ig',v:'ting.go'},{k:'li',v:'ting1234'},{k:'th',v:'ting.go'},{k:'yt',v:'https://www.youtube.com/@tinggo'}])});LB.D.F.A.at=Date.now()-40*D;S.pf={bio:'下棋、打牌都可以，輸了請我喝珍奶！',ln:SOC.clean([{k:'ig',v:'xiaoyu.go'},{k:'li',v:'xiaoyu88'}]),vis:'all'};LB.tx=async()=>'{}';const f0=LB.fmt;LB.fmt=u=>u.length<5?'8KQM-W3TZ-H5PD':f0(u)", 400)
+    go("LB.open2('room')", 700); J("LB.num=i=>({1:5,2:78,3:100})[i]||0;LB.list=()=>[1,2,3,4];LB.servers()", 900); cap('lb_sv'); go("PF.edit()", 900); cap('pf_edit'); go("PF.V.D={at:1,b:LB.D.F.D.b,ln:LB.D.F.D.ln,st:{g:128,w:75}};PF.view('D')", 900); cap('pf_view', ring='.soG')
+    J("const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c.toDataURL('image/jpeg',.7)};const [im]=await INV.faces(['stu']);const th=mk(320,240,g=>{const l=g.createLinearGradient(0,0,0,240);l.addColorStop(0,'#8fc7e8');l.addColorStop(1,'#f7dcae');g.fillStyle=l;g.fillRect(0,0,320,240);g.drawImage(im,60,30,210,210)});const t=Date.now();LB.D.M.D=[{id:'1',x:'昨天那盤好精彩！',at:t-9e5},{id:'2',me:1,x:'我有剪成短片 😂',at:t-8e5,ok:1},{id:'3',me:1,x:'',md:{k:'img',id:'0'.repeat(16),sz:2e5,w:320,h:240,ty:'image/jpeg',th},at:t-7e5,ok:1,got:1},{id:'4',me:1,x:'',md:{k:'rec',id:'1'.repeat(16),sz:2e4,ty:'application/gzip',g:'xq',s:'小宇 對 婷婷・昨天'},at:t-6e5,ok:1,got:1},{id:'5',x:'',rm:{c:'1K7QMX',k:'mo',n:2,m:4,s:1,st:0},at:t-3e5}];LB.P.D.rm=null;DMM.fill=async()=>{}"); go("LB.dm('D')", 900); J("$('[data-a=plus]',LB.dsh.body).click()", 500); cap('dm', ring='.dmA')
+    go("LB.D.M.D=LB.D.M.D.concat(Array.from({length:40},(_,i)=>({id:'z'+i,x:'a',at:1})));FC.open('D')", 5000); cap('fc')
+    go("await FO.load();FO.on=true;const U=i=>'ABCDEFGHJK'[i].repeat(12),s=St.make('xq');['h2e2','h9g7','h0g2','i9h9'].forEach(m=>St.play(s,m));[['ask','xq','紅方怎麼突破這個陣形','婷婷','stu',s],['puz','mj','清一色，聽哪幾張？','老王','cai',{h:[0,0,0,1,2,3,4,5,6,7,8,8,8]}],['tip','mo','開局先搶車站的好處','小美','pri',null],['ask','go','這塊黑棋還能活嗎','阿明','man',St.make('go',{n:9,b:['C7','C6','D5'],w:['D7','D6','E5']})]].forEach(([k,g,ti,n,c,q],i)=>{const u=U(i),pid=u+'-0000000'+i;FO.P[pid]={pid,u,n,c,g,k,ti,x:i?'':'我試了幾種走法都被擋下來，有人知道怎麼繼續嗎？',q,im:'',at:Date.now()-i*47e6-1e6}});const p0=U(0)+'-00000000';FO.R={[p0]:{a:{pid:p0,rid:U(3)+'-11111111',u:U(3),n:'阿明',c:'man',x:'先出車，速度最快',mv:['i0h0'],at:Date.now()-4e5},b:{pid:p0,rid:U(2)+'-11111112',u:U(2),n:'小美',c:'pri',x:'我也覺得車先動',mv:null,at:Date.now()-2e5}}};window.P1=p0;LB.open2('fo')", 1000); cap('fo_list'); go("FO.view(P1)", 1000); J("$('.foRh').scrollIntoView({block:'end'});$('.foBd').scrollIntoView({block:'start'})", 500); cap('fo_view', '.foBt'); J("IS_APP;NB.ntf=()=>{};NB.ntfBat=()=>{};S.ntf={bg:1,on:0}"); go("NTF.sheet()", 700); cap('ntf')
+@G('hl')
+def _():
+    rec = json.load(open(os.path.join(H, '..', 'test', 'data', 'hl_mj.json')))
+    J(RCD); a.ev("async c=>{c.id='hx';c.t=Date.now()-5e5;await IDB.put('kv','ptr:hx',await REC.pack(c));DB.ptr=[{id:'hx',k:c.k,t:c.t,n:c.F.length,net:0,lv:2,w:0,d:30,nm:c.nm},...DB.ptr]}", rec); go("HL.home()", 900); cap('hl_home', ring='.hgR'); go("HL.open(REC.all().find(x=>x.id==='hx'))", 1500); cap('hl', ring='.hgP')
+    a.ev("async()=>{const x=REC.all().find(y=>y.id==='hx'),H=await HL.of(x);await FILM.game(x,H,0)}"); J("const v=$('.fmP video');v.controls=false;v.pause();v.currentTime=9.3", 1500); cap('hl_film'); J(X + "DB.ptr=[];DB.recs=[];await IDB.put('kv','mo:recs',[])")
 @G('rec')
 def _():
     J(RCD); go("showTab('Home');REC.sheet()", 1200); cap('rec_all', y=96, h=470); J("document.querySelector('.sheet [data-f=te]').click()", 700); cap('rec_list', y=96, h=430, ring='[data-pk]'); J(X + "DB.ptr=[];DB.recs=[];await IDB.put('kv','mo:recs',[])")

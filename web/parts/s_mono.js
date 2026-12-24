@@ -16,8 +16,8 @@ const MO = { G: {n: '大富翁', c: '#c0602a', d: '環遊世界買地蓋房子�
       ${MO.chBox(o, cs, net)}
       ${MO.szBox(o)}
       <div class="small muted hintL">${MOD.blen(o.map)} 格・道具屋 ${MOD.blen(o.map, 1)} 間・起始資金 $${n$(MOD.cash0(o.map))}・約 ${Math.round(MOD.blen(o.map) * o.lap * o.np / 50)} 分鐘（${o.np} 個人、${o.lap} 圈）</div>
-      <div class="lbl" data-s="veh">你的交通工具</div>${MO.vehPick(o.veh)}<div class="small muted hintL">整局都坐這個，每位角色的配色和特效不一樣；電腦會隨機挑</div>
-      <div class="lbl" data-s="lap">玩幾圈</div>${seg('lap', [[10, '10 圈'], [12, '12 圈'], [15, '15 圈'], [18, '18 圈'], [20, '20 圈'], [25, '25 圈']])}<div class="small muted hintL">有人先跑完這麼多圈，這一輪大家都走完就結算；其他人都破產會提早結束。每張地圖有建議的圈數，最多 25 圈</div>
+      <div class="lbl" data-s="veh">你的交通工具</div>${MO.vehPick(o.veh)}<div class="small muted hintL">整局都坐這個，電腦會隨機挑</div>
+      <div class="lbl" data-s="lap">玩幾圈</div>${seg('lap', [[10, '10 圈'], [12, '12 圈'], [15, '15 圈'], [18, '18 圈'], [20, '20 圈'], [25, '25 圈']])}<div class="small muted hintL">有人先跑完就結算，最多 25 圈</div>
       <div class="lbl">骰子</div>${seg('dice', [[2, '兩顆'], [1, '一顆']])}<div class="small muted hintL">${o.dice === 2 ? '走得快，擲出兩顆一樣的點數可以再擲一次' : '一次走 1～6 格，比較好控制，一局比較久'}</div>
       <div class="lbl" data-s="np">幾個人玩</div>${seg('np', [[2, '2 人'], [3, '3 人'], [4, '4 人']])}<div class="small muted hintL" data-nph>${MO.npT(o.np)}</div>
       <div class="lbl">電腦強度</div>${seg('lv', [[1, '簡單'], [2, '普通'], [3, '厲害']])}
