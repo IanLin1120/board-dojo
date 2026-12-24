@@ -1,0 +1,64 @@
+"""模擬器實測背景通知：真的連公開中繼站、真的用好友的金鑰加密送訊息，量從送出到通知欄出現花多久"""
+import sys, os, time, json, base64, hashlib, subprocess, re, threading, ssl
+from cryptography.hazmat.primitives.asymmetric import ec, utils
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import paho.mqtt.client as mqtt
+APK = sys.argv[1]; PKG = 'com.ian.boarddojo'; OUT = open('/tmp/ntf_result.txt', 'w'); bad = 0
+def say(*a):
+    s = ' '.join(map(str, a)); print(s, flush=True); OUT.write(s + '\n'); OUT.flush()
+def ok(n, c, x=''):
+    global bad; bad += not c; say(('✅' if c else '❌') + ' ' + n, '' if c else x)
+def sh(c, t=60):
+    r = subprocess.run(['adb', 'shell', c], capture_output=True, text=True, timeout=t); return (r.stdout + r.stderr).strip()
+B = lambda b: base64.b64encode(b).decode(); U = lambda b: base64.urlsafe_b64encode(b).decode().rstrip('='); AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+raw = lambda k: k.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+class Who:
+    def __init__(s): s.a = ec.generate_private_key(ec.SECP256R1()); s.b = ec.generate_private_key(ec.SECP256R1()); s.k = [B(raw(s.a)), B(raw(s.b))]; h = hashlib.sha256('.'.join(s.k).encode()).digest(); s.u = ''.join(AB[x & 31] for x in h[:12])
+    def pk(s, tp, o):
+        b = json.dumps({**o, 'id': o.get('id') or os.urandom(6).hex(), 'at': int(time.time() * 1000)}, ensure_ascii=False); r, q = utils.decode_dss_signature(s.a.sign((tp + '\n' + b).encode(), ec.ECDSA(hashes.SHA256()))); return json.dumps({'b': b, 's': B(r.to_bytes(32, 'big') + q.to_bytes(32, 'big')), 'k': s.k})
+me, fr = Who(), Who()
+def dm(x): iv = os.urandom(12); key = fr.b.exchange(ec.ECDH(), me.b.public_key()); return {'t': 'dm', 'iv': B(iv), 'c': B(AESGCM(key).encrypt(iv, json.dumps({'x': x, 'at': int(time.time() * 1000)}).encode(), None))}
+def host():
+    for h in ('broker.emqx.io', 'broker.hivemq.com'):
+        try:
+            c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id='t' + os.urandom(6).hex()); c.tls_set(); c.connect(h, 8883, 60); c.loop_start(); t = time.time()
+            while not c.is_connected() and time.time() - t < 10: time.sleep(.1)
+            if c.is_connected(): return h, c
+        except Exception as e: say(h, e)
+    raise SystemExit('連不上中繼站')
+H, C = host(); say('中繼站', H); EMU = sh('getprop ro.build.version.sdk'); say('Android SDK', EMU)
+def send(x, keep=1):
+    o = dm(x); o['id'] = os.urandom(6).hex(); C.publish('bdojo/u/' + me.u, fr.pk('bdojo/u/' + me.u, o))
+    if keep: tp = f'bdojo/m/{me.u}/{o["id"]}'; C.publish(tp, fr.pk(tp, o), retain=True); USED.append(tp)
+USED = []
+def shown(x, t):
+    t0 = time.time()
+    while time.time() - t0 < t:
+        if x in sh('dumpsys notification --noredact'): return round(time.time() - t0, 1)
+        time.sleep(.3)
+    return None
+def alive(): return sh(f'pidof {PKG}')
+say(subprocess.run(['adb', 'install', '-g', APK], capture_output=True, text=True).stdout.strip()); subprocess.run(['adb', 'root'], capture_output=True); time.sleep(4); subprocess.run(['adb', 'wait-for-device'])
+if int(EMU) >= 33: sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+cfg = {'on': 1, 'me': me.u, 'F': {fr.u: {'n': '阿華', 'm': 0, 'at': 0}}, 'B': [], 'c': {k: 1 for k in ('dm', 'inv', 'on', 're', 'at', 'jo', 'fr', 'day')}, 'br': [H], 'dk': U(me.b.private_numbers().private_value.to_bytes(32, 'big')), 'T': {}, 'J': {}, 'sr': [], 'G': {}, 'bw': []}
+def pref(extra=None):
+    x = {'cfg': json.dumps(cfg, ensure_ascii=False), **(extra or {})}; e = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('\n', '&#10;')
+    open('/tmp/ntf.xml', 'w', encoding='utf-8').write("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n" + ''.join(f'    <string name="{k}">{e(v)}</string>\n' for k, v in x.items()) + '</map>\n'); d = f'/data/data/{PKG}/shared_prefs'; uid = sh(f'stat -c %u /data/data/{PKG}'); sh(f'mkdir -p {d}'); subprocess.run(['adb', 'push', '/tmp/ntf.xml', d + '/ntf.xml'], capture_output=True); sh(f'chown -R {uid}:{uid} {d}; chmod 771 {d}; chmod 660 {d}/ntf.xml; restorecon -R {d}')
+pref(); say('開啟 App', sh(f'am start -n {PKG}/.MainActivity')[-80:]); time.sleep(12); say('啟動服務', sh(f'am start-foreground-service -n {PKG}/.NtfService')); time.sleep(8)
+s = sh(f'dumpsys activity services {PKG}'); ok('服務在執行、是前景服務', 'NtfService' in s and 'isForeground=true' in s, s[-600:]); ok('常駐通知有出現', '等候好友訊息' in sh('dumpsys notification --noredact'))
+al = sh('dumpsys alarm'); ok('排了系統鬧鐘', 'ntf.tick' in al); ok('排了保險工作', 'NtfJob' in sh('dumpsys jobscheduler'))
+sh('input keyevent 3'); time.sleep(2); send('第一則：App 在背景'); r = shown('第一則', 20); ok(f'App 在背景（{r} 秒）', r is not None and r < 6)
+tid = re.findall(r'#(\d+)[^\n]*' + PKG, sh('dumpsys activity recents')) or re.findall(r'taskId=(\d+)[^\n]*' + PKG, sh('dumpsys activity activities')); say('滑掉 App', tid[:1], sh(f'am stack remove {tid[0]}') if tid else ''); time.sleep(6); ok('滑掉之後服務還在', bool(alive()) and 'NtfService' in sh(f'dumpsys activity services {PKG}'))
+send('第二則：滑掉之後'); r = shown('第二則', 20); ok(f'從最近使用滑掉（{r} 秒）', r is not None and r < 6)
+def doze(): sh('dumpsys battery unplug'); sh('input keyevent 223'); time.sleep(3); return sh('dumpsys deviceidle force-idle')
+sh(f'dumpsys deviceidle whitelist -{PKG}'); say('深度休眠', doze(), sh('dumpsys power | grep mWakefulness=')); time.sleep(20); send('第三則：休眠'); r = shown('第三則', 60); ok(f'螢幕關掉＋深度休眠，沒有允許背景執行（{r} 秒）', r is not None and r < 10)
+sh('dumpsys deviceidle unforce'); sh(f'dumpsys deviceidle whitelist +{PKG}'); doze(); time.sleep(20); send('第四則：休眠'); r = shown('第四則', 60); ok(f'螢幕關掉＋深度休眠，有允許（{r} 秒）', r is not None and r < 6)
+p = me.pk('bdojo/u/' + me.u, {'t': 'tt'}); 
+# 行程被系統砍掉（模擬手機的省電管理）
+q = alive(); sh(f'kill -9 {q}'); time.sleep(1); send('第五則：被砍掉時'); t0 = time.time(); r = shown('第五則', 300); ok(f'行程被砍掉後自己接回來補通知（{r} 秒）', r is not None, sh(f'dumpsys activity services {PKG}')[-400:]); say('   新的行程', q, '→', alive())
+# 測試通知：從鬧鐘醒來、經中繼站繞一圈
+sh(f"run-as {PKG} true"); tt = 'bdojo/u/' + me.u + '\n' + p; sh('input keyevent 224'); sh('dumpsys deviceidle unforce'); sh(f'am force-stop {PKG}'); pref({'tt': tt}); sh(f'am start-foreground-service -n {PKG}/.NtfService'); time.sleep(8); doze(); sh(f'am broadcast -n {PKG}/.NtfBoot -a ntf.test'); r = shown('測試成功', 40); ok(f'測試通知（{r} 秒）', r is not None, sh('dumpsys notification --noredact | grep -A3 測試')[:400])
+sh('dumpsys deviceidle unforce'); lg = sh("logcat -d -v brief | grep -E 'AndroidRuntime|ForegroundServiceStart|NtfService|NtfBoot' | tail -30"); say('系統紀錄', lg[-2500:]); ok('沒有當掉', 'FATAL' not in lg)
+for t in USED: C.publish(t, '', retain=True)
+time.sleep(2); say('問題', bad); sys.exit(1 if bad else 0)
