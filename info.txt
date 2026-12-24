@@ -1,0 +1,155 @@
+{
+  "BuildMachineOSBuild" => "25G342"
+  "CFBundleDevelopmentRegion" => "zh-Hant"
+  "CFBundleDisplayName" => "棋樂無窮"
+  "CFBundleExecutable" => "BoardDojo"
+  "CFBundleIcons" => {
+    "CFBundleAlternateIcons" => {
+      "Icon1" => {
+        "CFBundleIconName" => "Icon1"
+      }
+      "Icon2" => {
+        "CFBundleIconName" => "Icon2"
+      }
+      "Icon3" => {
+        "CFBundleIconName" => "Icon3"
+      }
+      "Icon4" => {
+        "CFBundleIconName" => "Icon4"
+      }
+      "Icon5" => {
+        "CFBundleIconName" => "Icon5"
+      }
+      "Icon6" => {
+        "CFBundleIconName" => "Icon6"
+      }
+    }
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundleAlternateIcons" => {
+      "Icon1" => {
+        "CFBundleIconName" => "Icon1"
+      }
+      "Icon2" => {
+        "CFBundleIconName" => "Icon2"
+      }
+      "Icon3" => {
+        "CFBundleIconName" => "Icon3"
+      }
+      "Icon4" => {
+        "CFBundleIconName" => "Icon4"
+      }
+      "Icon5" => {
+        "CFBundleIconName" => "Icon5"
+      }
+      "Icon6" => {
+        "CFBundleIconName" => "Icon6"
+      }
+    }
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "com.ian.boarddojo"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleLocalizations" => [
+    0 => "zh-Hant"
+  ]
+  "CFBundleName" => "BoardDojo"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "3.22.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleURLTypes" => [
+    0 => {
+      "CFBundleURLName" => "com.ian.boarddojo"
+      "CFBundleURLSchemes" => [
+        0 => "boarddojo"
+      ]
+    }
+  ]
+  "CFBundleVersion" => "9"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "23F81a"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "23F81a"
+  "DTSDKName" => "iphoneos26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "ITSAppUsesNonExemptEncryption" => false
+  "LSApplicationCategoryType" => "public.app-category.board-games"
+  "LSApplicationQueriesSchemes" => [
+    0 => "line"
+  ]
+  "LSRequiresIPhoneOS" => true
+  "MinimumOSVersion" => "15.0"
+  "NSCameraUsageDescription" => "掃描朋友的 QR Code 加入房間，或拍攝棋盤照片來分析。"
+  "NSMicrophoneUsageDescription" => "線上對戰時用語音和朋友聊天。"
+  "NSPhotoLibraryAddUsageDescription" => "把邀請卡和 QR Code 圖片存到你的相簿。"
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+    "UISceneConfigurations" => {
+      "UIWindowSceneSessionRoleApplication" => [
+        0 => {
+          "UISceneConfigurationName" => "Main"
+          "UISceneDelegateClassName" => "BoardDojo.SceneDelegate"
+        }
+      ]
+    }
+  }
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchScreen" => {
+    "UIColorName" => "LaunchBg"
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UIRequiresFullScreen" => true
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationLandscapeLeft"
+    2 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UISupportedInterfaceOrientations~ipad" => [
+    0 => "UIInterfaceOrientationPortrait"
+    1 => "UIInterfaceOrientationPortraitUpsideDown"
+    2 => "UIInterfaceOrientationLandscapeLeft"
+    3 => "UIInterfaceOrientationLandscapeRight"
+  ]
+  "UIViewControllerBasedStatusBarAppearance" => true
+}
+ipa/Payload/BoardDojo.app:
+total 15632
+drwxr-xr-x  10 runner  staff      320 Dec 24 09:42 .
+drwxr-xr-x   3 runner  staff       96 Dec 24 09:42 ..
+-rw-r--r--   1 runner  staff    26186 Dec 24 09:42 AppIcon60x60@2x.png
+-rw-r--r--   1 runner  staff    38617 Dec 24 09:42 AppIcon76x76@2x~ipad.png
+-rw-r--r--   1 runner  staff  7643544 Dec 24 09:42 Assets.car
+-rwxr-xr-x   1 runner  staff   273472 Dec 24 09:42 BoardDojo
+-rw-r--r--   1 runner  staff     2349 Dec 24 09:42 Info.plist
+-rw-r--r--   1 runner  staff     2104 Dec 24 09:42 nb.js
+-rw-r--r--   1 runner  staff        8 Dec 24 09:42 PkgInfo
+drwxr-xr-x   8 runner  staff      256 Dec 24 09:42 web
+
+out:
+total 32776
+drwxr-xr-x   5 runner  staff       160 Dec 24 09:42 .
+drwxr-xr-x  37 runner  staff      1184 Dec 24 09:42 ..
+-rw-r--r--   1 runner  staff  16133625 Dec 24 09:42 BoardDojo.ipa
+-rw-r--r--   1 runner  staff     74731 Dec 24 09:42 build.log
+-rw-r--r--   1 runner  staff      3669 Dec 24 09:42 info.txt
