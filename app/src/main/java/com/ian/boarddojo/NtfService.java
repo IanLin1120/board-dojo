@@ -31,7 +31,7 @@ import java.util.List;
  *  螢幕關掉後手機會睡著，所以：用系統鬧鐘每 4 分鐘叫醒檢查連線、收到資料時先拿住喚醒鎖、螢幕一亮就再確認一次；被系統關掉就由鬧鐘和排程工作接回來 */
 public class NtfService extends Service {
     static final String[][] CH = {{"dm", "好友訊息"}, {"inv", "邀我一起玩"}, {"on", "好友上線"}, {"re", "有人回答我的文章"}, {"at", "有人回覆我的留言"}, {"jo", "我留言過的文章"}, {"fr", "好友邀請"}, {"day", "好友紀念日"}};
-    static volatile NtfService live; volatile boolean up; NtfCore core; Thread th; ConnectivityManager.NetworkCallback nc; long lastNet; BroadcastReceiver scr; static PowerManager.WakeLock wl;
+    static volatile NtfService live; volatile boolean up; NtfCore core; String cur; Thread th; ConnectivityManager.NetworkCallback nc; long lastNet; BroadcastReceiver scr; static PowerManager.WakeLock wl;
     static SharedPreferences sp(Context c) { return c.getSharedPreferences("ntf", Context.MODE_PRIVATE); }
     static boolean allowed(Context c) { return Build.VERSION.SDK_INT < 33 || c.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED; }
     static boolean free(Context c) { try { return ((PowerManager) c.getSystemService(Context.POWER_SERVICE)).isIgnoringBatteryOptimizations(c.getPackageName()); } catch (Throwable t) { return true; } }
@@ -71,7 +71,7 @@ public class NtfService extends Service {
         channels(this); Notification n = new Notification.Builder(this, "svc").setSmallIcon(R.drawable.ic_ntf).setColor(0xffa65f38).setContentTitle("等候好友訊息").setOngoing(true).setShowWhen(false).setContentIntent(tap(this, "app", "", "")).build();
         try { if (Build.VERSION.SDK_INT >= 34) startForeground(7001, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING); else startForeground(7001, n); } catch (Throwable t) { stopSelf(); return START_NOT_STICKY; }
         String c = sp(this).getString("cfg", "{}"); try { if (new JSONObject(c).optInt("on") != 1) { stopSelf(); return START_NOT_STICKY; } } catch (Exception e) { stopSelf(); return START_NOT_STICKY; }
-        awake(this, 15000); if (core != null) core.stop(); live = this; core = new NtfCore(c, sink(this, this)); th = new Thread(core, "ntf"); th.setDaemon(true); th.start(); alarm(this, 240000); job(this, true); android.util.Log.i("bdntf", "start");
+        awake(this, 15000); /* 設定沒變就不用重連，確認一下還活著就好 */ if (core != null && th != null && th.isAlive() && c.equals(cur)) { alarm(this, 240000); tick(this, new Runnable() { public void run() { } }); return START_STICKY; } cur = c; if (core != null) core.stop(); live = this; core = new NtfCore(c, sink(this, this)); th = new Thread(core, "ntf"); th.setDaemon(true); th.start(); alarm(this, 240000); job(this, true); android.util.Log.i("bdntf", "start");
         if (nc == null) try { nc = new ConnectivityManager.NetworkCallback() { @Override public void onAvailable(Network w) { long t = System.currentTimeMillis(); if (lastNet > 0 && t - lastNet > 3000 && core != null) { awake(NtfService.this, 12000); core.kick(); } lastNet = t; } }; ((ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).registerDefaultNetworkCallback(nc); } catch (Throwable t) { nc = null; }
         if (scr == null) try { scr = new BroadcastReceiver() { @Override public void onReceive(Context x, Intent j) { NtfCore k = core; if (k != null && System.currentTimeMillis() - k.last > 20000) tick(x, new Runnable() { public void run() { } }); } }; IntentFilter q = new IntentFilter(Intent.ACTION_SCREEN_ON); q.addAction(Intent.ACTION_USER_PRESENT); registerReceiver(scr, q); } catch (Throwable t) { scr = null; }
         return START_STICKY;
