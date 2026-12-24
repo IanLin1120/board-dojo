@@ -32,7 +32,7 @@ b.wait(300); b.ev("u=>{LB.sent=[];LB.send(u,'斷線時傳的')}",ua); d.ev("()=>
 t0=time.time(); cmd('beat')
 while time.time()-t0<25 and not (any('斷線時傳的' in l for l in O) and any('|on|' in l for l in O)): b.wait(100)
 print('   鬧鐘檢查後',round(time.time()-t0,1),'秒補到'); ok('鬧鐘檢查一次就重連、補上漏掉的訊息',any('斷線時傳的' in l for l in O),O); ok('斷線期間上線的好友也補通知',sum('|on|' in l and '小美' in l for l in O)==1,O); ok('一直在線上的好友沒有亂跳',not any('|on|' in l and '阿華' in l for l in O),O)
-b.wait(2000); m=[l for l in O if '|dm|' in l]; ok('沒有重複通知',len(m)==len(set(m))==4,m); cmd('beat'); b.wait(1500); ok('連線正常時檢查很快、不會重連',O.count('連線 true')==4 and O[-1].startswith('檢查完') and int(O[-1].split()[1])<900,O[-2:]); P.kill()
+b.wait(2000); m=[l for l in O if '|dm|' in l]; ok('沒有重複通知',len(m)==len(set(m))==4,m); NC=len([l for l in O if l.startswith('連線')]); cmd('beat'); b.wait(1500); ok('連線正常時檢查很快、不會重連',O[-1].startswith('檢查完') and len([l for l in O if l.startswith('連線')])==NC and int(O[-1].split()[1])<900,O[-2:]); P.kill()
 for x,n in ((a,'a'),(b,'b'),(d,'d')): print(n,[e[:260] for e in x.err if 'GL Driver' not in e][:5])
 from PIL import Image
 c=Image.new('RGB',(1424,1464)); [c.paste(Image.open(f'/tmp/s_nf{i+1}.png').convert('RGB'),(i*712,0)) for i in (0,1)]; c.save('/tmp/s_c.jpg',quality=90); print('問題',bad); d.close(); b.close(); a.close()
