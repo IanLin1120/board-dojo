@@ -36,7 +36,12 @@ def stat(x, sr):
 # v6：二十位各用不同的說話者（tools/voice/spk.py 用聲紋挑過，任兩位的相似度都在 0.42 以下）
 CH = dict(man=(43, 1.03, 1.06, 1), jiao=(21, 1.12, 1.14, 1), yue=(24, 1.06, .97, 1), mi=(41, 1.12, 1.05, 1.03), bao=(23, 1.16, .94, 1.12), pri=(11, 1.06, 1.02, 1.02), jie=(25, .94, .93, .98), stu=(14, 1.08, 1.05, 1), dj=(52, 1.04, 1.14, 1), lulu=(20, 1.04, 1.08, 1), gu=(45, .97, .95, 1), ma=(46, 1.14, .92, 1), jun=(94, 1.0, 1.04, 1), yo=(71, 1.16, .9, 1), gin=(74, .98, 1.0, 1), cai=(102, 1.04, 1.14, 1), wang=(99, 1.0, 1.16, 1), bo=(68, .96, .9, .98), shi=(98, 1.42, 1.08, 1.1), niu=(64, 1.0, 1.06, 1),
           wu=(75, 1.12, 1.12, 1), ala=(65, 1.04, 1.06, 1),
-          mer=(7, 1.14, 1.04, 1.03), qian=(9, 1.02, .96, 1))   # v3.9 新角色：和其他人的聲紋相似度都在 0.41 以下
+          mer=(7, 1.14, 1.04, 1.03), qian=(9, 1.02, .96, 1),
+          fu=(89, 1.36, 1.06, 1.08), hong=(73, 1.12, 1.16, 1), bi=(93, .96, .92, 1), fei=(50, 1.0, .96, 1), hai=(53, 1.08, 1.12, 1), tang=(36, 1.14, 1.0, 1.03))
+# v3.24：有些女角聽起來像男生。悠悠換成女聲，薇姐、春嬌嬤把聲音調高；FLOOR 是平均音高的下限，低於這個數字的錄音扣分重錄
+CH.update(yo=(28, 1.06, .88, 1), jie=(25, 1.1, .93, 1), ma=(56, 1.08, .92, 1))
+FLOOR = dict(man=235, jiao=205, yue=200, mi=250, bao=250, pri=240, jie=192, stu=215, dj=215, lulu=212, gu=195, ma=188, mer=210, qian=198, yo=195, fei=198, hai=212, tang=235)
+# v3.9 新角色：和其他人的聲紋相似度都在 0.41 以下
 # 台式綜藝類型的原創角色：語調起伏更大、句尾往上揚
 SHOW = {'wang', 'lulu', 'gin', 'cai', 'dj'}; SREF = {'joy': '來來來，各位觀眾朋友，今天的節目，真的是太精彩了啦，掌聲在哪裡！', 'n': '好，接下來喔，我們就請這位來賓，來幫我們示範一下啦！'}
 # 情緒：(語調起伏, 音高, 語速, 整句弧度, 參考句)
@@ -47,20 +52,20 @@ def shape(x, sr, R, P, arc, fm):
     x = np.asarray(x, np.float64); f0, t = pw.harvest(x, sr, f0_floor=60, f0_ceil=650); s = pw.cheaptrick(x, f0, t, sr); ap = pw.d4c(x, f0, t, sr); u = f0 > 0; m = np.exp(np.log(f0[u]).mean()); g = np.zeros_like(f0); g[u] = m * P * (f0[u] / m) ** R; g[u] *= 2 ** (arc * np.sin(np.arange(len(f0))[u] / len(f0) * 3.1416) / 12); g[u] = np.clip(g[u], 60, 640)
     if fm != 1: b = s.shape[1]; q = np.minimum(np.arange(b) / fm, b - 1); s = np.ascontiguousarray([np.interp(q, np.arange(b), y) for y in s])
     return pw.synthesize(g, s, ap, sr)
-def best(text, ref, rt, sr, sp, n, want, steps=8):
+def best(text, ref, rt, sr, sp, n, want, steps=8, lo=0):
     B = None
     for i in range(n):
         a = zv.generate(text, rt, ref, sr, sp, steps); x = np.array(a.samples, np.float32)
         if len(x) < 2400: continue
-        sd, ap, _ = stat(x, a.sample_rate); q = sim(x, a.sample_rate, text); sc = 3 * min(q, .92) - 2.2 * ap + .09 * min(sd, want)
-        if B is None or sc > B[0]: B = (sc, x, a.sample_rate, q, sd, ap)
-        if i and B[3] > .85 and B[4] > want * .8: break
+        sd, ap, f0 = stat(x, a.sample_rate); q = sim(x, a.sample_rate, text); sc = 3 * min(q, .92) - 2.2 * ap + .09 * min(sd, want) - (.6 + (lo - f0) / 40 if f0 < lo else 0)
+        if B is None or sc > B[0]: B = (sc, x, a.sample_rate, q, sd, ap, f0)
+        if i and B[3] > .85 and B[4] > want * .8 and B[6] >= lo: break
     return B
 def ref(c, e):
     f = f'{O}ref/{c}_{e}.wav'; R, P, S, arc, t = EM[e]
     if c in SHOW: R *= 1.12; arc += .8; t = SREF.get(e, t)
     if not os.path.exists(f):
-        sid, p, sp, fm = CH[c]; k = ko.generate(t, sid=sid, speed=sp * S); q = shape(k.samples, k.sample_rate, R, p * P, arc, fm); B = best(t, list(map(float, q * .9)), t, k.sample_rate, 1.0, 6, 6, 16); sf.write(f, B[1], B[2]); print('參考', c, e, [round(v, 2) for v in B[3:]], flush=True)
+        sid, p, sp, fm = CH[c]; k = ko.generate(t, sid=sid, speed=sp * S); q = shape(k.samples, k.sample_rate, R, p * P, arc, fm); B = best(t, list(map(float, q * .9)), t, k.sample_rate, 1.0, 6, 6, 16, FLOOR.get(c, 0)); sf.write(f, B[1], B[2]); print('參考', c, e, [round(v, 2) for v in B[3:]], flush=True)
     x, sr = sf.read(f, dtype='float32'); return list(map(float, x)), t, sr
 AF = 'highpass=f=75,afftdn=nr=8:nf=-42:tn=1,equalizer=f=7500:t=q:w=1.1:g=-2,acompressor=threshold=-20dB:ratio=1.8:attack=8:release=120:makeup=1.5,loudnorm=I=-15:TP=-1.5:LRA=11,afade=t=in:d=0.01'
 def save(x, sr, f):
@@ -74,12 +79,12 @@ def make(c, k, t, e, n=3):
     f = f'{O}{c}_{k}.ogg'
     if os.path.exists(f): return
     try:
-        r, rt, sr = ref(c, e); B = best(t, r, rt, sr, 1.0 if k[0] != 'x' else .95, n, 5 if e != 'n' else 3.5)
+        r, rt, sr = ref(c, e); B = best(t, r, rt, sr, 1.0 if k[0] != 'x' else .95, n, 5 if e != 'n' else 3.5, lo=FLOOR.get(c, 0))
         if B and np.abs(B[1]).max() < .02: B = None
         if not B or B[3] < .82:
             Q = plain(c, t)
             if Q and (not B or Q[3] > B[3] + .03): B = Q
-        if B: save(B[1], B[2], f); print(c, k, t, '相似', round(B[3], 2), '起伏', round(B[4], 1), '雜訊', round(B[5], 2), flush=True)
+        if B: save(B[1], B[2], f); print(c, k, t, '相似', round(B[3], 2), '起伏', round(B[4], 1), '雜訊', round(B[5], 2), '音高', round(stat(B[1], B[2])[2]), flush=True)
         else: print(c, k, t, '沒有聲音', flush=True)
     except Exception as x: print(c, k, t, '失敗', repr(x), flush=True)
 if __name__ == '__main__':
