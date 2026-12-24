@@ -21,6 +21,18 @@ def show(nm,R,bad,sec):
     print(f"  換第一名的次數 每局 {st.mean(sw):.1f}　半場第一名最後贏 {pc(sum(rk(e,i)==0 for i,e in top)/len(top))}　半場最後一名：最後贏 {pc(sum(rk(e,i)==0 for i,e in last)/len(last))}、前兩名 {pc(sum(rk(e,i)<2 for i,e in last)/len(last))}")
     print(f"  有人破產的局 {pc(q(lambda x:bool(x['busts'])))}　每局破產 {q(lambda x:len(x['busts'])):.2f} 次（前 5 圈 {q(lambda x:sum(b<=5 for b in x['busts'])):.2f}）　跑完圈數 {pc(q(lambda x:x['why']=='跑完圈數'))}　平均 {q(lambda x:x['turns']):.0f} 回合")
     print(f"  世界末日 每局 {q(lambda x:len(x['dl'])):.1f} 次，第一次平均第 {st.mean([x['dl'][0] for x in R if x['dl']] or [0]):.1f} 圈，完全沒有 {pc(q(lambda x:not x['dl']))}　救濟金 {q(lambda x:x['bn'][0]):.1f} 次、讓地 {q(lambda x:x['bn'][1]):.1f} 次、末日前送房 {q(lambda x:x['bn'][2]):.1f} 次")
+    # 同一個人連續幾圈都不到第一名的一半（有錢人和窮人固定下來的感覺）
+    LS=[]; S5=0; deep=0; tot=0
+    for x in R:
+        best=0
+        for i in range(len(x['end'])):
+            c=0
+            for W in x['HP'][2:]:
+                if W[i]<=0: c=0; continue
+                tot+=1; deep+=W[i]<max(W)*.25; c=c+1 if W[i]<max(W)*.5 else 0; best=max(best,c)
+        LS.append(best); S5+=best>=5
+    print(f"  最慘的人連續落後（不到第一名一半）平均 {st.mean(LS):.1f} 圈　有人連續 5 圈以上的局 {pc(S5/n)}　資產不到第一名四分之一的時間 {pc(deep/max(1,tot))}　半場時最後一名和第一名差 {st.mean(max(W)-min([v for v in W if v>0] or [0]) for W,_ in H)/1e4:.0f} 萬")
+    json.dump([[x['HP'],x['end']] for x in R],open('/tmp/sim_'+nm+'.json','w'))
     import collections; bc=collections.Counter(b for x in R for b in x['busts']); print('  破產在第幾圈', dict(sorted(bc.items())), '結算時沒破產的最後一名／第一名', pc(st.mean(min(v for v in e if v>0)/max(1,e[0]) for e in E)))
     K=max(len(x['H']) for x in R); print('  圈：平均資產／第一名／最後一名（萬）', ' '.join(f"{k+2}:{st.mean(v[3] for v in V)/1e4:.0f}/{st.mean(v[1] for v in V)/1e4:.0f}/{st.mean(v[2] for v in V)/1e4:.0f}" for k in range(0,K,3) for V in [[x['H'][k] for x in R if len(x['H'])>k]]))
 if __name__=='__main__':
