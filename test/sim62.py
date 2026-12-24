@@ -14,7 +14,7 @@ def show(nm,R,bad,sec):
     mid=[x for x in R if len(x['HP'])>3]; H=[(x['HP'][len(x['HP'])//2-1],x['end']) for x in mid]; rk=lambda W,i:sorted(range(len(W)),key=lambda j:-W[j]).index(i)
     last=[(W.index(min(W)),e) for W,e in H]; top=[(W.index(max(W)),e) for W,e in H]; gm=[]
     for x in R:
-        g=[min(W)/max(1,max(W)) for W in x['HP'][2:]]; gm+=g
+        g=[min([v for v in W if v>0] or [0])/max(1,max(W)) for W in x['HP'][2:]]; gm+=g
     sw=[sum(1 for a,b in zip(x['HP'][2:],x['HP'][3:]) if a.index(max(a))!=b.index(max(b))) for x in R]
     print(f"\n【{nm}】{n} 局，{sec:.0f} 秒，異常 {sorted(bad)[:4]}")
     print(f"  平時最後一名的資產是第一名的 {pc(st.mean(gm))}（中位 {pc(st.median(gm))}）　結算時 {pc(st.mean(e[-1]/max(1,e[0]) for e in E))}　第二名是第一名的 {pc(st.mean(e[1]/max(1,e[0]) for e in E))}")
