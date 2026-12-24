@@ -14,7 +14,7 @@ b.ev("()=>{const u=Object.keys(LB.P)[0],p=LB.P[u];LB.add(u,p.n,p.c,p.k);0}"); ok
 # 從大廳開大富翁房間
 a.ev("()=>{NET.lobby('go',{pub:1});0}"); a.wait(400); a.pg.click('[data-g=mo]'); a.wait(200); a.pg.click('.shWrap.on [data-a=host] >> nth=-1'); a.wait(600); a.pg.click('.shWrap.on [data-go] >> nth=-1'); ok('房間開好',w(a,"MN.on&&MN.up",30000)); ok('從大廳開的直接公開',w(b,"Object.values(LB.P).some(p=>p.rm&&p.rm.k==='mo')"))
 ok('一位真人不能開始',a.ev("document.querySelector('.shWrap.on [data-go]').disabled"))
-a.ev("()=>{MN.pub=0;MN.lob();0}"); a.pg.click('[data-lbs]'); ok('貼到大廳聊天室',w(b,"LB.H.some(h=>h.rm&&h.rm.k==='mo')")); a.wait(1200)
+a.pg.click('[data-lbs]'); ok('貼到大廳聊天室',w(b,"LB.H.some(h=>h.rm&&h.rm.k==='mo')")); a.wait(1200)
 a.pg.click('[data-fri]'); a.wait(500); a.pg.click('.shWrap.on [data-u] >> nth=-1'); ok('好友私訊收到房間',w(b,"Object.values(LB.D.M).some(L=>L.some(m=>m.rm&&m.rm.k==='mo'))")); ok('好友跳出邀請',w(b,"!!document.querySelector('.lbP')"))
 b.shot('lbm1') ; b.pg.click('.lbP .btn'); ok('按加入就進房',w(a,"MN.S.filter(Boolean).length===2")); b.wait(600); print('  開始前 房主',a.ev(T),'朋友',b.ev(T))
 b.ev("()=>{LB.open2('chat');0}"); a.wait(300)

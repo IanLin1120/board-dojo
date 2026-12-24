@@ -24,14 +24,18 @@ class Who:
 me, fr = Who(), Who()
 def dm(x): iv = os.urandom(12); key = fr.b.exchange(ec.ECDH(), me.b.public_key()); return {'t': 'dm', 'iv': B(iv), 'c': B(AESGCM(key).encrypt(iv, json.dumps({'x': x, 'at': int(time.time() * 1000)}).encode(), None))}
 def host():
+    A = []
     for h in ('broker.emqx.io', 'broker.hivemq.com'):
         try:
             c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id='t' + os.urandom(6).hex()); c.tls_set(); c.connect(h, 8883, 60); c.loop_start(); t = time.time()
             while not c.is_connected() and time.time() - t < 10: time.sleep(.1)
-            if c.is_connected(): return h, c
+            if c.is_connected(): A.append((h, c))
         except Exception as e: say(h, e)
-    raise SystemExit('連不上中繼站')
-H, C = host(); say('中繼站', H); EMU = sh('getprop ro.build.version.sdk'); say('Android SDK', EMU)
+    if not A: raise SystemExit('連不上中繼站')
+    return A
+class Both:
+    def publish(s, *a, **k): [c.publish(*a, **k) for _, c in HS]
+HS = host(); C = Both(); H = [h for h, _ in HS]; say('中繼站', H); EMU = sh('getprop ro.build.version.sdk'); say('Android SDK', EMU)
 def send(x, keep=1):
     o = dm(x); o['id'] = os.urandom(6).hex(); C.publish('bdojo/u/' + me.u, fr.pk('bdojo/u/' + me.u, o))
     if keep: tp = f'bdojo/m/{me.u}/{o["id"]}'; C.publish(tp, fr.pk(tp, o), retain=True); USED.append(tp)
@@ -45,7 +49,7 @@ def shown(x, t):
 def alive(): return sh(f'pidof {PKG}')
 say(subprocess.run(['adb', 'install', '-g', APK], capture_output=True, text=True).stdout.strip()); subprocess.run(['adb', 'root'], capture_output=True); time.sleep(4); subprocess.run(['adb', 'wait-for-device'])
 if int(EMU) >= 33: sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
-cfg = {'on': 1, 'me': me.u, 'F': {fr.u: {'n': '阿華', 'm': 0, 'at': 0}}, 'B': [], 'c': {k: 1 for k in ('dm', 'inv', 'on', 're', 'at', 'jo', 'fr', 'day')}, 'br': [H], 'dk': U(me.b.private_numbers().private_value.to_bytes(32, 'big')), 'T': {}, 'J': {}, 'sr': [], 'G': {}, 'bw': []}
+cfg = {'on': 1, 'me': me.u, 'F': {fr.u: {'n': '阿華', 'm': 0, 'at': 0}}, 'B': [], 'c': {k: 1 for k in ('dm', 'inv', 'on', 're', 'at', 'jo', 'fr', 'day')}, 'br': ['broker.emqx.io', 'broker.hivemq.com'], 'dk': U(me.b.private_numbers().private_value.to_bytes(32, 'big')), 'T': {}, 'J': {}, 'sr': [], 'G': {}, 'bw': []}
 def pref(extra=None):
     x = {'cfg': json.dumps(cfg, ensure_ascii=False), **(extra or {})}; e = lambda s: s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;').replace('\n', '&#10;')
     open('/tmp/ntf.xml', 'w', encoding='utf-8').write("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n" + ''.join(f'    <string name="{k}">{e(v)}</string>\n' for k, v in x.items()) + '</map>\n'); d = f'/data/data/{PKG}/shared_prefs'; uid = sh(f'stat -c %u /data/data/{PKG}'); sh(f'mkdir -p {d}'); subprocess.run(['adb', 'push', '/tmp/ntf.xml', d + '/ntf.xml'], capture_output=True); sh(f'chown -R {uid}:{uid} {d}; chmod 771 {d}; chmod 660 {d}/ntf.xml; restorecon -R {d}')
