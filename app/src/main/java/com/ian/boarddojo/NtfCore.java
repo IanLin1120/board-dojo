@@ -1,0 +1,98 @@
+package com.ian.boarddojo;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.math.BigInteger;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.nio.charset.Charset;
+import java.security.AlgorithmParameters;
+import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.security.Signature;
+import java.security.spec.ECGenParameterSpec;
+import java.security.spec.ECParameterSpec;
+import java.security.spec.ECPrivateKeySpec;
+import java.security.spec.X509EncodedKeySpec;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
+
+import javax.crypto.Cipher;
+import javax.crypto.KeyAgreement;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import javax.net.ssl.SSLParameters;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+
+/** 背景通知的核心：接上中繼站（MQTT over TLS），驗簽章、解開好友訊息，決定要不要通知。沒有用到 Android 的東西，可以在電腦上測 */
+class NtfCore implements Runnable {
+    interface Sink { void show(String cat, String u, String x, String title, String text); boolean front(); String load(); void save(String s); String b64d(String s, List<byte[]> out); void state(boolean up); }
+    static final Charset U8 = Charset.forName("UTF-8"); static final String AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; static final byte[] SPKI = {0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2a, (byte) 0x86, 0x48, (byte) 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a, (byte) 0x86, 0x48, (byte) 0xce, 0x3d, 0x03, 0x01, 0x07, 0x03, 0x42, 0x00};
+    final Sink sink; volatile boolean run = true; volatile Socket sk; JSONObject cfg = new JSONObject(); int port = 8883; boolean tls = true; int ping = 240;
+    final LinkedHashSet<String> seen = new LinkedHashSet<String>(); final Map<String, Long> on = new HashMap<String, Long>(), told = new HashMap<String, Long>(); String day = ""; final ArrayList<Pattern> bad = new ArrayList<Pattern>(); long up0;
+    NtfCore(String c, Sink s) { sink = s; try { cfg = new JSONObject(c); } catch (Exception e) { } JSONArray w = cfg.optJSONArray("bw"); if (w != null) for (int i = 0; i < w.length(); i++) try { bad.add(Pattern.compile(w.optString(i))); } catch (Exception e) { } try { JSONObject o = new JSONObject(s.load()); JSONArray a = o.optJSONArray("s"); if (a != null) for (int i = 0; i < a.length(); i++) seen.add(a.optString(i)); day = o.optString("d"); } catch (Exception e) { } }
+    void stop() { run = false; try { if (sk != null) sk.close(); } catch (Exception e) { } }
+    /* 網路換了（Wi-Fi ↔ 行動網路）：直接重連 */ void kick() { try { if (sk != null) sk.close(); } catch (Exception e) { } }
+
+    @Override public void run() { int n = 0; while (run) { JSONArray br = cfg.optJSONArray("br"); String h = br == null || br.length() == 0 ? "broker.emqx.io" : br.optString(n % br.length()); long t0 = System.currentTimeMillis(); try { serve(h); } catch (Throwable t) { } sink.state(false); if (!run) return; if (System.currentTimeMillis() - t0 > 120000) n = 0; else n++; try { Thread.sleep(Math.min(300000L, 4000L << Math.min(n, 6))); } catch (InterruptedException e) { } } }
+
+    /* ---------- 連線 ---------- */
+    void serve(String host) throws Exception {
+        Socket raw = new Socket(); sk = raw; int p = port; int c = host.indexOf(':'); if (c > 0) { p = Integer.parseInt(host.substring(c + 1)); host = host.substring(0, c); } raw.connect(new InetSocketAddress(host, p), 15000); Socket s = raw;
+        if (tls) { SSLSocket t = (SSLSocket) ((SSLSocketFactory) SSLSocketFactory.getDefault()).createSocket(raw, host, p, true); SSLParameters q = t.getSSLParameters(); q.setEndpointIdentificationAlgorithm("HTTPS"); t.setSSLParameters(q); t.setSoTimeout(20000); t.startHandshake(); s = t; } sk = s; s.setSoTimeout(20000); s.setKeepAlive(true);
+        OutputStream o = s.getOutputStream(); DataInputStream in = new DataInputStream(new BufferedInputStream(s.getInputStream()));
+        ByteArrayOutputStream b = new ByteArrayOutputStream(); str(b, "MQTT"); b.write(4); b.write(2); b.write((ping * 2) >> 8); b.write((ping * 2) & 255); byte[] id = new byte[8]; new java.security.SecureRandom().nextBytes(id); StringBuilder x = new StringBuilder("bdn"); for (byte v : id) x.append(String.format("%02x", v)); str(b, x.toString()); send(o, 0x10, b.toByteArray());
+        int[] h = new int[1]; byte[] d = read(in, h); if ((h[0] >> 4) != 2 || d.length < 2 || d[1] != 0) throw new IOException("connack");
+        b = new ByteArrayOutputStream(); b.write(0); b.write(1); for (String t : topics()) { str(b, t); b.write(0); } send(o, 0x82, b.toByteArray()); sink.state(true); up0 = System.currentTimeMillis(); daily(); s.setSoTimeout(ping * 1000); boolean wait = false;
+        while (run) { try { d = read(in, h); wait = false; if ((h[0] >> 4) == 3 && d.length > 2) { int l = (d[0] & 255) << 8 | d[1] & 255; if (l + 2 <= d.length) { int off = 2 + l + ((h[0] & 6) != 0 ? 2 : 0); if (off < d.length && d.length - off < 60000) try { take(new String(d, 2, l, U8), new String(d, off, d.length - off, U8), (h[0] & 1) == 1); } catch (Throwable t) { } } } }
+            catch (SocketTimeoutException e) { if (wait) throw e; wait = true; send(o, 0xc0, new byte[0]); daily(); } }
+    }
+    List<String> topics() { ArrayList<String> L = new ArrayList<String>(); String me = cfg.optString("me"); L.add("bdojo/u/" + me); L.add("bdojo/m/" + me + "/#"); if (cat("re")) L.add("bdojo/fr1/" + me + "/#"); JSONObject F = cfg.optJSONObject("F"); if (F != null && cat("on")) for (java.util.Iterator<String> i = F.keys(); i.hasNext(); ) { String u = i.next(); if (!mute(u)) L.add("bdojo/b/" + u); } return L; }
+    static void str(ByteArrayOutputStream b, String s) { byte[] d = s.getBytes(U8); b.write(d.length >> 8); b.write(d.length & 255); b.write(d, 0, d.length); }
+    static void send(OutputStream o, int h, byte[] d) throws IOException { ByteArrayOutputStream b = new ByteArrayOutputStream(); b.write(h); int n = d.length; do { int v = n & 127; n >>= 7; b.write(n > 0 ? v | 128 : v); } while (n > 0); b.write(d, 0, d.length); synchronized (o) { o.write(b.toByteArray()); o.flush(); } }
+    static byte[] read(DataInputStream in, int[] h) throws IOException { h[0] = in.readUnsignedByte(); int n = 0, s = 0, v; do { v = in.readUnsignedByte(); n |= (v & 127) << s; s += 7; if (s > 28) throw new IOException("len"); } while ((v & 128) != 0); if (n > 300000) throw new IOException("big"); byte[] d = new byte[n]; in.readFully(d); return d; }
+
+    /* ---------- 判斷 ---------- */
+    boolean cat(String c) { JSONObject o = cfg.optJSONObject("c"); return o == null || o.optInt(c, 1) != 0; }
+    JSONObject fr(String u) { JSONObject F = cfg.optJSONObject("F"); return F == null ? null : F.optJSONObject(u); } boolean mute(String u) { JSONObject f = fr(u); return f != null && f.optInt("m") == 1; }
+    boolean blocked(String u) { JSONArray B = cfg.optJSONArray("B"); if (B != null) for (int i = 0; i < B.length(); i++) if (u.equals(B.optString(i))) return true; return false; }
+    byte[] un64(String s) { ArrayList<byte[]> o = new ArrayList<byte[]>(); sink.b64d(s, o); return o.get(0); }
+    boolean once(String id) { if (!seen.add(id)) return false; while (seen.size() > 400) seen.remove(seen.iterator().next()); keep(); return true; }
+    void keep() { try { JSONObject o = new JSONObject(); o.put("s", new JSONArray(new ArrayList<String>(seen))); o.put("d", day); sink.save(o.toString()); } catch (Exception e) { } }
+    String clean(String s, int n) { s = s.replaceAll("[\\u0000-\\u001f\\u200b-\\u200f\\u202a-\\u202e\\u2066-\\u2069]", " ").trim(); if (s.length() > n) s = s.substring(0, n) + "…"; String z = s.toLowerCase(java.util.Locale.ROOT); for (Pattern p : bad) if (p.matcher(z).find()) return "（有不雅字眼，已隱藏）"; return s; }
+    void tell(String c, String u, String x, String t, String m) { if (!cat(c) || u.length() > 0 && mute(u) || sink.front()) return; sink.show(c, u, x, t, m); }
+
+    void take(String tp, String r, boolean old) throws Exception {
+        JSONObject p = new JSONObject(r); String b = p.getString("b"); JSONArray k = p.getJSONArray("k"); String k0 = k.getString(0), k1 = k.getString(1); byte[] hs = MessageDigest.getInstance("SHA-256").digest((k0 + "." + k1).getBytes(U8)); StringBuilder q = new StringBuilder(); for (int i = 0; i < 12; i++) q.append(AB.charAt(hs[i] & 31)); String u = q.toString(), me = cfg.optString("me"); if (u.equals(me) || blocked(u)) return;
+        JSONObject o = new JSONObject(b); String t = o.optString("t"), id = o.optString("id"); long at = o.optLong("at"), now = System.currentTimeMillis(); JSONObject f = fr(u);
+        /* 先看是不是需要處理的，再花力氣驗簽章 */ boolean bc = tp.startsWith("bdojo/b/"); if (bc && (f == null || !tp.equals("bdojo/b/" + u))) return; if (!bc && !t.equals("dm") && !t.equals("fr") && !t.equals("re")) return; if (t.equals("dm") && f == null) return; if (!bc && seen.contains(id)) return;
+        if (!verify(un64(k0), tp + "\n" + b, un64(p.getString("s")))) return;
+        if (bc) { Long l = on.get(u); if (t.equals("x")) { on.remove(u); return; } if (!t.equals("p") || now - at > 300000) return; on.put(u, now); if (old && now - up0 < 15000 || l != null && now - l < 480000) return; Long w = told.get(u); if (w != null && now - w < 900000) return; told.put(u, now); tell("on", u, "", f.optString("n"), "上線了"); return; }
+        if (t.equals("fr")) { if (once(id)) tell("fr", u, "", clean(o.optString("n"), 10), "想加你好友"); return; }
+        if (t.equals("re")) { String pid = o.optString("pid"), rid = o.optString("rid"); if (!pid.startsWith(me) || !rid.startsWith(u) || now - at > 3 * 86400000L || !once(rid)) return; JSONArray sr = cfg.optJSONArray("sr"); if (sr != null) for (int i = 0; i < sr.length(); i++) if (rid.equals(sr.optString(i))) return; JSONObject T = cfg.optJSONObject("T"); String ti = T == null ? "" : T.optString(pid); tell("re", u, pid, clean(o.optString("n"), 10), ti.isEmpty() ? "回答了你的文章" : "回答了「" + ti + "」"); return; }
+        /* 好友訊息：解得開就顯示內容 */ if (!once(id)) return; String m = "傳來一則訊息", c = "dm"; try { JSONObject d = new JSONObject(new String(open(un64(k1), un64(o.getString("iv")), un64(o.getString("c"))), U8)); JSONObject rm = d.optJSONObject("rm"), md = d.optJSONObject("md"); if (now - d.optLong("at", now) > 14 * 86400000L) return; if (rm != null) { c = "inv"; JSONObject G = cfg.optJSONObject("G"); m = "邀你玩" + (G == null ? "一局" : G.optString(rm.optString("k"), "一局")); } else if (md != null) m = "傳來" + ("vid".equals(md.optString("k")) ? "一段影片" : "rec".equals(md.optString("k")) ? "一局對局" : "一張照片"); else m = clean(d.optString("x"), 80); } catch (Throwable e) { } tell(c, u, "", f.optString("n"), m);
+    }
+    /* 好友紀念日：每天早上九點之後看一次 */ void daily() { java.util.Calendar n = java.util.Calendar.getInstance(); String d = n.get(java.util.Calendar.YEAR) + "-" + n.get(java.util.Calendar.DAY_OF_YEAR); if (d.equals(day) || n.get(java.util.Calendar.HOUR_OF_DAY) < 9) return; day = d; keep(); JSONObject F = cfg.optJSONObject("F"); if (F == null) return; for (java.util.Iterator<String> i = F.keys(); i.hasNext(); ) { String u = i.next(); JSONObject f = F.optJSONObject(u); String t = mark(f.optLong("at"), n); if (t != null) tell("day", u, "", f.optString("n"), "今天是你們的" + t + "紀念日"); } }
+    static String mark(long at, java.util.Calendar n) { if (at <= 0) return null; java.util.Calendar a = java.util.Calendar.getInstance(); a.setTimeInMillis(at); int y = n.get(java.util.Calendar.YEAR) - a.get(java.util.Calendar.YEAR); if (y > 0 && n.get(java.util.Calendar.MONTH) == a.get(java.util.Calendar.MONTH) && n.get(java.util.Calendar.DAY_OF_MONTH) == a.get(java.util.Calendar.DAY_OF_MONTH)) return (y <= 10 ? String.valueOf("一二三四五六七八九十".charAt(y - 1)) : String.valueOf(y)) + "年好友"; java.util.Calendar x = (java.util.Calendar) a.clone(); x.add(java.util.Calendar.DAY_OF_YEAR, 99); return x.get(java.util.Calendar.YEAR) == n.get(java.util.Calendar.YEAR) && x.get(java.util.Calendar.DAY_OF_YEAR) == n.get(java.util.Calendar.DAY_OF_YEAR) ? "百日好友" : null; }
+
+    /* ---------- 密碼學 ---------- 和網頁的 WebCrypto 相容 */
+    static PublicKey pub(byte[] raw) throws Exception { if (raw.length != 65 || raw[0] != 4) throw new IOException("key"); byte[] d = Arrays.copyOf(SPKI, SPKI.length + 65); System.arraycopy(raw, 0, d, SPKI.length, 65); return KeyFactory.getInstance("EC").generatePublic(new X509EncodedKeySpec(d)); }
+    /* 簽章是 r‖s 各 32 位元組，Java 要的是 DER */ static byte[] der(byte[] s) { byte[] r = new BigInteger(1, Arrays.copyOf(s, 32)).toByteArray(), q = new BigInteger(1, Arrays.copyOfRange(s, 32, 64)).toByteArray(), o = new byte[6 + r.length + q.length]; o[0] = 0x30; o[1] = (byte) (4 + r.length + q.length); o[2] = 2; o[3] = (byte) r.length; System.arraycopy(r, 0, o, 4, r.length); o[4 + r.length] = 2; o[5 + r.length] = (byte) q.length; System.arraycopy(q, 0, o, 6 + r.length, q.length); return o; }
+    static boolean verify(byte[] raw, String m, byte[] s) throws Exception { if (s.length != 64) return false; Signature v = Signature.getInstance("SHA256withECDSA"); v.initVerify(pub(raw)); v.update(m.getBytes(U8)); return v.verify(der(s)); }
+    byte[] open(byte[] pk, byte[] iv, byte[] c) throws Exception { AlgorithmParameters a = AlgorithmParameters.getInstance("EC"); a.init(new ECGenParameterSpec("secp256r1")); PrivateKey k = KeyFactory.getInstance("EC").generatePrivate(new ECPrivateKeySpec(new BigInteger(1, un64(cfg.getString("dk"))), a.getParameterSpec(ECParameterSpec.class))); KeyAgreement g = KeyAgreement.getInstance("ECDH"); g.init(k); g.doPhase(pub(pk), true); Cipher z = Cipher.getInstance("AES/GCM/NoPadding"); z.init(Cipher.DECRYPT_MODE, new SecretKeySpec(g.generateSecret(), "AES"), new GCMParameterSpec(128, iv)); return z.doFinal(c); }
+}

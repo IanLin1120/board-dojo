@@ -64,7 +64,7 @@ var Upd = {
     catch (e) { toast('無法取得版本清單：' + e.message, 3500); this.releases(); } },
   install(url, v) {
     const self = this;
-    if (!this.native()) { openUrl(url); toast('已用瀏覽器開始下載，完成後點通知安裝（直接覆蓋安裝，資料會保留）', 4500); return; }
+    if (!this.native()) { openUrl(url); toast('開始下載了，完成後點通知安裝', 4500); return; }
     if (!NB.canInstall()) { this.pend = {url, v};
       this.dialog('需要允許安裝', '第一次在 App 內更新，需要允許「' + APP_NAME + '」安裝應用程式。按「前往設定」打開「允許來自這個來源的應用程式」，回到 App 後會自動繼續下載安裝。',
         [['前往設定', () => NB.askInstall()], ['改用瀏覽器下載', () => { self.pend = null; openUrl(url); }], ['取消', () => { self.pend = null; }]]); return; }

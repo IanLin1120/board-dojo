@@ -38,7 +38,7 @@ MO.cellP = c => { const L = MO.L; return c === 'hosp' && L.Q ? [L.Q, L.Qr] : [L.
 /* 舊的存檔：醫院格改成醫院門口 */
 { const m0 = MO.mount; MO.mount = async g => { if (g && g.T && !(g.rv >= 36)) { g.T.forEach(x => { if (x.t === 'hosp') Object.assign(x, {t: 'hx', n: '醫院門口', e: '🏥'}); }); if (!MO.rp && !g.net) g.rv = MOD.RV; } return m0(g); }; }
 /* 舊版規則錄的對局，照新規則重播會走樣，先提醒 */
-{ const rp = MO.replay; MO.replay = rec => { let v = 0; try { v = JSON.parse(rec.g0).rv || 0; } catch (e) {} if (rec && v !== MOD.RV) return toast('這一局是舊版規則錄的，新版規則不一樣，沒辦法照原樣重播', 4000); return rp(rec); }; }
+{ const rp = MO.replay; MO.replay = rec => { let v = 0; try { v = JSON.parse(rec.g0).rv || 0; } catch (e) {} if (rec && v !== MOD.RV) return toast('規則更新過，這一局不能回放', 4000); return rp(rec); }; }
 /* 線上：兩邊的規則版本要一樣，不然會各走各的 */
 { const bg = MN.begin; MN.begin = o => { let v = 0; try { v = JSON.parse(o.g0).rv || 0; } catch (e) {} if (v !== MOD.RV) { MN.leave(); if (MN.sh) MN.lob(); return toast('⚠️ 你和房主的 App 版本不同，請都更新到最新版再一起玩', 5000); } return bg(o); }; }
 /* ---------- 道具：記下買的時候花多少，失敗退那個價錢的一半（打折買的不會退超過） ---------- */

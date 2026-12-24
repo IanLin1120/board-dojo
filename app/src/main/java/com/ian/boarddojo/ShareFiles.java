@@ -21,7 +21,7 @@ public class ShareFiles extends ContentProvider {
     }
     @Override public boolean onCreate() { return true; }
     @Override public ParcelFileDescriptor openFile(Uri u, String mode) throws FileNotFoundException { return ParcelFileDescriptor.open(fileOf(u), ParcelFileDescriptor.MODE_READ_ONLY); }
-    @Override public String getType(Uri u) { String n = String.valueOf(u.getLastPathSegment()).toLowerCase(); return n.endsWith(".pdf") ? "application/pdf" : n.endsWith(".png") ? "image/png" : n.endsWith(".webp") ? "image/webp" : "image/jpeg"; }
+    @Override public String getType(Uri u) { String n = String.valueOf(u.getLastPathSegment()).toLowerCase(); return n.endsWith(".pdf") ? "application/pdf" : n.endsWith(".mp4") ? "video/mp4" : n.endsWith(".webm") ? "video/webm" : n.endsWith(".png") ? "image/png" : n.endsWith(".webp") ? "image/webp" : "image/jpeg"; }
     @Override public Cursor query(Uri u, String[] proj, String sel, String[] args, String sort) {
         try { File f = fileOf(u); MatrixCursor c = new MatrixCursor(new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}); c.addRow(new Object[]{f.getName(), f.length()}); return c; } catch (Exception e) { return null; }
     }

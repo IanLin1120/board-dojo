@@ -1,6 +1,6 @@
 """假裝在 iPhone 外殼裡：檢查設定頁文字、更新流程、震動、存檔、方向都有叫到外殼。ios.py"""
 import json; from h import App
-S=open('ios/App/nb.js',encoding='utf-8').read().replace('__LINK__','').replace('__VER__','3.19.0').replace('__PAD__','false')
+S=open('ios/App/nb.js',encoding='utf-8').read().replace('__LINK__','').replace('__VER__','3.20.0').replace('__PAD__','false')
 INI="window.__m=[];window.webkit={messageHandlers:{nb:{postMessage(x){__m.push(x)}}}};"+S
 R=[]
 def ok(n,v,x=''): R.append(bool(v)); print('✓' if v else '✗',n,x if not v or x else '',flush=True)
