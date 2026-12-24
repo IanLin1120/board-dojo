@@ -20,7 +20,7 @@ import java.util.List;
 
 /** App 沒開著的時候，留一條省電的連線等好友訊息；使用者自己在「通知」裡開啟 */
 public class NtfService extends Service {
-    static final String[][] CH = {{"dm", "好友訊息"}, {"inv", "邀我一起玩"}, {"on", "好友上線"}, {"re", "有人回答我的文章"}, {"fr", "好友邀請"}, {"day", "好友紀念日"}};
+    static final String[][] CH = {{"dm", "好友訊息"}, {"inv", "邀我一起玩"}, {"on", "好友上線"}, {"re", "有人回答我的文章"}, {"at", "有人回覆我的留言"}, {"jo", "我留言過的文章"}, {"fr", "好友邀請"}, {"day", "好友紀念日"}};
     NtfCore core; Thread th; ConnectivityManager.NetworkCallback nc; long lastNet;
     static SharedPreferences sp(Context c) { return c.getSharedPreferences("ntf", Context.MODE_PRIVATE); }
     static boolean allowed(Context c) { return Build.VERSION.SDK_INT < 33 || c.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED; }
