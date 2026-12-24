@@ -1,0 +1,247 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project ios/BoardDojo.xcodeproj -scheme BoardDojo -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO MARKETING_VERSION=3.22.0 CURRENT_PROJECT_VERSION=9 build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    CURRENT_PROJECT_VERSION = 9
+    MARKETING_VERSION = 3.22.0
+    SDKROOT = iphoneos18.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'BoardDojo' in project 'BoardDojo' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/board-dojo/board-dojo/ios/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 757ba5eefb6581435f7ab84f785adfe8
+Build description path: /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/XCBuildData/757ba5eefb6581435f7ab84f785adfe8.xcbuilddata
+CreateBuildDirectory /Users/runner/work/board-dojo/board-dojo/dd/Build/Products
+    cd /Users/runner/work/board-dojo/board-dojo/ios/BoardDojo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/board-dojo/board-dojo/dd/Build/Products
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /Users/runner/work/board-dojo/board-dojo/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/board-dojo/board-dojo/ios/BoardDojo.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /Users/runner/work/board-dojo/board-dojo/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/board-dojo/board-dojo/ios/BoardDojo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo-04e4af9d4032cd61fcf273c87323f705-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/board-dojo/board-dojo/ios/BoardDojo.xcodeproj
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo-04e4af9d4032cd61fcf273c87323f705-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/board-dojo/board-dojo/ios/BoardDojo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos
+    cd /Users/runner/work/board-dojo/board-dojo/ios/BoardDojo.xcodeproj
+    builtin-create-build-directory /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_const_extract_protocols.json (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.LinkFileList (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-OutputFileMap.json (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftFileList (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftConstValuesFileList (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.hmap (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.hmap
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyStaticMetadataFileList (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyMetadataFileList (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-project-headers.hmap (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-own-target-headers.hmap (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-generated-files.hmap (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-target-headers.hmap (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-non-framework-target-headers.hmap (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    write-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /bin/mkdir -p /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app
+
+MkDir /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/unthinned (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /bin/mkdir -p /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /bin/mkdir -p /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned
+
+CpResource /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/web /Users/runner/work/board-dojo/board-dojo/ios/web (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/board-dojo/board-dojo/ios/web /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app
+
+GenerateAssetSymbols /Users/runner/work/board-dojo/board-dojo/ios/App/Assets.xcassets (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/board-dojo/board-dojo/ios/App/Assets.xcassets --compile /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist --app-icon AppIcon --include-all-app-icons --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos --bundle-identifier com.ian.boarddojo --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/nb.js /Users/runner/work/board-dojo/board-dojo/ios/App/nb.js (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/board-dojo/board-dojo/ios/App/nb.js /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app
+
+CompileAssetCatalogVariant thinned /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app /Users/runner/work/board-dojo/board-dojo/ios/App/Assets.xcassets (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/board-dojo/board-dojo/ios/App/Assets.xcassets --compile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --include-all-app-icons --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver BoardDojo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name BoardDojo -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/board-dojo/board-dojo/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -F /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/board-dojo/board-dojo/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/board-dojo/board-dojo/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-generated-files.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-own-target-headers.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-project-headers.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-Swift.h -working-directory /Users/runner/work/board-dojo/board-dojo/ios -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ AppDelegate.swift,\ Haptics.swift,\ WebController.swift,\ WebStore.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/board-dojo/board-dojo/ios/App/AppDelegate.swift /Users/runner/work/board-dojo/board-dojo/ios/App/Haptics.swift /Users/runner/work/board-dojo/board-dojo/ios/App/WebController.swift /Users/runner/work/board-dojo/board-dojo/ios/App/WebStore.swift /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'BoardDojo' from project 'BoardDojo')
+
+CompileSwift normal arm64 (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    
+
+SwiftDriver\ Compilation BoardDojo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name BoardDojo -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/board-dojo/board-dojo/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -F /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/board-dojo/board-dojo/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/board-dojo/board-dojo/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-generated-files.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-own-target-headers.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-project-headers.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-Swift.h -working-directory /Users/runner/work/board-dojo/board-dojo/ios -no-emit-module-separately-wmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, Haptics.swift, WebController.swift, WebStore.swift, GeneratedAssetSymbols.swift (in target 'BoardDojo' from project 'BoardDojo')
+
+SwiftDriver\ Compilation\ Requirements BoardDojo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name BoardDojo -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios15.0 -g -module-cache-path /Users/runner/work/board-dojo/board-dojo/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -F /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/board-dojo/board-dojo/dd/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/board-dojo/board-dojo/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-generated-files.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-own-target-headers.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo-project-headers.hmap -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-Swift.h -working-directory /Users/runner/work/board-dojo/board-dojo/ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/BoardDojo-Swift.h /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-Swift.h (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo-Swift.h -o /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/DerivedSources/BoardDojo-Swift.h
+
+Copy /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftdoc (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftdoc /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftmodule (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftmodule /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.abi.json (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.abi.json /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftsourceinfo (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftsourceinfo /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/BoardDojo normal (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios15.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -F/Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos -filelist /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.swiftmodule -o /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/BoardDojo
+
+LinkAssetCatalog /Users/runner/work/board-dojo/board-dojo/ios/App/Assets.xcassets (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app --plist-output /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/AppIcon60x60@2x.png (in target 'BoardDojo' from project 'BoardDojo')
+note: Emplaced /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Assets.car (in target 'BoardDojo' from project 'BoardDojo')
+note: Emplaced /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/AppIcon76x76@2x~ipad.png (in target 'BoardDojo' from project 'BoardDojo')
+
+ProcessInfoPlistFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Info.plist /Users/runner/work/board-dojo/board-dojo/ios/App/Info.plist (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-infoPlistUtility /Users/runner/work/board-dojo/board-dojo/ios/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/BoardDojo --scan-folder /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Frameworks --scan-folder /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/PlugIns --scan-folder /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/SystemExtensions --scan-folder /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name BoardDojo --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 15.0 --bundle-identifier com.ian.boarddojo --output /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app --target-triple arm64-apple-ios15.0 --binary-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/BoardDojo --dependency-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo_dependency_info.dat --stringsdata-file /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftFileList --metadata-file-list /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/Objects-normal/arm64/BoardDojo.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 09:41:42.526 appintentsmetadataprocessor[2817:11792] Starting appintentsmetadataprocessor export
+2026-12-24 09:41:42.579 appintentsmetadataprocessor[2817:11792] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app.dSYM /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/BoardDojo (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/BoardDojo -o /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app.dSYM
+
+AppIntentsSSUTraining (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Info.plist --temp-dir-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/ssu --bundle-id com.ian.boarddojo --product-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app --extracted-metadata-path /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app/Metadata.appintents --metadata-file-list /Users/runner/work/board-dojo/board-dojo/dd/Build/Intermediates.noindex/BoardDojo.build/Release-iphoneos/BoardDojo.build/BoardDojo.DependencyMetadataFileList --archive-ssu-assets
+2026-12-24 09:41:42.783 appintentsnltrainingprocessor[2823:11846] Parsing options for appintentsnltrainingprocessor
+2026-12-24 09:41:42.787 appintentsnltrainingprocessor[2823:11846] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app
+
+Validate /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    builtin-validationUtility /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app (in target 'BoardDojo' from project 'BoardDojo')
+    cd /Users/runner/work/board-dojo/board-dojo/ios
+    /usr/bin/touch -c /Users/runner/work/board-dojo/board-dojo/dd/Build/Products/Release-iphoneos/BoardDojo.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'BoardDojo' from project 'BoardDojo')
+** BUILD SUCCEEDED **
+
