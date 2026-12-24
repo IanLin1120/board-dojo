@@ -495,3 +495,10 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 /* 各排卡片一樣高 */
 .rcG,.gPick,.moShop,.gmG,.optCards{grid-auto-rows:1fr}
 .rcG .rcN small{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all}@media (max-width:340px){.rcG .rcN small{font-size:.72rem;white-space:nowrap}.rcT{gap:.4rem}}
+
+/* 實景舞台：進場的標題卡和跳過鍵 */
+.gnCv{position:absolute;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:.35rem;background:#0d0a08;color:#fff3dc;opacity:0;transition:opacity .28s;pointer-events:auto;text-align:center;padding:1rem}
+.gnCv.on{opacity:1}.gnCv.go{opacity:0;transition:opacity .55s;pointer-events:none}.gnCv.lt{background:#fdf6e6}
+.gnCv b{font-size:min(2.6rem,11vw);font-weight:900;letter-spacing:.14em;text-indent:.14em;line-height:1.2}.gnCv small{font-size:1rem;font-weight:700;opacity:.78;max-width:18rem;line-height:1.5}
+.gnSk{position:absolute;right:calc(.9rem + env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));z-index:59;height:2.4rem;min-width:4.6rem;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,16,12,.42);color:#fff;font:inherit;font-weight:800;font-size:.9rem;opacity:0;transition:opacity .4s;pointer-events:none}
+.gnSk.on{opacity:.92;pointer-events:auto}
