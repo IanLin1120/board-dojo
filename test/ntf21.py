@@ -13,7 +13,7 @@ def until(x,js,ms=12000):
         if x.ev(js): return True
         x.wait(200)
     return False
-for x,n in ((a,'小明'),(b,'阿華'),(d,'小美')): x.ev("n=>{S.nick=n;S.lbOk=1;S.sound=false;S.voice=false;S.t3d=false;S.ntf={ask:1};saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
+for x,n in ((a,'小明'),(b,'阿華'),(d,'小美')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;S.ntf={ask:1};saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
 ua,ub,ud=[x.ev("LB.me") for x in (a,b,d)]
 for x,u in ((b,ub),(d,ud)): a.ev("u=>LB.add(u)",u); until(x,f"()=>LB.D.F['{ua}']"); x.tap('[data-ok]'); until(a,f"()=>(LB.D.F['{u}']||{{}}).st==='ok'")
 a.ev("()=>sheets.slice().forEach(s=>s.close())"); a.wait(400); a.ev("NTF.sheet()"); a.wait(500); a.tap('[data-k=bg]'); a.wait(1600); ok('打開時直接要背景權限',a.ev("window.__bat")==1); a.shot('nf1'); ok('狀態和缺的權限列出來',a.ev("document.querySelector('.nfS').textContent").startswith('正在接收') and a.ev("[...document.querySelectorAll('.nfW')].length")==2,a.ev("document.querySelector('.nfT').textContent"))

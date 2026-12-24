@@ -1,7 +1,7 @@
 """線上房間的「私人／公開」：每一種遊戲開房前能選、開好後能改；私人的房號不會出現在送到大廳的任何訊息裡"""
 import sys; from net import mk
 from PIL import Image
-FAKE="""()=>{window.__s=[];window.Room=(code,h)=>{const R={code,up:true,send(o){__s.push(['room',JSON.stringify(o)]);return Promise.resolve(true)},close(){}};setTimeout(()=>h.up(true),30);return R};S.lbOk=1;S.nick='阿房';
+FAKE="""()=>{window.__s=[];window.Room=(code,h)=>{const R={code,up:true,send(o){__s.push(['room',JSON.stringify(o)]);return Promise.resolve(true)},close(){}};setTimeout(()=>h.up(true),30);return R};S.lbOk=2;S.nick='阿房';
 LB.up=async()=>{LB.on=true;LB.sv=1;LB.me='ME';LB.D=LB.D||{F:{},B:{},M:{},un:{},out:[],k:[]}};LB.live=()=>true;LB.tx=async(t,o)=>{__s.push([t,JSON.stringify(o)]);return '{}'}}"""
 bad=0; I=[]
 def ok(n,c,x=''):

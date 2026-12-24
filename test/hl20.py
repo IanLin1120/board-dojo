@@ -2,7 +2,7 @@
 import sys,json,glob,time,base64
 from h import *
 KS=(sys.argv[1] if len(sys.argv)>1 else '').split(','); film='film' in sys.argv; bad=0
-a=App(356,732,scale=2); a.ev("(()=>{S.voice=false;S.sound=false;S.t3d=true;S.lbOk=1})()")
+a=App(356,732,scale=2); a.ev("(()=>{S.voice=false;S.sound=false;S.t3d=true;S.lbOk=2})()")
 for f in sorted(glob.glob('/tmp/recs/*.json')):
     c=json.load(open(f)); k=c['k']
     if KS!=[''] and k not in KS: continue

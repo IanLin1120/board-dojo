@@ -7,7 +7,7 @@ def w(x,j,t=20000):
     except Exception: return False
 T="sheets.map(s=>s===MO.me?'大富翁':s===PT.me?'牌桌':(s.el.querySelector('.shTitle')||{}).textContent||'?')"
 a=mk(); b=mk(a.p)
-for x,n,c in ((a,'因因','wu'),(b,'小美','wu')): x.ev("([n,c])=>{S.nick=n;S.lbOk=1;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:10,np:4,sr:1,cs:[c,'jie','niu','man'],veh:'cloud'};S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS()}",[n,c]); x.ev("LB.open2('room')")
+for x,n,c in ((a,'因因','wu'),(b,'小美','wu')): x.ev("([n,c])=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:10,np:4,sr:1,cs:[c,'jie','niu','man'],veh:'cloud'};S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS()}",[n,c]); x.ev("LB.open2('room')")
 ok('看到彼此',w(a,"Object.keys(LB.P).length>0") and w(b,"Object.keys(LB.P).length>0"))
 # 加好友
 b.ev("()=>{const u=Object.keys(LB.P)[0],p=LB.P[u];LB.add(u,p.n,p.c,p.k);0}"); ok('加好友',w(a,"Object.values(LB.D.F).some(f=>f.st==='in')")); a.ev("()=>{const [u,F]=Object.entries(LB.D.F)[0];LB.join(u,F.n,F);0}"); ok('成為好友',w(b,"Object.values(LB.D.F).some(f=>f.st==='ok')"))

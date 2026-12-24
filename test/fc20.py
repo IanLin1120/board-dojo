@@ -4,7 +4,7 @@ from h import *
 bad=0
 def ok(n,c,x=''):
     global bad; print(('✅' if c else '❌')+' '+n,'' if c else x,flush=True); bad+=not c
-a=App(356,732,scale=2); a.ev("(()=>{S.voice=false;S.sound=false;S.lbOk=1;S.nick='小明'})()")
+a=App(356,732,scale=2); a.ev("(()=>{S.voice=false;S.sound=false;S.lbOk=2;S.nick='小明'})()")
 for f in sorted(glob.glob('/tmp/recs/*.json')):
     c=json.load(open(f)); c['id']='pt_'+c['k']; c['t']=int(time.time()*1000)-3600000; a.ev("async c=>{c.nm=[0,1,2,3].map(i=>c.nm[i]||CAST[i].n);await IDB.put('kv','ptr:'+c.id,await REC.pack(c));DB.ptr=[{id:c.id,k:c.k,t:c.t,n:c.F.length,net:0,lv:c.lv,w:c.r.w,d:c.r.d?c.r.d[0]:0,nm:c.nm},...REC.list()]}",c)
 a.ev("async()=>{await LB.load();const D=864e5;LB.D.F={AAAABBBBCCCC:{n:'阿華',c:'gin',st:'ok',at:Date.now()-99*D,pl:23},AAAABBBBDDDD:{n:'小美',c:'yue',st:'ok',at:new Date(new Date().setFullYear(new Date().getFullYear()-1)).getTime(),pl:180}};LB.D.M={AAAABBBBCCCC:Array.from({length:57},(_,i)=>({id:i+'',x:'a',at:1}))}}")

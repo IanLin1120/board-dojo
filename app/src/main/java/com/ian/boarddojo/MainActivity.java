@@ -224,6 +224,8 @@ public class MainActivity extends Activity {
                     done.countDown(); } });
                 done.await(3, java.util.concurrent.TimeUnit.SECONDS); return res[0];
             } catch (Throwable t) { return "fail"; } }
+        /** 這支手機在本 App 裡的代號（系統給每個 App 的都不一樣，再打亂一次，查不出是哪支手機）；停權用 */
+        @JavascriptInterface public String dev() { try { byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(("bdojo-dev|" + Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID)).getBytes("UTF-8")); StringBuilder b = new StringBuilder(); for (int i = 0; i < 8; i++) b.append(String.format("%02x", h[i] & 255)); return b.toString(); } catch (Throwable t) { return ""; } }
         @JavascriptInterface public String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; } }
         @JavascriptInterface public void openUrl(final String url) { runOnUiThread(new Runnable() { public void run() { openExternal(url); } }); }
         @JavascriptInterface public boolean canInstall() { return getPackageManager().canRequestPackageInstalls(); }

@@ -6,7 +6,7 @@
   var ask = function (f) { try { return window.prompt('__nb__', f) || ''; } catch (e) { return ''; } };
   var sv = '', lk = '__LINK__';
   window.NB = {
-    os: 'ios', version: function () { return '__VER__'; }, pad: __PAD__,
+    os: 'ios', version: function () { return '__VER__'; }, pad: __PAD__, dev: function () { return '__DEV__'; },
     vibrate: function (ms) { p('vib', ms, 0); }, vibrate2: function (ms, a) { p('vib', ms, a); },
     say: function (t, pi, r, v) { p('say', String(t), +pi || 1, +r || 1, v == null ? 1 : +v); }, hush: function () { p('hush'); },
     orient: function (m) { p('orient', m | 0); }, keepOn: function (n) { p('keepOn', n | 0); }, setBars: function (c, l) { p('bars', String(c), !!l); },

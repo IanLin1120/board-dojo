@@ -1,6 +1,6 @@
 """大廳能容納多少人：造 N 個假身分，量收訊息、驗章、重畫畫面要多久，和每秒流量。cap.py"""
 from h import App
-a=App(356,732,scale=1); a.ev("()=>{S.nick='因因';S.lbOk=1;S.sound=false;S.voice=false;saveS();window.Mqtt0=Mqtt;0}")
+a=App(356,732,scale=1); a.ev("()=>{S.nick='因因';S.lbOk=2;S.sound=false;S.voice=false;saveS();window.Mqtt0=Mqtt;0}")
 a.ev("async()=>{await LB.load();LB.on=true;LB.C=[{up:true,M:{send(){return true},close(){}}}];0}"); a.ev("()=>{LB.open2('room');0}"); a.wait(800); a.ev("()=>{LB.C=[{up:true,M:{send(){return true},close(){}}}];0}")
 J="""async N=>{const X=crypto.subtle,A={name:'ECDSA',namedCurve:'P-256'},B={name:'ECDH',namedCurve:'P-256'},L=window.__L=window.__L||[];
 while(L.length<N){const a=await X.generateKey(A,true,['sign','verify']),b=await X.generateKey(B,true,['deriveKey']);L.push({s:a.privateKey,k:[b64.e(await X.exportKey('raw',a.publicKey)),b64.e(await X.exportKey('raw',b.publicKey))]})}

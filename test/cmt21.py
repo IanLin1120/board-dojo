@@ -16,7 +16,7 @@ def until(x,js,ms=12000):
         if x.ev(js): return True
         x.wait(200)
     return False
-for x,n,c in ((a,'小明','man'),(b,'阿華','gin'),(d,'小美','mi')): x.ev("([n,c])=>{S.nick=n;S.lbOk=1;S.sound=false;S.voice=false;S.t3d=false;S.cast=[c,'jiao','yue','man'];S.ntf={ask:1};saveS();LB.open2('fo')}",[n,c]); x.wait(300)
+for x,n,c in ((a,'小明','man'),(b,'阿華','gin'),(d,'小美','mi')): x.ev("([n,c])=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;S.cast=[c,'jiao','yue','man'];S.ntf={ask:1};saveS();LB.open2('fo')}",[n,c]); x.wait(300)
 for x in (a,b,d): ok('連上大廳',until(x,"()=>LB.sv>0"))
 a.ev("async()=>{await FO.open();FO.write({g:'go',k:'ask',ti:'這塊怎麼活'})}"); a.wait(900); a.ev("()=>sheets[sheets.length-1].foot.querySelector('.btn').click()"); ok('小明發文',until(b,"()=>Object.keys(FO.P).length===1"))
 def say(x,t): x.ev("t=>{const i=sheets[sheets.length-1].body.querySelector('.lbI input');i.value=t;i.closest('form').requestSubmit()}",t); x.wait(500)
@@ -32,7 +32,7 @@ ok('阿華沒開文章也收到',until(b,"()=>NT.L().some(e=>e.k==='at')"),b.ev(
 ok('小明也收到（是他的文章）',until(a,"()=>NT.L().filter(e=>e.k==='re').length===7"),a.ev("[NT.L().length,Object.values(FO.R)[0]&&Object.keys(Object.values(FO.R)[0]).length,LB.live(),FO.on,LB.rate]"))
 d.ev("()=>document.querySelector('[data-ry]').click()"); d.wait(200); ok('「回覆」按鈕也可以',not d.ev("document.querySelector('.foTo').hidden")); d.ev("()=>document.querySelector('.foTo [data-a=nt]').click()"); ok('可以取消回覆',d.ev("document.querySelector('.foTo').hidden")); say(d,'大家覺得呢？'); ok('一般留言：阿華收到「也在…留言」',until(b,"()=>NT.L().some(e=>e.k==='jo')"),b.ev("NT.L()"))
 # 通知欄
-b.ev("()=>{document.querySelectorAll('.lbP').forEach(e=>e.remove());LB.open2('room')}"); b.wait(900); ok('鈴鐺有數字',b.ev("document.querySelector('.ntB em').textContent")=='2',b.ev("document.querySelector('.ntB em').textContent")); b.shot('cm4'); b.tap('.ntB'); b.wait(700); ok('列出兩則',b.ev("[...document.querySelectorAll('.ntI')].map(e=>e.textContent)")and b.ev("document.querySelectorAll('.ntI.un').length")==2); b.shot('cm5')
+b.ev("()=>{document.querySelectorAll('.lbP').forEach(e=>e.remove());LB.open2('room')}"); b.wait(900); ok('鈴鐺有數字',b.ev("document.querySelector('.ntBl em').textContent")=='2',b.ev("document.querySelector('.ntBl em').textContent")); b.shot('cm4'); b.tap('.ntBl'); b.wait(700); ok('列出兩則',b.ev("[...document.querySelectorAll('.ntI')].map(e=>e.textContent)")and b.ev("document.querySelectorAll('.ntI.un').length")==2); b.shot('cm5')
 fit=b.ev("()=>{const B=sheets[sheets.length-1].body;return [B.scrollWidth<=B.clientWidth+1,[...B.querySelectorAll('.ntX>span,.ntA b,.btn')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)]}"); ok('字放得下',fit==[True,[]],fit)
 b.ev("()=>document.querySelectorAll('.ntI')[1].click()"); b.wait(1500); v=b.ev("()=>{const e=document.querySelector('.foCm.hit');if(!e)return null;const r=e.getBoundingClientRect();return [e.textContent,r.top>0&&r.bottom<innerHeight]}"); ok('點通知跳到那一句',v and '會被點死耶' in v[0] and v[1],v); b.shot('cm6')
 b.ev("()=>document.querySelector('.foCm.hit .foQt').click()"); b.wait(900); v=b.ev("()=>{const e=document.querySelector('.foCm.hit');return e&&e.textContent}"); ok('點引用跳回原留言',v and '先扳再立' in v,v); b.ev("()=>{sheets[sheets.length-1].close()}"); b.wait(400); ok('看過就不亮了',b.ev("document.querySelectorAll('.ntI.un').length")==0 and b.ev("NT.n()")==0)

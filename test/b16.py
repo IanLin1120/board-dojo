@@ -11,7 +11,7 @@ def w(x,j,ms=15000):
         x.wait(150)
     return False
 a=mk(); b=mk(p=a.p); c=mk(p=a.p); d=mk(p=a.p); N=dict(zip('abcd',(a,b,c,d)))
-for x,n in zip((a,b,c,d),('阿明','小美','老王','婷婷')): x.ev("n=>{S.nick=n;S.ptSp='fast';S.voice=false;S.ptLim=0;S.t3d=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptO={te:{lim:1,bb:20}};S.lbOk=1;saveS();window.__AU=()=>{clearInterval(window.__au);window.__au=setInterval(()=>{const v=PT.v;if(PT.k==='te'&&v&&v.act&&!PT.sent&&!PT.done)PT.do({m:'C'})},150)};__AU()}",n)
+for x,n in zip((a,b,c,d),('阿明','小美','老王','婷婷')): x.ev("n=>{S.nick=n;S.ptSp='fast';S.voice=false;S.ptLim=0;S.t3d=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptO={te:{lim:1,bb:20}};S.lbOk=2;saveS();window.__AU=()=>{clearInterval(window.__au);window.__au=setInterval(()=>{const v=PT.v;if(PT.k==='te'&&v&&v.act&&!PT.sent&&!PT.done)PT.do({m:'C'})},150)};__AU()}",n)
 a.ev("NET.lobby('te')"); a.wait(300); a.tap('[data-a=host]'); ok('開房間',w(a,"NET.R&&NET.up",30000)); code=a.ev("NET.R.code")
 for x in (b,c): x.ev("c=>NET.lobby('te',{join:c})",code)
 ok('三個人入座',w(a,"TN.count()===3")); a.tap('[data-a=go]'); ok('都進桌',all(w(x,"PT.el&&PT.k==='te'&&PT.v") for x in (a,b,c))); ok('起始籌碼一樣',all(x.ev("PT.net.sc.every(z=>z===8000)") for x in (a,b,c)),[x.ev("PT.net.sc") for x in (a,b,c)])

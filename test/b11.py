@@ -9,7 +9,7 @@ NBX='''window.__sf=[];NB.link=()=>{const x=window.__lk||"";window.__lk="";return
 a=mk(init=NBX); 
 P="[['https://ianlin1120.github.io/board-dojo/?room=1K7QMX&g=b2','1K7QMX'],['boarddojo://room/1K7QMX?g=b2','1K7QMX'],['1k7qmx','1K7QMX'],['?room=2ABCDE&openExternalBrowser=1','2ABCDE'],['https://evil.com/x',null],['hello',null],['?room=<script>',null]]"
 ok('連結與房號解析',a.ev(P+".every(([t,r])=>(INV.parse(t)||{}).room==r)"))
-a.ev("S.nick='阿明';S.lbOk=1;S.cast=['bao','man','gin','mi']"); a.ev("NET.lobby('b2',{})"); a.wait(300); a.tap('[data-a=host]'); ok('等待畫面有 QR Code',w(a,"document.querySelector('#ntQ canvas')")); code=a.ev("NET.R.code"); a.wait(500); a.shot('i1')
+a.ev("S.nick='阿明';S.lbOk=2;S.cast=['bao','man','gin','mi']"); a.ev("NET.lobby('b2',{})"); a.wait(300); a.tap('[data-a=host]'); ok('等待畫面有 QR Code',w(a,"document.querySelector('#ntQ canvas')")); code=a.ev("NET.R.code"); a.wait(500); a.shot('i1')
 D="""async c=>{const x=c.getContext('2d').getImageData(0,0,c.width,c.height);return (jsQR(x.data,c.width,c.height)||{}).data}"""
 ok('小 QR 掃得到',code in (a.ev("("+D+")(document.querySelector('#ntQ canvas'))") or ''))
 a.tap('[data-a=card]'); ok('邀請卡畫好',w(a,"document.querySelector('.ivC img')",60000)); a.wait(500); a.shot('i2'); png=a.ev("document.querySelector('.ivC img').src").split(',')[1]; open('/tmp/card.png','wb').write(base64.b64decode(png))
@@ -26,7 +26,7 @@ for g,c in (('go',"INV.room('1K7QMX','go')"),('xq',"INV.room('2ABCDE','xq')"),('
 def cam(size,name):
     f=Image.new('RGB',(1280,720),(120,110,100)); q=im.crop((190,735,890,1435)).resize((size,size)); f.paste(q,(640-size//2,360-size//2)); f.save(name+'.png'); subprocess.run(['ffmpeg','-y','-loglevel','error','-loop','1','-i',name+'.png','-t','2','-r','10','-pix_fmt','yuvj420p',name+'.mjpeg'])
 cam(420,'/tmp/cam')
-b=mk(a.p,init=NBX,args=['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture=/tmp/cam.mjpeg']); b.c.grant_permissions(['camera']); b.ev("S.nick='小美';S.lbOk=1;S.voice=false;window.__h=SCAN.hit;SCAN.hit=()=>false")
+b=mk(a.p,init=NBX,args=['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream','--use-file-for-fake-video-capture=/tmp/cam.mjpeg']); b.c.grant_permissions(['camera']); b.ev("S.nick='小美';S.lbOk=2;S.voice=false;window.__h=SCAN.hit;SCAN.hit=()=>false")
 b.ev("NET.lobby('go',{})"); b.wait(300); b.shot('i5'); b.tap('[data-a=scan]'); ok('相機開起來',w(b,"SCAN.st&&document.querySelector('.scV video').videoWidth>0")); ok('預設 1 倍',w(b,"SCAN.z===1&&document.querySelector('.scZ>b').textContent==='1.0×'")); b.wait(600); b.shot('i3')
 b.tap('[data-z="2"]'); ok('按鈕調倍率',b.ev("SCAN.z===2")); b.ev("()=>{const r=document.querySelector('.scZ input');r.value=100;r.dispatchEvent(new Event('input'))}"); ok('拉桿調到最大',b.ev("Math.abs(SCAN.z-SCAN.hi)<.01")); b.ev("SCAN.zoom(99)"); ok('不會超過上限',b.ev("SCAN.z===SCAN.hi"))
 b.pg.locator('.scV').click(position={'x':80,'y':200}); ok('點畫面對焦有提示框',b.ev("document.querySelector('.scR').classList.contains('on')")); b.ev("SCAN.zoom(1);SCAN.hit=window.__h")

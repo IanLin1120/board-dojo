@@ -11,7 +11,7 @@ GOOD=['吃你的馬','炮打中兵','操作很順','幹嘛不下','幹掉他的�
 x=a.ev("L=>L.filter(t=>!SAFE.bad(t))",BAD); ok(f'髒話 {len(BAD)} 句全部擋下',x==[]); print(x if x else '')
 x=a.ev("L=>L.filter(t=>SAFE.bad(t)||SAFE.contact(t))",GOOD); ok(f'正常用語 {len(GOOD)} 句不誤擋',x==[]); print(x if x else '')
 x=a.ev("L=>L.filter(t=>!SAFE.contact(t))",['http://a.b','www.abc.com','0912345678','0 9 1 2 - 345 678','零九一二三四五六七八','加我賴','加line','line id: abc123','ig: foo_bar','abc.com.tw']); ok('聯絡方式擋下',x==[]); print(x if x else '')
-for x,n in ((a,'阿明'),(b,'小美'),(c,'老王'),(d,'路人')): x.ev("n=>{S.nick=n;S.lbOk=1;S.voice=false;S.ptSeen={b2:1,om:1,s7:1,mj:1,bj:1,dk:1,lb:1,xm:1,n9:1,ht:1,cc:1};S.ptSp='fast';saveS()}",n)
+for x,n in ((a,'阿明'),(b,'小美'),(c,'老王'),(d,'路人')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.ptSeen={b2:1,om:1,s7:1,mj:1,bj:1,dk:1,lb:1,xm:1,n9:1,ht:1,cc:1};S.ptSp='fast';saveS()}",n)
 b.ev("LB.open()"); c.ev("LB.open()"); ok('看到彼此在線',w(b,"Object.values(LB.P).some(p=>p.n==='老王')") and w(c,"Object.values(LB.P).some(p=>p.n==='小美')"))
 b.ev("LB.tab='chat';LB.ui()"); b.pg.fill('.lbI input','大家好'); b.tap('.lbI .btn'); ok('聊天送得到',w(c,"LB.H.some(h=>h.x==='大家好'&&h.n==='小美')"))
 b.wait(1000); b.pg.fill('.lbI input','你這智障'); b.tap('.lbI .btn'); b.wait(500); ok('髒話送不出去',b.ev("LB.H.length===1")and c.ev("LB.H.length===1"))

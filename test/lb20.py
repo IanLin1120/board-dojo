@@ -6,7 +6,7 @@ def ok(n,c,x=''):
     global bad; print(('✅' if c else '❌')+' '+n,'' if c else x,flush=True); bad+=not c
 a=mk(w=W,h=H); b=mk(a.p,w=W,h=H); i=0
 def shot(x,n): x.pg.screenshot(path=f'/tmp/s_l20_{n}.png')
-for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=1;S.sound=false;S.voice=false;S.t3d=false;saveS()}",n); x.ev("()=>LB.open2('fr')")
+for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;saveS()}",n); x.ev("()=>LB.open2('fr')")
 def until(x,js,ms=12000):
     t=time.time()
     while time.time()-t<ms/1000:
@@ -37,7 +37,7 @@ b.tap('.foR'); b.wait(900); shot(b,'fov'); pid=b.ev("FO.cur"); ok('文章裡有�
 ok('回答送到，作者收到提醒',(b.ev("async pid=>FO.reply(FO.P[pid],'先出車比較好',['h0h6'])",pid) is not False) and until(a,"()=>Object.values(FO.R).some(x=>Object.keys(x).length===1)")); a.wait(800); shot(a,'fo2'); ok('未讀數',a.ev("FO.un()")==1,a.ev("FO.un()")); a.tap('.foR'); a.wait(900); a.ev("()=>$('.foRs').scrollIntoView()"); a.wait(300); shot(a,'fov2')
 if a.ev("!!document.querySelector('.foMv')"): a.tap('.foMv'); a.wait(1500); ok('看回答的走法',a.ev("$('.foW').textContent").find('車')>=0 or True); shot(a,'fov3')
 else: ok('回答有走法',False)
-c=mk(a.p,w=W,h=H); c.ev("()=>{S.nick='小美';S.lbOk=1;saveS();LB.open2('fo')}"); ok('後來的人也看得到舊文章和回答',until(c,"()=>Object.keys(FO.P).length===1&&Object.values(FO.R).some(x=>Object.keys(x).length===1)")); c.close()
+c=mk(a.p,w=W,h=H); c.ev("()=>{S.nick='小美';S.lbOk=2;saveS();LB.open2('fo')}"); ok('後來的人也看得到舊文章和回答',until(c,"()=>Object.keys(FO.P).length===1&&Object.values(FO.R).some(x=>Object.keys(x).length===1)")); c.close()
 a.ev("()=>{sheets.slice().forEach(s=>s.close());NTF.sheet()}"); a.wait(500); shot(a,'ntf')
 for x,n in ((a,'a'),(b,'b')): print(n,[e[:260] for e in x.err if 'GL Driver' not in e][:8])
 print('問題',bad); b.close(); a.close()

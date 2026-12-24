@@ -25,6 +25,7 @@
 | QR Code Generator for JavaScript（產生 QR Code，包在網頁介面裡） | — | MIT | https://github.com/kazuhikoarase/qrcode-generator |
 | three.js（3D 繪圖，包在網頁介面裡） | r170 | MIT | https://github.com/mrdoob/three.js |
 | mp4-muxer（在手機上把高光短片包成 MP4，包在網頁介面裡） | 5.2.2 | MIT | https://github.com/Vanilagy/mp4-muxer |
+| NSFWJS（色情圖片檢查的模型權重 web/nsfw.bin，由 tools/nsfw/pack.js 轉檔；運算程式 tools/nsfw/nsfw.c 為本專案自製） | 4.3.0，mobilenet_v2 | MIT，全文見 web/nsfw-LICENSE.txt | https://github.com/infinitered/nsfwjs |
 | Lucide 圖示（介面的線條圖示，取一部分做成字型 web/icon.woff2.b64） | 1.95.0 | ISC，全文見 web/icon-LICENSE.txt | https://github.com/lucide-icons/lucide |
 
 GPL-3.0 全文：https://www.gnu.org/licenses/gpl-3.0.txt

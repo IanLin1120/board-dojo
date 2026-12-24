@@ -2,7 +2,7 @@
    大富翁 v3.21（平衡）：加蓋級數放寬、連續落後的救濟、遙遙領先要讓地、世界末日更早更常來、天神惡魔看貧富出手
    數字用 test/sim62.py 模擬幾百局調出來的。關掉「翻身規則」時，救濟、讓地、末日前送房都不會發生
    ============================================================ */
-MOD.RV = 48;
+MOD.RV = 49;
 /* ---------- 能蓋幾級 ---------- 第 1 圈只能買地；第 2、3 圈最多 1 級；第 4 圈起 2 級；第 7、9 圈起 3、4 級。買地時和踩到自己的地都一樣 */
 MOD.CAP = [[2, 1], [4, 2], [7, 3], [9, 4]];
 MOD.upCap = MOD.ownCap = p => { const L = (p.laps || 0) + 1; let c = 0; MOD.CAP.forEach(([a, n]) => { if (L >= a) c = n; }); return c; };
@@ -11,7 +11,7 @@ MOD.capTx = p => { const g = MO.g, L = (p.laps || 0) + 1, e = MOD.CAP.find(x => 
 MOD.forceC = x => Math.round(MOD.value(x) * .65 / 50) * 50;
 
 /* ---------- 遙遙落後：資產不到第一名的一半 ---------- */
-MOD.BQ = {on: 1, n: 5, far: .5, off: .7, give: 1 / 3, pay: .5, cash: .5, back: .25, dmFar: .5};
+MOD.BQ = {on: 1, n: 2, far: .5, off: .7, give: 1 / 3, pay: .5, cash: .5, back: .25, dmFar: .5};
 MOD.gapQ = g => { const L = MOD.rich(g).filter(q => !q.out), T = L[0], P = L[L.length - 1]; if (L.length < 2 || !g.o.catch || !MOD.BQ.on) return null; const a = MOD.worth(g, T), b = Math.max(0, MOD.worth(g, P)); return b < a * MOD.BQ.far ? {L, T, P, a, b} : null; };
 /* 每次有人走完就記一次：從某人開始遙遙落後（或領先）那一刻起，每個人各擲了幾次。被關、住院、被抓走的那幾次不算；中間追到第一名的七成以上才重新算（只差一點點不算追上） */
 MOD.balTick = (g, key, on, p, moved, L) => { const B = g.bal = g.bal || {}; if (!on) { delete B[key]; return false; } const c = B[key] = B[key] || {}; if (moved) c[p.i] = (c[p.i] || 0) + 1; return L.every(x => (c[x.i] || 0) >= MOD.BQ.n); };

@@ -2,8 +2,14 @@ import AVFoundation
 import Photos
 import UIKit
 import WebKit
+import CryptoKit
 
 final class WebController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
+    /// 這支裝置在本 App 裡的代號（打亂過，查不出是哪一支）；停權用
+    static let dev: String = {
+        guard let id = UIDevice.current.identifierForVendor?.uuidString else { return "" }
+        return SHA256.hash(data: Data(("bdojo-dev|" + id).utf8)).prefix(8).map { String(format: "%02x", $0) }.joined()
+    }()
     let haptics = Haptics()
     private let store = WebStore()
     private var web: WKWebView!
@@ -53,7 +59,7 @@ final class WebController: UIViewController, WKScriptMessageHandler, WKNavigatio
     private func shim() -> String {
         guard let u = Bundle.main.url(forResource: "nb", withExtension: "js"), let s = try? String(contentsOf: u, encoding: .utf8) else { return "" }
         let l = link.replacingOccurrences(of: "\\", with: "").replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "\n", with: "")
-        return s.replacingOccurrences(of: "__LINK__", with: l).replacingOccurrences(of: "__VER__", with: store.shell).replacingOccurrences(of: "__PAD__", with: UIDevice.current.userInterfaceIdiom == .pad ? "true" : "false")
+        return s.replacingOccurrences(of: "__LINK__", with: l).replacingOccurrences(of: "__VER__", with: store.shell).replacingOccurrences(of: "__DEV__", with: WebController.dev).replacingOccurrences(of: "__PAD__", with: UIDevice.current.userInterfaceIdiom == .pad ? "true" : "false")
     }
     private func load() { loadedAt = Date(); web.load(URLRequest(url: WebStore.home)); waitReady(0) }
 

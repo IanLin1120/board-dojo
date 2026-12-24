@@ -1,7 +1,7 @@
 """大富翁高光：自動玩一局 → 有沒有記到、跳到那一刻回放結果一不一樣、短片。hm20.py [地圖] [圈數]"""
 from vt import *; import sys,time,base64
 mp=sys.argv[1] if len(sys.argv)>1 else 'jp'; lap=int(sys.argv[2]) if len(sys.argv)>2 else 5
-a=VA(scale=.6); a.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;S.nxSec='0';S.moSp='fast';S.lbOk=1;0")
+a=VA(scale=.6); a.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;S.nxSec='0';S.moSp='fast';S.lbOk=2;0")
 a.ev("([m,l])=>{MO.start({map:m,lap:l,dice:2,np:4,lv:3,catch:1,bz:38,sh:'star'})}",[mp,lap]); a.wait(6000); a.on(); a.ev("{const b=Date.now()-__T.t;Date.now=()=>Math.round(b+__T.t)};HM.pic=x=>{window.__pc=(window.__pc||0)+1;if(window.__pc%3)return;__T.r0(MO.Z.s,MO.Z.cam);const c=MO.Z.r.domElement,w=432,h=540,z=Math.max(w/c.width,h/c.height),o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,(w-c.width*z)/2,(h-c.height*z)/2,c.width*z,c.height*z);x.im=o.toDataURL('image/jpeg',.74)};0")
 t0=time.time(); AF="()=>{MO.afk=1;if(MO.rq){const q=MO.rq;MO.rq=null;q.res({aim:0,acc:0})}}"
 while time.time()-t0<200:

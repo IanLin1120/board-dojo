@@ -42,7 +42,7 @@ def tcp(port=0):
             c,_=S.accept(); threading.Thread(target=one,args=(c,),daemon=True).start()
     threading.Thread(target=loop,daemon=True).start(); return S.getsockname()[1]
 a=mk(init='window.__cfg=null;setInterval(()=>{if(window.NB&&!NB.ntf){NB.ntf=c=>{window.__cfg=c};NB.ntfAsk=()=>true;NB.ntfOk=()=>true;NB.ntfShow=(...x)=>{(window.__ns=window.__ns||[]).push(x)};NB.ntfGo=()=>""}},1);'); b=mk(a.p)
-for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=1;S.sound=false;S.voice=false;S.t3d=false;saveS();LB.open2('fr')}",n)
+for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;saveS();LB.open2('fr')}",n)
 def until(x,js,ms=12000):
     t=time.time()
     while time.time()-t<ms/1000:
@@ -60,7 +60,7 @@ b.ev("u=>{LB.sent=[];LB.queue(u,{t:'dm',x:'',rm:{c:'3ABCDE',k:'mo',n:1,m:4,s:0,s
 b.ev("u=>{LB.sent=[];LB.queue(u,{t:'dm',x:'你這個白癡'})}",ua); b.wait(1500); ok('髒話隱藏',any('已隱藏' in l for l in O))
 b.ev("async()=>{const p=Object.values(FO.P)[0];await FO.reply(p,'先點這裡',null)}"); b.wait(1500); ok('文章有人回答',any('|re|' in l and '這塊怎麼活' in l for l in O))
 n=len([l for l in O if '|on|' in l]); b.ev("()=>LB.down()"); b.wait(1200); b.ev("()=>LB.up()"); b.wait(4000); ok('好友上線',len([l for l in O if '|on|' in l])==n+1,O)
-d=mk(a.p); d.ev("()=>{S.nick='小美';S.lbOk=1;saveS();LB.open2('fr')}"); until(d,"()=>LB.sv>0"); d.ev("u=>LB.add(u)",ua); d.wait(1500); ok('陌生人加好友',any('|fr|' in l and '小美' in l for l in O)); d.close()
+d=mk(a.p); d.ev("()=>{S.nick='小美';S.lbOk=2;saveS();LB.open2('fr')}"); until(d,"()=>LB.sv>0"); d.ev("u=>LB.add(u)",ua); d.wait(1500); ok('陌生人加好友',any('|fr|' in l and '小美' in l for l in O)); d.close()
 b.wait(1500); m=[l for l in O if l.startswith('通知|dm')]; ok('同一則不重複通知',len(m)==len(set(m))==2,m); P.wait(40); ok('有心跳、沒斷線',O.count('連線 true')==1,O)
 a.ev("()=>LB.up()"); ok('回到 App 收到全部訊息',until(a,f"()=>(LB.D.M['{ub}']||[]).length===3",15000),a.ev(f"()=>LB.D.M['{ub}']")); a.wait(1500); ok('寄放的已經清掉',not any(b'bdojo/m/'+ua.encode() in t for t in RET),[t for t in RET if b'/m/' in t])
 for x,n in ((a,'a'),(b,'b')): print(n,[e[:260] for e in x.err if 'GL Driver' not in e][:8])

@@ -11,7 +11,7 @@ def w(x,j,ms=15000):
         x.wait(150)
     return False
 a=mk(); b=mk(p=a.p); d=mk(p=a.p); A=(a,b,d)
-for x,n in zip(A,('阿明','小美','老王')): x.ev("n=>{S.nick=n;S.ptSp='fast';S.voice=false;S.drop='single';S.ptLim=0;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptO={gm:{gr:'renju',op:'sw1',sz:15}};S.lbOk=1;saveS()}",n)
+for x,n in zip(A,('阿明','小美','老王')): x.ev("n=>{S.nick=n;S.ptSp='fast';S.voice=false;S.drop='single';S.ptLim=0;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptO={gm:{gr:'renju',op:'sw1',sz:15}};S.lbOk=2;saveS()}",n)
 for x in A: x.ev("()=>{LB.up()}")
 a.ev("NET.lobby('gm',{pub:1})"); a.wait(400); a.shot('n1'); a.tap('[data-a=host]'); ok('開房間',w(a,"NET.R&&NET.up&&NET.pub",30000)); ok('大廳看得到',w(b,"Object.values(LB.P).some(p=>p.rm&&p.rm.k==='gm')"))
 b.ev("()=>{LB.open2?LB.open2('room'):0}"); b.wait(500); b.tap('.lbR [data-j]'); ok('加入',w(a,"TN.count()===2")); a.tap('[data-a=go]'); ok('兩邊都進桌',w(b,"PT.el&&PT.k==='gm'&&PT.v") and w(a,"PT.v"))
