@@ -142,6 +142,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface public boolean ntfAsk() { if (NtfService.allowed(MainActivity.this)) return true; runOnUiThread(new Runnable() { public void run() { if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 13); } }); return false; }
         @JavascriptInterface public void ntfShow(String c, String u, String title, String text) { if (c != null && c.matches("dm|inv|on|re|at|jo|fr|day") && !fg) NtfService.show(MainActivity.this, c, u, "", title, text); }
         @JavascriptInterface public void ntfBat() { runOnUiThread(new Runnable() { public void run() { try { android.os.PowerManager pm = (android.os.PowerManager) getSystemService(Context.POWER_SERVICE); if (pm.isIgnoringBatteryOptimizations(getPackageName())) { Toast.makeText(MainActivity.this, "已經允許了", Toast.LENGTH_SHORT).show(); return; } startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { try { startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Throwable e) { } } } }); }
+        /* 背景通知的狀態、測試 */
+        @JavascriptInterface public String ntfSt() { return NtfService.status(MainActivity.this); }
+        @JavascriptInterface public void ntfTest(String tp, String r) { if (tp != null && r != null && tp.matches("bdojo/u/[A-HJ-NP-Z2-9]{12}") && r.length() < 4000) NtfService.test(MainActivity.this, tp, r); }
+        /* 系統的通知設定頁（橫幅、鎖定畫面、聲音） */
+        @JavascriptInterface public void ntfSys() { runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); } catch (Throwable t) { } } }); }
         /* 這個 App 的系統設定頁（電池用量、自動啟動都在裡面） */
         @JavascriptInterface public void ntfApp() { runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { } } }); }
         @JavascriptInterface public synchronized String ntfGo() { String l = ntGo; ntGo = ""; return l; }

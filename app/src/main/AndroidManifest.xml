@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -33,6 +34,7 @@
             <intent-filter android:label="@string/share_in"><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
         </activity>
         <service android:name="com.ian.boarddojo.NtfService" android:exported="false" android:foregroundServiceType="remoteMessaging" />
+        <service android:name="com.ian.boarddojo.NtfJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <receiver android:name="com.ian.boarddojo.NtfBoot" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
         <!-- LOOK -->
         <activity-alias android:name="com.ian.boarddojo.L00" android:targetActivity="com.ian.boarddojo.MainActivity" android:exported="true" android:enabled="true" android:label="@string/app_name" android:icon="@mipmap/ic_l0" android:roundIcon="@mipmap/ic_l0">

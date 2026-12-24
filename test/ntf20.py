@@ -6,11 +6,13 @@ def ok(n,c,x=''):
     global bad; print(('✅' if c else '❌')+' '+n,'' if c else x,flush=True); bad+=not c
 class T:
     def __init__(s,c): s.c=c
-    def send(s,b): s.c.sendall(bytes(b))
+    fz=0
+    def send(s,b): s.fz or s.c.sendall(bytes(b))
+TC=[]  # 手機端的連線；fz=1 假裝斷掉但沒人知道
 def tcp(port=0):
     S=socket.socket(); S.bind(('127.0.0.1',port)); S.listen(5)
     def one(c):
-        f=c.makefile('rb'); me={'ws':T(c),'t':set()}; SUB.append(me)
+        f=c.makefile('rb'); me={'ws':T(c),'t':set()}; SUB.append(me); TC.append(me['ws'])
         try:
             while True:
                 h=f.read(1)
@@ -20,7 +22,12 @@ def tcp(port=0):
                     b=f.read(1)[0]; n|=(b&127)<<s; s+=7
                     if not b&128: break
                 p=f.read(n); t=h[0]>>4
-                if t==1: c.sendall(bytes([0x20,2,0,0]))
+                if me['ws'].fz: continue
+                if t==3:
+                    l=p[0]<<8|p[1]; tp=bytes(p[2:2+l])
+                    for o in list(SUB):
+                        if hit(o['t'],tp): o['ws'].send(bytes([0x30])+enc(len(p))+p)
+                elif t==1: c.sendall(bytes([0x20,2,0,0]))
                 elif t==12: c.sendall(bytes([0xd0,0])); print('   心跳',flush=True)
                 elif t==8:
                     j=2; N=set()
