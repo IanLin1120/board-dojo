@@ -1,0 +1,38 @@
+name: Notification test
+# 在模擬器上實測背景通知（螢幕關掉、深度休眠、服務被砍掉）。只在 ntf-test 分支跑，不會發布任何東西
+on:
+  push:
+    branches: [ntf-test]
+permissions:
+  contents: read
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [31, 34, 35]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: python3 web/build.py && rm -rf app/src/main/jniLibs && gradle --no-daemon assembleDebug && pip install cryptography paho-mqtt
+      - name: 開啟 KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
+          disk-size: 4G
+          script: python3 test/ntf_emu.py app/build/outputs/apk/debug/app-debug.apk
+      - if: always()
+        run: cat /tmp/ntf_result.txt || true
