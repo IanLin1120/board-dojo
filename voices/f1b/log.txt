@@ -1,0 +1,262 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pyworld/__init__.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 yue sad [0.96, 6.19, 0.62]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+yue pass1 過。 相似 1.0 起伏 6.5 雜訊 0.61
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 bao wow [0.95, 5.5, 0.67]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+bao oops0 咦？壞壞。 相似 0.83 起伏 4.9 雜訊 0.64
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pyworld/__init__.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 wang joy [0.99, 8.85, 0.63]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang kong0 槓！這個效果，值得重播！ 相似 0.9 起伏 8.4 雜訊 0.64
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 wang wow [0.95, 8.83, 0.64]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang gun0 欸，剛剛那段剪掉，不要播啊！ 相似 0.95 起伏 7.9 雜訊 0.6
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 wang mad [0.97, 8.34, 0.63]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang mad0 導播！他作弊啦！ 相似 1.0 起伏 6.1 雜訊 0.61
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 wang sly [0.95, 8.24, 0.63]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang take2 插播一則快訊，這裡換主人了！ 相似 0.97 起伏 6.0 雜訊 0.62
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 wang sad [0.94, 6.94, 0.61]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang lost0 節目被停播了，嗚。 相似 0.94 起伏 4.7 雜訊 0.61
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang lead1 本節目由第一名的我為您播出！ 相似 1.0 起伏 6.9 雜訊 0.59
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 wang n [0.96, 6.52, 0.63]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang ans2 導播，這段不要剪掉！ 相似 1.0 起伏 6.6 雜訊 0.62
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+wang mock0 精彩重播，再看一次他跌倒！ 相似 0.95 起伏 6.6 雜訊 0.63
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 lulu sad [0.96, 5.74, 0.62]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+lulu pass1 過！ 相似 1.0 起伏 4.7 雜訊 0.6
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pyworld/__init__.py:13: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 shi sad [0.96, 4.89, 0.62]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+shi pass1 過！ 相似 1.0 起伏 4.9 雜訊 0.62
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+參考 gin wow [0.98, 7.29, 0.62]
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+gin ow1 導播，這個不在流程裡面吧！ 相似 0.92 起伏 7.0 雜訊 0.6
