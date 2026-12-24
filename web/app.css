@@ -301,6 +301,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .hlR{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:.55rem .7rem;margin:.3rem 0;min-height:2.8rem}
 .hlR b{flex:none;font-size:.9rem}.hlR span{flex:1;min-width:0;font-size:.8rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hlP em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;font-size:.85rem;flex:none}.hlP em.up{color:#8fe08a}.hlP em.dn{color:#ff8a7a}
+.hlC{position:sticky;bottom:-.6rem;background:#1c0e0a;padding:.45rem 0 .55rem;z-index:1}
 .hlE{padding:1.2rem .4rem;text-align:center;opacity:.8;line-height:1.7;font-size:.88rem}
 .hlT{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;margin:.1rem 0 .3rem}.hlT span{opacity:.75}
 .hlS{background:rgba(255,215,90,.12);border-radius:9px;padding:.35rem .55rem;font-size:.82rem;line-height:1.6;min-height:1.8rem}
@@ -837,7 +838,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 #pt8.land .ptM{padding-left:calc(var(--ex) + var(--sal,0px));padding-right:calc(var(--ex) + var(--sar,0px));padding-bottom:calc(var(--ey) + var(--sab,0px))}
 #pt8.land .emB{right:calc(var(--ex) + var(--sar,0px))}#pt8.land.d3 .ptCd{right:calc(var(--ex) + 2.9rem + var(--sar,0px))}
 #pt8.land.d3 .ptG{left:calc(var(--ex) + var(--sal,0px))}#pt8.land .afB{left:calc(var(--ex) + var(--sal,0px))}
-#pt8.land .emT{right:calc(var(--ex) + 3rem)}
+#pt8.land .emT{right:calc(var(--ex) + 3rem + var(--sar,0px));left:auto;width:min(25rem,60%);grid-template-columns:repeat(6,1fr);gap:.3rem;padding:.45rem;bottom:.4rem;max-height:calc(100% - 4rem)}#pt8.land .emT button{padding:.15rem .1rem .2rem}#pt8.land .emT .chb{height:2.5rem;width:auto;max-width:100%}#pt8.land .emT b{font-size:.68rem}
 #pt8.land>.ptE{padding:calc(var(--ey) + var(--sat,0px)) var(--ex) calc(var(--ey) + var(--sab,0px))}#pt8.land>.ptE>div{max-height:100%}
 #pt8.land .ptTm{top:3.9rem}
 /* 大富翁橫式 */
