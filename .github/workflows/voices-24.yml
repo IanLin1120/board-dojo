@@ -1,0 +1,87 @@
+name: v3.24 語音（六位新角色；悠悠、薇姐、春嬌嬤重錄）
+# 推到 voices-24 分支才會跑；錄好的聲音放進 voices/g24，提交回同一個分支
+on:
+  push:
+    branches: [voices-24]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  zh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [fu, hong, bi, fei, hai, tang, yo, jie]
+        part: ['^[a-z]{2,}[0-9]*$', '^[mxbt][0-9]+$', '^[cpn][0-9]', talk]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型（sherpa-onnx 官方發布頁）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 合成
+        run: |
+          set -o pipefail; export TTS="$HOME/tts/" NT=4 NC=7; L=log-${{ matrix.c }}-${{ strategy.job-index }}.txt
+          if [ '${{ matrix.part }}' = talk ]; then OUT="$PWD/talk/" python tools/voice/gen_talk.py ${{ matrix.c }} | tee $L; OUT="$PWD/qc/" python tools/voice/gen_x1.py ${{ matrix.c }} | tee -a $L
+          else OUT="$PWD/out/" python tools/voice/gen5.py ${{ matrix.c }} '${{ matrix.part }}' | tee $L; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g24-${{ matrix.c }}-${{ strategy.job-index }}
+          path: |
+            out/*.ogg
+            talk/*.ogg
+            qc/*.ogg
+            log-*.txt
+          retention-days: 7
+  nan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin librosa 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia tts-models/vits-mms-nan asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"
+          git clone -q https://github.com/myshell-ai/OpenVoice ov; mkdir -p ovc
+          for f in config.json checkpoint.pth; do curl -sSfL -o ovc/$f https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/$f; done
+      - name: 合成
+        run: |
+          set -o pipefail; export TTS="$HOME/tts/" OV="$HOME/tts/ov" OVC="$HOME/tts/ovc" NT=4
+          OUT="$PWD/out/" python tools/voice/nan6.py ma | tee log-ma.txt; OUT="$PWD/talk/" python tools/voice/gen_talk.py ma | tee -a log-ma.txt; OUT="$PWD/qc/" python tools/voice/gen_x1.py ma | tee -a log-ma.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g24-ma
+          path: |
+            out/*.ogg
+            talk/*.ogg
+            qc/*.ogg
+            log-*.txt
+          retention-days: 7
+  pack:
+    needs: [zh, nan]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'g24-*', path: dl, merge-multiple: true}
+      - name: 打包
+        run: |
+          python3 tools/voice/pack24.py "$PWD/dl"; cat dl/log-*.txt > voices/g24/log.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/g24; git commit -m "v3.24 語音 [skip ci]" && git push

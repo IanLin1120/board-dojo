@@ -34,7 +34,7 @@ PHR.update({'睡著':'sh0 ui4 zh0 ao2','睡著了':'sh0 ui4 zh0 ao2 l0 e5','蓋�
 # 由 twcheck.py 逐句對照新酷音詞庫找出來，新增台詞後要再跑一次
 def _w(s): return dict(x.split(':') for x in s.split('|'))
 FIX=_w('睡覺:shui4 jiao4|睡覺覺:shui4 jiao4 jiao4|睡一覺:shui4 yi2 jiao4|睡午覺:shui4 wu3 jiao4|擲:zhi2|投擲:tou2 zhi2|擲骰:zhi2 tou2|音樂:yin1 yue4|重來:chong2 lai2|重寫:chong2 xie3|還給:huan2 gei3|不用還:bu2 yong4 huan2|'
- '老將:lao3 jiang4|黑將:hei1 jiang4|紅相:hong2 xiang4|紅車:hong2 ju1|黑車:hei1 ju1|黑包:hei1 pao4|差點:cha1 dian3|鞋跟差點:xie2 gen1 cha1 dian3|差一點:cha1 yi4 dian3|就差:jiu4 cha1|還差:hai2 cha1|沒差:mei2 cha1|有差:you3 cha1|沒子:mei2 zi3|棄子:qi4 zi3|顆子:ke1 zi3|'
+ '骰子:shai3 zi5|丟骰子:diu1 shai3 zi5|還我:huan2 wo3|還長:hai2 chang2|熄火:xi2 huo3|老將:lao3 jiang4|黑將:hei1 jiang4|紅相:hong2 xiang4|紅車:hong2 ju1|黑車:hei1 ju1|黑包:hei1 pao4|差點:cha1 dian3|鞋跟差點:xie2 gen1 cha1 dian3|差一點:cha1 yi4 dian3|就差:jiu4 cha1|還差:hai2 cha1|沒差:mei2 cha1|有差:you3 cha1|沒子:mei2 zi3|棄子:qi4 zi3|顆子:ke1 zi3|'
  '夕陽:xi4 yang2|仔細:zi3 xi4|囉嗦:luo1 suo1|幹嘛:gan4 ma2|咕嚕:gu1 lu1|咕嚕咕嚕:gu1 lu1 gu1 lu1|優雅地:you1 ya3 de5|穩穩地:wen2 wen3 de5|干擾:gan1 rao3|到此為止:dao4 ci3 wei2 zhi3|勉為其難:mian3 wei2 qi2 nan2|熄滅:xi2 mie4|盡頭:jin4 tou2|'
  '相機:xiang4 ji1|識相:shi4 xiang4|肚子:du4 zi5|興隆:xing1 long2|寶藏:bao3 zang4|內行:nei4 hang2|調整:tiao2 zheng3|轉圈:zhuan4 quan1|轉圈圈:zhuan4 quan1 quan1|轉過頭:zhuan4 guo4 tou2|鞠躬:ju2 gong1|一鞠躬:yi4 ju2 gong1|變長:bian4 chang2|再長:zai4 chang2|重擔:zhong4 dan4|'
  '應驗:ying4 yan4|掙扎:zheng1 zha2|可惡:ke3 wu4|步斗:bu4 dou3|耳朵:er3 duo1|煞氣:sha4 qi4|擋煞:dang3 sha4|冠軍:guan4 jun1|滑倒:hua2 dao3|跌倒:die2 dao3|倒了:dao3 le5|倒店:dao3 dian4|倒楣:dao3 mei2|不倒:bu4 dao3|種草莓:zhong4 cao3 mei2|'

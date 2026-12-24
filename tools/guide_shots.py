@@ -72,6 +72,9 @@ def _():
     go(MOK + "MO.setup()", 1000); cap('mo_set', y=60, h=420, ring='.moQk'); J("MO.qkGo(sheets[sheets.length-1].body,'who')", 1300); cap('mo_who', y=112, h=470, ring='.moWd'); J("MO.qkGo(sheets[sheets.length-1].body,'sh')", 1200); cap('mo_shape', '.moSh', h=300, dy=20); J("MO.qkGo(sheets[sheets.length-1].body,'veh')", 1200); cap('mo_veh', '.moVeh', h=300, dy=10); MOG('tw')
     J("const g=MO.g;g.turn=0;MO.focus(0);MO.rq={p:g.P[0],aim:7,st:'idle',res(){}};MO.draw()", 2600); cap('mo_roll', y=732 - 390, h=390, ring='.moR'); J("MO.g.P[0].dk=2;MO.rq.aim=-2;MO.bar()", 500); cap('mo_par', y=732 - 400, h=400, ring='.moPar'); J("MO.g.P[0].dk=0;MO.rq.aim=7;MO.bar()", 300); J("MO.autoRoll(MO.rq);MO.cdS.left=9.4;MO.cdS.used=20", 900); cap('mo_time', y=732 - 230, h=230, ring='.moR'); J("clearInterval(MO.rq.ti);MO.cdPill('');MO.rq=null;MO.draw()")
     J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own<0)||g.T.find(x=>x.t==='prop');x.own=-1;x.lv=0;g.P[0].cash=52000;MN.quiet=1;MO.prop(g.P[0],x)", 1300); cap('mo_buy', y=732 - 440, h=440); J(X, 600); J("const g=MO.g,x=g.T.find(x=>x.t==='prop'&&x.own>0&&x.lv>1&&x.lv<5);MO.tileInfo(x.i)", 1200); cap('mo_tile', y=732 - 430, h=430)
+@G('mosm')
+def _():
+    MOG('ck'); J("document.querySelectorAll('.moSay,.moBn').forEach(e=>e.remove());MO.focus(1)", 2200); cap('mo_sm', y=90, h=500); J(X + "MO.close()")
 @G('mo2')
 def _():
     MOG('jp'); J("MO.sp=()=>9;MO.show('ch',{n:'參加夏日祭典，拿到獎金 $6,800',g:1})", 2600); cap('mo_card', y=190, h=430); J("MO.close()"); MOG('tw'); J("const g=MO.g;g.P[0].cash=60000;MN.quiet=1;MO.shop(g.P[0])", 1500); cap('mo_shop', y=90, h=460); J(X, 500)

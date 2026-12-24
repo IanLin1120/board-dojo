@@ -17,7 +17,7 @@ NAN = ['ta̍k ke hó', 'khah kín leh lah', 'mài ta̍h góan tau', 'hù chînn 
 # 車禍的司機「飆哥」：混混大哥，吊兒郎當、愛嗆人。d 是撞到之前喊的，h 是撞到之後探頭講的
 DRV = dict(sid=61, pitch=.97, speed=1.06, L='d0|喂，前面的閃邊啦！|my\nd1|別擋路，大哥要過！|mw\nd2|這條路是你開的喔？|ym\nh0|走路不看路，看我喔？|ym\nh1|嘖，我的車漆很貴耶。|sy\nh2|怎樣，不服氣喔？|ym\nh3|哎唷，你自己靠過來的喔。|yj\nh4|看什麼看，沒看過帥哥開車喔！|my\nh5|小擦撞而已啦，別裝了。|yn\nh6|先走啦，我趕著去喝茶。|jy\nh7|下次走路記得帶眼睛喔！|yj')
 def drv(): return [(k, t, [E[c] for c in e]) for k, t, e in (x.split('|') for x in DRV['L'].split('\n'))]
-ZH = 'man jun jiao yo yue mi gin bao pri jie stu dj cai wang lulu bo shi gu wu ala mer qian'.split(); NN = ['niu', 'ma']
+ZH = 'man jun jiao yo yue mi gin bao pri jie stu dj cai wang lulu bo shi gu wu ala mer qian fu hong bi fei hai tang'.split(); NN = ['niu', 'ma']
 def god(g): return [(x.split('#')[0], [E[k] for k in x.split('#')[1]]) for x in GOD[g]['L'].split('|')]
 def web(): return {g: [t for t, _ in god(g)] for g in GOD}
 if __name__ == '__main__':

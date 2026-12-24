@@ -302,7 +302,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 :root[data-theme=dark] .mgRc>div.ok{background:rgba(110,190,90,.28)}
 :root[data-theme=dark] .mgRc .b b{color:#f6e8d0}
 /* 物價漲幅 */
-.pxU{display:inline-block;margin-left:.28rem;padding:0 .32rem;border-radius:999px;background:#c8472e;color:#fff;font:900 .66rem/1.45 system-ui;font-style:normal;vertical-align:.06em;font-variant-numeric:tabular-nums}
+.pxU{display:inline-block;margin-left:.35em;padding:0 .48em;border-radius:999px;background:#c8472e;color:#fff;font:900 .825em/1.45 system-ui;font-style:normal;vertical-align:.06em;font-variant-numeric:tabular-nums}
 /* 選單按鈕：金額放第二段，橫式一排放不下就換行 */
 .btnCol .btn .amt{white-space:nowrap}
 @media (orientation:landscape) and (max-height:520px){.btnCol .btn{white-space:normal;line-height:1.25}.btnCol .btn span{display:inline-block;white-space:nowrap}}
@@ -635,3 +635,9 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 @media (min-width:700px){.moSp{grid-template-columns:repeat(4,minmax(0,1fr))}.shWrap.fs .shBody>*{max-width:72rem;margin-left:auto;margin-right:auto}.shWrap.fs .spTop{max-width:none;margin:0 -.9rem .7rem}}
 @media (orientation:landscape) and (max-height:560px){.shWrap.fs .shHead{padding-top:calc(.35rem + var(--sat,0px));padding-bottom:.35rem}.spTop{padding-top:.35rem;padding-bottom:.35rem}.spTop>div{flex-direction:row;gap:.7rem;padding:.25rem .6rem}.spBag>div{grid-template-columns:repeat(3,1.8rem)}.spBag i{width:1.8rem;height:1.8rem}.spBag .e3{width:1.5rem;height:1.5rem}.spCash b{font-size:1.15rem}.moSp{gap:.5rem}.moSp>div{padding:.45rem .4rem .45rem}.moSp i{width:3.6rem;height:3rem}.moSp i .e3{width:2.7rem;height:2.7rem}.moSp button{min-height:2.2rem;padding:.3rem}}
 :root[data-theme=dark] .spTop{background:#3a2c20}:root[data-theme=dark] .spTop>div,:root[data-theme=dark] .moSp>div{color:#f4e6cc;background:linear-gradient(180deg,#54402f,#44331f);box-shadow:inset 0 0 0 1px rgba(255,215,150,.22),0 2.5px 0 #2c2015}:root[data-theme=dark] .spTop small{color:#d8bd94}:root[data-theme=dark] .spCash b,:root[data-theme=dark] .moSp em{color:#8fe0a0}:root[data-theme=dark] .moSp i,:root[data-theme=dark] .spBag i.on{background:radial-gradient(circle at 50% 34%,#6b5a40,#3e3222)}:root[data-theme=dark] .moSp .rare{background:linear-gradient(180deg,#5a4377,#412f5a)}:root[data-theme=dark] .moSp button:disabled{color:#b8a488;background:#5b4a37}
+
+/* v3.24：對局紀錄一次清空 */
+.rcZ{margin:1.3rem 0 .4rem;text-align:center}.rcZ .btn{width:100%;height:2.9rem;font-size:1rem}.rcZ small{display:block;margin-top:.5rem;color:var(--mut,#8a7560);font-size:.84rem}
+/* 專屬座駕是第七台：直式放正中間，橫式一排排滿 */
+.moVeh>:nth-child(7):last-child{grid-column:2}
+@media (orientation:landscape) and (max-height:480px){.moVeh:has(>:nth-child(7):last-child){grid-template-columns:repeat(7,1fr)}.moVeh>:nth-child(7):last-child{grid-column:auto}}
