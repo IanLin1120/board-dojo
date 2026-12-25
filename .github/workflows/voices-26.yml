@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu, wu, ala, mer, qian, fu, hong, bi, fei, hai, tang]
-        part: ['cards ^[mxcpbhsd][0-9a-z]', 'cards ^[tn][0-9]', 'lines']
+        c: [fei]
+        part: ['cards ^[mxc][0-9a-z]', 'cards ^[pbhsd][0-9a-z]']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,8 +25,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin 'setuptools<81'
           mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
-          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
-          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl --retry 5 --retry-all-errors -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl --retry 5 --retry-all-errors -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
       - name: 錄音
         run: |
           set -o pipefail; TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 NC=6 python tools/voice/gen26.py ${{ matrix.c }} ${{ matrix.part }} 2>&1 | grep -v 'sample_rate\|resampler\|^$' | tee log-${{ matrix.c }}-${{ strategy.job-index }}.txt
@@ -49,6 +49,6 @@ jobs:
         with: {pattern: 'g26-*', path: dl}
       - name: 打包
         run: |
-          python3 tools/voice/pack26.py "$PWD/dl"; cat dl/*/log-*.txt > voices/g26/log.txt
+          PK=g26b python3 tools/voice/pack26.py "$PWD/dl"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add voices/g26; git commit -m "語音 g26：牌類棋類重錄 [skip ci]" && git push
+          git add voices/g26b; git commit -m "語音 g26：牌類棋類重錄 [skip ci]" && git push
