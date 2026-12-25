@@ -5,6 +5,12 @@
 - 網頁版：https://ianlin1120.github.io/board-dojo/
 - 下載頁（永遠是最新版 APK）：https://ianlin1120.github.io/board-dojo/download.html
 
+## 這套軟體是誰做的
+- 開發者是 GitHub 帳號 IanLin1120，2026 年 12 月 15 日首次發布，完整開發紀錄就是這個專案的提交歷史。
+- 原版 APK 的簽章憑證 SHA-256：`EBBF3889C04F07B7E7952923F94DAB668D69956C30B7419E7EE80393DCE4885E`。別人改過再包裝的安裝檔，這串一定不一樣（`apksigner verify --print-certs 檔名.apk`）。
+- 核對開發者簽名：https://ianlin1120.github.io/board-dojo/proof.html
+- 角色大頭貼裡有隱形浮水印，只有開發者的金鑰讀得出來。重做大頭貼之後，要在自己的電腦跑 `tools/mark.py img` 和 `own`（金鑰不能放進這個專案）。
+
 ## 一次性設定
 1. 建立公開儲存庫 `board-dojo`，把這個資料夾的內容推到 `main`。
 2. Settings → Pages → Source: Deploy from a branch → `main` / root。

@@ -224,6 +224,8 @@ public class MainActivity extends Activity {
                     done.countDown(); } });
                 done.await(3, java.util.concurrent.TimeUnit.SECONDS); return res[0];
             } catch (Throwable t) { return "fail"; } }
+        /** 這個安裝檔的簽章憑證指紋（SHA-256）。後台用來確認是不是原版，被別人重新包裝過就會不一樣 */
+        @SuppressWarnings("deprecation") @JavascriptInterface public String cert() { try { android.content.pm.PackageManager pm = getPackageManager(); android.content.pm.Signature[] s = Build.VERSION.SDK_INT >= 28 ? pm.getPackageInfo(getPackageName(), android.content.pm.PackageManager.GET_SIGNING_CERTIFICATES).signingInfo.getApkContentsSigners() : pm.getPackageInfo(getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES).signatures; byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(s[0].toByteArray()); StringBuilder b = new StringBuilder(); for (byte x : h) b.append(String.format("%02x", x & 255)); return b.toString(); } catch (Throwable t) { return ""; } }
         /** 這支手機在本 App 裡的代號（系統給每個 App 的都不一樣，再打亂一次，查不出是哪支手機）；停權用 */
         @JavascriptInterface public String dev() { try { byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(("bdojo-dev|" + Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID)).getBytes("UTF-8")); StringBuilder b = new StringBuilder(); for (int i = 0; i < 8; i++) b.append(String.format("%02x", h[i] & 255)); return b.toString(); } catch (Throwable t) { return ""; } }
         @JavascriptInterface public String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; } }

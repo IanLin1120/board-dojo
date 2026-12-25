@@ -5,7 +5,7 @@ MOD.RV = 47;
 /* 第一名領先多少：跟「其他人的平均」比，不是只跟第二名比（兩個人一起有錢時也罰得到） */
 MOD.ahead = g => { const L = MOD.rich(g).filter(q => !q.out); if (L.length < 2) return {L, r: 1}; const o = L.slice(1).reduce((s, q) => s + Math.max(0, MOD.worth(g, q)), 0) / (L.length - 1); return {L, r: MOD.worth(g, L[0]) / Math.max(1, o)}; };
 /* 天罰：第 3 圈起，領先平均 1.4 倍以上才會；越領先機率越高（每人走完一次最多約三成六）；兩次至少隔一圈（15 圈以上的長局隔兩圈）；一局上限 2＋圈數÷5；15% 躲得過 */
-MOD.WR = {r0: 1.4, p0: .08, k: .17, max: .36, miss: .15, gap: g => g.o.lap >= 15 ? 2 : 1, cap: g => 2 + Math.floor(g.o.lap / 5)};
+MOD.WR = {r0: 1.4, p0: .08, k: .17, max: .36, miss: .15, gap: g => g.o.lap >= 15 ? 2 : 1, cap: g => 3 + Math.floor(g.o.lap / 5)};
 MO.wrath = async () => { const g = MO.g, top = MOD.top(g), W = MOD.WR; if (!g || g.over || g.endF || top < 2 || (g.wrN || 0) >= W.cap(g) || g.wrL != null && top - g.wrL < W.gap(g) || !MOD.gdOk(g)) return; const {L, r} = MOD.ahead(g); if (L.length < 2 || r < W.r0 || MOD.fair(g)) return; const T = L[0], last = L[L.length - 1];
   if (MO.rnd() >= Math.min(W.max, W.p0 + (r - W.r0) * W.k) / L.length) return; MOD.gdTry(g); g.wrN = (g.wrN || 0) + 1; g.wrL = top; const nm = esc(MO.cn(T.i)); MO.vib('jinx'); MO.flash('#2a1a5a'); if (MO.Z) MO.focus(T.i); await MO.w(500);
   if (MO.rnd() < W.miss) { MO.banner(`🍀 天罰劈歪了！${nm}逃過一劫`, 2200); MO.log(T.i, `${MO.cn(T.i)}躲過天罰`); MO.say(T.i, 'taunt'); if (MO.Z) { const v = MO.pos(T.i); await MO.bolt({x: v.x + 1.6, y: .4, z: v.z + 1.2}); } await MO.w(900); return MO.Z && MO.focus(g.turn); }
@@ -18,7 +18,7 @@ MO.wrath = async () => { const g = MO.g, top = MOD.top(g), W = MOD.WR; if (!g ||
   MO.draw(); await MO.w(1000); if (MO.Z) MO.focus(g.turn); };
 
 /* 天神祝福（個人）：資產在後半段、落後第一名 25% 以上的人才有；越落後越常來，金額跟著圈數變大；每人一局上限 2＋圈數÷3 */
-MOD.BL = {p: .05, k: .1, last: .03, gap: 3, cap: g => 2 + Math.ceil(g.o.lap / 3)};
+MOD.BL = {p: .05, k: .1, last: .03, gap: 3, cap: g => 3 + Math.ceil(g.o.lap / 3)};
 MO.luck = async p => { const g = MO.g; if (p.out) return; if (await MO.fate(p)) return; const L = MOD.rich(g).filter(q => !q.out), n = L.length, k = L.indexOf(p), lag = MOD.lagR(g, p), B = MOD.BL, big = n > 1 && !MOD.fair(g) && k >= Math.ceil(n / 2) && lag > .25, nm = esc(MO.cn(p.i));
   if (!big) { if (MO.rnd() >= .025) return; const v = MOD.win(g, 800 + MO.rnd() * 1200), why = ['路邊撿到一張中獎的發票', '老家寄來一筆紅包', '投資的股票大漲', '參加比賽拿到冠軍獎金', '保險意外理賠'][MO.rnd() * 5 | 0]; p.cash += v; FX.burst('coin', 60); MO.float(p.i, `+$${n$(v)}`, 'up'); MO.banner(`🍀 小確幸！${nm}${why}，拿到 $${n$(v)}`, 2400); MO.log(p.i, `🍀 小確幸：${MO.cn(p.i)}${why} $${n$(v)}`); MO.say(p.i, 'laugh'); MO.draw(); return MO.w(900); }
   if ((p.blN || 0) >= B.cap(g) || p.blT != null && (p.tn || 0) - p.blT < B.gap) return; if (MO.rnd() >= B.p + lag * B.k + (k === n - 1 ? B.last : 0)) return; p.blN = (p.blN || 0) + 1; p.blT = p.tn || 0; /* 這一圈神已經來過兩次：換成貴人相助，神不出場 */ const gd = MOD.gdTry(g), hd = gd ? '👼 天神祝福' : '🍀 貴人相助'; if (gd) MO.vib('god'); MO.flash('#fff0b0'); Sfx.play('combo'); thud(40); if (MO.Z) await (gd ? MO.grace : MO.beamOn)(p.i);

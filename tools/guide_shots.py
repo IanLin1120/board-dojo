@@ -87,7 +87,7 @@ def _():
     MOG('jp'); J("MO.rideFx&&0;const g=MO.g,p=g.P[0];g.turn=0;const t=g.T.findIndex(x=>x.t==='rail');p.pos=t;const [x,z]=MO.spot(0,t);MO.Z.D[0].G.position.x=x;MO.Z.D[0].G.position.z=z;MO.focus(0,true);MO.draw()", 3000); J("MN.quiet=1;MO.ride(MO.g.P[0],MO.g.T[MO.g.P[0].pos].t)", 1300); cap('mo_ride', y=732 - 470, h=470); J(X + "MO.close()")
 @G('mo4')
 def _():
-    MOG('tw'); J("MT.open()", 900); cap('mo_chat', y=732 - 400, h=400); J(X, 400)
+    MOG('tw'); J("MT.open()", 900); cap('mo_chat', y=732 - 400, h=400); J(X, 400); J("MO.rq=null;MPZ.ask()", 900); cap('mo_pause', y=732 - 400, h=400); J(X, 400)
     # 天災、末日、天神都在實景舞台上演，用虛擬時鐘推到想要的那一刻再拍
     from vt import VA
     for n, mp, js, t in (('mo_dis', 'tw', "GND.play('quake',{nm:'地震',T:MO.g.P[0],sd:3})", 5.6), ('mo_doom', 'jp', "GND.play('alien',{nm:'外星人入侵地球',sd:3})", 8.4), ('mo_bless', 'tw', "GND.play('god',{nm:'天使',k:'angel',T:MO.g.P[0],sd:3})", 5.4)):
