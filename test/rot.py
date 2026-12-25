@@ -1,6 +1,6 @@
 """牌桌開桌後各種時間點旋轉，下方面板高度要和一開始就是橫式一樣。rot.py"""
 import sys; from h import App
-S=open('ios/App/nb.js',encoding='utf-8').read().replace('__LINK__','').replace('__VER__','3.26.0').replace('__DEV__','c'*16).replace('__PAD__','false')
+S=open('ios/App/nb.js',encoding='utf-8').read().replace('__LINK__','').replace('__VER__','3.27.0').replace('__DEV__','c'*16).replace('__PAD__','false')
 INI="window.__m=[];window.webkit={messageHandlers:{nb:{postMessage(x){__m.push(x)}}}};"+S
 P0="const s=document.documentElement.style;s.setProperty('--sat','62px');s.setProperty('--sab','34px');s.setProperty('--sal','0px');s.setProperty('--sar','0px');"; L0="const s=document.documentElement.style;s.setProperty('--sat','0px');s.setProperty('--sab','21px');s.setProperty('--sal','62px');s.setProperty('--sar','62px');"
 EV="dispatchEvent(new Event('resize'));dispatchEvent(new Event('nbinsets'));"

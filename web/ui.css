@@ -963,3 +963,14 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 #mo7.land.l26:has(.moCard) .moB:has(.moW){opacity:0}
 /* 直式「任務」和「暫停」一樣寬 */
 #mo7.p26:not(.z2) .moPa{width:var(--msw,6.4rem);box-sizing:border-box}
+/* v3.27 說明書大圖：下面留一行提示；掃描畫面的說明放在深色底上，不會跟鏡頭裡的字疊在一起 */
+.bkV .mdB>div{height:min(calc(100vh - 5.2rem - var(--sat,0px)),calc((100vw - 1.5rem)/var(--r)))}.mdV.bkV{background:#0e0805}.bkVh{flex:none;margin:0;padding:.35rem 0 calc(var(--sab,0px) + .9rem);text-align:center;color:#e9dcc6;font-size:.92rem;font-weight:700;letter-spacing:.06em}
+.scT:not(.er){left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:94%;padding:.4rem 1rem;border-radius:12px;background:rgba(16,10,7,.74);text-shadow:none}
+/* v3.27 道具按鈕：三顆同一個字級，名字不裁切；數字和地主頭像中間留一點空 */
+#mo7 .moB .moIt3 .moSl b{overflow:visible;text-overflow:clip;white-space:nowrap}#mo7.p26 .moB .moIt3 .moSl b{font-size:calc(.92rem*var(--itk,1))}#mo7.land.l26 .moB .moIt3 .moSl b{font-size:calc(.86*var(--u)*var(--itk,1))}
+#mo7.p26 .moB .moIt3.sm button.moSl{padding:0 .22rem;gap:.2rem}#mo7.p26 .moB .moIt3.sm .moSl .e3{width:1.6rem;height:1.6rem}#mo7.land.l26 .moB .moIt3.sm .moSl .e3,#mo7.land.l26 .moB .moIt3.sm .moSl i{width:calc(1.12*var(--u));height:calc(1.12*var(--u))}
+#mo7.p26 .moB .moNs .has{gap:.24rem}#mo7.p26 .moB .moNs .has i{width:1.32rem;height:1.32rem}#mo7.p26 .moB .moNs .has.d2{gap:.13rem}#mo7.p26 .moB .moNs .has.d2 b{font-size:.92rem}#mo7.p26 .moB .moNs .has.d2 i{width:1.08rem;height:1.08rem}
+#mo7.land.l26 .moB .moNs .has{gap:calc(.2*var(--u))}#mo7.land.l26 .moB .moNs .has i{width:calc(1.14*var(--u));height:calc(1.14*var(--u))}#mo7.land.l26 .moB .moNs .has.d2{gap:calc(.12*var(--u))}#mo7.land.l26 .moB .moNs .has.d2 b{font-size:calc(.83*var(--u))}#mo7.land.l26 .moB .moNs .has.d2 i{width:calc(.93*var(--u));height:calc(.93*var(--u))}
+@media(max-width:339px){#mo7.p26 .moB .moNs .has i{width:1.14rem;height:1.14rem}#mo7.p26 .moB .moNs .has.d2 i{width:.94rem;height:.94rem}#mo7.p26 .moB .moNs .has.d2 b{font-size:.84rem}}
+/* 說明書章節頁：項目很多的那一章，標題往上收，最後一顆按鈕才不會貼到頁底 */
+.bok:not(.row) .bkOp:has(+.xl){display:grid;justify-items:center;gap:0;margin-top:-.7em}.bok:not(.row) .bkOp:has(+.xl) .bkb{font-size:1.9em;line-height:1;margin:.1em 0}.bok:not(.row) .bkOp:has(+.xl) .bkb svg{width:1.15em;height:1.15em}.bok:not(.row) .bkOp:has(+.xl) h1{margin:.05em 0}.bok:not(.row) .bkOp:has(+.xl)+.xl{margin-top:.55em}
