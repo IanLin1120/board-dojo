@@ -1,0 +1,54 @@
+name: v3.26 語音 v9（牌類棋類台詞和報牌全部重錄，聲音跟大富翁同一套）
+# 推到 voices-26 分支才會跑；錄好的聲音放進 voices/g26，提交回同一個分支
+on:
+  push:
+    branches: [voices-26]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu, wu, ala, mer, qian, fu, hong, bi, fei, hai, tang]
+        part: ['cards ^[mxcpbhsd][0-9a-z]', 'cards ^[tn][0-9]', 'lines']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型（sherpa-onnx 官方發布頁）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 錄音
+        run: |
+          set -o pipefail; TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 NC=6 python tools/voice/gen26.py ${{ matrix.c }} ${{ matrix.part }} 2>&1 | grep -v 'sample_rate\|resampler\|^$' | tee log-${{ matrix.c }}-${{ strategy.job-index }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g26-${{ matrix.c }}-${{ strategy.job-index }}
+          path: |
+            out/*.ogg
+            out/*.json
+            log-*.txt
+          retention-days: 7
+  pack:
+    needs: rec
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'g26-*', path: dl}
+      - name: 打包
+        run: |
+          python3 tools/voice/pack26.py "$PWD/dl"; cat dl/*/log-*.txt > voices/g26/log.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/g26; git commit -m "語音 g26：牌類棋類重錄 [skip ci]" && git push
