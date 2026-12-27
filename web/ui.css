@@ -1130,7 +1130,7 @@ body:has(.flW) .lbP{top:auto;bottom:calc(var(--sab,0px) + .6rem)}
 .pty.d3.land.k-lb .ptC .lt{display:none}.pty.land.k-b2.d3 .ptC{top:49%}
 .uke .mt{width:1.8rem;margin-bottom:.5rem}
 .pty:not(.land) .dkT>div{min-height:1.95rem}.dkC{gap:.22rem}.pty:not(.land) .dkC .xc.sm:first-child:nth-last-child(-n+9),.pty:not(.land) .dkC .xc.sm:first-child:nth-last-child(-n+9)~.xc.sm{--w:1.7rem}
-.pty.land.k-mj .ptM .mpMe .av{display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:0 .35rem;max-width:9.6rem}.pty.land.k-mj .mpMe .av>.avI{margin-inline:calc(50% - 1.25rem)}.pty.land.k-mj .mpMe .av>b{flex:0 0 100%;text-align:center}.pty.land.k-mj .mpMe .av>small{margin:0;white-space:nowrap}
+.pty.land.k-mj .ptM .mpMe .av{display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:0 .3rem;max-width:11rem}.pty.land.k-mj .mpMe .av>.avI{margin-inline:calc(50% - 1.2rem)}.pty.land.k-mj .mpMe .av>b{white-space:nowrap}.pty.land.k-mj .mpMe .av>small{margin:0;white-space:nowrap}
 /* ---------- v3.31：玩家小卡的展示台 ---------- */
 .moIf.s3{padding-top:0}.moIf.s3::before{display:none}
 .s3V{position:relative;overflow:hidden;height:16.8rem;margin:0 -.75rem .7rem;border-radius:16px 16px 0 0;border-bottom:2px solid #e2b75a;background:radial-gradient(60% 26% at 50% 86%,rgba(6,10,28,.55),transparent 72%),radial-gradient(46% 60% at 50% 34%,rgba(255,255,255,.62),rgba(255,255,255,.12) 58%,transparent 76%),linear-gradient(180deg,color-mix(in srgb,var(--pc) 62%,#fff) 0,color-mix(in srgb,var(--pc) 78%,#16204a) 56%,#141c3a 100%)}
