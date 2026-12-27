@@ -136,6 +136,13 @@ def _():
 def _():
     go("S.aikey='';S.palette='earth';showTab('Set')", 900); cap('set_drop', '[data-seg=drop]', h=340, dy=90); cap('set_look', '[data-look-v=d3]', h=430, dy=110); cap('set_hap', '[data-seg=hapLv]', h=220); cap('set_ai', '#sA', h=330, dy=-20); go("ORI.sheet()", 700); cap('set_ori', y=80, h=430)
     go("showTab('Set');GDR.st={acct:'xiaoyu@example.com',nm:'小宇',last:Date.now()-18e4,sz:214000,dev:'d',auto:true};GDR.can=()=>true;GDR.native=()=>true;GDR.draw()", 700); cap('set_gd', '.gdBox', h=330); J("GDR.st.acct=''"); cap('set_bak', '[data-a=exp]', h=210, dy=30); cap('set_upd', '#updCard', h=330); go("PWA.ua='iPhone';PWA.ios=true;PWA.inapp=false;PWA.go()", 700); cap('pwa', y=70, h=420)
+@G('v31')
+def _():
+    LAND(0); MOG('sea'); CL = "document.querySelectorAll('.moSay,.moBn').forEach(e=>e.remove());"
+    J(CL + "const p=MO.g.P[1];p.items=['free','quake','home'];MO.info(p);for(let i=0;i<80&&!document.querySelector('.s3V.ok');i++)await sleep(100)", 1500); cap('mo_info', y=0, h=560, ring='.s3V')
+    J("MO.itInfo('quake',MO.g.P[1])", 1200); cap('mo_item', y=0, h=560); J(X, 900)
+    J(CL + "S.ovTip=1;document.querySelector('.mo [data-m=view]').click()", 4500); cap('mo_over', y=0, h=560); J("document.querySelector('.mo [data-m=ovx]').click()", 2500)
+    J(CL + "const L=MO.L.P[8];MO.man=new THREE.Vector3(L[0],.9,L[1]);MO.mY=MO.Z.yaw;MO.btns()", 3500); J("MO.btns()", 200); cap('mo_hold', y=0, h=560, ring='.mo [data-m=me3]'); J("MO.close()")
 @G('v30')
 def _():
     LAND(0); go("S.cast=['stu','bao','jie','dj'];S.rub=true;PT.open('mj',{lv:2});for(let i=0;i<100&&!(T3.R&&T3.R.f30&&PT.v);i++)await sleep(100);await sleep(3000);PT.tok+=9", 3000)
