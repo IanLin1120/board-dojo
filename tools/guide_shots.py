@@ -136,6 +136,13 @@ def _():
 def _():
     go("S.aikey='';S.palette='earth';showTab('Set')", 900); cap('set_drop', '[data-seg=drop]', h=340, dy=90); cap('set_look', '[data-look-v=d3]', h=430, dy=110); cap('set_hap', '[data-seg=hapLv]', h=220); cap('set_ai', '#sA', h=330, dy=-20); go("ORI.sheet()", 700); cap('set_ori', y=80, h=430)
     go("showTab('Set');GDR.st={acct:'xiaoyu@example.com',nm:'小宇',last:Date.now()-18e4,sz:214000,dev:'d',auto:true};GDR.can=()=>true;GDR.native=()=>true;GDR.draw()", 700); cap('set_gd', '.gdBox', h=330); J("GDR.st.acct=''"); cap('set_bak', '[data-a=exp]', h=210, dy=30); cap('set_upd', '#updCard', h=330); go("PWA.ua='iPhone';PWA.ios=true;PWA.inapp=false;PWA.go()", 700); cap('pwa', y=70, h=420)
+@G('v29')
+def _():
+    CL = "document.querySelectorAll('.moSay,.moBn').forEach(e=>e.remove());"
+    MOG('jp'); J(CL + "const g=MO.g;g.P[1].laps=6;g.P[3].laps=9;MO.focus(1);MO.draw();setTimeout(()=>{MO.banner('🏠 '+MO.cn(1)+'落後 3 圈，<b>免費送回起點</b><br><small>多算一圈，薪水照領</small>',9000)},1800)", 2900); cap('mo_lag', y=60, h=420); J(CL + "const g=MO.g;g.P[3].laps=15;MO.draw();MO.focus(0);setTimeout(()=>MO.banner('🔥 決勝 5 圈！<br><small>更容易踩到別人的地，過路費多 15%，每圈再加 15%。小心破產！</small>',9000),1500)", 2700); cap('mo_f5', y=60, h=420)
+    J(CL + "const st=setTimeout;window.setTimeout=(f,ms,...r)=>st(f,ms===5200?60000:ms,...r);const g=MO.g;g.P.forEach((p,i)=>{p.skip=0;delete p.cell;p.loan=0;p.cash=[42000,61000,30000,320000][i]});g.T.filter(x=>x.t==='prop').forEach((x,i)=>{x.own=i%5===4?-1:i%2?3:i%3;x.lv=x.own<0?0:x.own===3?[4,3,2,3][i%4]:i%3});const E=MOD.eqPlan(g);MO.eqBoard(E)", 3200); cap('mo_eq', y=100, h=470); J(X + "MO.close()")
+    for k, n, w in (('jp', 'mo_mg2', 23000), ('dg', 'mo_mg3', 23000)):
+        MOG(k); J("MG.run('%s',4321,MO.g.P.map((q,i)=>({q,me:i===0,v:i?MG.ai('%s',2):null})))" % (k, k), w); cap(n, y=0, h=560); J(X + "MO.close()")
 @G('v28')
 def _():
     J(LBS + ";LB.D.M.A=[{id:'1',x:'你在玩大富翁嗎？',at:Date.now()-9e4},{id:'2',me:1,x:'對啊，我第一名 😎',at:Date.now()-6e4,ok:1},{id:'3',x:'等你打完來一局麻將！',at:Date.now()-2e4}]", 400)
