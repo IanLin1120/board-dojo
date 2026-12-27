@@ -1176,3 +1176,5 @@ body:has(.flW) .lbP{top:auto;bottom:calc(var(--sab,0px) + .6rem)}
 .moSe span .ik{width:1.45rem;height:1.45rem;color:var(--accent)}.tnS i .ik{width:44%;height:44%;color:var(--accent)}.tnS span:not(.on) i{border-style:dashed}
 .moWt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;padding:1.1rem 1rem;margin:.6rem 0;border-radius:18px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)}.moWt span{width:5.2rem;height:5.2rem}.moWt span>*{width:100%;height:100%}.moWt b{font-size:1.08rem}.moWt small{font-size:.9rem;line-height:1.65;color:var(--muted,inherit)}
 .moRc small{white-space:nowrap;flex:none}@media(max-width:370px){.moRc b{font-size:1.45rem;letter-spacing:.1rem}}
+.ntBt{margin:0 0 .5rem}
+html.inG #app{content-visibility:hidden}

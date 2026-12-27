@@ -143,5 +143,5 @@ MO.amb = () => { const Z = MO.Z, g = MO.g, k = g && g.o.map, L = MO.L; if (!Z ||
     school('wrapc', 9, ['#ff6f91', '#5ac8c0', '#ffb03a', '#a87af0'], {r: R0 + 8, y: 3.4, v: .03, sp: 6.28, w: 5, h: 5, a0: 0, s: 2.6, rs: ['#ffffff', '#ffe27a']}); pts(110, dot('spk', q => { q.fillStyle = '#fff'; q.beginPath(); q.roundRect(24, 10, 16, 44, 8); q.fill(); }), .2, ['#ff6f91', '#ffd23f', '#5ac8c0', '#a87af0', '#ffffff'], {h: 17, y0: -7, v: -.45, o: .95}); }
   Z.amb = {G, tk, t: 0, st: MO.WK[k].s}; tk.forEach(f => f(0)); };
 { const sc = MO.scene; MO.scene = async function () { const r = await sc.apply(this, arguments); try { MO.wsTuft(); MO.amb(); } catch (e) { console.info('特殊地圖', e.message); } return r; };
-  const vt = MO.vtick; MO.vtick = () => { vt(); const Z = MO.Z, A = Z && Z.amb; if (!A) return; const t = Z.t; if (A.st && Z.stars) { Z.stars.visible = true; Z.stars.material.opacity = Math.max(.9, Z.stars.material.opacity); } if (A.lt != null && t - A.lt < .03) return; A.lt = t; A.tk.forEach(f => f(t)); };
+  const vt = MO.vtick; MO.vtick = () => { vt(); const Z = MO.Z, A = Z && Z.amb; if (!A) return; const t = Z.t; if (A.st && Z.stars) { Z.stars.visible = true; Z.stars.material.opacity = Math.max(.9, Z.stars.material.opacity); } if (A.lt != null && t - A.lt < .007) return; A.lt = t; A.tk.forEach(f => f(t)); };
 }

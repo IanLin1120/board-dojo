@@ -9,7 +9,7 @@ MO.evTx = () => { const k = MO.g.o.map, [n] = MOD.EVN(k), g = MO.g; return `停�
 /* ---------- 大家同時做的選擇：每個真人一筆，依座位順序記錄；自己先玩，再等別人 ---------- */
 MO.decAll = async (P, local, auto) => { const g = MO.g, i0 = g.dec.length, V = P.map(() => undefined), F = MN.ff, net = MN.on && g.net; if (!P.length) return V;
   if (MO.rp) { for (let k = 0; k < P.length; k++) { V[k] = MO.rp.d[i0 + k]; if (V[k] === undefined) { MO.rpDone(); throw MO.STOP; } } }
-  else if (F && i0 < F.length) { P.forEach((q, k) => { V[k] = F[i0 + k]; }); if (i0 + P.length >= F.length) { MN.ff = null; toast('✅ 已經追上了', 2000); MN.send({t: 'mb'}); } }
+  else if (F && i0 < F.length) { P.forEach((q, k) => { V[k] = F[i0 + k]; }); if (i0 + P.length >= F.length) { MN.ff = null; toast('✅ 已經追上了', 2000); MN.send({t: 'mb', n: i0 + P.length}); } }
   const rest = P.map((q, k) => k).filter(k => V[k] === undefined);
   if (rest.length && !net) for (const k of rest) V[k] = MO.afk ? await auto(P[k]) : await local(P[k]);
   else if (rest.length) { MN.mv = {}; const set = (k, v) => { const L = MN.Q[i0 + k], j = L ? L.findIndex(x => MN.may(P[k].i, x.u)) : -1; if (j >= 0) { V[k] = L[j].v; delete MN.Q[i0 + k]; } else { V[k] = v; MN.put(i0 + k, v); } MN.mv[i0 + k] = V[k]; }, mine = k => MN.own(P[k].i) === myUid();
@@ -19,9 +19,9 @@ MO.decAll = async (P, local, auto) => { const g = MO.g, i0 = g.dec.length, V = P
 /* ---------- 特色格 ---------- */
 MO.evPlay = async (p, day) => { const g = MO.g, k = g.o.map, [nm, ic] = MOD.EVN(k), L = g.P.filter(q => !q.out), tk = g.tk || 0;
   if (!day && g.evt != null && tk - g.evt < L.length) { MO.banner(`${ic} ${nm}正在換場，先送${esc(MO.cn(p.i))}一份紀念品`, 1600); return MO.earn(p, MOD.win(g, 400), `收到${nm}的紀念品`); }
-  g.evt = tk; g.evl = Math.max(...g.P.map(q => q.laps)); const sd = MO.rnd() * 2147483647 | 0, lv = Math.max(1, Math.min(3, g.o.lv || 2)), ai = L.map(() => MG.ai(k, lv));
+  g.evt = tk; g.evl = Math.max(...g.P.map(q => q.laps)); const sd = MO.rnd() * 2147483647 | 0, lv = Math.max(1, Math.min(3, g.o.lv || 2)), ai = L.map(q => MG.ai(k, q.bt ? 3 : lv));
   Sfx.play('combo'); thud(24); MO.banner(day ? `${ic} 特色活動時間：${nm}！${L.length} 個人同場比賽，都完成就比誰快` : `${ic} ${nm}開始！${L.length} 個人同場比賽，都完成就比誰快`, 2200); MO.log(day ? -1 : p.i, day ? `${ic} 特色活動：${nm}，大家同場比賽` : `${ic} ${MO.cn(p.i)}走到${nm}，大家同場比賽`); await MO.w(1500);
-  const hs = L.filter(q => g.hs ? g.hs[q.i] : q.i === 0), V = await MO.decAll(hs, q => MG.run(k, sd, L.map((x, j) => ({q: x, me: x === q, v: hs.includes(x) ? null : ai[j]}))), async () => MG.enc(42 + Math.random() * 45, (MG.TT[k] || 26) * (.8 + Math.random() * .2))); /* 快得不像真人的時間，用很熟練的人的時間算 */ if (g.net) V.forEach((v, j) => { const [s, t] = MG.dec(v), f = MG.FT[k] || (MG.TT[k] || 26) * .6; if (s >= 100 && t < f * .4) V[j] = MG.enc(100, f); }); if (!MO.el || MO.g !== g) return;
+  const hs = L.filter(q => !q.bt && (g.hs ? g.hs[q.i] : q.i === 0)), V = await MO.decAll(hs, q => MG.run(k, sd, L.map((x, j) => ({q: x, me: x === q, v: hs.includes(x) ? null : ai[j]}))), async q => q && q.i !== MO.mine() ? MG.enc(66 + Math.random() * 30, (MG.TT[k] || 26) * (.66 + Math.random() * .2)) : MG.enc(42 + Math.random() * 45, (MG.TT[k] || 26) * (.8 + Math.random() * .2))); /* 快得不像真人的時間，用很熟練的人的時間算 */ if (g.net) V.forEach((v, j) => { const [s, t] = MG.dec(v), f = MG.FT[k] || (MG.TT[k] || 26) * .6; if (s >= 100 && t < f * .4) V[j] = MG.enc(100, f); }); if (!MO.el || MO.g !== g) return;
   const R = MG.rank(L.map((q, j) => { const h = hs.indexOf(q), [sc, t] = MG.dec(h >= 0 ? V[h] : ai[j]); return {q, s: sc, t}; })); R.forEach(r => { r.w = r.r === 0; r.v = MG.prize(g, r.r); });
   await MO.evBoard(nm, ic, R); if (!MO.el || MO.g !== g) return;
   R.forEach(r => { r.q.cash += r.v; MO.float(r.q.i, `+$${n$(r.v)}`, 'up'); MO.log(r.q.i, `${ic} ${MO.cn(r.q.i)}在${nm}拿第 ${r.r + 1} 名（${r.s} 分${r.t < 99 ? '，' + MG.sec(r.t) : ''}），+$${n$(r.v)}`); if (r.s >= 50) MO.msAdd(r.q, 'play'); }); const b = R.find(r => r.w); if (b) MO.say(b.q.i, 'laugh'); Sfx.play('coin'); MO.draw(); return MO.w(900); };

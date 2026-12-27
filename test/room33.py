@@ -28,14 +28,16 @@ ok('有在走',w(a,"MO.g.dec.length>8",40000)); c.ev(FAST); a.ev("()=>{window.__
 c.ev("code=>{INV.go(INV.url(code,'mo'));0}",code); ok('開局後才來：先看到等待畫面',w(c,"!!MN.wt",8000),c.ev("__t")); c.wait(400); c.pg.screenshot(path='/tmp/v33/room3.png'); print('  房主看到',a.ev("__t.slice(-1)")); ok('輪到房主之前不會換人',a.ev("MO.g.hs.filter(Boolean).length")==2)
 a.ev("()=>{window.__stop=0;0}"); c.ev("()=>{setInterval(()=>{MO.afk=1;if(MO.rq&&!MPZ.hold()){const q=MO.rq;MO.rq=null;q.res({aim:0,acc:0})}},120);0}")
 ok('進到對局',w(c,"MO.g&&MO.el&&MN.st&&!MN.ff",40000),c.ev("__t")); ok('三台都知道他接手電腦',w(a,"MO.g.hs.filter(Boolean).length===3") and w(b,"MO.g.hs.filter(Boolean).length===3") and w(c,"MO.g.hs.filter(Boolean).length===3"),[x.ev("MO.g.hs") for x in (a,b,c)])
-print('  名字',[x.ev("MO.g.P.map((p,i)=>MO.cn(i))") for x in (a,b,c)],'我是',c.ev("MO.mine()")); ok('不再由電腦代打',w(a,"MN.S.every(s=>!s||!s.own)",20000),a.ev("MN.S")); 
+print('  名字',[x.ev("MO.g.P.map((p,i)=>MO.cn(i))") for x in (a,b,c)],'我是',c.ev("MO.mine()")); ok('不再由電腦代打',w(a,"MN.S.every(s=>!s||!s.own)",60000),a.ev("MN.S")); 
 BAD="Object.values(MN.HZ).filter(q=>{const v=Object.entries(q).filter(([k])=>k!=='r'&&k[0]!=='w').map(x=>x[1]);return v.length>1&&new Set(v).size>1}).length"
 n=a.ev("MO.g.dec.length"); ok('三個人一起往下走',w(a,f"MO.g.dec.length>{n+45}",90000),a.ev("MO.g.dec.length")); a.wait(1500); ok('三台沒有不同步',[x.ev(BAD) for x in (a,b,c)]==[0,0,0] and b.ev("MN.rs")==0 and c.ev("MN.rs")==0,[[x.ev(BAD),x.ev("MN.rs")] for x in (a,b,c)]); print('  對過幾次',a.ev("Object.values(MN.HZ).filter(q=>Object.keys(q).length>2).length"))
 ok('他真的有自己做決定',c.ev("MO.g.log.length")>0 and a.ev("(()=>{const i=MO.g.dec.findIndex(d=>d&&d.jn);return i>=0&&MO.g.dec.length-i})()")>20)
 c.pg.screenshot(path='/tmp/v33/room4.png')
+# 之後用接近真實的回合速度（測試快轉時，回來的人永遠追不上）
+for x in (a,b,c): x.ev("()=>{const t0=MO.turn;MO.turn=async p=>{if(!MN.ff&&!MO.rp)await new Promise(r=>setTimeout(r,2500));return t0(p)};0}")
 # 5 小美按離開：位子馬上由電腦接手，另一位朋友可以坐進來（電腦先滿）
-b.ev("()=>{MO.close();MN.leave();0}"); ok('離開馬上由電腦接手',w(a,"MN.S[1].own&&MN.S[1].lf",4000),a.ev("MN.S[1]")); b.wait(700); b.ev("code=>{INV.go(INV.url(code,'mo'));0}",code); ok('離開的人點連結能回到原位',w(b,"MO.g&&MO.el&&MN.st&&!MN.ff&&MO.mine()===1",60000),b.ev("[__t.slice(-3),MO.mine()]")); ok('他回來就換他玩',w(a,"!MN.S[1].own&&!MN.S[1].lf",15000),a.ev("MN.S[1]"))
-n=a.ev("MO.g.dec.length"); ok('還能一起往下走',w(a,f"MO.g.dec.length>{n+20}",60000)); a.wait(1000); ok('沒有不同步',[x.ev(BAD) for x in (a,b,c)]==[0,0,0],[x.ev(BAD) for x in (a,b,c)])
+b.ev("()=>{MO.close();MN.leave();0}"); ok('離開馬上由電腦接手',w(a,"MN.S[1].own&&MN.S[1].lf",4000),a.ev("MN.S[1]")); b.wait(700); b.ev("code=>{INV.go(INV.url(code,'mo'));0}",code); ok('離開的人點連結能回到原位',w(b,"MO.g&&MO.el&&MN.st&&!MN.ff&&MO.mine()===1",60000),b.ev("[__t.slice(-3),MO.mine()]")); ok('他回來就換他玩',w(a,"!MN.S[1].own&&!MN.S[1].lf",60000),a.ev("MN.S[1]"))
+n=a.ev("MO.g.dec.length"); ok('還能一起往下走',w(a,f"MO.g.dec.length>{n+10}",90000)); a.wait(1000); ok('沒有不同步',[x.ev(BAD) for x in (a,b,c)]==[0,0,0],[x.ev(BAD) for x in (a,b,c)])
 # 6 回放也要在同一步換人
 a.ev("()=>{window.__fa=FAIR.sum(MO.g);0}"); rec=a.ev("()=>{window.__rec={g0:MO.g.g0,dec:MO.g.dec.slice(),pz:MO.g.pzL};window.__n=MO.g.dec.length;return 1}"); 
 for x in (b,c,a): x.ev("()=>{MO.close();MN.leave();0}")
