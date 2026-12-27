@@ -1101,3 +1101,33 @@ body:has(.flW) .lbP{top:auto;bottom:calc(var(--sab,0px) + .6rem)}
 .bok.row .k-open .bki:has(.bkIx.mny){grid-template-columns:minmax(0,2fr) minmax(0,3.6fr)!important}.bok.row .k-open .bki:has(.bkIx.mny) .bkOp p{font-size:.86em;text-wrap:balance}
 .bok.row .bkIx.xl{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3em .3em}.bok.row .bkIx.xl button{padding:.28em .05em;font-size:.74em!important}
 .bok.row .bkIx.x3.xl{gap:.26em .3em}.bok.row .bkIx.x3.xl button{padding:.22em .05em;font-size:.72em!important}
+/* ---------- v3.30 歡樂牌桌：背景、牌面改成中性白 ---------- 只作用在牌桌裡（.pty、.rub、結算），棋類介面不變 */
+.pty.d3{background:linear-gradient(180deg,#10172c 0,#121a30 55%,#141022 100%)}
+.pty.d3 .ptH{background:linear-gradient(180deg,rgba(9,12,26,.92),rgba(9,12,26,.62));box-shadow:none}
+.pty.d3 .ptF::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 52%,transparent 52%,rgba(6,8,20,.34) 82%,rgba(6,8,20,.62) 100%)}
+.pty.d3 .ptM{background:linear-gradient(180deg,#1b2340,#12172c);box-shadow:inset 0 1.5px 0 rgba(214,176,104,.55),0 -10px 26px rgba(4,6,16,.4)}
+.pty~* .pc:not(.bk),.pty .pc:not(.bk){background:linear-gradient(170deg,#fff 0,#fff 55%,#f3f5f9 100%);box-shadow:0 0 0 .5px rgba(40,50,80,.28),0 1px 1px rgba(10,14,30,.25),0 3px 7px rgba(6,10,26,.38)}
+.pty~* .mt:not(:empty),.pty .mt:not(:empty),.rub .mt:not(:empty){background:linear-gradient(170deg,#fff 0,#fdfdfc 60%,#eef0f3 100%);box-shadow:inset 0 0 0 .5px rgba(60,70,90,.16),0 1px 0 #dfe2e6,0 3px 0 #c6cbd2,0 4px 0 #2b8557,0 6px 0 #196440,0 8px 7px rgba(6,10,26,.42)}
+.pty~* .xc:not(.bk),.pty .xc:not(.bk),.rub .xc:not(.bk){background:radial-gradient(circle at 42% 34%,#fff 0,#fdfdfb 58%,#efeeea 78%,#d9d6cf 100%);box-shadow:0 0 0 calc(var(--w)*.03) #a36f43,0 calc(var(--w)*.09) 0 calc(var(--w)*.03) #6e4526,0 calc(var(--w)*.15) calc(var(--w)*.16) rgba(6,10,26,.45)}
+.pty.k-gm{background:radial-gradient(90% 60% at 50% 38%,#2a3a63 0,#1a2442 55%,#0f1528 100%)}
+.pty.k-gm .ptH{background:linear-gradient(180deg,rgba(9,12,26,.8),rgba(9,12,26,.35));box-shadow:none}.pty.land.k-gm .ptH{background:none}
+.pty.k-gm:not(.land) .ptM{background:linear-gradient(180deg,#1b2340,#12172c);box-shadow:inset 0 1.5px 0 rgba(214,176,104,.55)}
+.k-gm .gmC canvas{filter:drop-shadow(0 14px 22px rgba(3,5,14,.55))}
+.pty .ptE{background:rgba(7,10,24,.68)}
+/* ---------- 自摸搓牌（立體） ---------- */
+.rub.r3{background:#0b0f1f;display:block;animation:fadeIn .28s;transition:opacity .24s;overflow:hidden}.rub.r3.off{opacity:0;pointer-events:none}
+.rub.r3 .t3c{position:absolute;inset:0;width:100%;height:100%}
+.rub.r3::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 70% at 50% 50%,transparent 45%,rgba(4,6,16,.55) 100%)}
+.rbN{position:absolute;z-index:2;left:50%;top:calc(4.6rem + var(--sat,0px));transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;padding:.32rem 1.1rem .32rem .36rem;border-radius:99px;background:rgba(14,19,38,.78);box-shadow:inset 0 0 0 1.5px rgba(214,176,104,.6),0 8px 22px rgba(2,4,12,.45);white-space:nowrap;transition:opacity .2s}
+.rbN i{width:2.5rem;height:2.5rem;border-radius:50%;overflow:hidden;background:#fff6e2;box-shadow:0 0 0 2px #e0b765;display:block}.rbN i>*{width:100%;height:100%;object-fit:cover}
+.rbN b{font-size:1.06rem;color:#fff3d6;letter-spacing:.04em}.rbN u{width:1.5rem;height:.4rem;text-decoration:none;background:radial-gradient(circle,#ffd98a 45%,transparent 50%) 0 0/.5rem .4rem;animation:rbd 1s steps(4) infinite}@keyframes rbd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.rbW{position:absolute;z-index:3;left:0;right:0;top:calc(18% + var(--sat,0px));text-align:center;opacity:0;transform:scale(1.5);pointer-events:none}
+.rub.ok .rbW{opacity:1;transform:none;transition:opacity .12s,transform .3s cubic-bezier(.2,1.5,.4,1)}.rub.ok .rbN,.rub.ok .rbK{opacity:0}
+.rbW b{font-family:"DFKai-SB","BiauKai","Kaiti TC","Noto Serif TC","Noto Serif CJK TC",serif;font-weight:900;font-size:min(5.2rem,21vw);line-height:1.1;letter-spacing:.06em;margin-right:-.06em;color:#ffe9b4;background:linear-gradient(180deg,#fffbe8 12%,#ffdc8c 55%,#e0a040 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #6b3a12) drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.rbK{position:absolute;z-index:2;left:0;right:0;bottom:calc(1.1rem + var(--sab,0px));text-align:center;font-size:.86rem;font-weight:700;color:rgba(255,243,214,.72)}
+.pty.land .rbN{left:auto;right:calc(2.4rem + var(--sar,0px));top:50%;transform:translateY(-50%)}.pty.land .rbW{left:52%;top:50%;margin-top:-2.6rem}.pty.land .rbW b{font-size:min(4.8rem,11vw)}
+.pty .mjM.w30 .mt.sm{width:var(--mw)}.pty .ptE .mjE .mt,.pty .ptE .mjE .mt.sm{width:1.5rem}.recH .mt.xs{width:1.65rem}
+.pty.d3.land.k-lb .ptC .lt{display:none}.pty.land.k-b2.d3 .ptC{top:49%}
+.uke .mt{width:1.8rem;margin-bottom:.5rem}
+.pty:not(.land) .dkT>div{min-height:1.95rem}.dkC{gap:.22rem}.pty:not(.land) .dkC .xc.sm:first-child:nth-last-child(-n+9),.pty:not(.land) .dkC .xc.sm:first-child:nth-last-child(-n+9)~.xc.sm{--w:1.7rem}
+.pty.land.k-mj .ptM .mpMe .av{display:flex;flex-flow:row wrap;justify-content:center;align-items:center;gap:0 .35rem;max-width:9.6rem}.pty.land.k-mj .mpMe .av>.avI{margin-inline:calc(50% - 1.25rem)}.pty.land.k-mj .mpMe .av>b{flex:0 0 100%;text-align:center}.pty.land.k-mj .mpMe .av>small{margin:0;white-space:nowrap}

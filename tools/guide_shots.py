@@ -136,6 +136,10 @@ def _():
 def _():
     go("S.aikey='';S.palette='earth';showTab('Set')", 900); cap('set_drop', '[data-seg=drop]', h=340, dy=90); cap('set_look', '[data-look-v=d3]', h=430, dy=110); cap('set_hap', '[data-seg=hapLv]', h=220); cap('set_ai', '#sA', h=330, dy=-20); go("ORI.sheet()", 700); cap('set_ori', y=80, h=430)
     go("showTab('Set');GDR.st={acct:'xiaoyu@example.com',nm:'小宇',last:Date.now()-18e4,sz:214000,dev:'d',auto:true};GDR.can=()=>true;GDR.native=()=>true;GDR.draw()", 700); cap('set_gd', '.gdBox', h=330); J("GDR.st.acct=''"); cap('set_bak', '[data-a=exp]', h=210, dy=30); cap('set_upd', '#updCard', h=330); go("PWA.ua='iPhone';PWA.ios=true;PWA.inapp=false;PWA.go()", 700); cap('pwa', y=70, h=420)
+@G('v30')
+def _():
+    LAND(0); go("S.cast=['stu','bao','jie','dj'];S.rub=true;PT.open('mj',{lv:2});for(let i=0;i<100&&!(T3.R&&T3.R.f30&&PT.v);i++)await sleep(100);await sleep(3000);PT.tok+=9", 3000)
+    J("const p0=performance.now.bind(performance),r0=window.requestAnimationFrame.bind(window);let v=p0(),l=p0(),k=1;performance.now=()=>{const n=p0();v+=(n-l)*k;l=n;return v};window.requestAnimationFrame=f=>r0(()=>f(performance.now()));RUB.go(24,0);for(let i=0;i<400&&!(RUB.X&&RUB.X.rv<.34&&RUB.X.rv>-.1&&document.querySelector('.rub.r3'));i++)await sleep(40);k=0", 900); cap('pt_rub', y=0, h=560)
 @G('v29')
 def _():
     CL = "document.querySelectorAll('.moSay,.moBn').forEach(e=>e.remove());"
