@@ -7,7 +7,7 @@ M = ENG + '/kg/cpp/tests/models/'; NET = {'kata-b10.bin.gz': M + 'g170e-b10c128-
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
 def serve(d=None, port=0):
-    s = http.server.ThreadingHTTPServer(('127.0.0.1', port), functools.partial(Q, directory=d or ROOT + '/web/dist')); threading.Thread(target=s.serve_forever, daemon=True).start(); return s.server_address[1]
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', port), functools.partial(Q, directory=d or os.environ.get('DIST') or ROOT + '/web/dist')); threading.Thread(target=s.serve_forever, daemon=True).start(); return s.server_address[1]
 NB = '''window.__vib=0;window.NB={vibrate2(){window.__vib++},vibrate(){},version(){return "1.1.0"},setBars(){},copy(t){window.__cp=t},paste(){return ""},openUrl(u){window.__url=u},share(t){window.__sh=t},shareFiles(){return "app"},canInstall(){return true},installApk(u){window.__apk=u},saveBegin(){return false},say(t){(window.__say=window.__say||[]).push(t)},setLook(a,b){window.__look=[a,b];return true}};'''
 EB = '''Object.assign(NB,{engInfo(){return JSON.stringify(__EI)},engStart(i,l,a){__ES(i,l,a);return ""},engSend(i,s){__EW(i,s);return true},engStop(i){__EK(i)},engPath(n){return __NET[n]||n},engWrite(){return true},engGet(n,s,z){let d=0;const t=setInterval(()=>{d+=z/6;if(d>=z){clearInterval(t);__EI.files[n]=z;window.NE&&NE.prog(n,z,z,"")}else window.NE&&NE.prog(n,d,z,null)},120);return true},engCancel(n){window.NE&&NE.prog(n,0,1,"已取消")},engDel(n){delete __EI.files[n]}});'''
 class App:

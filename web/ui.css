@@ -1170,3 +1170,9 @@ body:has(.flW) .lbP{top:auto;bottom:calc(var(--sab,0px) + .6rem)}
 #mo7 .moZ .ic[data-m=me3].hold{animation:hold31 1.8s ease-in-out infinite}@keyframes hold31{50%{box-shadow:0 0 0 5px rgba(255,205,80,.75),0 4px 12px rgba(0,0,0,.3)}}
 .pty.d3 .ptH .grow{background:linear-gradient(180deg,#fffaf0,#f3e6cd)}
 #mo7.ov.land.l26 .moT{display:none!important}#mo7.ov.land.l26 .moB{min-width:0!important;max-width:none!important}#mo7.ov.land .ovB{width:auto;padding-inline:.9rem;font-size:.88rem;white-space:nowrap}
+
+/* v3.33 線上房間：還沒有人的位子是「空位」，不是電腦 */
+.moSe>div[data-fri]{cursor:pointer;border-color:color-mix(in srgb,var(--accent) 45%,transparent);opacity:.92}.moSe>div[data-fri]:active{transform:scale(.98)}
+.moSe span .ik{width:1.45rem;height:1.45rem;color:var(--accent)}.tnS i .ik{width:44%;height:44%;color:var(--accent)}.tnS span:not(.on) i{border-style:dashed}
+.moWt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;padding:1.1rem 1rem;margin:.6rem 0;border-radius:18px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)}.moWt span{width:5.2rem;height:5.2rem}.moWt span>*{width:100%;height:100%}.moWt b{font-size:1.08rem}.moWt small{font-size:.9rem;line-height:1.65;color:var(--muted,inherit)}
+.moRc small{white-space:nowrap;flex:none}@media(max-width:370px){.moRc b{font-size:1.45rem;letter-spacing:.1rem}}
