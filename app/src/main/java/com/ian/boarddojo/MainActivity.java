@@ -143,6 +143,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void ntfShow(String c, String u, String title, String text) { if (c != null && c.matches("dm|inv|on|re|at|jo|fr|day") && !fg) NtfService.show(MainActivity.this, c, u, "", title, text); }
         @JavascriptInterface public void ntfBat() { runOnUiThread(new Runnable() { public void run() { try { android.os.PowerManager pm = (android.os.PowerManager) getSystemService(Context.POWER_SERVICE); if (pm.isIgnoringBatteryOptimizations(getPackageName())) { Toast.makeText(MainActivity.this, "已經允許了", Toast.LENGTH_SHORT).show(); return; } startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { try { startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Throwable e) { } } } }); }
         /* 背景通知的狀態、測試 */
+        /* 馬上測，結果由 onNtfTest 一步一步通知 */ @JavascriptInterface public void ntfNow(String tp, String r) { if (tp != null && r != null && tp.matches("bdojo/u/[A-HJ-NP-Z2-9]{12}") && r.length() < 4000) NtfService.testNow(MainActivity.this, tp, r); }
+        /* 畫面在背景時收到的好友訊息，交給背景服務跳通知 */ @JavascriptInterface public void ntfRaw(String tp, String r) { if (tp != null && r != null && !fg && r.length() < 60000) NtfService.feed(getApplicationContext(), tp, r); }
         @JavascriptInterface public String ntfSt() { return NtfService.status(MainActivity.this); }
         @JavascriptInterface public void ntfTest(String tp, String r) { if (tp != null && r != null && tp.matches("bdojo/u/[A-HJ-NP-Z2-9]{12}") && r.length() < 4000) NtfService.test(MainActivity.this, tp, r); }
         /* 系統的通知設定頁（橫幅、鎖定畫面、聲音） */

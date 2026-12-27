@@ -63,12 +63,20 @@ def retained():
             c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id='r' + os.urandom(6).hex()); c.tls_set(); L = []; c.on_message = lambda a, b, m: L.append((m.topic[-12:], m.retain)); c.on_connect = lambda *a: c.subscribe([('bdojo/u/' + me.u, 0), (f'bdojo/m/{me.u}/#', 0)]); c.connect(h, 8883, 60); c.loop_start(); time.sleep(6); c.loop_stop(); c.disconnect(); G.append((h, len(L)))
         except Exception as e: G.append((h, str(e)))
     return G
+i = al.find('ntf.tick'); say('鬧鐘', re.sub(r'\s+', ' ', al[max(0, i - 200):i + 700])); ok('鬧鐘是準時的', bool(re.search(r'ntf\.tick[\s\S]{0,900}?(window=0|exactAllowReason=(?!N/A))', al)) or 'window=0' in al[i:i + 900])
+send('連著第一句'); shown('連著第一句', 20); send('連著第二句'); shown('連著第二句', 20); nt = sh('dumpsys notification --noredact'); ok('同一個人連著傳，兩句都看得到', '連著第一句' in nt and '連著第二句' in nt and '（2 則）' in nt)
+CHS = [l.strip() for l in nt.split('\n') if 'NotificationChannel{' in l and re.search(r"mId='(dm|svc)", l)]; say('頻道', '\n'.join(x[:420] for x in CHS[:4])); ok('好友訊息的頻道震三下', any("mId='dm3'" in x and re.search(r'mVibrationPattern=\[0, 260, 170, 260, 170, 260\]|260, 170, 260, 170, 260', x) for x in CHS) or 'mVibration' not in ''.join(CHS)); ok('常駐那一則不算在圖示數字裡', any("mId='svc3'" in x and 'mShowBadge=false' in x for x in CHS)); ok('舊的頻道收掉了', not any("mId='dm'" in x and 'mDeleted=false' in x for x in CHS))
+def rel(nm, n=10):
+    D = []
+    for i in range(n): x = f'{nm}{i}號'; send(x); r = shown(x, 45); D.append(r); time.sleep(2)
+    G = [d for d in D if d is not None]; say(f'【成功率】{nm}：{len(G)}/{n}，延遲中位 {sorted(G)[len(G) // 2] if G else "-"} 秒、最久 {max(G) if G else "-"} 秒', D); ok(f'{nm} {n} 則都收到', len(G) == n)
 sh('input keyevent 3'); time.sleep(2); send('第一則：在背景'); r = shown('第一則', 20); ok(f'App 在背景（{r} 秒）', r is not None and r < 6)
 tid = re.findall(r'#(\d+)[^\n]*' + PKG, sh('dumpsys activity recents')) or re.findall(r'taskId=(\d+)[^\n]*' + PKG, sh('dumpsys activity activities')); say('滑掉 App（只有服務在跑時不會有）', tid[:1], sh(f'am stack remove {tid[0]}') if tid else ''); time.sleep(6); ok('滑掉之後服務還在', bool(alive()) and 'NtfService' in sh(f'dumpsys activity services {PKG}'))
 send('第二則：滑掉之後'); r = shown('第二則', 20); ok(f'從最近使用滑掉（{r} 秒）', r is not None and r < 6)
 def doze(): sh('dumpsys battery unplug'); sh('input keyevent 223'); time.sleep(3); return sh('dumpsys deviceidle force-idle')
 sh(f'dumpsys deviceidle whitelist -{PKG}'); say('深度休眠', doze(), sh('dumpsys power | grep mWakefulness=')); time.sleep(20); send('第三則：休眠'); r = shown('第三則', 60); ok(f'螢幕關掉＋深度休眠，沒有允許背景執行（{r} 秒）', r is not None and r < 10)
 sh('dumpsys deviceidle unforce'); sh(f'dumpsys deviceidle whitelist +{PKG}'); doze(); time.sleep(20); send('第四則：休眠'); r = shown('第四則', 60); ok(f'螢幕關掉＋深度休眠，有允許（{r} 秒）', r is not None and r < 6)
+rel('休眠連續'); sh('dumpsys deviceidle unforce; input keyevent 224; input keyevent 3'); time.sleep(3); rel('背景連續'); doze(); time.sleep(5)
 p = me.pk('bdojo/u/' + me.u, {'t': 'tt'}); 
 # 行程被系統砍掉（模擬手機的省電管理）
 q = alive(); sh(f'kill -9 {q}'); time.sleep(1); send('第五則：被砍掉時'); t0 = time.time(); r = shown('第五則', 300); ok(f'行程被砍掉後自己接回來補通知（{r} 秒）', r is not None, sh(f'dumpsys activity services {PKG}')[-400:]); say('   新的行程', q, '→', alive()); say('   中繼站上寄放的', len(USED), retained()); say('   連線紀錄', sh('logcat -d -s bdntf')[-1500:])

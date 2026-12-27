@@ -25,7 +25,7 @@ MO.info = p => { const g = MO.g, L = g.T.filter(x => x.t === 'prop' && x.own ===
   <div class="iR"><i>🌟</i><span><b>${sk[0]}</b>${sk[1]}</span></div>
   ${MOD.VKD && MOD.VKD[p.veh] ? `<div class="iR"><i>${(MOD.vn(p.veh) || [])[1]}</i><span><b>${(MOD.vn(p.veh) || [])[2]}・${MOD.VKD[p.veh].n}</b>${MOD.vkT(p.veh)}</span></div>` : ''}
   <div class="iR"><i>💤</i><span><b>閒錢稅</b>現金超過 $${n$(safe)} 才會課，這圈已投資 $${n$(p.inv || 0)}${p.hd ? `<em>已警告，下次課 ${Math.round(MOD.HD.r[Math.min(3, p.hd)] * 100)}%</em>` : ''}</span></div>
-  <div class="iR"><i>🎒</i><span><b>道具</b>${p.items.length ? p.items.map(k => `<q>${MOD.it(k).i} ${MOD.it(k).n}</q>`).join('') : '沒有'}</span></div></div>
+  ${MO.itRow(p)}</div>
   <div class="moDh"><b>地契</b><small>${L.length ? `${L.length} 張・點一下看各級過路費` : ''}</small></div>${L.length ? `<div class="moDg">${L.map(MO.deed).join('')}</div>` : '<div class="moDe">還沒有地產</div>'}`;
   sh.body.onclick = e => { const b = e.target.closest('[data-ti]'); if (b) MO.tileInfo(+b.dataset.ti); }; const f = () => MO.fit(sh.body); f(); requestAnimationFrame(f); };
 /* 大富翁的視窗打開後，放不下的金額自動縮小 */
