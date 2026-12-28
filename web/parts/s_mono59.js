@@ -14,7 +14,7 @@ MO.upOpt = (p, x, pre, base, cap) => { const g = MO.g, O = [], m = cap == null ?
    下一位骰子都擲完了才看到人；災害的特寫鏡頭也可能還沒放掉 */
 MO.camR = now => { const c = MO.cq; if (!c || now > c.t) return 3; return 3 + 7 * Math.min(1, (now - c.t0) / 160); };
 MO.catchUp = async i => { const Z = MO.Z, d = Z && Z.D[i]; if (!d || MO.sv || IM.on || document.hidden) return; MO.cs = null; MO.pk3 = null; MO.focus(i); if (MO.view === 'a' || MO.man) return; const far = () => Math.hypot(Z.tgt.x - d.G.position.x, Z.tgt.z - d.G.position.z), D = far(); if (D < 2.4) return; const t = performance.now(); MO.cq = {t0: t, t: t + 900}; await new Promise(res => Z.tw.push({t0: t, d: Math.min(560, 330 + D * 11), f() {}, res})); };
-{ const tu = MO.turn; MO.turn = async p => { if (MO.g && !MO.g.over && !p.out) await MO.catchUp(p.i); return tu(p); }; }
+{ const tu = MO.turn; MO.turn = async p => { const g = MO.g; if (g && !g.over && !p.out) await MO.catchUp(p.i); if (MO.g !== g) throw MO.STOP; return tu(p); }; }
 
 /* ---------- 火車、高鐵：鏡頭在車尾後上方，車頭永遠朝畫面前方 ---------- */
 MO.RAIL = {hsr: {v: 8.2, a: .16, b: .24, lo: 2600, hi: 8200}, rail: {v: 5.6, a: .16, b: .22, lo: 2600, hi: 7000}};
