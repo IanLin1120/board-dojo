@@ -3,7 +3,7 @@ name: v3.43 圍棋：邊上與開局
 on:
   push:
     branches: [joseki-43]
-    paths: ['tools/jo2/**', '.github/workflows/joseki-43b.yml']
+    paths: ['tools/jo2/roots*.py', '.github/workflows/joseki-43b.yml']
 permissions:
   contents: write
 jobs:
