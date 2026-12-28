@@ -8,8 +8,8 @@ def w(x,j,t=20000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(); b=mk(a.p)
-for x,n in ((a,'甲'),(b,'乙')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.tb7=Object.fromEntries(Object.keys(TUT.D).map(k=>[k,1]));S.ptSp='fast';saveS();0}",n)
-OP={'dz':{},'hd':{},'br':{},'ts':{}}
+for x,n in ((a,'甲'),(b,'乙')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.tb7=Object.fromEntries(Object.keys(TUT.D).map(k=>[k,1]));S.ptSp='fast';saveS();/* 測試機沒有顯示卡：不真的畫 3D，才跑得快 */const P=WebGL2RenderingContext.prototype;for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])P[k]=function(){};0}",n)
+OP={'dz':{},'hd':{},'br':{},'ts':{}}   # 棋類：jg jq wm pg
 for k in (sys.argv[1:] or list(OP)):
     for x in (a,b): x.ev("()=>{sheets.slice().forEach(s=>s.close());0}")
     a.wait(500); a.ev("k=>{NET.lobby(k,{pub:0});0}",k); a.wait(400); a.pg.click('.shWrap.on [data-a=host] >> nth=-1'); w(a,"NET.R&&NET.up&&document.querySelector('.tnS')",30000); code=a.ev("NET.R.code")
@@ -21,9 +21,11 @@ for k in (sys.argv[1:] or list(OP)):
     if k=='dz': ok('  開局後教學自動收起',w(b,"!BK.el",25000))
     print('  我的座位',a.ev("TN.me"),b.ev("TN.me"),'在場',a.ev("PT.v.L"),b.ev("PT.v.L"))
     # 雙方都看不到對方的牌
-    ha=a.ev("PT.v.hand"); vb=json.dumps(b.ev("PT.v")); ok(k+' 看不到別人的牌',json.dumps(ha)[1:-1] not in vb,'')
+    ha=a.ev("PT.v.hand")
+    if ha: vb=json.dumps(b.ev("PT.v")); ok(k+' 看不到別人的牌',json.dumps(ha)[1:-1] not in vb,'')
+    if k=='jq': ok(k+' 看不到對方的棋子',b.ev("PT.v.b.slice(0,30).every(x=>x<0||x>95)") and a.ev("PT.v.b.slice(0,30).every(x=>x<0||x>95)"))
     a.wait(2500); a.pg.screenshot(path=f'/tmp/v37/tn_{k}_a.png'); b.pg.screenshot(path=f'/tmp/v37/tn_{k}_b.png')
-    for x in (a,b): x.ev("()=>{PT.sp=()=>.08;CLK.afk(true);0}")
+    for x in (a,b): x.ev("()=>{PT.sp=()=>.08;for(const k in PT.MS)PT.MS[k]=80;CLK.afk(true);0}")
     t=time.time(); fin=w(a,"!!PT.done",420000) and w(b,"!!PT.done",30000); ok(k+' 打完',fin,f'{time.time()-t:.0f} 秒')
     if not fin: print(a.ev("[PT.v&&PT.v.phase,PT.v&&PT.v.turn,!!PT.in,PT.afk]"),b.ev("[PT.v&&PT.v.phase,PT.v&&PT.v.turn,PT.sent,PT.afk]")); continue
     da=a.ev("PT.done.d"); db=b.ev("PT.done.d"); s=(b.ev("TN.me")-a.ev("TN.me"))%4; ok(k+' 分數兩邊一致',all(da[i]==db[(i-s)%4] for i in range(4)),f'{da} {db}')

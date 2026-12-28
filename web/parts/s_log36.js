@@ -3,11 +3,11 @@
    ・每個人一張卡：頭像、名字、手牌、輸贏；兩個人玩的遊戲只列兩個人
    ・暗棋、五子棋、跳棋每一步都有說明（以前只有「…」）
    ============================================================ */
-{ const H = HLOG, D2 = new Set(['dk', 'gm']);
+{ const H = HLOG, D2 = new Set(['dk', 'gm', 'jg', 'jq', 'wm', 'pg']);
   H.seats = c => c.k === 'cc' ? ((c.F[c.F.length - 1].v || {}).L || [0, 1]).slice().sort() : D2.has(c.k) ? [0, 2] : [0, 1, 2, 3];
   /* 補上沒有說明的動作 */
   const say0 = H.say, ch = k => CARD.ches(k, {c: 'sm'}); H.say = (c, E) => { const nm = p => p === 0 ? '你' : p > 0 && p < 4 ? H.name(c, p) : ''; return (E || []).map(e => { const p = nm(e.p); switch (e.e) {
-      case 'flip': return `${p} 翻出 ${ch(e.k)}`; case 'dcol': return `${p} 拿${dkC(((c.F[H.i].v || {}).col || [])[e.p])}方`; case 'dflip': return `${p} 翻開 ${ch(e.k)}`; case 'dfail': return e.own ? `${p} 翻到自己的 ${ch(e.k)}` : `${ch(e.k)} 吃不動`; case 'step': return `${p} 走 ${ch(e.k)}`; case 'eat': return `${p} 用 ${ch(e.k)} 吃掉 ${ch(e.q)}${e.n > 1 ? `，連吃 ${e.n} 顆` : ''}`;
+      case 'flip': return `${p} 翻出 ${ch(e.k)}`; case 'dcol': return `${p} 拿${dkC(((c.F[H.i].v || {}).col || [])[e.p])}方`; case 'dflip': return `${p} 翻開 ${ch(e.k)}`; case 'dfail': return e.own ? `${p} 翻到自己的 ${ch(e.k)}` : `${ch(e.k)} 吃不動`; case 'step': return `${p} 走 ${ch(e.k)}`; case 'eat': return `${p} 用 ${ch(e.k)} 吃掉 ${ch(e.kq == null ? e.q : e.kq)}${e.n > 1 ? `，連吃 ${e.n} 顆` : ''}`;
       case 'gst': return `${p}（${gmC(e.c)}棋）下在 <b>${GM.nm((c.F[H.i].v || {}).n || 15, e.i)}</b>`; case 'gth': return `${p} 做出<b>${esc(e.t)}</b>`; case 'gwi': return `${p} 連成五顆`; case 'gsw': return `${p} ${e.two ? '再擺兩顆' : e.sw === 0 ? '不交換' : `${e.sw ? '交換，' : ''}拿${gmC(e.c)}棋`}`; case 'gfo': return `${p} 下到禁手（${esc(e.t)}）`; case 'gun': return '悔棋'; case 'dstop': return `${p} 停手`; case 'hop': return `${p} ${e.j > 1 ? `連跳 ${e.j} 下` : e.j ? '跳一下' : '走一步'}`;
       case 'mix': return '牌用完了，重新洗牌'; case 'ok': return `${p} 不抓`; case 'next': return `輪到 ${p}`; default: return say0(c, [e]); } }).filter(Boolean).join('<br>'); };
   H.open = () => { if (H.el) return H.close(); if (!PT.el) return; const e = H.el = el(`<div class="hlP hl3" role="dialog" aria-label="這一桌的牌局紀錄"><div class="hlH"><button class="ic" data-h="back" aria-label="回到清單" hidden>${MO.IC.back}</button><b class="grow">${MO.IC.log}<span>這一桌的牌局</span></b><button class="ic" data-h="x" aria-label="關閉">${XI}</button></div><div class="hlB"></div><div class="hlC" hidden><input type="range" data-h="f" min="0" max="1" value="0" aria-label="第幾步"><div class="hlK">${[['0', RP.IC.first, '開頭'], ['p', RP.IC.prev, '上一步'], ['n', RP.IC.next, '下一步'], ['end', RP.IC.last, '結果']].map(([k, i, t]) => `<button class="btn" data-h="${k}">${i}<span>${t}</span></button>`).join('')}</div></div></div>`);

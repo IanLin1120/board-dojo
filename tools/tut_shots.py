@@ -26,6 +26,7 @@ def box(r):
     if r.startswith('=>'): return ev('()=>' + r[2:])
     return ev('''s=>{const L=[...document.querySelectorAll(s)].filter(x=>x.getBoundingClientRect().width);if(!L.length)return null;let B=null;for(const e of s.includes(',')||s.endsWith('.sel')?L:[L[0]]){const b=e.getBoundingClientRect(),c=[b.left,b.top,b.right,b.bottom];B=B?[Math.min(B[0],c[0]),Math.min(B[1],c[1]),Math.max(B[2],c[2]),Math.max(B[3],c[3])]:c}return [B[0],B[1],B[2]-B[0],B[3]-B[1]]}''', r)
 def shot(n, crop='B', ring=None, pad=5, q=60, hold=1500, nr=False):
+    ev('()=>{document.querySelectorAll(".fxS,.chipX").forEach(e=>e.remove());0}')
     ev('()=>{window.__dr=1;document.querySelectorAll(".cfm,.toast").forEach(e=>e.remove());0}'); a.wait(hold); b = box(ring); im = Image.open(io.BytesIO(a.pg.screenshot())).convert('RGB'); ev('()=>{window.__dr=0;0}')
     y = {'T': 84, 'B': HH - CH}.get(crop, crop); sc = im.width / W; im = im.crop((0, round(y * sc), im.width, round((y + CH) * sc))).resize((560, round(560 * CH / W)), Image.LANCZOS); f = io.BytesIO(); im.save(f, 'WEBP', quality=q, method=6); o = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode()}
     if b: x0, y0, x1, y1 = max(4, b[0] - pad), max(4, b[1] - y - pad), min(W - 4, b[0] + b[2] + pad), min(CH - 4, b[1] - y + b[3] + pad); o['b'] = [round(z, 2) for z in (x0 / W * 100, y0 / CH * 100, (x1 - x0) / W * 100, (y1 - y0) / CH * 100)]
@@ -104,6 +105,22 @@ def _():
         a.wait(250)
         if ev("PT.v.sh>=2||!!PT.done"): break
     shot('ts_0', 'T')
+PT_ = "=>{const Z=T3.R,o=Z.bd.o,p=o.P[__i],r=(o.kind==='tile'?o.r*.52:o.r*1.05);return BX(p[0],p[1],r,o.kind==='tile'?o.r*.34:r,.2)}"
+def step3(k, n, cond, pick, o='{}', y='T', mx=900):   # 選棋 → 點目標 → 結果
+    ff(cond, k, o, mx=mx); J("window.__m=PT.v.moves.find(" + pick + ");window.__i=__m.f"); b = shot(f'{k}_{n}', y, PT_); tap(b, 500); J("window.__i=__m.t"); b = shot(f'{k}_{n + 1}', y, PT_); slow(); tap(b, 1100); shot(f'{k}_{n + 2}', y, PT_); norm()
+@game('jg')
+def _():
+    start('jg', "{m:'std'}"); ff("(v,g,i)=>v.turn===0&&i>14", 'jg', "{m:'std'}"); shot('jg_0', 'T'); step3('jg', 1, "(v,g,i)=>v.turn===0&&i>4", "m=>!m.x&&m.t<m.f&&(PT.v.b[m.f]&7)>3", "{m:'std'}"); step3('jg', 4, "v=>v.turn===0&&v.moves.some(m=>m.f-m.t===28)", "m=>m.f-m.t===28", "{m:'std'}")
+@game('jq')
+def _():
+    start('jq', "{m:'an'}"); a.wait(800); ev("()=>{if(!PT.jqL)PT.draw();0}"); J("const L=PT.jqL,H=JQ.HOME[0];window.__q=null;for(const i of [36,42,40,41,44,46])for(const j of [30,31,32,33,34,35]){if(L[i]==null||JQ.CP[i])continue;const x=L[i]%12,y=L[j]%12;if(x!==y&&JQ.legal(x,j)&&JQ.legal(y,i)){__q=[i,j];break}}window.__i=__q[0]"); b = shot('jq_1', 'T', PT_); tap(b, 400); J("window.__i=__q[1]"); b = shot('jq_2', 'T', PT_); tap(b, 500); shot('jq_3', 'B', '.ptK [data-x=alt]'); b = shot('jq_4', 'B', '.ptK [data-x=ok]')
+    ff("(v,g,i)=>v.phase==='play'&&v.turn===0&&i>40", 'jq', "{m:'an'}"); shot('jq_0', 'T'); step3('jq', 5, "(v,g,i)=>v.phase==='play'&&v.turn===0&&i>8&&v.moves.some(m=>!m.x&&m.f-m.t>=15&&(m.f-m.t)%5===0)", "m=>!m.x&&m.f-m.t>=15&&(m.f-m.t)%5===0", "{m:'an'}")
+@game('wm')
+def _():
+    start('wm'); ff("(v,g,i)=>v.turn===0&&i>5", 'wm'); shot('wm_0', 'T'); step3('wm', 1, "(v,g,i)=>v.turn===0&&i>2", "m=>!m.x"); step3('wm', 4, "v=>v.turn===0&&v.moves.some(m=>m.x)", "m=>m.x")
+@game('pg')
+def _():
+    start('pg', "{m:'race',s:'full'}"); ff("(v,g,i)=>v.turn===0&&i>17", 'pg', "{m:'race',s:'full'}"); shot('pg_0', 'T'); step3('pg', 1, "(v,g,i)=>v.turn===0&&i>5", "m=>m.f>6&&m.f<26", "{m:'race',s:'full'}")
 if __name__ == '__main__':
     if sys.argv[1:]: out = {n: v for n, v in out.items() if n.split('_')[0] not in sys.argv[1:]}
     out.pop('dz_x', 0); a = App(W, HH, scale=1.5, init=DR); ev(JS); J("window.__sp=PT.sp", 0)
