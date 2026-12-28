@@ -5,7 +5,7 @@ def ok(n,v,x=''): R.append(bool(v)); print('✅' if v else '❌',n,x if not v or
 def w(x,j,t=20000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
-T="sheets.map(s=>s===MO.me?'大富翁':s===PT.me?'牌桌':(s.el.querySelector('.shTitle')||{}).textContent||'?')"
+T="sheets.map(s=>s===MO.me?'大富翁':s===PT.me?'牌桌':s===NR.me?'對局室':(s.el.querySelector('.shTitle')||{}).textContent||'?')"
 a=mk(); b=mk(a.p)
 for x,n,c in ((a,'因因','wu'),(b,'小美','wu')): x.ev("([n,c])=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:10,np:4,sr:1,cs:[c,'jie','niu','man'],veh:'cloud'};S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS()}",[n,c]); x.ev("LB.open2('room')")
 ok('看到彼此',w(a,"Object.keys(LB.P).length>0") and w(b,"Object.keys(LB.P).length>0"))
@@ -27,15 +27,15 @@ a.wait(1500)
 for k,typ in (('b2','牌桌'),('te','牌桌'),('gm','牌桌'),('go','棋')):
     for x in (a,b): x.ev("()=>{sheets.slice().forEach(s=>s.close());0}")
     a.wait(500); a.ev("()=>{LB.open2('room');0}"); b.ev("()=>{LB.open2('chat');0}"); a.wait(400); a.ev("k=>{NET.lobby(k,{pub:1});0}",k); a.wait(400); a.pg.click('.shWrap.on [data-a=host] >> nth=-1')
-    if not w(a,"NET.R&&NET.up",30000): ok(k+' 開房',0); continue
+    if not w(a,"NET.R&&NET.up",30000): ok(k+' 開房',0,a.ev("()=>[sheets.map(s=>(s.el.querySelector('.shTitle')||{}).textContent),!!NET.R,NET.up,document.querySelector('#toast')?.textContent,MN.on,!!PT.el,!!NR.el]")); continue
     c=a.ev("NET.R.code"); a.ev("()=>{LB.pick();0}"); a.wait(300)
     b.ev("([c,k])=>{LB.enter({c,k});0}",[c,k])
     if typ=='牌桌':
         ok(k+' 朋友進房',w(a,"TN.count()===2")); b.ev("()=>{INV.friend&&0;LB.open2('fr');0}"); a.ev("()=>{TN.go();0}"); s=w(a,"PT.el&&PT.v") and w(b,"PT.el&&PT.v",30000)
-    else: s=w(a,"NET.q&&curTab==='Play'") and w(b,"NET.q&&curTab==='Play'",30000)
-    a.wait(900); A,B=a.ev(T),b.ev(T); want=['牌桌'] if typ=='牌桌' else []
+    else: s=w(a,"NET.q&&NR.el") and w(b,"NET.q&&NR.el",30000)
+    a.wait(900); A,B=a.ev(T),b.ev(T); want=['牌桌'] if typ=='牌桌' else ['對局室']
     ok(f'{k} 開局後只剩對局畫面',s and A==want and B==want,[A,B])
-    for x in (a,b): x.ev("()=>{if(PT.el)PT.close();NET.leave&&NET.leave();0}")
+    for x in (a,b): x.ev("()=>{if(PT.el)PT.close();if(NR.el)NR.quit();NET.leave&&NET.leave();0}")
     a.wait(1200)
 for n,x in (('a',a),('b',b)): print(n,[e[:220] for e in x.err if 'GL Driver' not in e][:4])
 print(sum(R),'/',len(R)); b.b.close(); a.close()

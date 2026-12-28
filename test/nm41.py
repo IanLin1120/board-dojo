@@ -13,7 +13,7 @@ def until(x,js,ms=15000):
 I="S.sound=false;S.voice=false;S.t3d=false;S.lbOk=3;"
 a=mk(w=W,h=H); b=mk(a.p,w=W,h=H); c=mk(a.p,w=W,h=H)
 # 規則
-ok('只留中文英文數字、最多十個字',a.ev("NM.fix('小 明★_A-1!😀Ｂ２３４５６７８９')")=='小明A1B23456',a.ev("NM.fix('小 明★_A-1!😀Ｂ２３４５６７８９')")); ok('大小寫、全形算同一個',a.ev("NM.key('Ｉａｎ')===NM.key('ian')&&NM.key('IAN')===NM.key('ian')"))
+ok('可以用符號和表情、最多十個字',a.ev("NM.fix('小 明★_A-1!😀Ｂ２３４５６')")=='小明★_A-1!😀B',a.ev("NM.fix('小 明★_A-1!😀Ｂ２３４５６')")); ok('危險和看不見的字會拿掉',a.ev("NM.fix('<b>&\"\\'`小\\u200b\\u202e\\u2800\\u05be明👍🏽')")=='b小明👍',a.ev("NM.fix('<b>&\"\\'`小\\u200b\\u202e\\u2800\\u05be明👍🏽')")); ok('只有符號不行、夾符號也擋得住',a.ev("NM.bad('★★☆')&&NM.bad('管★理★員')&&NM.bad('幹*你*娘')&&!NM.bad('小明★')&&!NM.bad('꧁阿寶꧂')")); ok('顯示別人的名字也有符號',a.ev("SAFE.nm('꧁阿寶꧂😺','x')")=='꧁阿寶꧂😺'); ok('大小寫、全形算同一個',a.ev("NM.key('Ｉａｎ')===NM.key('ian')&&NM.key('IAN')===NM.key('ian')"))
 ok('保留字不能用',a.ev("NM.bad('官方管理員')&&NM.bad('客服小明')&&!NM.bad('小明123')"))
 # 自動取名
 a.ev("()=>{"+I+"S.nick='';delete S.nk;LB.up();0}"); ok('自動取名＋流水號',until(a,"()=>NM.ok()&&/^[\\u4e00-\\u9fff]{4,5}001$/.test(S.nick)"),a.ev("S.nick")); n1=a.ev("S.nick"); base=n1[:-3]
@@ -22,7 +22,7 @@ ok('兩個人都看得到對方的名字',until(a,f"()=>Object.values(LB.P).some
 # 先搶先贏
 ok('甲改名小明',a.ev("()=>NM.set('小明')")==True and a.ev("S.nick")=='小明'); ok('乙不能用小明',b.ev("()=>NM.set('小明')")==False and b.ev("S.nick")==base+'002'); ok('有說明原因','已經有人用了' in (b.ev("document.querySelector('#toast')?.textContent") or ''))
 ok('改名後舊名字放出來',b.ev("n=>NM.set(n)",n1)==True and b.ev("S.nick")==n1,b.ev("S.nick"))
-ok('符號會去掉再比對',b.ev("()=>NM.set('小 明！')")==False)
+ok('空白會去掉再比對',b.ev("()=>NM.set('小 明')")==False); ok('符號不同算不同名字',b.ev("()=>NM.set('小明★')")==True and b.ev("S.nick")=='小明★' and b.ev("NM.ok()")); ok('對方看得到符號',until(a,"()=>Object.values(LB.P).some(p=>p.n==='小明★')"),a.ev("Object.values(LB.P).map(p=>p.n)"))
 r=a.ev("()=>{window.__r=null;NM.set('大俠').then(x=>__r=x);0}"); r=b.ev("()=>{window.__r=null;NM.set('大俠').then(x=>__r=x);0}"); until(a,"()=>__r!==null"); until(b,"()=>__r!==null"); a.wait(1800); b.wait(300)
 ra,rb=a.ev("[__r,S.nick,NM.ok()]"),b.ev("[__r,S.nick,NM.ok()]"); ok('同時搶同一個名字只有一個成功',(ra[1]=='大俠')!=(rb[1]=='大俠') and ra[2] and rb[2],[ra,rb])
 a.ev("()=>NM.set('阿甲')"); b.ev("()=>NM.set('阿乙')"); ok('各自改名',a.ev("S.nick")=='阿甲' and b.ev("S.nick")=='阿乙')
@@ -50,7 +50,7 @@ o=c.ev("()=>[...document.querySelectorAll('.plB .btn')].filter(b=>b.scrollWidth>
 c.tap('.plB [data-a=rn]'); c.wait(500); c.ev("()=>{[...document.querySelectorAll('.dlg button')].pop().click();0}"); ok('要求改名：乙換成隨機名字',until(b,"()=>S.nick!=='阿乙'&&NM.ok()"),b.ev("S.nick")); ok('清單記得以前的名字',until(c,f"()=>NM.PL['{ub}'].nh.includes('阿乙')"),c.ev(f"NM.PL['{ub}'].nh"))
 c.tap('.plB [data-a=bn]'); c.wait(500); c.tap('[data-d="7"]'); ok('從清單停權',until(b,"()=>!!GUARD.me()")); ok('清單顯示停權',until(c,f"()=>GUARD.ban('{ub}')")); c.wait(500); c.tap('.plB [data-a=fr]'); c.wait(500); c.ev("()=>{[...document.querySelectorAll('.dlg button')].pop().click();0}"); ok('解除停權',until(c,f"()=>!GUARD.ban('{ub}')"))
 # 欄位
-d.ev("()=>{PF.edit();0}"); d.wait(900); d.pg.fill('#pfN','測試★名'); d.wait(200); ok('打符號會自動去掉',d.ev("document.querySelector('#pfN').value")=='測試名'); d.tap('.nmF [data-nmd]'); d.wait(200); v=d.ev("document.querySelector('#pfN').value"); ok('骰子換名字',len(v)>=7,v); d.pg.screenshot(path='/tmp/v37/nm_p.png'); d.ev("()=>{sheets[sheets.length-1].foot.querySelector('button').click();0}"); ok('儲存後就是新名字',until(d,f"()=>S.nick==='{v}'&&NM.ok()"),d.ev("S.nick"))
+d.ev("()=>{PF.edit();0}"); d.wait(900); d.pg.fill('#pfN','測 試★<名>'); d.wait(200); ok('不能用的字會自動去掉',d.ev("document.querySelector('#pfN').value")=='測試★名'); d.tap('.nmF [data-nmd]'); d.wait(200); v=d.ev("document.querySelector('#pfN').value"); ok('骰子換名字',len(v)>=7,v); d.pg.screenshot(path='/tmp/v37/nm_p.png'); d.ev("()=>{sheets[sheets.length-1].foot.querySelector('button').click();0}"); ok('儲存後就是新名字',until(d,f"()=>S.nick==='{v}'&&NM.ok()"),d.ev("S.nick"))
 e=mk(a.p,w=W,h=H); e.ev("()=>{S.sound=false;S.voice=false;S.t3d=false;S.nick='阿甲';LB.open2();0}"); e.wait(900); e.pg.screenshot(path='/tmp/v37/nm_n.png'); e.ev("()=>{sheets[sheets.length-1].foot.querySelector('button').click();0}"); e.wait(6000); ok('第一次進大廳：撞名會擋下來',not e.ev("S.lbOk") and e.ev("sheets.length")>0,e.ev("[S.lbOk,S.nick]")); e.pg.fill('#lbN','阿戊'); e.ev("()=>{sheets[sheets.length-1].foot.querySelector('button').click();0}"); ok('換一個就能進去',until(e,"()=>S.lbOk===3&&NM.ok()&&S.nick==='阿戊'"),e.ev("[S.lbOk,S.nick]"))
 for x,n in ((a,'a'),(b,'b'),(c,'c'),(d,'d'),(e,'e')):
     E=[str(y)[:200] for y in x.err if 'net::' not in str(y) and 'WebSocket' not in str(y)]; 

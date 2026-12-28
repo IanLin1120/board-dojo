@@ -810,20 +810,20 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 /* ============================================================
    v3.8 牌桌、棋盤的標題列改成跟大富翁同一套：象牙白按鈕、棕色線條圖示、象牙白標題框
    ============================================================ */
-#pt8 .ptH{--hb:2.7rem;position:relative;z-index:30;display:flex;align-items:center;gap:.36rem;padding:.35rem .45rem .5rem;background:none;box-shadow:none}
-#pt8 .ptH .ic{flex:none;display:grid;place-items:center;width:var(--hb);height:var(--hb);min-width:0;padding:0;margin:0;line-height:1;color:#5a3d26;border:1px solid rgba(150,110,70,.28);border-radius:13px;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22);transition:transform .12s,box-shadow .12s}
-#pt8 .ptH .ic:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.2)}
-#pt8 .ptH .ic.on{background:linear-gradient(180deg,#ffe9b8,#f6cf7a)!important;color:#5a3410}
-#pt8 .ptH .grow{flex:1 1 0;min-width:0;height:var(--hb);max-width:none;margin:0;padding:0 .5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.08rem;overflow:hidden;text-align:center;border-radius:13px;color:#4a2f1a;background:rgba(255,250,240,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(5,12,30,.18)}
-#pt8 .ptH .grow b{display:block;width:100%;margin:0;font-size:.92rem;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
-#pt8 .ptH .grow small{display:block;width:100%;font-size:.7rem;font-weight:700;line-height:1.2;color:#6a4a2c;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
-#pt8 .ptH .grow small:empty{display:none}
-#pt8 .ptH .grow small.w2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;font-size:.62rem;line-height:1.15}#pt8 .ptH .grow:has(.w2) b{font-size:.82rem;line-height:1.1}
-#pt8 .ptMore{top:calc(100% + .1rem);right:.45rem;min-width:13rem;padding:.4rem;border-radius:16px;background:rgba(255,251,243,.98);border:1px solid rgba(150,110,70,.22);box-shadow:0 16px 36px rgba(20,12,4,.38);gap:.1rem}
-#pt8 .ptMore button{gap:.7rem;padding:.6rem .75rem;border-radius:11px;color:#3e2a1a}
-#pt8 .ptMore button.on{background:rgba(242,196,107,.28)}
-#pt8 .ptMore i{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(180deg,#fff8ea,#f0dfc2);color:#5a3d26;box-shadow:0 1px 0 #fff inset,0 2px 0 #d8c09c}
-#pt8 .ptMore .moI2{width:1.2rem;height:1.2rem}
+:is(#pt8,#nr42) .ptH{--hb:2.7rem;position:relative;z-index:30;display:flex;align-items:center;gap:.36rem;padding:.35rem .45rem .5rem;background:none;box-shadow:none}
+:is(#pt8,#nr42) .ptH .ic{flex:none;display:grid;place-items:center;width:var(--hb);height:var(--hb);min-width:0;padding:0;margin:0;line-height:1;color:#5a3d26;border:1px solid rgba(150,110,70,.28);border-radius:13px;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22);transition:transform .12s,box-shadow .12s}
+:is(#pt8,#nr42) .ptH .ic:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.2)}
+:is(#pt8,#nr42) .ptH .ic.on{background:linear-gradient(180deg,#ffe9b8,#f6cf7a)!important;color:#5a3410}
+:is(#pt8,#nr42) .ptH .grow{flex:1 1 0;min-width:0;height:var(--hb);max-width:none;margin:0;padding:0 .5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.08rem;overflow:hidden;text-align:center;border-radius:13px;color:#4a2f1a;background:rgba(255,250,240,.88);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(5,12,30,.18)}
+:is(#pt8,#nr42) .ptH .grow b{display:block;width:100%;margin:0;font-size:.92rem;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
+:is(#pt8,#nr42) .ptH .grow small{display:block;width:100%;font-size:.7rem;font-weight:700;line-height:1.2;color:#6a4a2c;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+:is(#pt8,#nr42) .ptH .grow small:empty{display:none}
+:is(#pt8,#nr42) .ptH .grow small.w2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;font-size:.62rem;line-height:1.15}:is(#pt8,#nr42) .ptH .grow:has(.w2) b{font-size:.82rem;line-height:1.1}
+:is(#pt8,#nr42) .ptMore{top:calc(100% + .1rem);right:.45rem;min-width:13rem;padding:.4rem;border-radius:16px;background:rgba(255,251,243,.98);border:1px solid rgba(150,110,70,.22);box-shadow:0 16px 36px rgba(20,12,4,.38);gap:.1rem}
+:is(#pt8,#nr42) .ptMore button{gap:.7rem;padding:.6rem .75rem;border-radius:11px;color:#3e2a1a}
+:is(#pt8,#nr42) .ptMore button.on{background:rgba(242,196,107,.28)}
+:is(#pt8,#nr42) .ptMore i{display:grid;place-items:center;flex:none;width:2.1rem;height:2.1rem;border-radius:10px;background:linear-gradient(180deg,#fff8ea,#f0dfc2);color:#5a3d26;box-shadow:0 1px 0 #fff inset,0 2px 0 #d8c09c}
+:is(#pt8,#nr42) .ptMore .moI2{width:1.2rem;height:1.2rem}
 /* 橫式：按鈕離螢幕上下邊和圓角遠一點（--ey 上下、--ex 左右） */
 #pt8.land,#mo7.land{--ey:.95rem;--ex:1.1rem}
 #pt8.land:not(.k-gm) .ptH{position:absolute;left:0;right:0;top:0;pointer-events:none;--hb:2.5rem;gap:.4rem;padding:calc(var(--ey) + var(--sat,0px)) calc(var(--ex) + var(--sar,0px)) 0 calc(var(--ex) + var(--sal,0px))}

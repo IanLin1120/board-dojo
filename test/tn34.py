@@ -23,10 +23,10 @@ for k in (sys.argv[1:] or ['b2','mj','sv']):
 for g in ('xq',):
     for x in (a,b): x.ev("()=>{sheets.slice().forEach(s=>s.close());__t.length=0;0}")
     a.ev("g=>{NET.lobby(g,{pub:0});0}",g); a.wait(400); a.pg.click('.shWrap.on [data-a=host] >> nth=-1'); w(a,"NET.R&&NET.up",30000); code=a.ev("NET.R.code"); b.ev("([c,g])=>{LB.enter({c,k:g});0}",[code,g]); ok(g+' 開局',w(a,"NET.q") and w(b,"NET.q")); a.wait(1500)
-    ok(g+' 連線中沒有這個按鈕',not a.ev("!!document.querySelector('[data-p=nbot]')")); b.ev(DEAD); ok(g+' 掉線後出現「換電腦高手」',w(a,"!!document.querySelector('[data-p=nbot]')",50000)); a.wait(300); a.pg.screenshot(path='/tmp/v34/xq.png'); m=a.ev("PL.cur().me"); a.pg.click('[data-p=nbot]'); a.wait(500); a.pg.screenshot(path='/tmp/v34/xq2.png'); a.pg.click('.shWrap.on .btn.pri >> nth=-1'); ok(g+' 換成電腦、最強',w(a,"!PL.cur().net&&PL.cur().lv===LV.length&&PL.cur().me==="+str(m),8000),a.ev("[!!PL.cur().net,PL.cur().lv,PL.cur().me]"))
-    if m==0: a.ev("()=>{const q=PL.cur();const L=St.pos(q.s);PL.play?PL.play(aiFirst()):0}") if False else None
-    n=a.ev("PL.cur().s.mv.length")
-    if a.ev("St.turn(PL.cur().s)!==PL.cur().me"): ok(g+' 電腦會自己下',w(a,f"PL.cur().s.mv.length>{n}",40000))
-    else: print('  輪到我下，電腦等我'); a.ev("async()=>{const q=PL.cur();const m=await aiMove(q.s,1);PL.st;St.play(q.s,m);PL.after(true);0}"); ok(g+' 我下完電腦會接著下',w(a,f"PL.cur().s.mv.length>={n+2}",60000),a.ev("[PL.cur().s.mv,PL.cur().busy]"))
+    ok(g+' 連線中沒有這個按鈕',not a.ev("!!document.querySelector('[data-p=nbot]')")); b.ev(DEAD); ok(g+' 掉線後出現「換電腦高手」',w(a,"!!document.querySelector('[data-p=nbot]')",50000)); a.wait(300); a.pg.screenshot(path='/tmp/v34/xq.png'); m=a.ev("NR.q.me"); a.pg.click('[data-p=nbot]'); a.wait(500); a.pg.screenshot(path='/tmp/v34/xq2.png'); a.pg.click('.shWrap.on .btn.pri >> nth=-1'); ok(g+' 換成電腦、最強',w(a,"NR.q.bot===1&&NR.q.me==="+str(m),8000),a.ev("[!!NR.q.net,NR.q.lv,NR.q.me]"))
+    if m==0: a.ev("()=>{const q=NR.q;const L=St.pos(q.s);PL.play?PL.play(aiFirst()):0}") if False else None
+    n=a.ev("NR.q.s.mv.length")
+    if a.ev("St.turn(NR.q.s)!==NR.q.me"): ok(g+' 電腦會自己下',w(a,f"NR.q.s.mv.length>{n}",40000))
+    else: print('  輪到我下，電腦等我'); a.ev("async()=>{const q=NR.q;const m=await aiMove(q.s,1);St.play(q.s,m);NR.after(q,true,1);0}"); ok(g+' 我下完電腦會接著下',w(a,f"NR.q.s.mv.length>={n+2}",60000),a.ev("[NR.q.s.mv,NR.q.busy]"))
 for n,x in (('a',a),('b',b)): print(' ',n,[e[:220] for e in x.err if 'GL Driver' not in e and 'dead.invalid' not in e and 'willRead' not in e][:4])
 print('問題',bad)

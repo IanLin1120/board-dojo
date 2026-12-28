@@ -1,6 +1,7 @@
 /* ============================================================
    名字（v3.41）：每個人的名字不重複，先登記的先用
-   · 只能用中文、英文、數字，最多十個字；大小寫、全形半形算同一個名字
+   · 中文、英文、數字、符號、表情都可以（v3.42），最多十個字，至少要有一個中文、英文或數字；大小寫、全形半形算同一個名字
+   · 會影響畫面的字元不能用：空白、看不見的字、從右往左寫的符號、< > & " ' ` \ 和頓號
    · 沒有自己的伺服器，登記單寄放在公開中繼站：bdojo/nr1/<名字算出來的代號>，用自己的金鑰簽名，別人改不了
      兩張登記單撞在一起時：管理者認證過的 → 登記時間早的 → 代碼小的。每支手機自己核對，輸的那邊自動換名字
    · 沒取名字的人自動取「隨機名字＋流水號」，流水號從 001 開始找第一個沒人用的
@@ -8,14 +9,15 @@
    ============================================================ */
 const NM = { MAX: 10, T0: 1798387200000, TP: 'bdojo/nr1/', TI: 'bdojo/pi1/', wt: new Set(), vc: new Map(), um: new Map(), bk: null, fr: new Set(), pt: 0, it: 0,
   /* ---------- 名字的規則 ---------- */
-  fix: t => [...String(t || '').normalize('NFKC').replace(/[^\p{Script=Han}A-Za-z0-9]/gu, '')].slice(0, NM.MAX).join(''),
+  wd: c => /[\p{Script=Han}A-Za-z0-9]/u.test(c), ch: c => NM.wd(c) || /[\p{P}\p{Sm}\p{Sc}\p{So}^]/u.test(c) && !/[<>&"'`\\、\u2800\ufffc\ufffd\u{1d159}\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u.test(c),
+  fix: t => [...String(t || '').normalize('NFKC')].filter(NM.ch).slice(0, NM.MAX).join(''), /* 拿掉符號，用來檢查不雅字和保留字 */ wo: t => [...String(t || '')].filter(NM.wd).join(''),
   norm: t => NM.fix(t).toLowerCase(), key: t => SEC.hx(SEC.sha('bdnm1|' + NM.norm(t))).slice(0, 20),
-  RES: /管理[員者]|官方|客服|系統|版主|棋樂無窮|admin|official/i, bad: n => !n || SAFE.bad(n) || SAFE.contact(n) || SAFE.ill(n) || NM.RES.test(n) && !GUARD.A,
+  RES: /管理[員者]|官方|客服|系統|版主|棋樂無窮|admin|official/i, bad: n => !NM.wo(n) || [n, NM.wo(n)].some(x => SAFE.bad(x) || SAFE.contact(x) || SAFE.ill(x) || NM.RES.test(x) && !GUARD.A),
   /* 自動取名：前面兩個字＋動物，再加流水號 */
   A: '悠閒 快樂 勇敢 聰明 可愛 神秘 活潑 溫柔 機智 帥氣 優雅 開心 閃亮 認真 自在 熱情 幸運 沉穩 靈巧 搖擺 微笑 飛天 森林 海洋'.split(' '),
   B: '水獺 柴犬 企鵝 貓咪 熊貓 狐狸 兔子 海豚 松鼠 老虎 獅子 刺蝟 無尾熊 小象 鯨魚 貓頭鷹 小鹿 浣熊 海豹 白鶴 羊駝 河馬 燕子 小龍'.split(' '),
   rnd: () => NM.A[Math.random() * NM.A.length | 0] + NM.B[Math.random() * NM.B.length | 0], no: n => String(n).padStart(3, '0'), base: n => String(n || '').replace(/\d+$/, ''),
-  /* 本機的名字：還沒連線時先給一個，上線時再排流水號 */ cur() { if (NM.cc && S.nick === NM.cc) return NM.cc; const f = NM.fix(S.nick); if (f && !SAFE.bad(f)) S.nick = f; else { S.nick = NM.rnd() + '001'; S.nka = 1; S.nk = null; } NM.cc = S.nick; try { saveS(); } catch (e) {} return S.nick; },
+  /* 本機的名字：還沒連線時先給一個，上線時再排流水號 */ cur() { if (NM.cc && S.nick === NM.cc) return NM.cc; const f = NM.fix(S.nick); if (NM.wo(f) && !SAFE.bad(NM.wo(f))) S.nick = f; else { S.nick = NM.rnd() + '001'; S.nka = 1; S.nk = null; } NM.cc = S.nick; try { saveS(); } catch (e) {} return S.nick; },
   ok: () => !!(S.nk && LB.me && S.nk.u === LB.me && S.nk.n === S.nick), my: () => NM.ok() ? NM.key(S.nick) : '',
   /* 上線時給別人看的名字：確定是我的才用，不然先用代碼，不會和別人一樣 */ pub: () => NM.ok() ? S.nick : '棋友' + LB.me.slice(0, 6),
   /* ---------- 登記單 ---------- */
@@ -32,7 +34,7 @@ const NM = { MAX: 10, T0: 1798387200000, TP: 'bdojo/nr1/', TI: 'bdojo/pi1/', wt:
   /* ---------- 登記 ---------- 1 成功、0 有人用了、-1 連不上 */
   async claim(n, auto) { await LB.load(); await GUARD.load(); n = NM.fix(n); const k = NM.key(n), R = await NM.look([k]); if (!R) return -1; const c = R[k]; let at = Math.max(NM.T0, Date.now()), i = 0, pr; if (c && c.u === LB.me) { at = c.at; i = c.i; } else if (c) { const s = NM.sec(n, c.i); if (!s || NM.hs(s) !== c.h) return 0; at = c.at; pr = s; i = c.i + 1; }
     const tp = NM.TP + k, r = await LB.pk(tp, {t: 'nr', n, at, ts: Math.max(at, Date.now()), i, h: NM.hs(NM.sec(n, i)) || undefined, pr}); if (!(await NM.put(k, r))) return -1; const me = await NM.open(r, tp), Q = await NM.look([k]); if (Q && Q[k] && Q[k].u !== LB.me && NM.win(me, Q[k]) !== me) { NM.put(k, Q[k].r); return 0; }
-    const old = S.nk; S.nk = {n, u: LB.me, at, r}; S.nick = NM.cc = n; S.nka = auto ? 1 : 0; saveS(); if (old && old.u === LB.me && NM.key(old.n) !== k) NM.free(NM.key(old.n)); if (LB.live()) LB.C.forEach(x => x.up && x.M.sub([tp], () => {})); NM.it = 0; NM.info(); return 1; },
+    const old = S.nk; S.nk = {n, u: LB.me, at, r}; S.nick = NM.cc = n; S.nka = auto ? 1 : 0; saveS(); if (old && old.u === LB.me && NM.key(old.n) !== k) NM.free(NM.key(old.n)); if (LB.live()) LB.C.forEach(x => x.up && x.M.sub([tp], () => {})); NM.it = 0; NM.info(); /* 改了名字馬上讓大家看到 */ if (LB.on && old && old.n !== n) LB.pres(); return 1; },
   free(k) { NM.fr.add(k); return NM.put(k, '').then(() => { if (LB.live()) LB.C.forEach(x => x.up && !GUARD.A && x.M.unsub([NM.TP + k])); setTimeout(() => NM.fr.delete(k), 8000); }); },
   /* 隨機名字＋流水號：一次看 12 個號碼，用最前面的空號 */
   async auto(b) { let miss = 0; for (let t = 0; t < 4; t++) { b = b || NM.rnd(); for (let s = 1; s < 1000; s += 12) { const L = Array.from({length: 12}, (_, i) => b + NM.no(s + i)), R = await NM.look(L.map(NM.key)); if (!R) return -1; const n = L.find(x => { const q = R[NM.key(x)]; return !q || q.u === LB.me; }); if (!n) continue; const c = await NM.claim(n, 1); if (c) return c; /* 剛好被別人搶先：同一批再看一次 */ if (++miss > 5) return -1; s -= 12; } b = ''; } return -1; },
@@ -48,7 +50,7 @@ const NM = { MAX: 10, T0: 1798387200000, TP: 'bdojo/nr1/', TI: 'bdojo/pi1/', wt:
   /* 舊版 App 沒有登記名字，可能還會撞名：先登記的顯示原名，其他人顯示代碼 */
   uq(n, u, na) { const k = NM.norm(n), alt = '棋友' + u.slice(0, 6), t = Date.now(); if (u !== LB.me && NM.ok() && k === NM.norm(S.nick)) return alt; const q = NM.um.get(k); if (!q || q.u === u || t - q.t > 3e5 || na && (!q.na || na < q.na)) { NM.um.set(k, {u, na, t}); if (NM.um.size > 2000) NM.um.delete(NM.um.keys().next().value); return n; } return alt; },
   /* ---------- 改名字 ---------- 回傳可不可以繼續。auto：骰出來的名字，號碼被用掉就往後排 */
-  async set(v, auto) { v = NM.fix(v); if (v && v === S.nick && (NM.ok() || !navigator.onLine)) return true; if (v && NM.bad(v)) { toast(NM.RES.test(v) ? '這個名字保留給管理者，換一個吧' : '這個名字不能用，換一個吧'); buzz(60); return false; } await LB.load(); const c = !v ? await NM.auto() : auto ? await NM.auto(NM.base(v)) : await NM.claim(v); if (c === 0) { toast(`「${v}」已經有人用了，換一個吧`, 3200); buzz(60); return false; } if (c < 0) { if (v && v !== S.nick) { S.nick = NM.cc = v; S.nka = auto ? 1 : 0; S.nk = null; saveS(); toast('現在連不上，上線時再確認名字有沒有人用', 3500); } return true; } return true; },
-  html: (id, v) => `<div class="nmF"><input id="${id}" data-nmi maxlength="${NM.MAX}" value="${esc(v || NM.cur())}" placeholder="${esc(NM.cur())}" autocomplete="off"><button type="button" class="btn" data-nmd aria-label="隨機取名">${ik('dices')}</button></div><small class="nmS">中英文、數字，最多 ${NM.MAX} 個字，先取先用</small>` };
-{ const h = e => { const i = e.target; if (!i.matches || !i.matches('[data-nmi]') || e.isComposing) return; delete i.dataset.auto; const f = [...i.value.normalize('NFKC')].filter(c => /[\p{Script=Han}A-Za-z0-9]/u.test(c)).slice(0, NM.MAX).join(''); if (f !== i.value) { const bop = /[\u3105-\u312f\u02ca\u02c7\u02cb\u02d9]/.test(i.value); if (bop) return; i.value = f; toast('名字只能用中文、英文、數字', 1600); i.dispatchEvent(new Event('input', {bubbles: true})); } }; document.addEventListener('input', h); document.addEventListener('compositionend', h); }
+  async set(v, auto) { v = NM.fix(v); if (v && v === S.nick && (NM.ok() || !navigator.onLine)) return true; if (v && NM.bad(v)) { toast(!NM.wo(v) ? '名字至少要有一個中文、英文或數字' : NM.RES.test(NM.wo(v)) ? '這個名字保留給管理者，換一個吧' : '這個名字不能用，換一個吧'); buzz(60); return false; } await LB.load(); const c = !v ? await NM.auto() : auto ? await NM.auto(NM.base(v)) : await NM.claim(v); if (c === 0) { toast(`「${v}」已經有人用了，換一個吧`, 3200); buzz(60); return false; } if (c < 0) { if (v && v !== S.nick) { S.nick = NM.cc = v; S.nka = auto ? 1 : 0; S.nk = null; saveS(); toast('現在連不上，上線時再確認名字有沒有人用', 3500); } return true; } return true; },
+  html: (id, v) => `<div class="nmF"><input id="${id}" data-nmi maxlength="${NM.MAX * 2}" value="${esc(v || NM.cur())}" placeholder="${esc(NM.cur())}" autocomplete="off"><button type="button" class="btn" data-nmd aria-label="隨機取名">${ik('dices')}</button></div><small class="nmS">中英文、數字、符號，最多 ${NM.MAX} 個字，先取先用</small>` };
+{ const h = e => { const i = e.target; if (!i.matches || !i.matches('[data-nmi]') || e.isComposing) return; delete i.dataset.auto; const all = [...i.value.normalize('NFKC')], f = NM.fix(i.value); if (f !== i.value) { const bop = /[\u3105-\u312f\u02ca\u02c7\u02cb\u02d9]/.test(i.value); if (bop) return; i.value = f; if (!all.every(c => NM.ch(c) || c === '\ufe0f')) toast('空白和這個字元不能用在名字裡', 1600); i.dispatchEvent(new Event('input', {bubbles: true})); } }; document.addEventListener('input', h); document.addEventListener('compositionend', h); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-nmd]'); if (!b) return; const i = b.parentNode.querySelector('[data-nmi]'); if (!i) return; i.value = NM.rnd() + '001'; i.dispatchEvent(new Event('input', {bubbles: true})); i.dataset.auto = '1'; });

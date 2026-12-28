@@ -50,7 +50,7 @@ var Upd = {
   },
   iosUpd(v) { this.instAt = Date.now(); this.dialog('⬇ 更新到 v' + esc(v), '<div class="small muted">下載中，請不要關掉 App…</div><div class="prog ind" style="margin-top:8px"><i style="width:30%"></i></div>', [['在背景繼續', null]]); NB.webUpd(v); },
   /* iPhone 外殼回報：空字串是成功 */
-  onIos(e) { this.instAt = 0; if (e) { this.dialog('更新沒有完成', esc(e), [['知道了', null]]); return; } const busy = (typeof MO !== 'undefined' && MO.el) || PT.el; if (busy) { this.dialog('✓ 新版已經下載好', '這一局玩完，下次打開 App 就是新版。', [['知道了', null]]); return; } NB.reload(); },
+  onIos(e) { this.instAt = 0; if (e) { this.dialog('更新沒有完成', esc(e), [['知道了', null]]); return; } const busy = FLT.game(); if (busy) { this.dialog('✓ 新版已經下載好', '這一局玩完，下次打開 App 就是新版。', [['知道了', null]]); return; } NB.reload(); },
   async releases() {
     this.dialog('⬇ 下載 APK', '<div id="relL" class="small muted">讀取 GitHub 版本清單中…</div>', [['關閉', null]]);
     try { const L = await this.getJson('apks.json'), apk = this.apk(), box = $('#relL'); if (!box) return; box.className = '';
