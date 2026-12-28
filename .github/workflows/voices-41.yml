@@ -1,0 +1,39 @@
+name: v3.41 語音 h1（個人的家的台詞）
+# 推到 voices-41 分支才會跑；錄好的聲音放在 artifact，下載後用 pack41.py 打包
+on:
+  push:
+    branches: [voices-41]
+permissions:
+  contents: read
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        c: [man, jun, jiao, yo, yue, mi, gin, bao, pri, jie, stu, dj, cai, wang, lulu, bo, shi, gu, wu, ala, mer, qian, fu, hong, bi, fei, hai, tang]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 下載開源模型（sherpa-onnx 官方發布頁）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q sherpa-onnx numpy scipy soundfile pyworld pypinyin 'setuptools<81'
+          mkdir -p "$HOME/tts" && cd "$HOME/tts"; R=https://github.com/k2-fsa/sherpa-onnx/releases/download
+          for f in tts-models/kokoro-multi-lang-v1_1 tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17; do curl --retry 5 --retry-all-errors -sSfL "$R/$f.tar.bz2" | tar xj; done
+          curl --retry 5 --retry-all-errors -sSfLO "$R/vocoder-models/vocos_24khz.onnx"; ls
+      - name: 錄音
+        run: |
+          set -o pipefail; TTS="$HOME/tts/" OUT="$PWD/out/" NT=4 NC=4 python -u tools/voice/home41.py ${{ matrix.c }} 2>&1 | grep -v 'sample_rate\|resampler\|^$' | tee log-${{ matrix.c }}-${{ strategy.job-index }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h1-${{ matrix.c }}-${{ strategy.job-index }}
+          path: |
+            out/*.ogg
+            out/*.json
+            log-*.txt
+          retention-days: 7
