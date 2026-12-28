@@ -68,6 +68,13 @@ def _():
 def _():
     LAND(1); FF = "const f1=(c)=>{const T=TB[PT.k],g=PT.H.g,R=Math.random;for(let i=0;i<900;i++){if(T.end(g))return 0;const L=T.need(g);if(!L.length){T.step(g,R);continue}if(L.includes(0)&&c(T.view(g,0),g,i))break;T.act(g,L[0],T.ai(g,L[0],2,R,20),R)}PT.reset();PT.set(T.view(g,0));PT.hold=0;return 1},fw=(c)=>{for(let n=0;n<60;n++){if(f1(c))return 1;PT.H.g=TB[PT.k].make(Math.random,PT.H.o||{})}return 0};"
     TB('un', FF + "fw((v,g,i)=>v.phase==='play'&&v.turn===0&&i>18&&v.legal.some(c=>UN.rk(c)<13)&&v.hand.length>4&&v.hand.length<9);PT.sel=[PT.v.legal.find(c=>UN.rk(c)<13)];PT.draw()", 'pt_un', 6000, '{n:4,st:0}'); TB('pj', FF + "fw((v,g,i)=>v.phase==='splitbet'&&v.zh!==0);PT.draw()", 'pt_pj', 6000, "{m:'big'}")
+@G('hm40')
+def _():   # 個人的家：六套佈置的預覽圖（HR.photo 拍的）、說明書三張
+    LAND(0); J("S.hmT=1;S.nick='小滿';S.cast=['man','wu','ala','gin'];await HOM.load();HOM.D.nm=''")
+    for k in ('cozy', 'nord', 'jp', 'club', 'star', 'cafe', 'bare'):
+        J(f"if(HOM.el)HOM.close();HOM.D.h=HR.clean({{...HPS.{k},m:'{'n' if k in ('club', 'star') else 's' if k == 'jp' else 'd'}'}});await HOM.mine()", 5200); u = a.ev("()=>{HR.leave('me');return HR.photo(840,560)}"); im = Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB').resize((420, 280), Image.LANCZOS); f = io.BytesIO(); im.save(f, 'WEBP', quality=72, method=6); out['hp_' + k] = {'s': 'data:image/webp;base64,' + base64.b64encode(f.getvalue()).decode(), 'r': 1.5}
+    J("if(HOM.el)HOM.close();HOM.D.h=HR.clean({...HPS.cozy,m:'d'});await HOM.mine();await sleep(3500);const Z=HR.Z;Object.assign(Z,{zm:1.7,px:.4,pz:-1.2,mvd:1});HR.lim();HR.go('me',0,0,[Z.h.I.findIndex(i=>i.k==='sofa3'),1])", 9000); cap('hm_me')
+    J("HOM.editOn();HOM.ed.g='seat';HOM.panel()", 9000); cap('hm_ed', ring='.hmP'); J("HOM.editOff();HOM.close();HOM.D.h=HR.clean({...HPS.club,m:'n'});await HOM.mine();await sleep(3000);const Z=HR.Z;Object.assign(Z,{zm:1.6,px:-.8,pz:.6,mvd:1});HR.lim();HR.leave('me');const I=Z.h.I,W=I.map((x,i)=>x.k==='wing'?i:-1).filter(i=>i>=0);for(const [j,[u,n]] of [['wu','悟空'],['ala','阿拉丁'],['gin','金爺']].entries()){await HR.guest('g'+j,u,{n,x:5,z:6});HR.Z.P['g'+j].seen=Date.now();HR.go('g'+j,0,0,[W[j],0])}HOM.tags()", 9000); J("HOM.pop('g0','再來一局！');HOM.act('g1','laugh')", 700); cap('hm_vs'); J("HOM.D.h=null;HOM.close()")
 @G('tb2')
 def _():
     LAND(1); TB('n9', "const g=PT.H.g;g.tot=84;g.turn=0;g.hands[0]=[51-48+0,37,12,26,47];g.used=[20,33,9];g.last={p:3,c:9};PT.sent=null;PT.set(TB.n9.view(g,0));PT.sel=[37];PT.draw()", 'pt_n9', 7000, '{z:1}'); TB('ht', "const g=PT.H.g;g.pile=[3,18,30,26];g.n=7;g.fl=4;g.phase='slap';PT.htP=1;PT.set(TB.ht.view(g,0));PT.hs={t0:performance.now(),k:4};PT.draw()", 'pt_ht', 7000, '{sp:1}'); TB('om', "", 'om', 7000)

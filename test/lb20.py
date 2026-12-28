@@ -15,7 +15,7 @@ def until(x,js,ms=12000):
     return False
 ok('兩人都連上同一台',until(a,"()=>LB.sv===1&&Object.keys(LB.P).length===1") and until(b,"()=>LB.sv===1&&Object.keys(LB.P).length===1"),[a.ev("()=>[LB.sv,LB.live(),Object.keys(LB.P)]"),b.ev("()=>[LB.sv,Object.keys(LB.P)]")])
 shot(a,'fr0')
-ua,ub=a.ev("LB.me"),b.ev("LB.me"); a.ev("u=>LB.add(u)",ub); ok('收到好友邀請',until(b,f"()=>LB.D.F['{ua}']&&LB.D.F['{ua}'].st==='in'")); shot(b,'in'); b.tap('[data-ok]'); ok('成為好友',until(a,f"()=>LB.D.F['{ub}'].st==='ok'"))
+ua,ub=a.ev("LB.me"),b.ev("LB.me"); a.ev("u=>LB.add(u)",ub); ok('收到好友邀請',until(b,f"()=>LB.D.F['{ua}']&&LB.D.F['{ua}'].st==='in'")); shot(b,'in'); b.tap('button[data-ok]'); ok('成為好友',until(a,f"()=>LB.D.F['{ub}'].st==='ok'"))
 # 個人檔案
 pic=a.ev("""()=>{const c=document.createElement('canvas');c.width=c.height=384;const g=c.getContext('2d');const l=g.createLinearGradient(0,0,384,384);l.addColorStop(0,'#7ec8e3');l.addColorStop(1,'#f5b971');g.fillStyle=l;g.fillRect(0,0,384,384);g.fillStyle='#5a3a22';g.beginPath();g.arc(192,170,90,0,7);g.fill();return c.toDataURL('image/jpeg',.8)}""")
 a.ev("""async d=>{const im=await INV.img(d);PF.edit();}""",pic); a.wait(900); shot(a,'edit')
