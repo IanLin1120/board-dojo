@@ -82,9 +82,13 @@ public class MainActivity extends Activity {
     String[] granted(boolean v, boolean a) { ArrayList<String> L = new ArrayList<String>(); if (v && checkSelfPermission(android.Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) L.add(android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE); if (a && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) L.add(android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE); return L.toArray(new String[0]); }
     @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q == 13) { js("window.onNtf&&onNtf(" + NtfService.allowed(this) + ")"); return; } if (q != REQ_CAM || camReq == null) return; android.webkit.PermissionRequest r = camReq; camReq = null; String[] ok = granted(camV, camA); if (ok.length > 0) r.grant(ok); else r.deny(); }
     @Override protected void onResume() { super.onResume(); fg = true; NtfService.clear(this); if (web != null) web.onResume(); fastDisplay(); }
-    /** 螢幕支援 90／120Hz 就用最高的更新率（有些手機預設只給 60） */
-    void fastDisplay() { try { android.view.Display d = getWindowManager().getDefaultDisplay(); android.view.Display.Mode now = d.getMode(), best = now; for (android.view.Display.Mode m : d.getSupportedModes()) if (m.getPhysicalWidth() == now.getPhysicalWidth() && m.getPhysicalHeight() == now.getPhysicalHeight() && m.getRefreshRate() > best.getRefreshRate() + .5f) best = m;
-        android.view.WindowManager.LayoutParams p = getWindow().getAttributes(); if (p.preferredDisplayModeId != best.getModeId()) { p.preferredDisplayModeId = best.getModeId(); getWindow().setAttributes(p); } if (Build.VERSION.SDK_INT >= 35 && web != null) web.setRequestedFrameRate(View.REQUESTED_FRAME_RATE_CATEGORY_HIGH); } catch (Throwable t) { } }
+    /** 螢幕更新率：沒選幀率時用最高的（有些手機預設只給 60）；選了就用剛好整除的那一種，例如選 60 用 60Hz、選 30 也用 60Hz */
+    int fpsWant = -1;
+    java.util.List<android.view.Display.Mode> modes(android.view.Display.Mode now) { java.util.List<android.view.Display.Mode> L = new ArrayList<android.view.Display.Mode>(); for (android.view.Display.Mode m : getWindowManager().getDefaultDisplay().getSupportedModes()) if (m.getPhysicalWidth() == now.getPhysicalWidth() && m.getPhysicalHeight() == now.getPhysicalHeight()) L.add(m); return L; }
+    void fastDisplay() { try { if (fpsWant < 0) fpsWant = getPreferences(MODE_PRIVATE).getInt("fps", 0); android.view.Display.Mode now = getWindowManager().getDefaultDisplay().getMode(), best = now, fit = null;
+        for (android.view.Display.Mode m : modes(now)) { float r = m.getRefreshRate(); if (r > best.getRefreshRate() + .5f) best = m; if (fpsWant > 0 && r > 50) { float q = r / fpsWant; int k = Math.round(q); if (k >= 1 && Math.abs(q - k) < .04f && (fit == null || r < fit.getRefreshRate() - .5f)) fit = m; } }
+        if (fit != null) best = fit; android.view.WindowManager.LayoutParams p = getWindow().getAttributes(); if (p.preferredDisplayModeId != best.getModeId()) { p.preferredDisplayModeId = best.getModeId(); p.preferredRefreshRate = best.getRefreshRate(); getWindow().setAttributes(p); }
+        if (Build.VERSION.SDK_INT >= 35 && web != null) web.setRequestedFrameRate(fit != null ? fit.getRefreshRate() : View.REQUESTED_FRAME_RATE_CATEGORY_HIGH); } catch (Throwable t) { } }
     @Override protected void onPause() { super.onPause(); fg = false; if (web != null) web.onPause(); }
     @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (nano != null) nano.close(); if (tts != null) tts.shutdown(); super.onDestroy(); }
     void js(final String code) { runOnUiThread(new Runnable() { public void run() { try { if (web != null) web.evaluateJavascript(code, null); } catch (Throwable t) { } } }); }
@@ -236,6 +240,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void askInstall() { runOnUiThread(new Runnable() { public void run() { try { startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); } catch (Throwable t) { } } }); }
         @JavascriptInterface public void installApk(String url) { Updater.start(MainActivity.this, url); }
         /* 線上對戰或掛機代打時，螢幕保持開著 */
+        /** 手機螢幕支援哪些更新率，例如 [60,90,120,144] */
+        @JavascriptInterface public String rates() { try { java.util.TreeSet<Integer> T = new java.util.TreeSet<Integer>(); android.view.Display d = getWindowManager().getDefaultDisplay(); android.view.Display.Mode now = d.getMode(); for (android.view.Display.Mode m : modes(now)) T.add(Math.round(m.getRefreshRate())); if (Build.VERSION.SDK_INT >= 31) for (float r : now.getAlternativeRefreshRates()) T.add(Math.round(r)); return T.toString(); } catch (Throwable t) { return "[]"; } }
+        /** 螢幕現在實際的更新率 */
+        @JavascriptInterface public float hz() { try { return getWindowManager().getDefaultDisplay().getRefreshRate(); } catch (Throwable t) { return 0; } }
+        /** 遊戲幀率：0 自動 */
+        @JavascriptInterface public void fps(final int n) { runOnUiThread(new Runnable() { public void run() { if (n < 0 || n > 240 || n == fpsWant) return; fpsWant = n; getPreferences(MODE_PRIVATE).edit().putInt("fps", n).apply(); fastDisplay(); } }); }
         @JavascriptInterface public void keepOn(final int on) { runOnUiThread(new Runnable() { public void run() { try { if (on == 1) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); } catch (Throwable t) { } } }); }
         /* 開 App 時帶進來的邀請連結，讀一次就清掉 */
         @JavascriptInterface public synchronized String link() { String l = link; link = ""; return l; }

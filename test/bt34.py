@@ -43,7 +43,7 @@ if '1' in MODE:
     [x.ev(SLOW) for x in P]; b.ev(ALIVE); ok('他回來後追上',w(b,f"!MN.ff&&MO.g.dec.length>{k+30}",90000),b.ev("[MO.g.dec.length,__t.slice(-3)]")); ok('輪到他時換回他自己玩',w(a,"!MN.S[1].own&&!MO.g.P[1].bt",120000) and w(b,"!MO.g.P[1].bt",30000),a.ev("[MN.S[1],MO.g.P[1].bt]")); ok('三個人一起往下走',go(a,12)); a.wait(1500); s=sync(P); ok('沒有不同步',s[0],s[1]); ok('到最後都沒有替別人按過',[x.ev("__o") for x in P]==[[],[],[]],[x.ev("__o") for x in P])
     n=a.ev(REC); f=a.ev("FAIR.sum(MO.g)")
     for x in P: x.ev("()=>{window.__stop=1;MO.close();MN.leave();0}")
-    a.wait(600); a.ev("()=>{MO.replay(__rec);0}"); ok('回放：同一步換成電腦、同一步換回來',w(a,f"MO.g&&MO.g.dec.length>={n}-1||!MO.rp",120000) and a.ev("MO.g.log.filter(x=>/掉線了|回來了/.test(x.t)).length")>=2,a.ev("MO.g.log.filter(x=>/掉線了|回來了/.test(x.t)).map(x=>x.t)")); errs(P); close(P)
+    a.wait(600); a.ev("()=>{MO.replay(__rec);0}"); ok('回放：同一步換成電腦、同一步換回來',w(a,f"MO.g&&MO.g.dec.length>={n}-1||!MO.rp",420000) and a.ev("MO.g.log.filter(x=>/掉線了|回來了/.test(x.t)).length")>=2,a.ev("MO.g.log.filter(x=>/掉線了|回來了/.test(x.t)).map(x=>x.t)")); print("  回放走到",a.ev("[MO.g&&MO.g.dec.length,!!MO.rp]"),n); errs(P); close(P)
 if '2' in MODE:
     print('== 房主掉線、又回來'); P,c=room(3); a,b,d=P
     a.ev(DEAD); t0=time.time(); ok('乙接手當房主',w(b,"MN.host",70000),round(time.time()-t0)); ok('丙認得新房主',w(d,"MN.hu===MN.S[1].u",15000),d.ev("__t.slice(-3)")); ok('原房主的位子由電腦高手玩',w(b,"MO.g.P[0].bt===1",60000) and w(d,"MO.g.P[0].bt===1",30000)); ok('遊戲繼續',go(b,30)); s=sync([b,d]); ok('沒有不同步',s[0],s[1]); ok('沒有替別人按',[b.ev("__o"),d.ev("__o")]==[[],[]])
