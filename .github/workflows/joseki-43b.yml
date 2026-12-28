@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: ["e12,e23s_H4", "e12_H3,e34", "e12_G3,e34_H3", "e12_G4,e34_J3", "e12_H5,e34_J4", "e23,e24", "e23_H3,e24_H3", "e23_G3,e24_J3", "e23_H4,e24_J4", "e23_J3,e13", "e23s,e13_H3", "e23s_H3,e13_H4", "e23s_J3,e13_G3"]
+        g: ["p1_33,kick_k3", "nobi_e3,old33", "kkei_j3,tuke_k4", "kos_j3,taka_c4", "p2_c6,p1_c6"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
