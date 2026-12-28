@@ -11,7 +11,7 @@ def until(x,js,ms=12000):
         if x.ev(js): return True
         x.wait(100)
     return False
-for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;S.ntf={ask:1};saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
+for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=3;S.sound=false;S.voice=false;S.t3d=false;S.ntf={ask:1};saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
 ua,ub=a.ev("LB.me"),b.ev("LB.me"); until(a,"()=>Object.keys(LB.P).length===1")
 sp="()=>[!!document.querySelector('.pfS .spin'),(document.querySelector('.soW')||{}).innerText||'',document.querySelectorAll('.soG button').length]"
 def view(nm,want,t,shot=0):

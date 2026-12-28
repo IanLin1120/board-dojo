@@ -42,7 +42,7 @@ import java.util.ArrayList;
 /** 棋樂無窮：assets/index.html 以 https://app.local/ 載入 WebView；棋類 AI 全部在網頁的背景執行緒離線運算，原生端負責震動、檔案、分享、更新 */
 public class MainActivity extends Activity {
     static final String HOST = "app.local"; static final int REQ_FILE = 11, REQ_CAM = 12;
-    static MainActivity cur; static volatile boolean fg; String shareTx = "", ntGo = ""; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk, ttsLis, land, light; NanoHost nano; String link = ""; android.webkit.PermissionRequest camReq;
+    static MainActivity cur; static volatile boolean fg; String shareTx = "", ntGo = ""; WebView web; ValueCallback<Uri[]> fileCb; OutputStream saveOut; Uri saveUri; String saveName; android.widget.FrameLayout root; EngineHost eng; android.speech.tts.TextToSpeech tts; volatile boolean ttsOk, ttsLis, land, light; String link = ""; android.webkit.PermissionRequest camReq;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); cur = this; if (b == null) { link = linkOf(getIntent()); shareTx = sharedOf(getIntent()); ntGo = ntOf(getIntent()); }
@@ -60,7 +60,6 @@ public class MainActivity extends Activity {
             public void lines(String id, java.util.List<String> L) { js("window.NE&&NE.on(" + JSONObject.quote(id) + "," + new JSONArray(L) + ")"); }
             public void exit(String id, int code) { js("window.NE&&NE.exit(" + JSONObject.quote(id) + "," + code + ")"); }
             public void progress(String n, long d, long t, String err) { js("window.NE&&NE.prog(" + JSONObject.quote(n) + "," + d + "," + t + "," + (err == null ? "null" : JSONObject.quote(err)) + ")"); } });
-        nano = new NanoHost(new NanoHost.Sink() { public void on(String j) { js("window.NANO&&NANO.on(" + j.replace("\u2028", " ").replace("\u2029", " ") + ")"); } });
         gac = new GAcct(this, new GAcct.Sink() { public void on(String j) { js("window.GDR&&GDR.nat(" + j.replace("\u2028", " ").replace("\u2029", " ") + ")"); } });
         web.addJavascriptInterface(new Bridge(), "NB"); web.setWebViewClient(new Client()); web.setWebChromeClient(new Chrome());
         web.loadUrl("https://" + HOST + "/index.html");
@@ -90,7 +89,7 @@ public class MainActivity extends Activity {
         if (fit != null) best = fit; android.view.WindowManager.LayoutParams p = getWindow().getAttributes(); if (p.preferredDisplayModeId != best.getModeId()) { p.preferredDisplayModeId = best.getModeId(); p.preferredRefreshRate = best.getRefreshRate(); getWindow().setAttributes(p); }
         if (Build.VERSION.SDK_INT >= 35 && web != null) web.setRequestedFrameRate(fit != null ? fit.getRefreshRate() : View.REQUESTED_FRAME_RATE_CATEGORY_HIGH); } catch (Throwable t) { } }
     @Override protected void onPause() { super.onPause(); fg = false; if (web != null) web.onPause(); }
-    @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (nano != null) nano.close(); if (tts != null) tts.shutdown(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (cur == this) cur = null; if (eng != null) eng.stopAll(); if (tts != null) tts.shutdown(); super.onDestroy(); }
     void js(final String code) { runOnUiThread(new Runnable() { public void run() { try { if (web != null) web.evaluateJavascript(code, null); } catch (Throwable t) { } } }); }
 
     /** 原生 → 網頁的事件（更新進度） */
@@ -196,16 +195,6 @@ public class MainActivity extends Activity {
             java.util.Set<android.speech.tts.Voice> vs = tts.getVoices(); if (vs != null) for (android.speech.tts.Voice v : vs) if (v.getName().equals(voice)) { tts.setVoice(v); break; } tts.setPitch(pitch); tts.setSpeechRate(rate); if (tts.synthesizeToFile(text, new Bundle(), f, "s:" + id) != 0) js("window.Vo&&Vo.wav(" + JSONObject.quote(id) + ",'')"); } catch (Throwable t) { js("window.Vo&&Vo.wav(" + JSONObject.quote(id) + ",'')"); } } }); }
         /* ---- 畫面方向 ---- */
         @JavascriptInterface public void orient(final int l) { runOnUiThread(new Runnable() { public void run() { try { MainActivity.this.orient(l); } catch (Throwable t) { } } }); }
-        /* ---- 手機裡的離線 Gemini（Gemini Nano） ---- */
-        @JavascriptInterface public void nanoStatus() { nano.status(); }
-        @JavascriptInterface public void nanoDown() { nano.download(); }
-        @JavascriptInterface public void nanoAsk(String id, String prompt, String b64, float temp) { nano.ask(id, prompt, b64, temp, 120); }
-        @JavascriptInterface public void nanoAskT(String id, String prompt, String b64, float temp, int sec) { nano.ask(id, prompt, b64, temp, Math.max(5, Math.min(120, sec))); }
-        @JavascriptInterface public void nanoReset() { nano.reset(); }
-        /** 剩餘空間與 AICore 版本，卡住時給使用者看 */
-        @JavascriptInterface public String nanoInfo() { JSONObject o = new JSONObject(); try { o.put("free", new android.os.StatFs(getFilesDir().getPath()).getAvailableBytes()); } catch (Throwable t) { } try { o.put("ver", getPackageManager().getPackageInfo("com.google.android.aicore", 0).versionName); } catch (Throwable t) { } return o.toString(); }
-        /** 0 開 AICore 的應用程式資訊、1 開 Play 商店 */
-        @JavascriptInterface public void nanoOpen(final int store) { runOnUiThread(new Runnable() { public void run() { String p = "com.google.android.aicore"; try { startActivity(store == 1 ? new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + p)) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + p))); } catch (Throwable t) { if (store == 1) openExternal("https://play.google.com/store/apps/details?id=" + p); else try { startActivity(new Intent(Settings.ACTION_APPLICATION_SETTINGS)); } catch (Throwable u) { } } } }); }
         /* ---- App 名稱與圖示（25 種組合，各是一個 activity-alias） ---- */
         @JavascriptInterface public boolean setLook(int name, int icon) { try { PackageManager pm = getPackageManager(); String on = "L" + name + icon; if (!on.matches("L[0-4][0-4]|L0[56]")) return false; String pk = getPackageName();
             pm.setComponentEnabledSetting(new android.content.ComponentName(pk, "com.ian.boarddojo." + on), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);

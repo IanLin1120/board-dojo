@@ -7,7 +7,7 @@ def w(x,j,t=15000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(); b=mk(a.p); c=mk(a.p)
-for x,n in ((a,'因因'),(b,'小美'),(c,'阿財')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)};const k0=ask;window.__q=[];window.ask=async(m,...r)=>{__q.push(String(m));return false}}",n)
+for x,n in ((a,'因因'),(b,'小美'),(c,'阿財')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)};const k0=ask;window.__q=[];window.ask=async(m,...r)=>{__q.push(String(m));return false}}",n)
 import sys
 for k in sys.argv[1:] or ('mj','te','gm'):
     if not a.ev("k=>!!PGS[k]",k): print('沒有',k); continue

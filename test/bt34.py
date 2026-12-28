@@ -19,7 +19,7 @@ BAD="Object.values(MN.HZ).filter(q=>{const v=Object.entries(q).filter(([k])=>k!=
 def room(n,urls=None):
     P=[]
     for i in range(n):
-        u=(urls or {}).get(i); x=mk(P[0].p if P else None,**({'url':u} if u else {})); x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.gnd=false;S.fx=false;S.moO={map:'tw',bz:28,sh:'',lap:30,np:4,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)};0}",'甲乙丙丁'[i]); P.append(x)
+        u=(urls or {}).get(i); x=mk(P[0].p if P else None,**({'url':u} if u else {})); x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.gnd=false;S.fx=false;S.moO={map:'tw',bz:28,sh:'',lap:30,np:4,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)};0}",'甲乙丙丁'[i]); P.append(x)
     P[0].ev("()=>{MN.lobby(%s);0}"%O); P[0].wait(300); P[0].pg.click('.shWrap.on [data-mk]'); w(P[0],"MN.on&&MN.up",25000); c=P[0].ev("MN.code")
     for i in range(1,n): P[i].ev("c=>{MN.joinCode(c);0}",c); w(P[0],f"MN.S.filter(Boolean).length==={i+1}")
     for x in P: x.ev(FAST); x.ev(AUTO)

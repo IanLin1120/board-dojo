@@ -14,7 +14,7 @@ for W,H in SZ:
             if x.ev(js): return True
             x.wait(80)
         return False
-    for x,n in ((a,'小明'),(b,'阿華'),(c,'威風凜凜大將軍')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.ntf={ask:1};S.nxSec='0';S.cast=['man','wu','ala','gin'];S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
+    for x,n in ((a,'小明'),(b,'阿華'),(c,'威風凜凜大將軍')): x.ev("n=>{S.nick=n;S.lbOk=3;S.sound=false;S.voice=false;S.ntf={ask:1};S.nxSec='0';S.cast=['man','wu','ala','gin'];S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
     ua,ub,uc=[x.ev("LB.me") for x in (a,b,c)]
     for x,u in ((b,ub),(c,uc)): a.ev("u=>LB.add(u)",u); until(x,f"()=>LB.D.F['{ua}']"); until(x,"()=>!!document.querySelector('[data-ok]')"); x.ev("()=>document.querySelector('[data-ok]').click()"); until(a,f"()=>(LB.D.F['{u}']||{{}}).st==='ok'")
     a.ev("()=>{sheets.slice().forEach(s=>s.close());document.querySelectorAll('.lbP').forEach(e=>e.remove());window.__v=[];const z=buzz;buzz=m=>{__v.push(m||12);z(m)};LB.send=(f=>function(){LB.sent=[];return f.apply(LB,arguments)})(LB.send)}"); a.wait(500)

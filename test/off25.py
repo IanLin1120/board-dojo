@@ -8,7 +8,7 @@ def w(x,j,t=20000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(w=360,h=640); b=mk(a.p,w=360,h=640)
-for x,n,c in ((a,'房主','wu'),(b,'小美','mi')): x.ev("([n,c])=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.gnd=false;S.fx=false;S.moO={map:'tw',bz:28,sh:'',lap:30,np:3,sr:1,cs:[c,'jie','niu','man'],veh:'car'};saveS();0}",[n,c])
+for x,n,c in ((a,'房主','wu'),(b,'小美','mi')): x.ev("([n,c])=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.gnd=false;S.fx=false;S.moO={map:'tw',bz:28,sh:'',lap:30,np:3,sr:1,cs:[c,'jie','niu','man'],veh:'car'};saveS();0}",[n,c])
 FAST="""()=>{const no=async()=>{};MO.w=ms=>{const t=MO.tok;return new Promise((r,j)=>setTimeout(()=>MO.tok===t?r():j(MO.STOP),MN.ff?0:Math.min(90,ms*.09)))};for(const k of ['anim','banner','say','build','hop','jump','dice','fly','fx','fxA','boom','shake','launch','hit','show','float','coins','flash','rumble','vib','tileFx','doomFx','rideFx','relay','focus','home','mark','giftDraw','geoFx','draw','bar','save','hl','bubble','evBoard','gdPre','visit','disasterFx','dv','dvPad','catchUp'])if(MO[k])MO[k]=/^(banner|say|build|fx|fxA|boom|shake|float|coins|flash|rumble|vib|tileFx|relay|focus|home|mark|giftDraw|geoFx|draw|bar|save|hl|bubble)$/.test(k)?()=>{}:no;MO.descend=async()=>({nm:'神',ic:'',go:async()=>{}});const Z=MO.Z;MO.Z=null;const mt=MO.mount;MO.mount=async g=>{const p=mt(g);MO.Z=null;return p};0}"""
 SP="()=>{MO.sp=()=>.02;const w0=MO.w;MO.w=ms=>new Promise(r=>setTimeout(r,Math.min(8,ms*.02)));MO.afk=1;MG.run=async()=>MG.enc(60+Math.random()*30,20);0}"
 a.ev(SP); b.ev(SP)

@@ -13,7 +13,7 @@ B=lambda f: base64.b64encode(open('/tmp/v34/'+f,'rb').read()).decode()
 FAKE="""([ty,b,wm])=>{const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));navigator.mediaDevices.getUserMedia=async()=>({getTracks:()=>[{stop(){}}]});window.MediaRecorder=class{constructor(s,o){this.mimeType=ty}start(){}stop(){setTimeout(()=>{this.ondataavailable({data:new Blob([u],{type:ty})});this.onstop()},20)}static isTypeSupported(t){return wm?/webm/.test(t):/mp4/.test(t)}};if(!wm)VOX._w=0;window.__pl=[];const p0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){const p=p0.call(this);p.then(()=>__pl.push(['ok',this.duration]),e=>__pl.push([e.name]));return p};0}"""
 O="{map:'tw',bz:28,lap:10,dice:2,veh:'car',np:4}"; ARG=('--autoplay-policy=no-user-gesture-required',)
 a=mk(args=ARG); b=mk(a.p,args=ARG)
-for x,n in ((a,'安卓'),(b,'蘋果')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;saveS()}",n)
+for x,n in ((a,'安卓'),(b,'蘋果')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;saveS()}",n)
 a.ev(FAKE,['audio/webm;codecs=opus',B('a.webm'),1]); b.ev(FAKE,['audio/mp4; codecs=mp4a.40.2',B('ios.mp4'),0])
 a.ev("()=>{MN.lobby(%s);0}"%O); a.wait(300); a.pg.click('.shWrap.on [data-mk]'); w(a,"MN.on&&MN.up",25000); code=a.ev("MN.code")
 b.ev("c=>{MN.joinCode(c);0}",code); ok('進房',w(a,"MN.S.filter(Boolean).length===2")); w(b,"MN.S.filter(Boolean).length===2")

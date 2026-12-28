@@ -8,7 +8,7 @@ def w(x,j,t=15000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(); b=mk(a.p); c=mk(a.p)
-for x,n in ((a,'因因'),(b,'小美'),(c,'阿財')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:40,np:4,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)}}",n)
+for x,n in ((a,'因因'),(b,'小美'),(c,'阿財')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:40,np:4,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)}}",n)
 O="{map:'tw',bz:28,lap:40,dice:2,veh:'car',np:4}"
 def host(): a.ev("()=>{sheets.slice().forEach(s=>s.close());MN.lobby(%s);0}"%O); a.wait(300); a.pg.click('.shWrap.on [data-mk]'); w(a,"MN.on&&MN.up",25000); a.wait(400); return a.ev("MN.code")
 def seats(): return a.ev("MN.S.map(s=>s&&s.n)")

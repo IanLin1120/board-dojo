@@ -10,7 +10,7 @@ def w(x,j,t=20000):
     except Exception: return False
 P=[]
 for i in range(2):
-    x=mk(P[0].p if P else None); x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.gnd=false;S.fx=false;S.moO={map:'tw',bz:28,sh:'',lap:30,np:2,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();0}",'甲乙'[i]); P.append(x)
+    x=mk(P[0].p if P else None); x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.gnd=false;S.fx=false;S.moO={map:'tw',bz:28,sh:'',lap:30,np:2,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();0}",'甲乙'[i]); P.append(x)
 a,b=P
 a.ev("()=>{MN.lobby({map:'tw',bz:28,sh:'',lap:30,dice:2,lv:2,veh:'car',np:2});0}"); a.wait(300); a.pg.click('.shWrap.on [data-mk]'); w(a,"MN.on&&MN.up",25000); c=a.ev("MN.code"); b.ev("c=>{MN.joinCode(c);0}",c); w(a,"MN.S.filter(Boolean).length===2"); a.wait(400)
 for x in P: x.ev("""()=>{window.__L=[];window.__T0=0;const sz=MN.R.send;MN.R.send=function(...q){const t=this;return new Promise(r=>setTimeout(()=>r(sz.apply(t,q)),150))};

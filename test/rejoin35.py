@@ -7,7 +7,7 @@ def w(x,j,t=15000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(); b=mk(a.p); c=mk(a.p); P=(a,b,c)
-for x,n in ((a,'甲'),(b,'乙'),(c,'丙')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:60,np:4,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)}}",n)
+for x,n in ((a,'甲'),(b,'乙'),(c,'丙')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.moO={map:'tw',bz:28,sh:'',lap:60,np:4,sr:1,cs:['wu','jie','niu','man'],veh:'cloud'};saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)}}",n)
 a.ev("()=>{MN.lobby({map:'tw',bz:28,lap:60,dice:2,veh:'car',np:4});0}"); a.wait(300); a.pg.click('.shWrap.on [data-mk]'); w(a,"MN.on&&MN.up",25000); code=a.ev("MN.code")
 for i,x in ((1,b),(2,c)): x.ev("c=>{MN.joinCode(c);0}",code); w(a,f"MN.S.filter(Boolean).length==={i+1}")
 FAST=re.search(r'FAST="""(.*?)"""',open('pausenet.py').read(),re.S).group(1)

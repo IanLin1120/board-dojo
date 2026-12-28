@@ -16,7 +16,7 @@ def until(x,js,ms=12000):
         if x.ev(js): return True
         x.wait(200)
     return False
-for x,n,c in ((a,'小明','man'),(b,'阿華','gin'),(d,'小美','mi')): x.ev("([n,c])=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;S.cast=[c,'jiao','yue','man'];S.ntf={ask:1};saveS();LB.open2('fo')}",[n,c]); x.wait(300)
+for x,n,c in ((a,'小明','man'),(b,'阿華','gin'),(d,'小美','mi')): x.ev("([n,c])=>{S.nick=n;S.lbOk=3;S.sound=false;S.voice=false;S.t3d=false;S.cast=[c,'jiao','yue','man'];S.ntf={ask:1};saveS();LB.open2('fo')}",[n,c]); x.wait(300)
 for x in (a,b,d): ok('連上大廳',until(x,"()=>LB.sv>0"))
 a.ev("async()=>{await FO.open();FO.write({g:'go',k:'ask',ti:'這塊怎麼活'})}"); a.wait(900); a.ev("()=>sheets[sheets.length-1].foot.querySelector('.btn').click()"); ok('小明發文',until(b,"()=>Object.keys(FO.P).length===1"))
 def say(x,t): x.ev("t=>{const i=sheets[sheets.length-1].body.querySelector('.lbI input');i.value=t;i.closest('form').requestSubmit()}",t); x.wait(500)

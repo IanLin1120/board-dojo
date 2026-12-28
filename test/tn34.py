@@ -8,7 +8,7 @@ def w(x,j,t=20000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(); b=mk(a.p)
-for x,n in ((a,'甲'),(b,'乙')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)};0}",n)
+for x,n in ((a,'甲'),(b,'乙')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));S.ptSp='fast';saveS();window.__t=[];const t0=toast;window.toast=(m,...r)=>{__t.push(String(m));return t0(m,...r)};0}",n)
 DEAD="()=>{const R=NET.R;window.__s=R.send;R.send=()=>Promise.resolve(false);window.__m=NET.msg;NET.msg=()=>{};0}"; ALIVE="()=>{NET.R.send=window.__s;NET.msg=window.__m;0}"
 for k in (sys.argv[1:] or ['b2','mj','sv']):
     if k in ('go','xq','chess','ot'): continue

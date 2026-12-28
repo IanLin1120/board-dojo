@@ -21,7 +21,7 @@ p,ul{margin:.5rem 0}ul{padding-left:1.25rem}li{margin:.3rem 0}a{color:var(--acce
 <main>
 <h1>隱私權政策</h1>
 <p class="m">適用於「棋樂無窮」Android App 與網頁版・更新日期：2026 年 12 月 28 日</p>
-<p>棋樂無窮是免費的棋類與牌桌遊戲。我們沒有自己的伺服器，不蒐集統計資料，也沒有廣告。你的紀錄預設只存在你自己的裝置裡。</p>
+<p>棋樂無窮是免費的棋類與牌桌遊戲。我們沒有自己的伺服器，也沒有廣告。你的紀錄預設只存在你自己的裝置裡。只有使用線上大廳的人，管理者會看到「玩家清單」那一項列出的資料。</p>
 <h2>存在裝置裡的資料</h2>
 <p>對局紀錄、學習進度、自製殘局、角色與設定、暱稱、好友名單和訊息，都存在你的手機或瀏覽器裡。在 App 的「設定 → 清除資料」可以全部刪除。</p>
 <h2>Google 帳戶與 Google 雲端硬碟</h2>
@@ -40,6 +40,8 @@ p,ul{margin:.5rem 0}ul{padding-left:1.25rem}li{margin:.3rem 0}a{color:var(--acce
 <ul>
 <li><b>個人檔案：</b>你放上去的頭像照片、自介和社群連結，會傳給打開你檔案的人。可以改成「只有好友」看得到，那時會先加密再傳。</li>
 <li><b>好友對話：</b>文字、照片、影片和對局都會先加密再傳送。照片、影片會先試著讓兩支手機直接連線，這時對方的裝置和連線輔助服務（Google、Cloudflare 的 STUN）會知道你的 IP 位址。對方離線時，加密後的文字訊息會暫放在上述轉送服務，對方收到後就清掉。你和對方以外的人，包括開發者，都解不開這些內容。你收回訊息時，會通知對方的 App 一起刪除；對方如果用的是舊版，可能不會刪掉。</li>
+<li><b>名字登記：</b>為了讓每個人的名字不重複，使用線上功能時，你的名字、代碼、公鑰和登記時間會放在上述轉送服務，任何人都查得到。改名後，舊名字會從轉送服務刪除。登記時會附上一組用裝置代號算出來的暗號，重新安裝 App 後可以接回原本的名字，別人看不出是哪支手機。</li>
+<li><b>玩家清單：</b>你同意大廳規則之後，在線上時，App 會把你的角色、上線時間、在哪個大廳、在玩哪一種遊戲和房號、對局數和勝場數、好友人數、App 版本、裝置種類（Android、iPhone 或網頁）和裝置代號，加密傳給本 App 的管理者，用來管理大廳、處理檢舉和停權。只有管理者解得開，資料存在管理者自己的裝置上。看不到你的好友是誰、對話內容、位置、電話或電子郵件。想刪除這些資料，可以到 GitHub 專案頁面提出。</li>
 <li><b>檢舉：</b>只有在你按下「檢舉」並送出後，畫面上列出的那段對話、對方的名字和代碼、你的名字和代碼，才會加密傳給本 App 的管理者，用來判斷是否違規。照片和影片只附上模糊的小圖，選「涉及未成年人」時不附圖。管理者會把紀錄存在自己的裝置上，必要時提供給警方。你傳出的訊息會附上你的數位簽章，讓檢舉的內容可以被核對。</li>
 <li><b>圖片和文字檢查：</b>傳送和收到的照片、影片，會在你自己的裝置上檢查是不是色情內容；文字會檢查有沒有毒品或性交易的字眼。檢查結果和內容都不會傳出去。</li>
 <li><b>停權：</b>違規的人，他的代碼、名字、原因和期限會列在公告名單上，讓每一支手機核對。為了避免停權後換帳號，App 會用系統給本 App 的識別碼算出一組打亂過的裝置代號，附在加密的訊息裡；這組代號查不出是哪支手機，也不能用在其他 App。</li>
@@ -61,7 +63,7 @@ p,ul{margin:.5rem 0}ul{padding-left:1.25rem}li{margin:.3rem 0}a{color:var(--acce
 <h2>政策變更與聯絡</h2>
 <p>政策有變更時，會更新這一頁和上方的日期。有任何問題，可以到 <a href="https://github.com/IanLin1120/board-dojo/issues">GitHub 專案頁面</a>留言。</p>
 <h2 lang="en">English summary</h2>
-<p lang="en">棋樂無窮 is a free board and card game app. It has no server, analytics or ads. When you choose to sign in with Google, the app requests only the <code>drive.file</code> scope and uses it to back up and restore your own app data in a folder it creates in your Google Drive. Your name and email are shown in the app only. Google user data is never sold, shared with third parties, used for advertising or used to train AI models. The app's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke access at any time in your Google Account.</p>
+<p lang="en">棋樂無窮 is a free board and card game app. It has no server of its own and no ads. If you use the online lobby, the app sends your avatar character, last-online time, lobby, current game and room code, game and win counts, number of friends, app version, device type and a scrambled device code, encrypted, to the app administrator for moderation. Display names are unique, so your name, player code and registration time are publicly listed on the relay services. When you choose to sign in with Google, the app requests only the <code>drive.file</code> scope and uses it to back up and restore your own app data in a folder it creates in your Google Drive. Your name and email are shown in the app only. Google user data is never sold, shared with third parties, used for advertising or used to train AI models. The app's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. You can revoke access at any time in your Google Account.</p>
 <nav><a href="download.html">首頁與下載</a><a href="privacy.html">隱私權政策</a><a href="terms.html">服務條款</a></nav>
 </main>
 </body>

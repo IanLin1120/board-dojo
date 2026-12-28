@@ -5,7 +5,7 @@ PR=r"""()=>{if(!window.__AC){window.__AC=[];const w=R=>{for(const r of R){if(r.s
 const O=[];for(const [q,t,raw] of __AC){let L;try{L=document.querySelectorAll(q)}catch(e){continue}for(const e of L){const r=e.getBoundingClientRect();if(!r.width||!r.height||r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)continue;const o=e.style.transform,tr=e.style.transition;e.style.transition='none';const a=e.getBoundingClientRect();e.style.setProperty('transform',t,'important');const b=e.getBoundingClientRect();e.style.transform=o;e.style.transition=tr;const dx=(b.left+b.right-a.left-a.right)/2,dy=(b.top+b.bottom-a.top-a.bottom)/2;if(Math.abs(dx)>3||Math.abs(dy)>6)O.push(raw+' '+(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,10)+' '+Math.round(dx)+','+Math.round(dy))}}return [...new Set(O)]}"""
 SZ=[tuple(map(int,x.split('x'))) for x in (sys.argv[1] if len(sys.argv)>1 else '356x732').split(',')]; P=None; T={}
 for W,H in SZ:
-    a=App(W,H,scale=1,p=P); P=a.p; a.ev("S.sound=false;S.voice=false;S.lbOk=2;S.nick='王小明';S.t3d=false;0"); a.ev("async()=>{"+REC+"}"); a.ev("async()=>{"+ST+"}"); a.wait(500)
+    a=App(W,H,scale=1,p=P); P=a.p; a.ev("S.sound=false;S.voice=false;S.lbOk=3;S.nick='王小明';S.t3d=false;0"); a.ev("async()=>{"+REC+"}"); a.ev("async()=>{"+ST+"}"); a.wait(500)
     for x in a.ev(PR): T.setdefault(x,'home')
     for t in N+L:
         m=t[3] if len(t)>3 else 0

@@ -8,7 +8,7 @@ def w(x,j,t=20000):
     try: x.pg.wait_for_function(j,timeout=t); return True
     except Exception: return False
 a=mk(); b=mk(a.p)
-for x,n in ((a,'甲'),(b,'乙')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.tb7=Object.fromEntries(Object.keys(TUT.D).map(k=>[k,1]));S.ptSp='fast';saveS();/* 測試機沒有顯示卡：不真的畫 3D，才跑得快 */const P=WebGL2RenderingContext.prototype;for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])P[k]=function(){};0}",n)
+for x,n in ((a,'甲'),(b,'乙')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.tb7=Object.fromEntries(Object.keys(TUT.D).map(k=>[k,1]));S.ptSp='fast';saveS();/* 測試機沒有顯示卡：不真的畫 3D，才跑得快 */const P=WebGL2RenderingContext.prototype;for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])P[k]=function(){};0}",n)
 OP={'dz':{},'hd':{},'br':{},'ts':{}}   # 棋類：jg jq wm pg
 for k in (sys.argv[1:] or list(OP)):
     for x in (a,b): x.ev("()=>{sheets.slice().forEach(s=>s.close());0}")

@@ -17,9 +17,9 @@ def until(x,js,ms=12000):
         x.wait(150)
     return False
 c.ev("()=>{LB.open2('room')}"); c.wait(500); shot(c,'terms'); ok('第一次要先同意規範',c.ev("sheets[sheets.length-1].body.textContent.includes('檢舉')")); c.ev("sheets.slice().forEach(s=>s.close())")
-for x,n in ((a,'小明'),(b,'阿華'),(c,'老師')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;S.dmTip=1;saveS()}",n); x.ev("()=>LB.open2('fr')")
+for x,n in ((a,'小明'),(b,'阿華'),(c,'老師')): x.ev("n=>{S.nick=n;S.lbOk=3;S.sound=false;S.voice=false;S.t3d=false;S.dmTip=1;saveS()}",n); x.ev("()=>LB.open2('fr')")
 ok('三人上線',all(until(x,"()=>LB.sv>0") for x in (a,b,c))); ua,ub=a.ev("LB.me"),b.ev("LB.me")
-a.ev("u=>LB.add(u)",ub); until(b,f"()=>LB.D.F['{ua}']"); b.tap('[data-ok]'); ok('成為好友',until(a,f"()=>LB.D.F['{ub}'].st==='ok'"))
+a.ev("u=>LB.add(u)",ub); until(b,f"()=>LB.D.F['{ua}']"); b.tap('button[data-ok]'); ok('成為好友',until(a,f"()=>LB.D.F['{ub}'].st==='ok'"))
 a.ev("u=>LB.dm(u)",ub); b.ev("u=>LB.dm(u)",ua); a.wait(400)
 MA=f"LB.D.M['{ub}']"; MB=f"LB.D.M['{ua}']"
 def send(x,t): x.ev("LB.sent=[]"); x.ev("t=>{const i=LB.dsh.body.querySelector('.lbI input');i.value=t;i.closest('form').requestSubmit()}",t); x.wait(250)
@@ -52,9 +52,9 @@ b.wait(300); b.ev("()=>{const s=sheets[sheets.length-1];s&&s.close&&s.close(fals
 c.ev("()=>GUARD.admin()"); c.wait(600); shot(c,'adm'); c.tap('.adR[data-id]'); c.wait(600); shot(c,'one'); c.tap('[data-z="1"]'); c.wait(500); shot(c,'days'); c.tap('[data-d="7"]')
 ok('被停權的人看到通知',until(a,"()=>!!GUARD.me()&&!!GUARD.ws&&!GUARD.ws.closed",15000)); shot(a,'wall'); ok('大廳關掉、不再上線',until(a,"()=>!LB.sh&&!LB.dsh&&LB.sv===0")); a.ev("()=>{sheets.slice().forEach(s=>s.close());LB.open2('room')}"); a.wait(700); ok('進不了大廳',a.ev("!LB.sh&&!!GUARD.ws&&!GUARD.ws.closed")); a.ev("()=>{sheets.slice().forEach(s=>s.close());NET.lobby('go')}"); a.wait(400); ok('不能開房間',a.ev("!NET.sh||NET.sh.closed||!document.querySelector('[data-a=host]')")); ok('單機可以玩',a.ev("()=>{sheets.slice().forEach(s=>s.close());PT.open('b2',{o:{}});return !!PT.el}")); a.ev("PT.close()")
 ok('檢舉的人收到結果',until(b,"()=>NT.L().some(e=>e.k==='ra'&&e.x.includes('已經停權'))",12000)); n1=b.ev(f"{MB}.length"); ok('其他人收不到他的訊息',b.ev("u=>LB.no(u)",ua))
-a.ev("async()=>{await IDB.del('kv','lb')}"); a.pg.reload(); a.pg.wait_for_function('window.__ready===true'); a.wait(300); a.ev("()=>{S.onboard=true;S.lbOk=2;sheets.slice().forEach(x=>x.close());LB.open2('room')}"); a.wait(1500); ok('清掉帳號換新代碼，同一支手機還是擋住',a.ev("LB.me")!=ua and a.ev("!LB.sh&&!!GUARD.me()"),[a.ev("LB.me"),a.ev("GUARD.dv"),a.ev("GUARD.B")])
+a.ev("async()=>{await IDB.del('kv','lb')}"); a.pg.reload(); a.pg.wait_for_function('window.__ready===true'); a.wait(300); a.ev("()=>{S.onboard=true;S.lbOk=3;sheets.slice().forEach(x=>x.close());LB.open2('room')}"); a.wait(1500); ok('清掉帳號換新代碼，同一支手機還是擋住',a.ev("LB.me")!=ua and a.ev("!LB.sh&&!!GUARD.me()"),[a.ev("LB.me"),a.ev("GUARD.dv"),a.ev("GUARD.B")])
 # 中繼站弄丟名單 → 別人補回去
-net.RET.pop(b'bdojo/adm/ban',None); d=mk(a.p,init=NSF,w=W,h=H); d.ev("()=>{S.nick='路人';S.lbOk=2;LB.open2('room')}"); until(d,"()=>LB.sv>0"); b.ev("()=>{sheets.slice().forEach(s=>s.close());LB.down()}"); b.wait(600); b.ev("()=>LB.up()"); ok('名單不見了，其他人的手機會補回去',until(d,"()=>GUARD.B.L.length===1",16000)); ok('假的名單不會被接受',d.ev("async()=>{const r=JSON.parse(GUARD.raw);r.b=r.b.replace(/\"u\":\"./,'\"u\":\"A');r.b=r.b.replace(/\"v\":\\d+/,'\"v\":9999999999999');return await GUARD.take(JSON.stringify(r))}")==0)
+net.RET.pop(b'bdojo/adm/ban',None); d=mk(a.p,init=NSF,w=W,h=H); d.ev("()=>{S.nick='路人';S.lbOk=3;LB.open2('room')}"); until(d,"()=>LB.sv>0"); b.ev("()=>{sheets.slice().forEach(s=>s.close());LB.down()}"); b.wait(600); b.ev("()=>LB.up()"); ok('名單不見了，其他人的手機會補回去',until(d,"()=>GUARD.B.L.length===1",16000)); ok('假的名單不會被接受',d.ev("async()=>{const r=JSON.parse(GUARD.raw);r.b=r.b.replace(/\"u\":\"./,'\"u\":\"A');r.b=r.b.replace(/\"v\":\\d+/,'\"v\":9999999999999');return await GUARD.take(JSON.stringify(r))}")==0)
 c.ev("()=>{sheets.slice().forEach(s=>s.close())}"); c.wait(300); c.ev("()=>GUARD.admin()"); c.wait(500); c.tap('[data-t=ban]'); c.wait(300); shot(c,'ban'); c.tap('[data-fr]'); c.wait(400); c.tap('.dlg [data-a="1"]'); c.wait(900); a.ev("()=>{sheets.slice().forEach(s=>s.close());LB.open2('room')}"); ok('解除後可以再進大廳',until(a,"()=>!!LB.sh&&LB.sv>0",15000),a.ev("[!!LB.sh,LB.sv,LB.on,LB.live()]"))
 for x,n in ((a,'a'),(b,'b'),(c,'c'),(d,'d')): print(n,[e[:260] for e in x.err if 'GL Driver' not in e and 'KHR_' not in e][:4])
 print('失敗',bad); os.remove('web/dist/__nsfw.bin')

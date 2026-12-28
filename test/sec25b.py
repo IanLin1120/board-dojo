@@ -8,7 +8,7 @@ def w(x,j,t=20000):
     except Exception: return False
 a=mk(w=360,h=640); b=mk(a.p,w=360,h=640)
 LOG="()=>{window.__c=[];SEC.log=m=>{__c.push(m)};0}"
-for x,n in ((a,'房主'),(b,'小美')): x.ev("n=>{S.nick=n;S.lbOk=2;S.voice=false;S.sound=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));saveS();0}",n); x.ev(LOG)
+for x,n in ((a,'房主'),(b,'小美')): x.ev("n=>{S.nick=n;S.lbOk=3;S.voice=false;S.sound=false;S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));saveS();0}",n); x.ev(LOG)
 for g in ('ot','xq','chess','go','ck','sg'):
     a.ev("g=>{NET.opt={g,me:0,init:g==='go'?{n:9,komi:7.5}:{}};NET.leave();TN.off();NET.opt={g,me:0,init:g==='go'?{n:9,komi:7.5}:{}};findBroker().then(bi=>{NET.link(newCode(bi),true)});0}",g)
     if not w(a,"NET.R&&NET.up",20000): ok(g+' 開房',0); continue

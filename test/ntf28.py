@@ -13,8 +13,8 @@ def until(x,js,ms=12000):
         if x.ev(js): return True
         x.wait(60)
     return False
-for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=2;S.sound=false;S.voice=false;S.t3d=false;S.ntf={ask:1,bg:1};saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
-ua,ub=a.ev("LB.me"),b.ev("LB.me"); a.ev("u=>LB.add(u)",ub); until(b,f"()=>LB.D.F['{ua}']"); b.tap('[data-ok]'); until(a,f"()=>(LB.D.F['{ub}']||{{}}).st==='ok'"); a.ev("()=>{sheets.slice().forEach(s=>s.close());IS_APP;NTF.push()}"); a.wait(1500); cfg=json.loads(a.ev("window.__cfg") or '{}')
+for x,n in ((a,'小明'),(b,'阿華')): x.ev("n=>{S.nick=n;S.lbOk=3;S.sound=false;S.voice=false;S.t3d=false;S.ntf={ask:1,bg:1};saveS();LB.open2('fr')}",n); until(x,"()=>LB.sv>0")
+ua,ub=a.ev("LB.me"),b.ev("LB.me"); a.ev("u=>LB.add(u)",ub); until(b,f"()=>LB.D.F['{ua}']"); b.tap('button[data-ok]'); until(a,f"()=>(LB.D.F['{ub}']||{{}}).st==='ok'"); a.ev("()=>{sheets.slice().forEach(s=>s.close());IS_APP;NTF.push()}"); a.wait(1500); cfg=json.loads(a.ev("window.__cfg") or '{}')
 # 設定要當成手機 App 才會送
 if not cfg: a.ev("()=>{NTF.nat=()=>true;NTF.push()}"); a.wait(1200); cfg=json.loads(a.ev("window.__cfg") or '{}')
 a.ev("()=>{NTF.nat=()=>true}"); ok('設定',cfg.get('on')==1,cfg)

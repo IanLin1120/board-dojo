@@ -1,4 +1,4 @@
-"""v1.9.0：報牌優先、繼續對局可結束、每版裝 APK、離線 Gemini 卡住、立體／平面。python3 test/b21.py [voice|ui]"""
+"""v1.9.0：報牌優先、繼續對局可結束、每版裝 APK、立體／平面。python3 test/b21.py [voice|ui]"""
 import sys,os; sys.path.insert(0,os.path.dirname(__file__)); from h import App
 bad=0
 def ok(n,v,x=''):
@@ -22,10 +22,6 @@ def ui():
     V="v=>{sheets.slice().forEach(s=>s.close());localStorage.removeItem('bd.updZ');NB.version=()=>'1.9.0';Upd.getJson=async n=>n==='version.json'?{app:v,apkName:v,minApk:v,notes:'棋樂無窮；・測試'}:[{v,file:'x_v'+v+'.apk'}];window.__apk='';return Upd.check(false)}"
     a.ev(V,'1.9.1'); a.wait(400); ok('自動檢查就提醒裝 APK',a.ev("$('.dlgT').textContent.includes('1.9.1')&&/下載並安裝/.test($('.dlgBtns').textContent)")); a.shot('upd'); a.ev("$('.dlgBtns .btn').click()"); a.wait(500); ok('真的下載 APK',a.ev("/x_v1.9.1.apk$/.test(decodeURIComponent(__apk))"),a.ev("__apk")); ok('沒有存線上介面',a.ev("!localStorage.getItem('bd.ota')"))
     a.ev(V,'1.9.1'); a.wait(400); a.ev("$$('.dlgBtns .btn')[1].click()"); a.wait(400); a.ev("Upd.check(false)"); a.wait(300); ok('按稍後，自動檢查先不吵',a.ev("!Upd.isOpen()")); a.ev("Upd.check(true)"); a.wait(300); ok('手動檢查還是會問',a.ev("Upd.isOpen()")); a.ev(V,'1.9.0'); a.wait(300); ok('同版本不提醒',a.ev("!Upd.isOpen()"))
-    # Gemini 卡住
-    a.ev("()=>{sheets.slice().forEach(s=>s.close());window.__s=2;window.__dn=0;window.__q=0;window.__op=[];Object.assign(NB,{nanoStatus(){setTimeout(()=>NANO.on({t:'st',s:__s}),20)},nanoDown(){__dn++;setTimeout(()=>NANO.on({t:'dl',ok:1}),30)},nanoAsk(){},nanoAskT(id,p,b,t,sec){__q++;setTimeout(()=>NANO.on(__s===3?{t:'re',id,x:'好'}:{t:'re',id,e:'Waited'}),50)},nanoReset(){},nanoInfo(){return JSON.stringify({free:6.2*1073741824,ver:'0.release.1'})},nanoOpen(x){__op.push(x)}});NANO.lim=6;showTab('Set');NANO.s=-2;NANO.chk()}"); a.wait(1500); ok('準備中有上限說明',a.ev("$('#nanoC').innerText.includes('最多等 3 分鐘')")); a.wait(19000)
-    ok('時間到就停止，不再跑進度條',a.ev("NANO.s===4&&!$('#nanoC .bar')&&!NANO.fn"),a.ev("NANO.s")); q=a.ev("__q"); a.ev("$('#nanoC').scrollIntoView({block:'center'})"); a.wait(300); a.shot('stk'); a.wait(13000); ok('停止後不再重試',a.ev("__q")==q and a.ev("__dn")==1,(q,a.ev("__q"),a.ev("__dn")))
-    a.ev("()=>{NANO.s=-2;NANO.chk()}"); a.wait(400); ok('重開 App 還是顯示說明，不會重新下載',a.ev("NANO.s")==4 and a.ev("__dn")==1); a.ev("$('[data-nn=app]').click();$('[data-nn=store]').click()"); ok('可以開 AICore',a.ev("__op.join()")=='0,1'); a.ev("$('[data-nn=chk]').click()"); a.wait(600); ok('重新檢查失敗，按鈕恢復',a.ev("NANO.s===4&&!$('[data-nn=chk]').disabled")); a.ev("()=>{window.__s=3;$('[data-nn=chk]').click()}"); a.wait(600); ok('好了就能用',a.ev("NANO.s===3&&!localStorage.getItem('bd.nanoStk')"))
     # 風格
     a.ev("()=>{showTab('Set')}"); a.wait(200); a.tap('[data-look-v=flat]'); a.wait(400); f=a.ev("getComputedStyle($('.btn:not(.ghost)')).boxShadow"); ok('平面：按鈕沒有陰影',f=='none' and a.ev("getComputedStyle($('.setC')).backgroundImage")=='none',f); a.wait(300); a.pg.reload(); a.pg.wait_for_function('window.__ready===true'); ok('重開還是平面',a.ev("document.documentElement.dataset.face")=='flat'); a.ev("showTab('Set')"); a.tap('[data-look-v=d3]'); a.wait(300); ok('切回立體',a.ev("getComputedStyle($('.setC')).backgroundImage.includes('gradient')")); ok('沒有錯誤',not a.err,a.err[:3]); a.close()
 VG=[x for x in sys.argv[2:]]; W=sys.argv[1:] or ['ui','voice']
