@@ -27,14 +27,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: ["33hane,k_att,m_hi_p2h,sh3b,moyo2", "33nobi,dbl,m_hi_p1,sh3c,moyo2_33", "33fei,dbl_d6,m_hi_kei,sh4,moyo2_kk", "33fei_ten,dbl_f4,m_far,cap3,moyo2_sh", "33fei_simple,dbl_33,m_farh,top3,moyo2_b", "33mi,app_h,taisha,under4,moyo3", "33mi_tora,app_l,taisha0,probe3,t_app", "33fei_e4,m_low,takamoku,gap_wide,t_app2", "33hane2,m_low_kosumi,takamoku2,hi_low,t_kei", "33hane_t,m_low_p1,s33sh,enc_s,t_kick", "k_kei,m_low_p2h,wari,enc_s_att,t_slide", "k_slide,m_low_kick,wari_l,enc_s_sh,t_33n", "k_33,m_low_e4,wari_r,enc_1h,t_33n2", "k_jump,m_hi,ext2_cap,enc_2l,t_33h", "k_kick,m_hi_tuke,ext2_peep,enc_2h,t_kom", "k_p1,m_hi_nadare,ext3_inv,star_f3,t_komh", "k_p1h,m_hi_nadare_s,ext3_low,star_f4,t_tuke", "k_p2h,m_hi_nadare_b,ext3_low2,star_g3,t_ext2", "k_p2l,m_hi_out,sh3,star_f3_d,t_enc"]
+        g: ["mi0", "mi", "mi_c6", "mi_long", "fd_b3,fd_e2", "fd_new", "fd_f5,nad_e", "nad_s", "nad_b", "tai_d5", "tai_k"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: kg, path: kg}
       - name: 探索
         run: |
-          chmod +x kg/katago; mkdir -p out; KG=$PWD/kg/katago NET=$PWD/kg/net.bin.gz CFG=$PWD/kg/k.cfg V=160 NB=4 TL=3000 OUT=$PWD/out/ timeout 18000 python3 -u tools/joseki/explore.py ${{ matrix.g }} | cut -c1-260 || true
+          chmod +x kg/katago; mkdir -p out; KG=$PWD/kg/katago NET=$PWD/kg/net.bin.gz CFG=$PWD/kg/k.cfg V=500 NB=5 TL=9000 OUT=$PWD/out/ timeout 18000 python3 -u tools/joseki/explore.py ${{ matrix.g }} | cut -c1-260 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "j-${{ strategy.job-index }}", path: out, retention-days: 5}

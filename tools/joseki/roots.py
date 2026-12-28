@@ -29,3 +29,9 @@ a('star_f3', ('D4 F3 Q16', 'D16 Q4'), 'W', 'C3', LB); a('star_f4', ('D4 F4 Q16',
 a('moyo2', ('D4 K4 D10 Q16', 'D16 Q4 Q10'), 'W', '', (1, 1, 14, 14)); a('moyo2_33', ('D4 K4 D10 Q16', 'D16 Q4 Q10'), 'W', 'C3', (1, 1, 14, 14)); a('moyo2_kk', ('D4 K4 D10 Q16', 'D16 Q4 Q10'), 'W', 'F3', (1, 1, 14, 14)); a('moyo2_sh', ('D4 K4 D10 Q16', 'D16 Q4 Q10'), 'W', 'J5', (1, 1, 14, 14)); a('moyo2_b', ('D4 K4 D10 Q16', 'D16 Q4 Q10'), 'B', '', (1, 1, 14, 14)); a('moyo3', ('D4 K3 C10 Q16', 'D16 Q4 Q10'), 'W', '', (1, 1, 14, 14))
 # ---- 脫先 ----
 a('t_app', C4, 'W', 'F3 T'); a('t_app2', C4, 'W', 'F3 T C3'); a('t_kei', C4, 'W', 'F3 C6 T'); a('t_kick', C4, 'W', 'F3 E3 F4 C6 T'); a('t_slide', C4, 'W', 'F3 C6 D2 C3 T'); a('t_33n', C4, 'W', 'C3 C4 D3 E4 T'); a('t_33n2', C4, 'W', 'C3 C4 D3 E4 E3 F4 T'); a('t_33h', C4, 'W', 'C3 C4 D3 E3 E2 F2 D2 F3 T'); a('t_kom', K34, 'W', 'E3 T'); a('t_komh', K34, 'W', 'E4 T'); a('t_tuke', K34, 'W', 'E4 E3 F3 D3 F4 C6 T'); a('t_ext2', ('D4 Q4 G3', 'D16 Q16 K3 N3'), 'B', 'Q7 T', BT); a('t_enc', ('C4 E3 Q16', 'D16 Q4'), 'W', 'C3 T', LB)
+
+# ---- 第二輪：飛刀定石挖深一點（羋氏飛刀＝D7 外扳） ----
+FD='C3 C4 D3 F3 F2 G2 E3 F4 E4 E5 D5 B5 D6 E6 B3'
+a('mi0', C4, 'W', FD); a('mi', C4, 'W', FD+' D7'); a('mi_c6', C4, 'W', FD+' D7 C6 B6'); a('mi_long', C4, 'W', FD+' D7 C6 B6 C7 C8 D8 E7')
+a('fd_b3', C4, 'W', 'C3 C4 D3 F3 F2 G2 E3 F4 E4 E5 D5 B5 B3'); a('fd_new', C4, 'W', 'C3 C4 D3 F3 E3 E4 F2'); a('fd_e2', C4, 'W', 'C3 C4 D3 F3 F2 G2 E2'); a('fd_f5', C4, 'W', 'C3 C4 D3 F3 F2 G2 E3 F4 E4 E5 F5')
+a('nad_s', K34, 'W', 'E4 E3 D4 D3 C5 F4 C3 B4 C2'); a('nad_b', K34, 'W', 'E4 E3 D4 D3 C5 B5 B4 C3 B6'); a('nad_e', K34, 'W', 'E4 E3 D4 D3'); a('tai_d5', K5, 'W', 'D3 E5 D5'); a('tai_k', K5, 'W', 'D3 E5')

@@ -43,7 +43,7 @@ def run(i):
     p0 = [] ; pre = D['P'];
     H = []                                      # 起點前每一手的評分
     for k in range(len(pre) + 1): nd, sg = node(pre[:k]); seen[' '.join(pre[:k])] = (nd, sg); H.append(dict(at=k, **nd))
-    main, N = walk(list(pre), len(pre) + 26); LINES.append(dict(seq=main, N=N)); cand = []
+    main, N = walk(list(pre), len(pre) + int(os.environ.get('DP', '34'))); LINES.append(dict(seq=main, N=N)); cand = []
     for z in N[:9]:
         sg = 1 if z['tp'] == 'B' else -1
         for x in z['L'][1:4]:
@@ -52,7 +52,7 @@ def run(i):
     cand.sort(key=lambda c: c[0])
     for _, s in cand[:int(os.environ.get('NB', '4'))]:
         if time.time() - t0 > float(os.environ.get('TL', '5400')): break
-        e, N2 = walk(s, len(pre) + 22); LINES.append(dict(seq=e, N=N2, br=len(s)))
+        e, N2 = walk(s, len(pre) + 30); LINES.append(dict(seq=e, N=N2, br=len(s)))
     json.dump(dict(id=i, D=D, H=H, LINES=LINES), open(f'{OUT}{i}.json', 'w'), ensure_ascii=False); print(i, '完成', round(time.time() - t0), flush=True)
 for i in sys.argv[1].split(','):
     try: run(i)
