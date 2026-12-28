@@ -64,6 +64,10 @@ def _():
     LAND(0); FF = "const f1=(c)=>{const T=TB[PT.k],g=PT.H.g,R=Math.random;for(let i=0;i<900;i++){if(T.end(g))return 0;const L=T.need(g);if(L.includes(0)&&c(T.view(g,0),g,i))break;T.act(g,L[0],T.ai(g,L[0],2,R),R)}PT.reset();PT.set(T.view(g,0));PT.hold=0;return 1},fw=(c)=>{for(let n=0;n<60;n++){if(f1(c))return 1;PT.H.g=TB[PT.k].make(Math.random,PT.H.o||{})}return 0};"
     TB('jg', FF + "fw((v,g,i)=>v.turn===0&&i>12&&v.moves.some(m=>m.x));const m=PT.v.moves.find(m=>m.x);PT.sel=[m.f];await sleep(1200);PT.draw()", 'pt_jg', 5000, "{m:'std'}"); TB('jq', FF + "fw((v,g,i)=>v.phase==='play'&&v.turn===0&&i>26&&v.moves.some(m=>m.x));const m=PT.v.moves.find(m=>m.x);PT.sel=[m.f];await sleep(1200);PT.draw()", 'pt_jq', 5000, "{m:'an'}")
     TB('wm', FF + "fw((v,g,i)=>v.turn===0&&i>8);PT.sel=[PT.v.moves[0].f];await sleep(1200);PT.draw()", 'pt_wm', 5000); TB('pg', FF + "fw((v,g,i)=>v.turn===0&&i>15);PT.sel=[PT.v.moves[0].f];await sleep(1200);PT.draw()", 'pt_pg', 5000, "{m:'race',s:'full'}")
+@G('tl39')
+def _():
+    LAND(1); FF = "const f1=(c)=>{const T=TB[PT.k],g=PT.H.g,R=Math.random;for(let i=0;i<900;i++){if(T.end(g))return 0;const L=T.need(g);if(!L.length){T.step(g,R);continue}if(L.includes(0)&&c(T.view(g,0),g,i))break;T.act(g,L[0],T.ai(g,L[0],2,R,20),R)}PT.reset();PT.set(T.view(g,0));PT.hold=0;return 1},fw=(c)=>{for(let n=0;n<60;n++){if(f1(c))return 1;PT.H.g=TB[PT.k].make(Math.random,PT.H.o||{})}return 0};"
+    TB('un', FF + "fw((v,g,i)=>v.phase==='play'&&v.turn===0&&i>18&&v.legal.some(c=>UN.rk(c)<13)&&v.hand.length>4&&v.hand.length<9);PT.sel=[PT.v.legal.find(c=>UN.rk(c)<13)];PT.draw()", 'pt_un', 6000, '{n:4,st:0}'); TB('pj', FF + "fw((v,g,i)=>v.phase==='splitbet'&&v.zh!==0);PT.draw()", 'pt_pj', 6000, "{m:'big'}")
 @G('tb2')
 def _():
     LAND(1); TB('n9', "const g=PT.H.g;g.tot=84;g.turn=0;g.hands[0]=[51-48+0,37,12,26,47];g.used=[20,33,9];g.last={p:3,c:9};PT.sent=null;PT.set(TB.n9.view(g,0));PT.sel=[37];PT.draw()", 'pt_n9', 7000, '{z:1}'); TB('ht', "const g=PT.H.g;g.pile=[3,18,30,26];g.n=7;g.fl=4;g.phase='slap';PT.htP=1;PT.set(TB.ht.view(g,0));PT.hs={t0:performance.now(),k:4};PT.draw()", 'pt_ht', 7000, '{sp:1}'); TB('om', "", 'om', 7000)

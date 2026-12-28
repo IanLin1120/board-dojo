@@ -121,6 +121,19 @@ def _():
 @game('pg')
 def _():
     start('pg', "{m:'race',s:'full'}"); ff("(v,g,i)=>v.turn===0&&i>17", 'pg', "{m:'race',s:'full'}"); shot('pg_0', 'T'); step3('pg', 1, "(v,g,i)=>v.turn===0&&i>5", "m=>m.f>6&&m.f<26", "{m:'race',s:'full'}")
+@game('un')
+def _():
+    N = "v.phase==='play'&&v.turn===0&&!v.pend"
+    start('un', '{n:4,st:0}'); ff("(v,g,i)=>" + N + "&&i>24&&v.hand.length<8", 'un', '{n:4,st:0}'); shot('un_0', 'T'); ff("(v,g,i)=>" + N + "&&i>6&&v.hand.length<8&&v.legal.some(c=>UN.rk(c)<10)", 'un', '{n:4,st:0}'); J("window.__c=PT.v.legal.find(c=>UN.rk(c)<10)"); b = shot('un_1', 'B', CR('__c')); tap(b, 500); b = shot('un_2', 'B', '.ptK .btn.pri'); slow(); tap(b, 900); shot('un_3', 'T')
+    norm(); ff("(v,g,i)=>" + N + "&&v.hand.length<8&&v.hand.length>3&&v.legal.some(c=>UN.rk(c)===13)", 'un', '{n:4,st:0}'); J("window.__c=PT.v.legal.find(c=>UN.rk(c)===13)"); b = shot('un_4', 'B', CR('__c')); tap(b, 400); tap(box('.ptK .btn.pri'), 600); shot('un_5', 'B', '.ptK')
+    ff("(v,g,i)=>" + N + "&&v.hand.length===2&&v.legal.some(c=>UN.rk(c)<13)", 'un', '{n:4,st:0}', mx=3000); J("PT.sel=[PT.v.legal.find(c=>UN.rk(c)<13)];PT.unS=1;PT.draw()"); shot('un_6', 'B', '.ptK [data-x=say]')
+@game('pj')
+def _():
+    start('pj', "{m:'big'}"); ff("v=>v.phase==='bet'&&v.zh!==0", 'pj', "{m:'big'}"); shot('pj_1', 'B', '.chp'); ff("v=>v.phase==='splitbet'&&PJ.split(v.hand).length>2&&v.zh!==0&&new Set(v.hand.map(c=>PJ.TY[c])).size>3&&(([f,b])=>PJ.ev(b[0],f[1]).s<=PJ.ev(f[0],b[1]).s)([PJ.split(v.hand)[0].F,PJ.split(v.hand)[0].B])", 'pj', "{m:'big'}"); J("PT.draw()"); b = shot('pj_2', 'B', '.pjG:first-child .pjt'); tap(b, 400); b = shot('pj_3', 'B', '.pjG:last-child .pjt'); tap(b, 600); b = shot('pj_4', 'B', '.ptK .btn.pri'); norm(); tap(b, 300)
+    for i in range(80):
+        a.wait(250)
+        if ev("PT.v.sh>=3||!!PT.done"): break
+    shot('pj_0', 'T', hold=700)
 if __name__ == '__main__':
     if sys.argv[1:]: out = {n: v for n, v in out.items() if n.split('_')[0] not in sys.argv[1:]}
     out.pop('dz_x', 0); a = App(W, HH, scale=1.5, init=DR); ev(JS); J("window.__sp=PT.sp", 0)
