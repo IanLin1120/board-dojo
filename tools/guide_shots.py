@@ -54,6 +54,11 @@ def _():
     go("showTab('Home')", 900); cap('pt_home', '[data-pty=te]', h=400); LAND(1)
     TB('te', "const g=PT.H.g;Object.assign(g,{btn:3,street:1,h:[[0,42],[5,9],[20,30],[33,44]],bd:[2,41,27],bet:[0,0,60,0],put:[60,60,120,60],s:[7940,7940,7880,7940],fold:[false,false,false,true],cur:60,turn:0,ph:'bet',la:['','過牌','下注','棄牌'],ag:2,act:[0,1,1,1],mr:60});PT.sent=null;PT.msg='';PT.set(TB.te.view(g,0));PT.A.te('hint',null,PT.v)", 'pt_te', 7000, '{lim:1,bb:20}')
     TB('b2', "const v=PT.v;v.turn=0;v.first=false;v.last=[16,17];v.by=3;v.n=[13,6,1,9];v.lt=[0,0,1,0];PT.draw()", 'pt_b2', 7000); TB('s7', "for(let i=0;i<400&&!(PT.H.g.turn===0&&i>25);i++){const g=PT.H.g,p=g.turn;try{TB.s7.act(g,p,TB.s7.ai(g,p,2,Math.random))}catch(e){break}}PT.set(TB.s7.view(PT.H.g,0))", 's7'); TB('bj', "", 'bj', 7000)
+@G('tb37')
+def _():
+    LAND(1); FF = "const fw=(c)=>{for(let n=0;n<60;n++){if(f1(c))return 1;PT.H.g=TB[PT.k].make(Math.random,PT.H.o||{})}return 0},f1=(c)=>{const T=TB[PT.k],g=PT.H.g,R=Math.random;for(let i=0;i<2000;i++){if(T.end(g))return 0;const L=T.need(g);if(!L.length){T.step(g,R);continue}if(L.includes(0)&&c(T.view(g,0),g))break;T.act(g,L[0],T.ai(g,L[0],2,R),R)}PT.reset();PT.set(T.view(g,0));PT.hold=0;return 1};"
+    TB('dz', FF + "fw(v=>v.phase!=='bid'&&v.lord===0&&v.last&&v.last.length>3&&v.hand.length<17);await sleep(1500);PT.draw();T3.R.dirty=1", 'pt_dz', 5000); TB('ts', FF + "fw(v=>v.phase==='tsbet'&&!v.sp);PT.A.ts('hint',null,PT.v)", 'pt_ts', 5000)
+    TB('br', FF + "fw(v=>v.phase==='play'&&v.tp===0&&v.tk[0]+v.tk[1]>2)", 'pt_br', 6000); TB('hd', FF + "fw(v=>v.phase!=='pick'&&v.turn===0&&v.hand.length<9&&v.hand.some(c=>hdT(v,c).length&&hdP(v,c)));const v=PT.v;PT.A.card=0;PT.sel=[v.hand.find(c=>hdT(v,c).length&&hdP(v,c))];PT.draw()", 'pt_hd', 5000)
 @G('tb2')
 def _():
     LAND(1); TB('n9', "const g=PT.H.g;g.tot=84;g.turn=0;g.hands[0]=[51-48+0,37,12,26,47];g.used=[20,33,9];g.last={p:3,c:9};PT.sent=null;PT.set(TB.n9.view(g,0));PT.sel=[37];PT.draw()", 'pt_n9', 7000, '{z:1}'); TB('ht', "const g=PT.H.g;g.pile=[3,18,30,26];g.n=7;g.fl=4;g.phase='slap';PT.htP=1;PT.set(TB.ht.view(g,0));PT.hs={t0:performance.now(),k:4};PT.draw()", 'pt_ht', 7000, '{sp:1}'); TB('om', "", 'om', 7000)

@@ -20,7 +20,7 @@ class App:
         s.c.add_init_script(js + init + ('' if not os.environ.get('NODRAW') else '''setInterval(()=>{const r=window.MO&&MO.Z&&(MO.Z.r||MO.Z.R);if(r&&r.render&&!r.__off){r.__off=1;r.render=()=>{}}},200);''')); s.pg = s.c.new_page(); s.pg.on('pageerror', lambda e: s.err.append('PE ' + str(e)[:200] + ' @ ' + (e.stack or '')[:260])); s.pg.on('console', lambda m: s.err.append('C ' + m.text[:300]) if m.type in ('error', 'warning') and 'ERR_' not in m.text and 'Failed to load' not in m.text else None)
         s.c.route('https://ianlin1120.github.io/**', lambda r: r.abort()); s.port = serve(); s.pg.goto(url or f'http://127.0.0.1:{s.port}/index.html'); s.pg.wait_for_function('window.__ready===true')
         if eng: s.pg.evaluate('''setInterval(async()=>{const L=await __EP();for(const [i,l,x] of L){if(l.length)window.NE&&NE.on(i,l);if(x)window.NE&&NE.exit(i,0)}},40)''')
-        if not url: s.pg.evaluate("S.onboard=true;sheets.slice().forEach(x=>x.close())"); s.wait(350)
+        if not url: s.pg.evaluate("S.onboard=true;if(typeof TUT!=='undefined'&&!window.__tut)S.tb7=Object.fromEntries(Object.keys(TUT.D).map(k=>[k,1]));sheets.slice().forEach(x=>x.close())"); s.wait(350)
     def es(s, i, l, a):
         s.ek(i); A = json.loads(a); A = [(ENG + '/k2.cfg' if x == '@kata.cfg' else NET[x[1:]] if x.startswith('@') else x) for x in A]; open(ENG + '/k2.cfg', 'w').write(open(ENG + '/k.cfg').read()); p = subprocess.Popen([BIN[l]] + A, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1); q = []; s.pr[i] = (p, q); threading.Thread(target=lambda: [q.append(x.rstrip('\n')) for x in p.stdout], daemon=True).start()
     def ew(s, i, l):

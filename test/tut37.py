@@ -1,0 +1,22 @@
+"""翻頁教學：第一次開遊戲會跳出、一步一步點、測驗、完整規則、開始玩後進牌局；第二次不再跳"""
+import sys; sys.path.insert(0, 'test' if __import__('os').path.isdir('test') else '.'); from h import App
+a = App(412, 892, scale=1, init="window.__tut=1;"); ok = []; T = lambda n, c: (ok.append(bool(c)), print('✓' if c else '✗', n))
+a.ev("()=>{S.voice=false;S.sound=false;S.ptSp='fast';S.tb7={};S.ptSeen={b2:1};saveS();0}")
+a.ev("()=>{PT.open('b2');0}"); a.wait(900); T('第一次會跳出', a.ev("!!(BK.el&&BK.tu==='b2')"))
+def nx(): a.pg.click('.bok [data-b=n]'); a.wait(900)
+nx(); T('翻到第二頁', a.ev("BK.i") == 1)
+while a.ev("BK.P[BK.i].t") != '出牌': nx()
+def ring(): b = a.ev("()=>{const l=BK.L.get(BK.i),r=l.n.querySelector('.tuI.on .tuR').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}"); a.pg.mouse.click(*b); a.wait(450)
+x0 = a.ev("$('.tuT p',BK.L.get(BK.i).n).textContent"); ring(); x1 = a.ev("$('.tuT p',BK.L.get(BK.i).n).textContent"); T(f'點圈圈換下一步：{x0} → {x1}', x0 != x1 and a.ev("BK.L.get(BK.i).j") == 1); i0 = a.ev("BK.i")
+ring(); a.wait(4000); T('自己點過就不自動播', a.ev("BK.L.get(BK.i).j") == 2 and a.ev("BK.i") == i0)
+nx(); a.wait(200); a.pg.click('.bkLf:visible [data-tq="0"] >> nth=0', force=True) if False else a.ev("()=>0"); b = a.ev("()=>[...BK.L.get(BK.i).n.querySelectorAll('[data-tq]')].map(e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})"); a.pg.mouse.click(*b[0]); a.wait(300); T('答錯有提示', '再想想' in a.ev("$('.tuT p',BK.L.get(BK.i).n).textContent")); a.pg.mouse.click(*b[1]); a.wait(300); T('答對', '答對' in a.ev("$('.tuT p',BK.L.get(BK.i).n).textContent"))
+a.pg.click('.bok [data-b=r]'); a.wait(500); T('完整規則', a.ev("!!document.querySelector('.sheet .ptR')")); print('   規則在最上層', a.ev("()=>{const b=document.querySelector('.sheet .ptR').getBoundingClientRect(),e=document.elementFromPoint(b.left+30,b.top+20);return !!e.closest('.sheet')}")); a.pg.click('.shWrap .shFoot .btn'); a.wait(500)
+# 用手指往回滑一頁
+i0 = a.ev("BK.i"); a.pg.mouse.move(120, 700); a.pg.mouse.down(); [a.pg.mouse.move(120 + k * 25, 700) for k in range(1, 9)]; a.pg.mouse.up(); a.wait(900); T('往右滑回上一頁', a.ev("BK.i") == i0 - 1)
+while a.ev("BK.i") < a.ev("BK.P.length") - 1: nx()
+T('最後一頁是「開始玩」', a.ev("$('.bok [data-b=n] span').textContent") == '開始玩'); a.pg.click('.bok [data-b=n]'); a.wait(900); T('關掉後進入選玩法', a.ev("!BK.el&&!!document.querySelector('[data-go]')")); a.ev("()=>{document.querySelector('[data-go]').click();0}"); a.wait(1500); T('牌局開始', a.ev("!!(PT.v&&PT.v.hand)"))
+a.ev("()=>{PT.close();PT.open('b2');0}"); a.wait(900); T('第二次不跳', a.ev("!BK.el")); a.ev("()=>{sheets.slice().forEach(x=>x.close());0}"); a.wait(400)
+a.ev("()=>{PT.open('b2');0}"); a.wait(500); a.ev("()=>{document.querySelector('[data-go]').click();0}"); a.wait(1200); a.pg.click('.ptMoreB'); a.wait(300); a.pg.click('.ptMore [data-x=rule]'); a.wait(800); T('⋯ → 遊戲說明 打開書', a.ev("BK.tu") == 'b2'); a.ev("()=>{history.back?0:0;sheets[sheets.length-1].close();0}"); a.wait(400); T('關掉後回到牌局', a.ev("!BK.el&&!BK.tu&&!!PT.el"))
+a.ev("()=>{PT.close();MO.open();0}"); a.wait(1200); T('大富翁第一次也有', a.ev("BK.tu") == 'mo'); a.ev("()=>{sheets[sheets.length-1].close();0}"); a.wait(900); T('接著是大富翁設定', a.ev("!!document.querySelector('.sheet')"))
+a.ev("()=>{sheets.slice().forEach(x=>x.close());guide(2);0}"); a.wait(900); T('原本的說明書不受影響', a.ev("!BK.tu&&!!BK.el&&BK.P.length>40&&!!document.querySelector('.bok .bkFg,.bok .bkIx')"))
+E_ = [e for e in a.err if 'proxy' not in str(e) and 'net::' not in str(e) and 'GL Driver' not in str(e)]; T('沒有錯誤 ' + str(E_[:2]), not E_); print(sum(ok), '/', len(ok)); sys.exit(0 if all(ok) else 1)

@@ -4,7 +4,7 @@
    ============================================================ */
 const myUid = () => { if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12); saveS(); } return S.uid; };
 /* 旁觀者的畫面：從房主的座位看出去，但看不到任何人的手牌，也沒有可以按的東西 */
-const spView = (k, g) => { const v = {...TB[k].view(g, 0)}, end = !!TB[k].end(g); for (const x of ['hand', 'legal', 'moves', 'waits', 'self']) if (x in v) v[x] = []; for (const x of ['drawn', 'ask', 'rate', 'V', 'hu']) if (x in v) v[x] = null; if ('act' in v) v.act = false; if (v.cov && !end) v.cov = []; if (v.melds && !end) v.melds = v.melds.map(L => L.map(m => m.t === 'akong' ? {t: 'akong', k: -1} : m)); return v; };
+const spView = (k, g) => { const v = {...TB[k].view(g, 0)}, end = !!TB[k].end(g); for (const x of ['hand', 'legal', 'moves', 'waits', 'self', 'h0']) if (x in v) v[x] = []; for (const x of ['drawn', 'ask', 'rate', 'V', 'hu']) if (x in v) v[x] = null; if ('act' in v) v.act = false; if (v.cov && !end) v.cov = []; if (v.melds && !end) v.melds = v.melds.map(L => L.map(m => m.t === 'akong' ? {t: 'akong', k: -1} : m)); return v; };
 const spEv = (k, e, g) => { const o = tbEv(k, e, 0, g); if (k === 'om' && o.e === 'draw' || o.e === 'cover') o.c = -1; return o; };
 const TN = { sq: 0, /* 給旁觀的人：to＝只補給他 */ snap(to) { const g = PT.H && PT.H.g; if (g) NET.send({t: 'sv', sc: PT.net.sc, to, q: TN.sq, v: spView(TN.k, g), nw: 1, E: [], r: tbEnd(TN.k, g, 0)}); }, spec(E, x) { TN.sq++; if (NET.wn()) NET.send({t: 'sv', sc: PT.net.sc, q: TN.sq, v: spView(TN.k, PT.H.g), E: E.map(e => spEv(TN.k, e, PT.H.g)), ...x}); },
   LIM: 45, on: false, host: false, k: '', o: {}, lv: 2, seats: [], st: false, seq: [0, 0, 0, 0], last: [null, null, null, null], ids: {}, q: 0, me: 0, pq: [], busy: false,
