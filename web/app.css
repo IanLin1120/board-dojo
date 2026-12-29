@@ -310,7 +310,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .hlHd>div.me>b{color:#ffd75a}.hlHd>div.fd>span{opacity:.55}
 .hlHd>div>span{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:2px}.hlN{font-size:.75rem;opacity:.6;font-style:normal}
 .hlC{display:flex;align-items:center;gap:.35rem;margin-top:.5rem}.hlC input{flex:1;min-width:0;accent-color:#ffd75a}.hlC .btn{flex:none;min-width:2.4rem}
-/* ---------- 大富翁 ---------- */
+/* ---------- 環遊地王 ---------- */
 .mo{position:fixed;inset:0;z-index:40;color:#fff;background:linear-gradient(180deg,#9fd3f0,var(--sea) 55%,#2d6f99);opacity:0;transition:opacity .25s;overflow:hidden;touch-action:manipulation}
 .mo.on{opacity:1}
 .moV{position:absolute;inset:0}.moCv{width:100%;height:100%;display:block}
@@ -393,7 +393,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moMaps button small{font-size:.68rem;opacity:.7;font-weight:600}
 .moDn{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:3.4rem;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--pc);text-shadow:0 6px 18px rgba(0,0,0,.45);animation:moDn 1.3s ease-out forwards;pointer-events:none}
 @keyframes moDn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}35%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
-/* ---- 大富翁：圓潤、柔和、有質感的介面（毛玻璃、柔光陰影、大圓角） ---- */
+/* ---- 環遊地王：圓潤、柔和、有質感的介面（毛玻璃、柔光陰影、大圓角） ---- */
 .moH .ic,.moT{border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);box-shadow:0 6px 18px rgba(20,40,60,.18),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
 .moT b{letter-spacing:.02em}.moT small{opacity:.85}
 .moPs{gap:.4rem}
@@ -430,7 +430,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .moRec{margin-top:.3rem;min-height:3rem;border-radius:999px;font-weight:800;user-select:none;-webkit-user-select:none;touch-action:none}.moRec.on{background:#ffe3df;border-color:#ff7a6a;color:#c0392b}
 .moH .ic.dot{position:relative}.moH .ic.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 0 2px #fff}
 .seg.moSz{display:grid;grid-template-columns:repeat(3,1fr)}.seg.moSz button{min-width:0}
-/* ---- v2.9 大富翁：浮空棋盤＋底下 3D 地圖；按鈕一致、對稱；不用毛玻璃（有些手機會閃） ---- */
+/* ---- v2.9 環遊地王：浮空棋盤＋底下 3D 地圖；按鈕一致、對稱；不用毛玻璃（有些手機會閃） ---- */
 .mo,.mo *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .mo{background:radial-gradient(120% 70% at 50% 38%,#2b4a78 0%,#16264a 45%,#0a1124 100%)}
 .moCv{touch-action:none}
@@ -472,7 +472,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 /* 遊戲中切換直式／橫式 */
 .oriB .oriI{width:1.2em;height:1.2em;display:block;margin:auto}
 .phRow .oriB{width:2.3rem;height:2.3rem;padding:0;margin-right:.35rem;border-radius:.8rem;color:var(--ink,#4a3424);flex:none}
-/* v3.2 橫式大富翁：工具按鈕集中在右上、下方面板變成只包住內容的圓角卡片（不再有一大片黑色）、地圖名稱移到上方不被縮放鈕蓋住 */
+/* v3.2 橫式環遊地王：工具按鈕集中在右上、下方面板變成只包住內容的圓角卡片（不再有一大片黑色）、地圖名稱移到上方不被縮放鈕蓋住 */
 .mo.land .moH{justify-content:flex-end;gap:.45rem;padding-right:calc(.55rem + var(--sar,0px))}
 .mo.land .moH .ic[data-m=back]{margin-right:auto}
 .mo.land .moB{top:auto;bottom:calc(.55rem + var(--sab,0px));right:calc(.55rem + var(--sar,0px));width:min(21rem,40vw);max-height:calc(100% - 4.2rem - var(--sat,0px));overflow:auto;padding:.55rem .6rem;border-radius:22px;background:rgba(24,20,30,.76);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(5,10,25,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);justify-content:flex-start}
@@ -503,7 +503,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .ptMore button:active{background:rgba(120,80,40,.12)}
 .ptMore button i{font-style:normal;width:1.5rem;text-align:center;font-size:1.15rem}
 @keyframes ptMo{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
-/* ===== v3.4 大富翁介面：玩家卡精簡、按鈕一致置中；地圖名稱和縮放鈕跟著玩家卡的高度排 ===== */
+/* ===== v3.4 環遊地王介面：玩家卡精簡、按鈕一致置中；地圖名稱和縮放鈕跟著玩家卡的高度排 ===== */
 .mo .moH .ic{width:2.7rem;height:2.7rem;min-width:0;padding:0;margin:0;display:grid;place-items:center;line-height:1;font-size:1.28rem;text-align:center}
 .mo .moH .ic>*{display:block;margin:auto}
 .mo .moH .ic .oriI{width:1.25rem;height:1.25rem}
@@ -549,7 +549,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .relN{margin:.35rem 0 0;padding-left:1.1rem;font-size:.86rem;line-height:1.5;color:var(--muted,#7a6a5a)}
 .relN li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .relN{list-style:none;padding-left:.2rem}.relN li::before{content:"・";color:#b08a5a}
-/* ===== v3.5 大富翁按鈕：奶油色瓷質按鈕、雙色線條圖示 ===== */
+/* ===== v3.5 環遊地王按鈕：奶油色瓷質按鈕、雙色線條圖示 ===== */
 .mo .moH .ic,.mo .moZ .ic{color:#5a3d26;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);border:1px solid rgba(150,110,70,.28);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22);transition:transform .12s,box-shadow .12s}
 .mo .moH .ic:active,.mo .moZ .ic:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.2)}
 .mo .moH .ic.on{background:linear-gradient(180deg,#ffe9b8,#f6cf7a);color:#5a3410}
@@ -662,7 +662,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 .mo.land .moPs .moX:empty{display:none}
 .mo.land .moZ{left:calc(11.1rem + var(--sal,0px))}
 /* ============================================================
-   v3.6 大富翁介面：象牙瓷面＋金線，和玩家卡同一套；格子對齊、大小一致
+   v3.6 環遊地王介面：象牙瓷面＋金線，和玩家卡同一套；格子對齊、大小一致
    ============================================================ */
 .mo .moB,.mo.land .moB{--gd:linear-gradient(90deg,#c98f2c,#ffe9a6 30%,#f2c24a 60%,#c98f2c);color:#4a2f1a;background:linear-gradient(180deg,#fffdf8 0,#f8efdc 60%,#efe0c2 100%);border:0;border-radius:18px 18px 0 0;padding:.75rem .75rem calc(.7rem + var(--sab,0px));gap:.55rem;box-shadow:0 -8px 26px rgba(8,14,34,.35),inset 0 1.5px 0 #fff}
 .mo .moB::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:var(--gd)}
@@ -726,7 +726,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 /* 21 點押注：籌碼縮小放到桌子前半，不蓋住左右兩家的名字 */
 .pty:not(.land).k-bj .ptC:has(.chp){top:58%}.pty:not(.land).k-bj .chp{gap:.55rem;margin:.45rem 0}.pty:not(.land).k-bj .chp button{width:3.2rem;height:3.2rem;font-size:1rem;border-width:4px}
 /* ============================================================
-   v3.7 大富翁版面（#mo7）：四張直式玩家卡、金額完整、按鈕對稱、回合列滿版
+   v3.7 環遊地王版面（#mo7）：四張直式玩家卡、金額完整、按鈕對稱、回合列滿版
    ============================================================ */
 #mo7{--cw:5.1rem;--hb:2.7rem}
 /* 玩家卡：直式、橫式共用同一張卡 */
@@ -808,7 +808,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 @media(max-width:340px){#mo7 .moT{padding:0 .2rem}#mo7 .moT small{gap:.25rem;font-size:.6rem}}
 
 /* ============================================================
-   v3.8 牌桌、棋盤的標題列改成跟大富翁同一套：象牙白按鈕、棕色線條圖示、象牙白標題框
+   v3.8 牌桌、棋盤的標題列改成跟環遊地王同一套：象牙白按鈕、棕色線條圖示、象牙白標題框
    ============================================================ */
 :is(#pt8,#nr42) .ptH{--hb:2.7rem;position:relative;z-index:30;display:flex;align-items:center;gap:.36rem;padding:.35rem .45rem .5rem;background:none;box-shadow:none}
 :is(#pt8,#nr42) .ptH .ic{flex:none;display:grid;place-items:center;width:var(--hb);height:var(--hb);min-width:0;padding:0;margin:0;line-height:1;color:#5a3d26;border:1px solid rgba(150,110,70,.28);border-radius:13px;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22);transition:transform .12s,box-shadow .12s}
@@ -838,7 +838,7 @@ body[data-boardk=xq] :is(#playBody,#anaBody,#pzBody){--bw:min(50vw,calc((100dvh 
 #pt8.land .emT{right:calc(var(--ex) + 3rem + var(--sar,0px));left:auto;width:min(25rem,60%);grid-template-columns:repeat(6,1fr);gap:.3rem;padding:.45rem;bottom:.4rem;max-height:calc(100% - 4rem)}#pt8.land .emT button{padding:.15rem .1rem .2rem}#pt8.land .emT .chb{height:2.5rem;width:auto;max-width:100%}#pt8.land .emT b{font-size:.68rem}
 #pt8.land>.ptE{padding:calc(var(--ey) + var(--sat,0px)) var(--ex) calc(var(--ey) + var(--sab,0px))}#pt8.land>.ptE>div{max-height:100%}
 #pt8.land .ptTm{top:3.9rem}
-/* 大富翁橫式 */
+/* 環遊地王橫式 */
 #mo7.land{--hb:2.5rem;--zw:3.75rem}
 #mo7.land .moH{top:0;gap:.4rem;padding:calc(var(--ey) + var(--sat,0px)) calc(var(--ex) + var(--sar,0px)) 0 calc(var(--ex) + var(--sal,0px))}
 #mo7.land .moH .ic{width:var(--hb);height:var(--hb)}

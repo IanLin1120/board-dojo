@@ -1,5 +1,5 @@
 /* ============================================================
-   v3.22 大富翁美術：自己做的立體圖示（tools/ico3.js 建模拍照）取代系統表情符號，
+   v3.22 環遊地王美術：自己做的立體圖示（tools/ico3.js 建模拍照）取代系統表情符號，
    每一支手機看起來都一樣；機會命運翻牌、地契、買地與升級的選項、道具屋都換成新的樣子
    ============================================================ */
 const ICO3 = __ICO3__;
@@ -34,5 +34,5 @@ MO.chHTML = (t, sub, L) => { const A = /(（[^（）]*\$[^（）]*）)$/, amt = 
 
 /* ---------- 結算：頒獎台 ---------- */
 MO.endHTML = (g, L, w, prop) => { const me = MO.mine(), T = [L[1], L[0], L[2]].filter(Boolean), sm = p => `現金 ${nK(p.cash)}＋地產 ${nK(prop(p))}${p.loan ? `－貸款 ${nK(p.loan)}` : ''}`;
-  return `<div class="moEnd en2"><div><div class="enT"><div class="cRy"></div><div class="enH"><b class="moEt">${E3.img('cup')}${w.i === me ? '你是大富翁！' : `${esc(MO.cn(w.i))}獲勝`}</b><small>${esc(g.over.why)}・${MOD.MAPS[g.o.map].n}・${g.o.lap} 圈</small></div><div class="enP">${T.map(p => { const k = L.indexOf(p) + 1; return `<div class="s${k}${p.i === me ? ' me' : ''}" style="--pc:${MO.PC[p.i]}">${k === 1 ? E3.img('mega', 'cw') : ''}<span class="moA">${chib(p.id, k > 1 ? p.out ? 'cry' : 'n' : 'joy')}</span><u><i>${k}</i><b data-fit="1">${esc(MO.cn(p.i))}</b><em data-fit="1">$${n$(MOD.worth(g, p))}</em></u></div>`; }).join('')}</div></div>
+  return `<div class="moEnd en2"><div><div class="enT"><div class="cRy"></div><div class="enH"><b class="moEt">${E3.img('cup')}${w.i === me ? '你是地王！' : `${esc(MO.cn(w.i))}獲勝`}</b><small>${esc(g.over.why)}・${MOD.MAPS[g.o.map].n}・${g.o.lap} 圈</small></div><div class="enP">${T.map(p => { const k = L.indexOf(p) + 1; return `<div class="s${k}${p.i === me ? ' me' : ''}" style="--pc:${MO.PC[p.i]}">${k === 1 ? E3.img('mega', 'cw') : ''}<span class="moA">${chib(p.id, k > 1 ? p.out ? 'cry' : 'n' : 'joy')}</span><u><i>${k}</i><b data-fit="1">${esc(MO.cn(p.i))}</b><em data-fit="1">$${n$(MOD.worth(g, p))}</em></u></div>`; }).join('')}</div></div>
   <div class="enB"><ol>${L.map((p, k) => `<li class="${p.i === me ? 'me' : ''}" style="--pc:${MO.PC[p.i]}"><i>${k + 1}</i><b>${esc(MO.cn(p.i))}${p.i === me ? '<q>你</q>' : ''}${p.out ? '<q class="ot">破產</q>' : ''}</b><em>$${n$(MOD.worth(g, p))}</em><small>${sm(p)}</small></li>`).join('')}</ol><div class="btnCol"><button class="btn pri block" data-m="again">🔄 再來一局</button><button class="btn block" data-m="rlog">🗂️ 回顧這一局</button><button class="btn block" data-m="end">結束</button></div></div></div></div>`; };

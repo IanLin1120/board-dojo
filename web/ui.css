@@ -103,7 +103,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .bok.row .bkx .seg button{min-height:1.9rem;font-size:.84rem}
 .bok.row .bkx .cfm{font-size:.78rem;line-height:1.35}.bok.row .k-open .bkIx.mny{gap:.3em .45em;margin:.3em 0}.bok.row .bkIx.mny button{padding:.28em .2em}
 .bok.row .bkx .cfm{margin-left:-4rem;margin-right:-4rem}.bok.row .k-open .bki{padding-right:3.4rem}.bok.row .bkIx.mny button{font-size:.78em!important}
-/* ---------- 大富翁：說句話、輪到你、天神惡魔的字幕 ---------- */
+/* ---------- 環遊地王：說句話、輪到你、天神惡魔的字幕 ---------- */
 #mo7 .mtC{position:absolute;z-index:5;left:calc(.45rem + var(--sal,0px));bottom:calc(var(--bh,4rem) + 3.55rem);width:2.75rem;height:2.5rem;display:grid;place-items:center;border-radius:14px;color:#5a3d26;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);border:1px solid rgba(150,110,70,.28);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22)}
 #mo7 .mtC.no{bottom:calc(var(--bh,4rem) + .5rem)}#mo7 .mtC:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 1px 0 #c9ad86,0 3px 8px rgba(40,25,10,.2)}
 #mo7 .mtC svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mo7 .mtC i{display:none}#mo7 .mtC.dot::after{content:'';position:absolute;right:-.2rem;top:-.2rem;width:.8rem;height:.8rem;border-radius:50%;background:#e2402c;border:2px solid #fffaf0}
@@ -148,7 +148,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .rpH>div>b{flex:none;width:3.6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem}.rpH>.me>b{color:#a3532c}
 .rpH>div>span{display:flex;flex-wrap:wrap;gap:.15rem;flex:1;min-width:0}
 .rpH .pc.mini{--w:1.75rem;width:1.75rem;height:2.4rem;font-size:.7rem;margin:0;border-radius:4px}.rpH .pc.mini b{min-width:0;font-size:.85rem}.rpH .pc.mini em{display:none}.rpH .mt{width:1.25rem}
-/* 大富翁回放的控制列：左右各一顆一樣大的按鈕，中間寫輪到誰 */
+/* 環遊地王回放的控制列：左右各一顆一樣大的按鈕，中間寫輪到誰 */
 #mo7 .moW.rpM{display:grid;grid-template-columns:3.4rem minmax(0,1fr) 3.4rem;gap:.6rem;align-items:center;text-align:center}
 #mo7 .moW.rpM .btn{display:grid;place-items:center;width:100%;height:2.6rem;min-height:0;margin:0;padding:0;font-size:1rem;font-weight:900;line-height:1}
 #mo7 .moW.rpM .moI2{display:block;width:1.4rem;height:1.4rem}
@@ -314,7 +314,7 @@ input[type=range]::-moz-range-track{height:.62rem;border-radius:99px;background:
 .moPy{display:flow-root}
 @media (orientation:portrait){.sheet .btnCol:has(>[data-c]:nth-child(5)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.sheet .btnCol:has(>[data-c]:nth-child(5))>.btn{flex-direction:column;gap:0;line-height:1.25;padding:.5rem .3rem}.sheet .btnCol:has(>[data-c]:nth-child(5))>.btn:last-child,.sheet .btnCol:has(>[data-c]:nth-child(6))>.btn:first-child:nth-last-child(6){grid-column:1/-1}}
 @media (orientation:landscape) and (max-height:520px){.moCap{margin:-1.72rem auto .15rem;width:max-content;padding:.12rem .8rem;font-size:.8rem}}
-/* 大富翁房間：分享、人數提醒 */
+/* 環遊地王房間：分享、人數提醒 */
 .moShr{margin:.1rem 0 .55rem}
 .moShr .btn.on{color:#2f7a3a}
 .moNd{margin:.1rem 0 .5rem;padding:.5rem .8rem;border-radius:14px;background:rgba(226,170,70,.2);color:#7a4a18;font-weight:700;font-size:.88rem;text-align:center}
@@ -521,7 +521,7 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 .lbP span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}.lbP{width:max-content}
 .nfT>.nfS{display:flex;align-items:center;gap:.8rem;margin:.7rem 0}.nfS>i{flex:none;width:.85rem;height:.85rem;border-radius:50%;background:#d89a2a;box-shadow:0 0 0 4px rgba(216,154,42,.2)}.nfS.ok>i{background:#3f9a4a;box-shadow:0 0 0 4px rgba(63,154,74,.2)}.nfS>div{flex:1;min-width:0}.nfS b,.nfS small{display:block;line-height:1.4}.nfS small{color:var(--muted);font-size:.82rem}.nfS .btn{flex:none;margin:0;min-width:4.2rem}.setR.nfW{background:color-mix(in srgb,#d8343c 10%,var(--p1))}.setR.nfW .ik{color:#d8343c}
 /* 首頁卡片最下面那行：數字變長就換行，不要用…切掉 */ #homeBody .gmS{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45;overflow-wrap:anywhere}
-/* ============ v3.22 大富翁美術 ============ */
+/* ============ v3.22 環遊地王美術 ============ */
 .e3{display:inline-block;width:1.28em;height:1.28em;vertical-align:-.3em;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none;flex:none}
 /* 橫幅：開頭的圖示大一點 */
 #mo7 .moBn.hasI{position:relative;padding-left:3rem}#mo7 .moBn.hasI>.e3.ld{position:absolute;left:.75rem;top:50%;width:1.95rem;height:1.95rem;margin-top:-.975rem;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
@@ -713,7 +713,7 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 .lbQ{margin-inline:-.75rem!important;padding-inline:.75rem!important}
 .xqB,.dkB2{position:absolute;inset:0;width:100%;height:100%}.gmA .aX.d{position:relative;z-index:1}
 
-/* ---------- v3.26 大富翁：暫停 ---------- */
+/* ---------- v3.26 環遊地王：暫停 ---------- */
 #mo7 .moPa{position:absolute;z-index:5;left:calc(.45rem + var(--sal,0px) + var(--msw,6.4rem) + .5rem);bottom:calc(var(--bh,4rem) + .5rem);display:flex;align-items:center;justify-content:center;gap:.3rem;height:2.5rem;min-width:5.1rem;padding:0 .75rem 0 .6rem;border-radius:14px;white-space:nowrap;color:#5a3d26;font-weight:900;background:linear-gradient(180deg,#fffaf0 0%,#f5e8d2 55%,#ead8bb 100%);border:1px solid rgba(150,110,70,.28);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -2px 0 rgba(160,120,80,.18) inset,0 3px 0 #c9ad86,0 6px 14px rgba(40,25,10,.22)}
 #mo7 .moPa svg{flex:none;width:1.25rem;height:1.25rem;color:#d9822b}
 #mo7 .moPa b{font-size:.95rem}
@@ -764,7 +764,7 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 #mo7 .hldO.min .hldM{font-size:1.15rem;font-variant-numeric:tabular-nums}
 @media(orientation:landscape) and (max-height:560px){#mo7 .hldC{display:grid;grid-template-columns:auto 1fr;column-gap:1.4rem;align-items:center;width:min(30rem,100%);text-align:left;padding:1.2rem 1.5rem}#mo7 .hldR{grid-row:1/5;margin:0;width:9rem;height:9rem}#mo7 .hldC p{margin-bottom:.8rem}#mo7 .hldC p b{display:inline;margin-left:.35rem}}
 
-/* ---------- v3.26 大富翁橫式版面 ----------
+/* ---------- v3.26 環遊地王橫式版面 ----------
    全部用同一個單位 --u 排（手機 356 高時 1u＝16px），不同大小的手機等比例放大縮小，不會這支擠、那支空 */
 #mo7.land.l26{
   --u:clamp(11px,min(calc((100dvh - var(--sat,0px) - var(--sab,0px))/22.25),calc((100vw - var(--sal,0px) - var(--sar,0px))/45.75)),23px);
@@ -879,7 +879,7 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 #mo7.land.l26 .moPs .moX:has(>:nth-child(4)) .e3+.e3{margin-left:calc(-.36*var(--u))}
 #mo7.land.l26 .moPs .moX:has(>:nth-child(5)) .e3+.e3{margin-left:calc(-.52*var(--u))}
 
-/* ---------- v3.26 大富翁直式：擲骰面板 ---------- */
+/* ---------- v3.26 環遊地王直式：擲骰面板 ---------- */
 #mo7.p26 .moB:not(:has(.moW)){gap:.55rem;padding:.75rem .8rem calc(.85rem + var(--sab,0px))}
 #mo7.p26 .moB .moIt3{gap:.45rem}
 #mo7.p26 .moB .moIt3:has(button) .moSl{height:2.7rem;min-height:0;box-sizing:border-box;padding:0 .35rem;gap:.3rem}
@@ -1006,7 +1006,7 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 .pkX{margin-top:.9rem}
 .pkR .pkM small{overflow:hidden}.pkL.two .pkR>em{width:1.6rem;height:1.6rem}@media(min-width:600px){.pkR .pkG[data-n="4"]{--n:4}}
 .moFo small{font-size:.88rem!important}
-/* 大富翁回放：進度條 */
+/* 環遊地王回放：進度條 */
 #mo7 .moW.moR8{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:.5rem;width:100%;min-height:0;padding:.15rem 0 .1rem;letter-spacing:0;text-align:left}
 #mo7 .moR8 .rpI{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;color:#4a3222}
 #mo7 .moR8 .rpI b{min-width:0;font-size:1rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1043,7 +1043,7 @@ html.iosApp,html.web{--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-ins
 #pt8.land>.ptE .sb28{grid-column:1;grid-row:2;margin:0}#pt8.land>.ptE .ptEb{grid-column:2;grid-row:1/3;align-self:center;padding-right:.2rem}#pt8.land>.ptE>div:not(:has(.sb28)) .ptE1{grid-row:1/3}
 #pt8.land>.ptE .ptEA{width:4.4rem;height:4.4rem;font-size:3rem;line-height:4.4rem}#pt8.land>.ptE .ptE1>b{margin:.15rem 0;font-size:1.15rem}#pt8.land>.ptE .ptEs{margin:.1rem 0}#pt8.land>.ptE .ptEb .btn{min-height:2.75rem}
 @media(max-height:372px){#pt8.land>.ptE .ptEA{width:3.6rem;height:3.6rem;font-size:2.4rem;line-height:3.6rem}#pt8.land>.ptE{padding-top:calc(4.05rem + var(--sat,0px));padding-bottom:calc(.35rem + var(--sab,0px))}#pt8.land>.ptE>div{padding:.5rem 1.1rem .55rem}}
-/* 大富翁結算：後面的按鈕和人物卡先收起來，不會跟結算框疊在一起 */
+/* 環遊地王結算：後面的按鈕和人物卡先收起來，不會跟結算框疊在一起 */
 #mo7:has(>.moEnd) :is(.moH,.moT,.moPs,.moZ,.moMs,.mtC,.moPa,.moPk,.moB,.moSay){opacity:0!important;pointer-events:none}
 /* 通知設定：兩種測試＋結果 */
 .nfB{margin:.8rem 0 .7rem}.nfB .btn{margin:0;width:100%}
@@ -1071,7 +1071,7 @@ body:has(.flW) .lbP{top:auto;bottom:calc(var(--sab,0px) + .6rem)}
 @media(orientation:landscape) and (max-height:520px){.flT{top:calc(var(--sat,0px) + .45rem);width:min(23rem,60vw)}}
 #pt8.land>.ptE>.k1 .ptE1{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:.6rem}#pt8.land>.ptE>.k1 .ptE1>:not(.ptEA):not(b){grid-column:1/-1}#pt8.land>.ptE>.k1 .ptE1>b{margin:0;text-align:left}
 #pt8.land>.ptE>.k1 .ptEA{width:2.9rem;height:2.9rem;margin:0;font-size:2rem;line-height:2.9rem;animation:none}#pt8.land>.ptE>.k1 .ptEs{line-height:1.45}#pt8.land>.ptE>.k2 .ptE1{overflow-y:auto}
-/* v3.28 同一排一樣寬：大富翁的隨便／單／雙、德州撲克的四顆 */
+/* v3.28 同一排一樣寬：環遊地王的隨便／單／雙、德州撲克的四顆 */
 #mo7.p26 .moB .moPar,#mo7.land.l26 .moB .moPar{grid-template-columns:repeat(3,minmax(0,1fr))}#mo7.p26 .moB .moAh{gap:.42rem}#mo7.p26 .moB .moPar{gap:.36rem}#mo7.p26 .moB .moPar button{column-gap:.16rem}#mo7.p26 .moB .moPar button i{gap:1px}#mo7.p26 .moB .moPar button i svg{width:.94rem;height:.94rem}
 .pty.k-te .ptK.teK .btn,.pty.k-te .ptK.teK .btn.pri{flex:1 1 0;min-width:0;padding-left:.2rem;padding-right:.2rem}
 .pty.k-te .ptK.teK .btn{gap:.2rem;letter-spacing:0;font-size:.94rem;white-space:nowrap}.pty.k-te .ptK.teK .btn b{margin:0;letter-spacing:-.01em}.pty.land.k-te .teS button{flex:1 1 0!important;min-width:2.7rem;padding:0 .2rem}
@@ -1178,7 +1178,7 @@ body:has(.flW) .lbP{top:auto;bottom:calc(var(--sab,0px) + .6rem)}
 .moRc small{white-space:nowrap;flex:none}@media(max-width:370px){.moRc b{font-size:1.45rem;letter-spacing:.1rem}}
 .ntBt{margin:0 0 .5rem}
 html.inG #app{content-visibility:hidden}
-/* ---------- v3.36：牌桌的面板、標籤、提示全部跟大富翁同一套（米白底、金邊、立體按鈕），不再用黑底 ---------- */
+/* ---------- v3.36：牌桌的面板、標籤、提示全部跟環遊地王同一套（米白底、金邊、立體按鈕），不再用黑底 ---------- */
 .hlP{z-index:62;color:#3a2716;background:linear-gradient(180deg,#fffaf0,#f6ead3);border:1px solid #fff;border-radius:22px;box-shadow:0 0 0 1.5px #e2b75a,0 18px 44px rgba(5,10,28,.5),inset 0 1px 0 #fff}
 .hlP .hlH{gap:.55rem;min-height:3.7rem;padding:.45rem .6rem;border-bottom:1px solid rgba(120,80,40,.15);background:none}
 .hlP .hlH b{display:flex;align-items:center;gap:.4rem;min-width:0;font-size:1.02rem;color:#3a2716}.hlP .hlH b>svg{flex:none;width:1.25rem;height:1.25rem;margin:0}
@@ -1410,3 +1410,9 @@ em.nrD{position:absolute;right:-.3rem;top:-.35rem;min-width:1.3rem;height:1.3rem
 @media(min-width:760px){.jd{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);column-gap:1.4rem;align-items:start}.jd{grid-template-rows:auto 1fr}.jd .jdH{grid-column:2;grid-row:1}.jd .jdL{grid-column:1;grid-row:1/3;position:sticky;top:.3rem}.jd .jdR0{grid-column:2;grid-row:2;min-width:0}.jd .jdR{margin-top:0}.jd .jdG{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.jd .jdG{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:760px) and (max-height:560px){.jd{grid-template-rows:none;grid-auto-rows:auto}.jd .jdL{display:contents}.jd .jdL>*,.jd .jdH,.jd .jdR0{grid-column:2;grid-row:auto}.jd .bdWrap{grid-column:1;grid-row:1/span 20;position:sticky;top:.2rem;align-self:start;margin:0}.jd .jdH{margin-bottom:.45rem}.jd .jdX{min-height:2.2em}}
 #lnBody:has(>.jd),#lnBody:has(>.jdG),#lnBody:has(>.fuG),#lnBody:has(>.tmG){columns:1}
+
+/* v3.44 開放原始碼授權 */
+.licW .setG{margin-top:1.4rem}.licD{margin:-.2rem .2rem .6rem;font-size:.84rem;color:var(--muted)}.licB{flex:none;display:inline-flex;align-items:center;height:1.7rem;padding:0 .7rem;border-radius:99px;font-size:.76rem;font-weight:700;white-space:nowrap;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.licI p{margin:.8rem 0 1rem;line-height:1.7}.licI dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem;margin:0;padding:1rem 1.1rem;border-radius:16px;background:var(--card2,var(--card))}.licI dt{color:var(--muted);white-space:nowrap}.licI dd{margin:0;overflow-wrap:anywhere}
+.shFoot.licF{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.licF .btn{width:100%;margin:0}
+.licT{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.75;color:var(--fg);user-select:text;-webkit-user-select:text}

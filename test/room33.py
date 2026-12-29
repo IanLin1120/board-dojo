@@ -1,4 +1,4 @@
-"""大富翁線上房：好友用各種方法進房，都不可以看到「已滿」。房號（大富翁頁、大廳）、連結、打完一局再邀請、對局中途離開再回來。room33.py"""
+"""環遊地王線上房：好友用各種方法進房，都不可以看到「已滿」。房號（環遊地王頁、大廳）、連結、打完一局再邀請、對局中途離開再回來。room33.py"""
 from net import *
 import re,sys
 bad=0
@@ -14,7 +14,7 @@ def host(): a.ev("()=>{sheets.slice().forEach(s=>s.close());MN.lobby(%s);0}"%O);
 def seats(): return a.ev("MN.S.map(s=>s&&s.n)")
 def out(x): x.ev("()=>{if(MO.el)MO.close();if(MN.on)MN.leave();if(NET.R)NET.leave();sheets.slice().forEach(s=>s.close());__t.length=0;0}"); x.wait(700)
 code=host(); a.pg.screenshot(path='/tmp/v33/room0.png'); ok('剛開房只有房主',a.ev("MN.S.filter(Boolean).length")==1,seats())
-# 1 大富翁頁輸入房號
+# 1 環遊地王頁輸入房號
 b.ev("()=>{MN.lobby(%s);0}"%O); b.wait(300); b.pg.fill('#mnC',code); b.pg.click('.shWrap.on [data-jn]'); ok('輸入房號進得來',w(a,"MN.S.filter(Boolean).length===2"),[seats(),b.ev("__t")])
 # 2 大廳的「房號」
 c.ev("code=>{INV.go(code);0}",code); ok('大廳輸入房號進得來',w(a,"MN.S.filter(Boolean).length===3"),[seats(),c.ev("__t"),c.ev("sheets.map(s=>(s.el.querySelector('.shTitle')||{}).textContent)")]); a.wait(400); a.pg.screenshot(path='/tmp/v33/room1.png')

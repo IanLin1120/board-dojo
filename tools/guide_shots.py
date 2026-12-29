@@ -182,7 +182,7 @@ def _():
         MOG(k); J("MG.run('%s',4321,MO.g.P.map((q,i)=>({q,me:i===0,v:i?MG.ai('%s',2):null})))" % (k, k), w); cap(n, y=0, h=560); J(X + "MO.close()")
 @G('v28')
 def _():
-    J(LBS + ";LB.D.M.A=[{id:'1',x:'你在玩大富翁嗎？',at:Date.now()-9e4},{id:'2',me:1,x:'對啊，我第一名 😎',at:Date.now()-6e4,ok:1},{id:'3',x:'等你打完來一局麻將！',at:Date.now()-2e4}]", 400)
+    J(LBS + ";LB.D.M.A=[{id:'1',x:'你在玩環遊地王嗎？',at:Date.now()-9e4},{id:'2',me:1,x:'對啊，我第一名 😎',at:Date.now()-6e4,ok:1},{id:'3',x:'等你打完來一局麻將！',at:Date.now()-2e4}]", 400)
     MOG('tw'); J("document.querySelectorAll('.moSay,.moBn').forEach(e=>e.remove());const g=MO.g;g.turn=0;MO.focus(0);MO.rq={p:g.P[0],aim:0,st:'idle',left:21,res(){}};MO.draw();FLT.open('A')", 2600); cap('flt', y=90, h=460, ring='.flW'); J("FLT.close();MO.rq=null;MO.rp={d:[],bar:1,pz:1};MRP.S=Array.from({length:96},(_,i)=>({n:0,i:i%4,lp:1+(i/8|0)}));MRP.i=41;MRP.b=null;MO.bar()", 1500); cap('mo_rp', y=732-300, h=300, ring='.moR8'); J("MO.rp=null;MRP.S=[];MO.close()")
     go(LBS + ";NB.ntf=()=>{};NB.ntfNow=()=>{};NTF.nat=()=>true;S.ntf={bg:1};NB.ntfSt=()=>JSON.stringify({run:true,up:true,ago:3,perm:true,free:true,exact:true,quiet:'',maker:'OPPO',off:[],gn:0,gm:0});NTF.sheet();NTF.tR={at:Date.now(),pop:{ok:true,off:[],perm:true},net:{ok:true,ms:640,run:true}}", 1600); cap('ntf', y=80, h=460, ring='.nfB')
 def fresh():

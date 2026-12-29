@@ -1,4 +1,4 @@
-"""大富翁：第一位破產的人復活，拿第一名總資產一半；復活那一圈過路費 5000～20000；其他落後的人補到一樣多"""
+"""環遊地王：第一位破產的人復活，拿第一名總資產一半；復活那一圈過路費 5000～20000；其他落後的人補到一樣多"""
 from h import App
 a=App(356,732,scale=2)
 a.ev("(()=>{S.voice=false;S.nxSec='0';IDB.del('kv','mo:save');MO.turn=async()=>{await new Promise(r=>setTimeout(r,6e5))};const g=MOD.make({map:'tw',lap:20,np:4,veh:'car',dice:2},MO.ids(),Math.random);g.o.dice=2;g.o.catch=1;g.started=1;g.turn=1;g.first=0;const Q=g.T.filter(x=>x.t==='prop');Q.forEach((x,i)=>{if(i<12){x.own=[0,0,0,0,1,1,1,2,0,0,3,0][i];x.lv=[4,3,5,2,3,2,1,0,1,0,0,5][i]}});g.P.forEach((p,i)=>{p.laps=[7,8,6,7][i];p.cash=[900000,300000,20000,0][i]});MO.mount(g)})()"); a.wait(6000)

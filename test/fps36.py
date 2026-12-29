@@ -14,10 +14,10 @@ ok('自動時跑不動會固定成一半', a.ev("""()=>{FPS.v=0;const Z={r:{shad
 LS = """()=>[[60,90,120],[60,120],[60],[120],[1,10,30,60,90,120],[60,90,120,144],[60,120,144,165],[60,90,120,144,165,185]].map(m=>{FPS.md=m;FPS.top=FPS.hz=0;const r=FPS.list().join('/');FPS.md=null;return r}).join('  ')"""
 r = a.ev(LS); ok('手機支援的更新率變成按鈕', r == '30/60/90/120  30/60/120  30/60  30/60/120  30/60/90/120  30/60/90/120/144  30/60/120/144/165  30/60/144/165/185' or r == '30/60/90/120  30/60/120  30/60  30/60/120  30/60/90/120  30/60/90/120/144  30/60/120/144/165  30/60/120/165/185', r)
 r = a.ev("()=>[60,90,120,144,165,240].map(h=>{FPS.md=[];FPS.top=h;FPS.hz=0;const r=FPS.list().join('/');FPS.md=null;FPS.top=0;return r}).join('  ')"); ok('網頁用量到的最高值算', '144/' not in r.split('  ')[0] and all(x.split('/')[-1] == h for x, h in zip(r.split('  '), ('60', '90', '120', '144', '165', '240'))), r)
-# 大富翁
+# 環遊地王
 a.ev('()=>{FPS.ct=FPS.c=FPS.n=0;FPS.hz=0;0}')
 a.ev("()=>{FPS.md=[60,90,120,144];MO.start({map:'tw',lap:40,dice:2,np:4,lv:3,catch:1,bz:28,sh:''})}"); a.pg.wait_for_function("MO.Z&&MO.Z.on", timeout=90000); a.wait(6000)
-a.ev("MO.camSet();0"); a.wait(1500); shot('/tmp/v36/fps_mo.png'); ok('大富翁：視角與畫質裡有幀率', a.ev("$$('.moHd [data-fps]').map(b=>b.textContent.trim()).join()") == '自動,30,60,90,120,144,')
+a.ev("MO.camSet();0"); a.wait(1500); shot('/tmp/v36/fps_mo.png'); ok('環遊地王：視角與畫質裡有幀率', a.ev("$$('.moHd [data-fps]').map(b=>b.textContent.trim()).join()") == '自動,30,60,90,120,144,')
 w = a.ev("$$('.moHd .seg button[data-fps]').map(b=>Math.round(b.getBoundingClientRect().width))"); ok('寫出這台手機的最高', '144' in a.ev("$('.moHd .fpsH').textContent"), a.ev("$('.moHd .fpsH').textContent")); ok('按鈕一樣寬', max(w) - min(w) <= 1, w)
 a.pg.click('.moHd [data-fps="30"]'); a.wait(2600); ok('選 30 馬上變', a.ev("FPS.v") == 30 and a.ev("FPS.n") <= 31, [a.ev("FPS.n"), a.ev("$('[data-fpsn] small').textContent")])
 a.pg.click('.moHd [data-fps="show"]'); a.wait(400); ok('顯示幀率', a.ev("!!$('.mo .fpsT')||!!MO.el.querySelector('.fpsT')")); a.ev("()=>{sheets.slice(-1)[0].close();0}"); a.wait(1200); shot('/tmp/v36/fps_mo2.png')

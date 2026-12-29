@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.31：玩家小卡的立體展示台、道具說明；看地圖時停在自己看的地方；
+   環遊地王 v3.31：玩家小卡的立體展示台、道具說明；看地圖時停在自己看的地方；
    俯瞰時地圖中心固定在正中央，人物和起點的標示釘在踩著的格子上
    ============================================================ */
 
@@ -53,7 +53,7 @@ MO.mkPos = () => { const Z = MO.Z, e = MO.el, g = MO.g; if (!Z || !e || !g || !Z
 /* ============================================================
    玩家小卡：立體展示台
    ============================================================ */
-/* 專用的小畫面：第一次打開才建立，離開大富翁就收掉 */
+/* 專用的小畫面：第一次打開才建立，離開環遊地王就收掉 */
 MO.c3I = () => { if (MO.C3) return MO.C3; const cv = document.createElement('canvas'); cv.className = 's3C'; const r = new THREE.WebGLRenderer({canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance'}); T3.tone(r, 1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.setClearColor(0, 0); const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1.5, .1, 40), tt = new THREE.Group(); s.add(tt);
   s.add(new THREE.HemisphereLight('#fff9f0', '#8d86a8', 1.25)); const k = new THREE.DirectionalLight('#fff3df', 2.2); k.position.set(-2.6, 4.6, 3.4); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, {left: -1.6, right: 1.6, top: 1.9, bottom: -1.2, near: .5, far: 12}); k.shadow.radius = 4; k.shadow.bias = -.0008; k.shadow.normalBias = .01; s.add(k); const rim = new THREE.DirectionalLight('#9fc0ff', 1.5); rim.position.set(3, 2.4, -3.4); s.add(rim); T3.envOn(s, r, .55);
   const X = MO.C3 = {cv, r, s, cam, tt, rim, ang: 0, v: 0, el: .3, D: {}, t: 0};

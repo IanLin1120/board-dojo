@@ -1,4 +1,4 @@
-"""大富翁玩久了會不會越來越重：整局正常玩（虛擬時鐘，每半秒真的畫一次），每 30 秒記一次——
+"""環遊地王玩久了會不會越來越重：整局正常玩（虛擬時鐘，每半秒真的畫一次），每 30 秒記一次——
 幾何、貼圖、著色程式、場景物件、畫面指令、三角形、每格迴圈數、計時器、DOM、監聽器、記憶體、每格 JS 時間。leak33.py [地圖] [虛擬分鐘] [圈數] [s=開聲音]"""
 from vt import *; import sys,time
 mp=sys.argv[1] if len(sys.argv)>1 else 'tw'; mins=float(sys.argv[2]) if len(sys.argv)>2 else 12; lap=int(sys.argv[3]) if len(sys.argv)>3 else 20; snd=len(sys.argv)>4

@@ -1,4 +1,4 @@
-"""大富翁直式版面：多種手機尺寸 × 字體比較寬、字很多的情況。port26.py [尺寸] [狀態] [字距em]"""
+"""環遊地王直式版面：多種手機尺寸 × 字體比較寬、字很多的情況。port26.py [尺寸] [狀態] [字距em]"""
 import sys; from h import App
 from hud import MK
 from land26 import AU

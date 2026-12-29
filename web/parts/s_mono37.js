@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.11（六）：國家地圖的城鎮、田地、樹林、貼圖，組合成地球儀
+   環遊地王 v3.11（六）：國家地圖的城鎮、田地、樹林、貼圖，組合成地球儀
    ============================================================ */
 /* 佔用格：路、房子、田放過的地方不再放別的 */
 GEO.occ = L => { const n = 300, A = new Uint8Array(n * n), f = n / 30, o = {set(x, z, r, v) { const a = Math.max(0, (x - r + 15) * f | 0), b = Math.min(n - 1, (x + r + 15) * f | 0), c = Math.max(0, (z - r + 15) * f | 0), d = Math.min(n - 1, (z + r + 15) * f | 0); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) if (Math.hypot((i + .5) / f - 15 - x, (j + .5) / f - 15 - z) < r + .06) A[j * n + i] = v; }, hit(x, z, r) { const a = Math.max(0, (x - r + 15) * f | 0), b = Math.min(n - 1, (x + r + 15) * f | 0), c = Math.max(0, (z - r + 15) * f | 0), d = Math.min(n - 1, (z + r + 15) * f | 0); for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) if (A[j * n + i]) return A[j * n + i]; return 0; }}; return o; };

@@ -1,4 +1,4 @@
-"""大富翁：30 種道具每一種都用一次（成功），不能出錯；卡片、彩券、貸款、破產"""
+"""環遊地王：30 種道具每一種都用一次（成功），不能出錯；卡片、彩券、貸款、破產"""
 import sys; from h import App
 F=[]
 def ok(n,c,x=''): print(('✓ ' if c else '✗ ')+n,'' if c else x); c or F.append(n)

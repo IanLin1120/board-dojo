@@ -1,4 +1,4 @@
-"""大富翁線上：好友一直離開再回來，會不會卡住不動（全部的人都在等）。rejoin35.py [次數]；DIST=舊版資料夾 可比較"""
+"""環遊地王線上：好友一直離開再回來，會不會卡住不動（全部的人都在等）。rejoin35.py [次數]；DIST=舊版資料夾 可比較"""
 import sys,re,time,logging
 logging.disable(50)
 from net import *

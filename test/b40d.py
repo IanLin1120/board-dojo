@@ -1,4 +1,4 @@
-"""大富翁回放：AI 代打跑完一局，回放後每個人的現金、位置、地產都要一模一樣"""
+"""環遊地王回放：AI 代打跑完一局，回放後每個人的現金、位置、地產都要一模一樣"""
 import sys; from h import App
 a=App(412,892,scale=1); a.ev("IDB.del('kv','mo:save');IDB.del('kv','mo:recs');S.voice=false;S.nxSec='0'")
 a.ev("MO.dmF=1;MO.sp=()=>.08;MO.start({map:'tw',lap:2,dice:2,np:4,lv:3,catch:1});setTimeout(()=>{MO.afk=1;if(MO.rq){const q=MO.rq;MO.rq=null;q.res({aim:0,acc:0})}},2500)")

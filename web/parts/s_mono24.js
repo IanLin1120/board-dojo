@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.8.1：擲骰提示直接說能不能收購、地契卡（玩家頁、選地點共用）
+   環遊地王 v3.8.1：擲骰提示直接說能不能收購、地契卡（玩家頁、選地點共用）
    ============================================================ */
 /* 擲 v 點會停在哪、付完過路費（用現在的現金算）能不能收購。經過起點時先把薪水、利息、閒錢稅算進去；算完全部還原 */
 MOD.peek = (g, p, v) => { const N = g.T.length, i = (p.pos + v) % N, x = g.T[i], c0 = p.cash, l0 = p.laps, R = {x, i, st: ''}, O = x.own >= 0 && x.own !== p.i ? g.P[x.own] : null, o0 = O && O.cash;
@@ -28,5 +28,5 @@ MO.info = p => { const g = MO.g, L = g.T.filter(x => x.t === 'prop' && x.own ===
   ${MO.itRow(p)}</div>
   <div class="moDh"><b>地契</b><small>${L.length ? `${L.length} 張・點一下看各級過路費` : ''}</small></div>${L.length ? `<div class="moDg">${L.map(MO.deed).join('')}</div>` : '<div class="moDe">還沒有地產</div>'}`;
   sh.body.onclick = e => { const b = e.target.closest('[data-ti]'); if (b) MO.tileInfo(+b.dataset.ti); }; const f = () => MO.fit(sh.body); f(); requestAnimationFrame(f); };
-/* 大富翁的視窗打開後，放不下的金額自動縮小 */
+/* 環遊地王的視窗打開後，放不下的金額自動縮小 */
 { const ft = () => { const s = sheets[sheets.length - 1]; if (s && s.body) { const f = () => MO.fit(s.body); f(); requestAnimationFrame(f); } }; for (const k of ['tileInfo', 'owners', 'choose']) { const o = MO[k]; MO[k] = (...a) => { const r = o.apply(MO, a); ft(); return r; }; } }

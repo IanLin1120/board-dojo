@@ -1,4 +1,4 @@
-"""大富翁版面：使用者手機的尺寸（直 356×732、橫 732×356）和其他常見尺寸。hud.py [尺寸清單] [地圖] [白天0.18/晚上0.75]
+"""環遊地王版面：使用者手機的尺寸（直 356×732、橫 732×356）和其他常見尺寸。hud.py [尺寸清單] [地圖] [白天0.18/晚上0.75]
 狀態：w 等別人、t 輪到你、c 命運卡、b 橫幅＋對話＋飄字、a 全局"""
 import sys; from h import App
 MK="""([m,dn,fs])=>{if(fs)document.documentElement.style.fontSize=fs;S.voice=false;S.nxSec='0';IDB.del('kv','mo:save');MO.turn=async()=>{await new Promise(r=>setTimeout(r,6e5))};MO.DN=dn;MO.sky0=MO.sky0||MO.sky;MO.sky=dt=>{if(MO.Z)MO.Z.dn=MO.DN-dt/180;MO.sky0(dt)};const g=MOD.make({map:m,lap:20,np:4,veh:'car',dice:2},MO.ids(),Math.random);g.o.dice=2;g.o.catch=1;g.started=1;g.turn=1;g.first=0;const Q=g.T.filter(x=>x.t==='prop');Q.forEach((x,i)=>{if(i%5<4){x.own=i%4;x.lv=[0,1,3,5,2][i%5]}});g.P.forEach((p,i)=>{p.laps=[7,8,6,9][i];p.cash=[127480,9360,1032400,45210][i];p.pos=[1,4,6,2][i]});g.P[0].items=['builder','rob'];g.P[1].items=['home','free','quake'];g.P[1].fx.fortune=2;g.P[2].skip=1;g.P[2].at='hosp';g.P[2].cell='hosp';g.P[3].hd=1;g.P[3].loan=9000;g.P[3].fx.turtle=1;g.pot=12350;MO.mount(g)}"""

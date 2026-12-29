@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.1：天神（佛祖、耶穌、天使）與惡魔（墮天使、死神、別西卜、閻羅王）立體造型；
+   環遊地王 v3.1：天神（佛祖、耶穌、天使）與惡魔（墮天使、死神、別西卜、閻羅王）立體造型；
    降臨時全地圖變亮或變暗（變暗時格子的字會發光）；祂離開之前暫停擲骰
    ============================================================ */
 MO.deity = k => { const G = new THREE.Group(), m = (c, r, mt, e, ei) => { const x = new THREE.MeshStandardMaterial({color: c, roughness: r == null ? .6 : r, metalness: mt || 0}); if (e) { x.emissive = new THREE.Color(e); x.emissiveIntensity = ei == null ? .6 : ei; } return x; }, S = (r, mt, x, y, z, sx, sy, sz, g) => { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), mt); e.position.set(x, y, z); e.scale.set(sx || 1, sy || 1, sz || 1); (g || G).add(e); return e; }, Cy = (r1, r2, h, mt, x, y, z, g) => { const e = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 24), mt); e.position.set(x, y, z); (g || G).add(e); return e; }, Co = (r, h, mt, x, y, z, g) => { const e = new THREE.Mesh(new THREE.ConeGeometry(r, h, 28), mt); e.position.set(x, y, z); (g || G).add(e); return e; }, To = (r, t, mt, x, y, z, arc, g) => { const e = new THREE.Mesh(new THREE.TorusGeometry(r, t, 12, 48, arc || 6.2832), mt); e.position.set(x, y, z); (g || G).add(e); return e; };

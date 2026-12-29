@@ -1,4 +1,4 @@
-"""大富翁：全部交給 AI，跑完一整局（小地圖 3 圈），途中各種事件都不能出錯，最後有結算"""
+"""環遊地王：全部交給 AI，跑完一整局（小地圖 3 圈），途中各種事件都不能出錯，最後有結算"""
 import sys; from h import App
 F=[]
 def ok(n,c,x=''): print(('✓ ' if c else '✗ ')+n,'' if c else x); c or F.append(n)

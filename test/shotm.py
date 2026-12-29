@@ -1,4 +1,4 @@
-"""大富翁畫面：shotm.py 前綴 地圖 人數 直橫 [額外 JS]"""
+"""環遊地王畫面：shotm.py 前綴 地圖 人數 直橫 [額外 JS]"""
 import sys
 from h import App
 p,mp,n,o=sys.argv[1:5]; X=sys.argv[5] if len(sys.argv)>5 else ''; w8=int(sys.argv[6]) if len(sys.argv)>6 else 1500

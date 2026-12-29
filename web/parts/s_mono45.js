@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.13（一）：會互動的對話、文字聊天、天神惡魔的聲音、輪到你的提醒
+   環遊地王 v3.13（一）：會互動的對話、文字聊天、天神惡魔的聲音、輪到你的提醒
    ============================================================ */
 const MT = { D: __TALK__, bag: null, at: 0, tk: 0, last: '',
   /* 洗牌袋：同一類的句子全部講過一輪才會再出現，關掉遊戲再開也接著算；這個人最近十句說過的先跳過，都說過就不說 */
@@ -60,13 +60,13 @@ MT.pip = () => { const g = MO.g, e = MO.el; if (!g || !e) return; $$('.moH [data
 { const mp = MO.msPip; MO.msPip = () => { mp(); try { MT.pip(); } catch (e) {} }; }
 { const dr = MO.draw; MO.draw = function () { const r = dr.apply(this, arguments); try { MT.pip(); } catch (e) {} return r; }; const ck = MO.click; MO.click = e => { const b = e.target.closest('[data-m]'); if (b && b.dataset.m === 'chat') return MT.open(); return ck(e); }; }
 
-/* ---------- 對話語音包：第一次進大富翁時下載這幾位角色的，之後離線也能用 ---------- */
+/* ---------- 對話語音包：第一次進環遊地王時下載這幾位角色的，之後離線也能用 ---------- */
 Object.assign(Vo, {tix: null, tb: {}, TPK: 't1', async prepT() { if (S.voice === false || Vo.tl) return; Vo.tl = 1; try { const B = GH.pages + 'voices/' + Vo.TPK + '/', K = 'voice:' + Vo.TPK, ids = [...new Set(((MO.g && MO.g.P) || []).map(p => p.id))].concat('god').filter(x => !Vo.tb[x]); if (!ids.length) return; if (!Vo.tix) { let x = await IDB.get('kv', K).catch(() => null); if (!x || !ids.every(i => x[i])) { const r = await fetch(B + 'index.json', {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); x = await r.json(); await IDB.put('kv', K, x); } Vo.tix = x; } for (const id of ids) { const X = Vo.tix[id]; if (!X) continue; const z = Object.values(X).reduce((a, q) => Math.max(a, q[0] + q[1]), 0); let d = await IDB.get('kv', K + ':' + id).catch(() => null); if (!d || d.byteLength !== z) { const r = await fetch(B + id + '.bin'); if (!r.ok) throw new Error('HTTP ' + r.status); d = await r.arrayBuffer(); if (d.byteLength !== z) continue; await IDB.put('kv', K + ':' + id, d); } Vo.tb[id] = d; } } catch (e) { console.info('對話語音', e.message); } finally { Vo.tl = 0; } },
   /* 找聲音檔：t: 開頭的在對話語音包 */ clip(id, key) { if (key.startsWith('t:x_')) { const k = key.slice(4), f = id === 'god' ? 'god' : id === 'drv' ? 'drv' : 'qc', x = Vo.xix && Vo.xb[f] && Vo.xix[f] && Vo.xix[f][k]; return x ? [Vo.xb[f], x[0], x[1]] : null; } if (key.startsWith('t:')) { const x = Vo.tix && Vo.tb[id] && Vo.tix[id] && Vo.tix[id][key.slice(2)]; return x ? [Vo.tb[id], x[0], x[1]] : null; } const x = Vo.ix && !Vo.bad && Vo.bin[id] && Vo.ix[id] && Vo.ix[id][key]; return x ? [Vo.bin[id], x[0], x[1]] : null; }});
 { const mt = MO.mount; MO.mount = async function () { const r = await mt.apply(this, arguments); MT.log = []; MT.mk = ''; Vo.prepT(); Vo.prepX(); return r; }; }
 /* 設定裡刪除語音時，對話語音一起刪；大小也算進去 */
 { const d0 = Vo.drop, m0 = Vo.mb; Vo.drop = async function () { const r = await d0.apply(Vo, arguments); Vo.tb = {}; Vo.tix = null; Vo.xb = {}; Vo.xix = null; await IDB.dels('kv', ['voice:' + Vo.XPK, ...Vo.XF.map(f => `voice:${Vo.XPK}:${f}`)]).catch(() => {}); const K = 'voice:' + Vo.TPK; await IDB.dels('kv', [K, K + ':god', ...CAST.map(c => K + ':' + c.id)]).catch(() => {}); return r; }; Vo.mb = () => (+m0() + [...Object.values(Vo.tb), ...Object.values(Vo.xb)].reduce((a, b) => a + b.byteLength, 0) / 1048576).toFixed(1); }
-/* 語音包 x1：神靈、司機、預設訊息。三個檔，第一次進大富翁時下載 */
+/* 語音包 x1：神靈、司機、預設訊息。三個檔，第一次進環遊地王時下載 */
 Object.assign(Vo, {xix: null, xb: {}, XPK: 'x1', XF: ['god', 'qc', 'drv'], async prepX() { if (S.voice === false || Vo.xl) return; Vo.xl = 1; try { const B = GH.pages + 'voices/' + Vo.XPK + '/', K = 'voice:' + Vo.XPK; if (!Vo.xix) { let x = await IDB.get('kv', K).catch(() => null); if (!x) { const r = await fetch(B + 'index.json', {cache: 'no-cache'}); if (!r.ok) throw new Error('HTTP ' + r.status); x = await r.json(); await IDB.put('kv', K, x); } Vo.xix = x; } for (const f of Vo.XF) { if (Vo.xb[f] || !Vo.xix[f]) continue; const z = Object.values(Vo.xix[f]).reduce((a, q) => Math.max(a, q[0] + q[1]), 0); let d = await IDB.get('kv', K + ':' + f).catch(() => null); if (!d || d.byteLength !== z) { const r = await fetch(B + f + '.bin'); if (!r.ok) throw new Error('HTTP ' + r.status); d = await r.arrayBuffer(); if (d.byteLength !== z) continue; await IDB.put('kv', K + ':' + f, d); } Vo.xb[f] = d; } } catch (e) { console.info('神靈語音', e.message); } finally { Vo.xl = 0; } }});
 /* 語音包 f2：讀音改過、重錄過的句子。一個角色一個檔，蓋過原本那一句；原本的語音包不用重新下載。
    v3.24 起：悠悠、薇姐、春嬌嬤整套重錄；位置表每次開 App 都看有沒有新的（沒網路就用上次的） */

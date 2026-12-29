@@ -27,4 +27,6 @@
 | NSFWJS（色情圖片檢查的模型權重 web/nsfw.bin，由 tools/nsfw/pack.js 轉檔；運算程式 tools/nsfw/nsfw.c 為本專案自製） | 4.3.0，mobilenet_v2 | MIT，全文見 web/nsfw-LICENSE.txt | https://github.com/infinitered/nsfwjs |
 | Lucide 圖示（介面的線條圖示，取一部分做成字型 web/icon.woff2.b64） | 1.95.0 | ISC，全文見 web/icon-LICENSE.txt | https://github.com/lucide-icons/lucide |
 
-GPL-3.0 全文：https://www.gnu.org/licenses/gpl-3.0.txt
+授權全文放在 `web/licenses/`（GPL-3.0、Apache-2.0、KataGo），App 裡從「設定 → 關於 → 開放原始碼授權」也能離線閱讀。
+
+棋樂無窮永久免費、沒有廣告、沒有內購。標示「僅限非商業使用」的元件（pikafish.nnue、MMS-TTS、ZipVoice 的訓練資料）是在這個前提下使用；如果以後要收費或放廣告，必須先換掉這些元件。

@@ -1,4 +1,4 @@
-"""大富翁線上聊天：預設句、自己打字、髒話、對方看得到對話框（以下沿用 b44 的開房）：兩支手機（房主＋一位朋友）＋一位電腦，全部 AI 代打跑完一局，兩邊最後的狀態要一模一樣"""
+"""環遊地王線上聊天：預設句、自己打字、髒話、對方看得到對話框（以下沿用 b44 的開房）：兩支手機（房主＋一位朋友）＋一位電腦，全部 AI 代打跑完一局，兩邊最後的狀態要一模一樣"""
 import sys, json, time; from h import App
 FAKE="window.Room=(code,h)=>{window.__h=h;const R={code,me:'x'+Math.random(),up:true,send(o){(window.__out=window.__out||[]).push(JSON.stringify(o));return Promise.resolve(true)},close(){}};setTimeout(()=>h.up(true),30);return R};"
 A=App(412,892,scale=1); B=App(412,892,scale=1,p=A.p)

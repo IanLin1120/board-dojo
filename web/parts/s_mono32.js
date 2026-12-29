@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.11（一）：地產卡片的收購價、格子復原的保險
+   環遊地王 v3.11（一）：地產卡片的收購價、格子復原的保險
    ============================================================ */
 /* 地產卡片：升級費、收購價、手上現金排成一列；不能收購時說明原因 */
 { const ti = MO.tileInfo; MO.tileInfo = i => { const r = ti(i), g = MO.g, x = g && g.T[i], sh = sheets[sheets.length - 1]; if (!x || x.t !== 'prop' || !sh || !sh.body) return r; const last = $('.small:last-child', sh.body); if (!last) return r; const me = g.P[MO.mine()] || g.P[0], own = x.own >= 0, mine = own && x.own === me.i, top = x.lv >= 5, c = !own ? 0 : mine ? Math.round(MOD.value(x) * MOD.tkM(g) / 50) * 50 : MOD.tkC(g, me, x), box = (t, v, k) => `<div class="${k || ''}"><small>${t}</small><b data-fit="1">${v}</b></div>`, dc = mine ? 1 : own ? MOD.tkD(g, me) * (MOD.rvOn(me) ? .7 : 1) : 1;

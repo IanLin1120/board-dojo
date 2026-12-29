@@ -1,4 +1,4 @@
-"""大富翁回放中切換直式／橫式：打一小段、開回放，從「⋯」按切換，看方向有沒有改、回放還在不在跑"""
+"""環遊地王回放中切換直式／橫式：打一小段、開回放，從「⋯」按切換，看方向有沒有改、回放還在不在跑"""
 from h import App; from PIL import Image
 a=App(356,732,scale=1.5); a.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;S.moSp='fast';0"); a.ev("()=>{MO.start({map:'tw',lap:10,dice:2,np:4,lv:3,catch:1,bz:28,sh:''});0}"); a.wait(4500)
 for i in range(40):

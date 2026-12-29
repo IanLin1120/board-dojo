@@ -3,13 +3,13 @@
    1. 白色：牌、棋子照原本畫的顏色顯示，不偏黃也不發光；影子是中性灰
    2. 清楚：牌面貼圖加大，解析度上限 3 倍，跑不動時最低只降到七成半
    3. 場景：深色木地板、藍金地毯、絨布椅、皮革邊的牌桌，背景不再是一片亮橘色
-   只影響歡樂牌桌；大富翁和上面的棋類介面都不用這裡的東西
+   只影響歡樂牌桌；環遊地王和上面的棋類介面都不用這裡的東西
    ============================================================ */
 /* ---------- 著色 ---------- 全亮的地方就是貼圖原本的顏色；影子最暗到 lo，帶一點點冷；反光只留很淡的一層 */
 T3.tbl = (m, lo, sp, k) => { m.toneMapped = false; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 lw = vec3(.299, .587, .114), df = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse; float sh = dot(df, lw) / max(dot(diffuseColor.rgb, lw), .03) * ${(k || 1.02).toFixed(3)}; sh = ${(+lo).toFixed(3)} + ${(1 - lo).toFixed(3)} * smoothstep(.1, .92, sh); float hi = dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, lw); outgoingLight = diffuseColor.rgb * mix(vec3(sh) * vec3(.965, .985, 1.03), vec3(1.), sh) + vec3(min(hi * ${((sp || 0) * .55).toFixed(3)}, .085)); }\n#include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'tb30' + lo + '|' + (sp || 0) + '|' + (k || 0); return m; };
 /* ---------- 牌面貼圖 ---------- */
 T3.hq = () => (devicePixelRatio || 1) >= 1.9 && (navigator.deviceMemory || 8) >= 4;
-T3.PT = k => { const q = T3.hq(); return {mj: q ? [8, 6, 240, 320, 42] : [8, 6, 150, 200, 42], pk: q ? [9, 6, 336, 477, 54] : [9, 6, 224, 318, 54], xq: q ? [4, 4, 336, 336, 15] : [4, 4, 224, 224, 15]}[k]; };
+T3.PT = k => { const q = T3.hq(); return {mj: q ? [8, 6, 240, 320, 42] : [8, 6, 150, 200, 42], /* 0～51 牌、52 鬼牌、53 牌背、54 小王、55 大王 */ pk: q ? [9, 7, 336, 477, 56] : [9, 7, 224, 318, 56], xq: q ? [4, 4, 336, 336, 15] : [4, 4, 224, 224, 15]}[k]; };
 /* 象棋子：象牙白的面、細細一圈同色的環、刻字填漆。平面版和搓牌都用同一張 */
 const XQF = { FN: '"DFKai-SB","BiauKai","Kaiti TC","Noto Serif TC","Noto Serif CJK TC",serif',
   /* 字的實際外框量出來再置中，不靠字型的基線 */ mid(g, t, x, y) { const m = g.measureText(t); g.fillText(t, x - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); },

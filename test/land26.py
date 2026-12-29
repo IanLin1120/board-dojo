@@ -1,4 +1,4 @@
-"""大富翁橫式版面：各種手機尺寸 × 各種狀態。land26.py [尺寸清單] [狀態] ；檢查重疊、出界、字被切掉、同一排高度"""
+"""環遊地王橫式版面：各種手機尺寸 × 各種狀態。land26.py [尺寸清單] [狀態] ；檢查重疊、出界、字被切掉、同一排高度"""
 import sys; from h import App
 from hud import MK
 AU="""()=>{const e=MO.el,vis=x=>{const r=x.getBoundingClientRect(),c=getComputedStyle(x);return r.width>0&&r.height>0&&c.visibility!=='hidden'&&+c.opacity>.2},V=[...e.querySelectorAll('.moC,.moT,.moH>button,.moZ .ic,.moB,.moBn,.moSay,.moDkL .moDk')].filter(vis),R=[],n=x=>x.className.toString().split(' ').slice(0,2).join('.')+(x.dataset.m?'['+x.dataset.m+']':'');for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j];if(a.contains(b)||b.contains(a))continue;const r=a.getBoundingClientRect(),t=b.getBoundingClientRect(),x=Math.min(r.right,t.right)-Math.max(r.left,t.left),y=Math.min(r.bottom,t.bottom)-Math.max(r.top,t.top);if(x>1&&y>1)R.push(n(a)+' × '+n(b)+` ${x.toFixed(0)}×${y.toFixed(0)}`)}

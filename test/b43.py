@@ -1,4 +1,4 @@
-"""大富翁回放（長局）：6 圈、含世界末日與第 3 圈特賣，回放要一模一樣；中途存檔再接續也能玩完。用法 b43.py [map] [np] [lap]"""
+"""環遊地王回放（長局）：6 圈、含世界末日與第 3 圈特賣，回放要一模一樣；中途存檔再接續也能玩完。用法 b43.py [map] [np] [lap]"""
 import sys, os; os.environ['NODRAW']='1'; from h import App
 mp=sys.argv[1] if len(sys.argv)>1 else 'tw'; np=int(sys.argv[2]) if len(sys.argv)>2 else 5; lap=int(sys.argv[3]) if len(sys.argv)>3 else 6
 a=App(412,892,scale=1); a.ev("IDB.del('kv','mo:save');IDB.del('kv','mo:recs');S.voice=false;S.nxSec='0'")

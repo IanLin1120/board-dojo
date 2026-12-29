@@ -1,4 +1,4 @@
-"""大富翁新美術：把每一種視窗在直式、橫式拍下來，順便檢查字有沒有被切掉、按鈕有沒有跑出畫面。ui22.py [p|l|pl] [名稱,…] [dark]"""
+"""環遊地王新美術：把每一種視窗在直式、橫式拍下來，順便檢查字有沒有被切掉、按鈕有沒有跑出畫面。ui22.py [p|l|pl] [名稱,…] [dark]"""
 import sys; from h import App; from hud import MK
 OV=sys.argv[1] if len(sys.argv)>1 else 'pl'; ONLY=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2]!='all' else None; DK='dark' in sys.argv
 X="sheets.slice().forEach(x=>x===MO.me||x.close());document.querySelectorAll('.moCard,.moBn,.moSay,.moEnd').forEach(x=>x.remove());MO.sp=()=>1;"

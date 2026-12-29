@@ -1,4 +1,4 @@
-"""大富翁：各地區建築一到五級，看整張地圖；輪到你時的操作列"""
+"""環遊地王：各地區建築一到五級，看整張地圖；輪到你時的操作列"""
 import sys; from h import App
 W,H=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (412,892)
 a=App(W,H,scale=1); a.ev("IDB.del('kv','mo:save');S.moSp='fast';S.voice=false")

@@ -1,4 +1,4 @@
-"""大富翁流暢度：顯示卡的繪圖指令全部略過，只量手機要算的部分（CPU 放慢 4 倍模擬手機）。每一格花多久、超過的比例、著色程式重新編譯幾次。perf34.py [秒] [地圖]；DIST=舊版資料夾 可比較"""
+"""環遊地王流暢度：顯示卡的繪圖指令全部略過，只量手機要算的部分（CPU 放慢 4 倍模擬手機）。每一格花多久、超過的比例、著色程式重新編譯幾次。perf34.py [秒] [地圖]；DIST=舊版資料夾 可比較"""
 import sys,time; from h import App
 sec=int((sys.argv+['50'])[1]) if len(sys.argv)>1 else 50; mp=sys.argv[2] if len(sys.argv)>2 else 'tw'; md=sys.argv[3] if len(sys.argv)>3 else ''
 I="""(()=>{const P=WebGL2RenderingContext.prototype;window.__c={link:0,comp:0,tex:0,buf:0,draw:0};for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements'])P[k]=function(){__c.draw++};const w=(k,n)=>{const f=P[k];P[k]=function(...a){__c[n]++;return f.apply(this,a)}};w('linkProgram','link');w('compileShader','comp');w('texImage2D','tex');w('texSubImage2D','tex');w('bufferData','buf');

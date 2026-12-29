@@ -1,4 +1,4 @@
-"""大富翁暫停：按鈕、選時間、停住、回來、補償（單機）"""
+"""環遊地王暫停：按鈕、選時間、停住、回來、補償（單機）"""
 import sys; from h import App
 Z=eval(sys.argv[1]) if len(sys.argv)>1 else [(356,732),(732,356)]
 for w,h in Z:

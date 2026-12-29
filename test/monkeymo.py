@@ -1,4 +1,4 @@
-"""大富翁亂按測試（虛擬時鐘、不畫圖）：真的打完一局，過程中亂按畫面上看得到的東西，抓錯誤、卡住、出界、切字。monkeymo.py [p|l] [真實秒數] [地圖] [圈數] [亂數種子]"""
+"""環遊地王亂按測試（虛擬時鐘、不畫圖）：真的打完一局，過程中亂按畫面上看得到的東西，抓錯誤、卡住、出界、切字。monkeymo.py [p|l] [真實秒數] [地圖] [圈數] [亂數種子]"""
 import sys,time,json,random; from vt import VA
 dr=sys.argv[1] if len(sys.argv)>1 else 'p'; T=float(sys.argv[2]) if len(sys.argv)>2 else 90; mp=sys.argv[3] if len(sys.argv)>3 else 'tw'; lap=int(sys.argv[4]) if len(sys.argv)>4 else 4; sd=int(sys.argv[5]) if len(sys.argv)>5 else 7
 FN=r"""(seed)=>{let s=seed;const R=()=>(s=(s*16807)%2147483647)/2147483647;window.__n=0;window.__lg=[];window.__bad={};window.__unh=[];addEventListener('unhandledrejection',e=>__unh.push(String(e.reason&&e.reason.stack||e.reason).slice(0,300)));

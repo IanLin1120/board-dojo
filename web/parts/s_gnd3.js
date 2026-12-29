@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.21（三）：天災——地震、颱風、隕石
+   環遊地王 v3.21（三）：天災——地震、颱風、隕石
    ============================================================ */
 /* 街上的東西跟著地面起伏：房子搖、電線桿晃、車子跳 */
 GND.shk = (X, t, a) => { const Q = X.town, h = (x, z) => GND.heave(X, x, z); Q.b.forEach(b => { if (b.dn) return; const k = a * (.55 + b.h / 26); b.G.position.y = .12 + h(b.x, b.z); b.G.rotation.z = Math.sin(t * 6.1 + b.sh) * .02 * k + (b.lz || 0); b.G.rotation.x = Math.sin(t * 7.3 + b.sh * 1.7) * .017 * k + (b.lx || 0); if (a > .02) b.F.forEach((f, j) => { f.g.position.x = Math.sin(t * 6.1 + b.sh - j * .35) * .035 * k * j; }); }); Q.poles.forEach(p => { p.G.position.y = .15 + h(p.x, p.z); p.G.rotation.x = Math.sin(t * 8 + p.ph) * .06 * a + (p.lx || 0); p.G.rotation.z = Math.sin(t * 7.1 + p.ph * 2) * .075 * a + (p.lz || 0); }); if (Q.wire) Q.wire(.05 + a * .5, t); Q.cars.forEach(c => { const y = h(c.x, c.z); c.G.position.y = Math.max(0, y) + Math.abs(Math.sin(t * 11 + c.ph)) * .1 * a; c.G.rotation.x = Math.sin(t * 10 + c.ph) * .035 * a + (c.lx || 0); c.G.rotation.z = Math.cos(t * 9 + c.ph) * .035 * a + (c.lz || 0); }); (Q.lm || []).forEach((e, i) => { e.rotation.z = Math.sin(t * 3.1 + i) * .012 * a; }); };

@@ -56,7 +56,7 @@ b.ev("u=>LB.send(u,'今晚九點來一局？')",ua); b.wait(600); ok('離線訊�
 c=json.loads(cfg); port=tcp(); c['br']=['127.0.0.1:%d'%port]; json.dump(c,open('/tmp/jt/cfg.json','w'))
 P=subprocess.Popen(['java','-cp','/tmp/jt/run','com.ian.boarddojo.T','/tmp/jt/cfg.json',str(port),'4','26000'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True); O=[]; threading.Thread(target=lambda:[O.append(l.strip()) or print('   >',l.strip(),flush=True) for l in P.stdout],daemon=True).start(); b.wait(3500)
 ok('一連上就收到寄放的訊息',any(f'通知|dm|{ub}||阿華|今晚九點來一局？'==l for l in O))
-b.ev("u=>{LB.sent=[];LB.queue(u,{t:'dm',x:'',rm:{c:'3ABCDE',k:'mo',n:1,m:4,s:0,st:0}})}",ua); b.wait(1500); ok('邀請',any('|inv|' in l and '大富翁' in l for l in O))
+b.ev("u=>{LB.sent=[];LB.queue(u,{t:'dm',x:'',rm:{c:'3ABCDE',k:'mo',n:1,m:4,s:0,st:0}})}",ua); b.wait(1500); ok('邀請',any('|inv|' in l and '環遊地王' in l for l in O))
 b.ev("u=>{LB.sent=[];LB.queue(u,{t:'dm',x:'你這個白癡'})}",ua); b.wait(1500); ok('髒話隱藏',any('已隱藏' in l for l in O))
 b.ev("async()=>{const p=Object.values(FO.P)[0];await FO.reply(p,'先點這裡',null)}"); b.wait(1500); ok('文章有人回答',any('|re|' in l and '這塊怎麼活' in l for l in O))
 n=len([l for l in O if '|on|' in l]); b.ev("()=>LB.down()"); b.wait(1200); b.ev("()=>LB.up()"); b.wait(4000); ok('好友上線',len([l for l in O if '|on|' in l])==n+1,O)

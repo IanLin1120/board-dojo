@@ -1,4 +1,4 @@
-"""大富翁高光：自動玩一局 → 有沒有記到、跳到那一刻回放結果一不一樣、短片。hm20.py [地圖] [圈數]"""
+"""環遊地王高光：自動玩一局 → 有沒有記到、跳到那一刻回放結果一不一樣、短片。hm20.py [地圖] [圈數]"""
 from vt import *; import sys,time,base64
 mp=sys.argv[1] if len(sys.argv)>1 else 'jp'; lap=int(sys.argv[2]) if len(sys.argv)>2 else 5
 a=VA(scale=.6); a.ev("IDB.del('kv','mo:save');S.voice=false;S.sound=false;S.nxSec='0';S.moSp='fast';S.lbOk=3;0")

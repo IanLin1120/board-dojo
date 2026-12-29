@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.13（二）：世界末日親身體驗。鏡頭降到地面，被海嘯淹沒、被岩漿噴到、被隕石震飛、被龍捲風捲上高空；
+   環遊地王 v3.13（二）：世界末日親身體驗。鏡頭降到地面，被海嘯淹沒、被岩漿噴到、被隕石震飛、被龍捲風捲上高空；
    鏡頭上的水珠、岩漿、灰塵、裂痕畫在 3D 畫面上面的一層，配合連續震動和真實的噪音音效
    ============================================================ */
 MO.DOOM.twist = ['🌪️', '超級龍捲風', '整座城市被捲上了天空'];
@@ -113,6 +113,6 @@ IM.dome = k => { const Z = MO.Z, c = IM.SKY[k]; if (!Z || !c) return; const m = 
 /* 每一格：雲跟著鏡頭走、慢慢蓋上來，偶爾打一道閃電（亮度不高、間隔 1.8 秒以上） */
 IM.domeT = dt => { const e = IM.dm, Z = MO.Z, t = IM.tm(); if (!e || !Z || !Z.cam) return; e.position.copy(Z.cam.position); const u = e.material.uniforms; u.uA.value = MO.ss(0, 2.2, t) * (IM.end ? Math.max(0, 1 - (t - IM.end) / 1.2) : 1); u.uF.value = Math.max(0, u.uF.value - dt * 2.6); if ((IM.k === 'wave' || IM.k === 'twist') && t > IM.ln && !IM.rm) { IM.ln = t + 1.8 + Math.random() * 2.6; const f = new THREE.Vector3(0, 0, -1).applyQuaternion(Z.cam.quaternion), a = Math.atan2(f.z, f.x) + (Math.random() - .5) * .8; u.uD.value.set(Math.cos(a), .25 + Math.random() * .35, Math.sin(a)); u.uF.value = 1; IM.boom(.22 + Math.random() * .2, .35 + Math.random() * .7); } };
 { const sk = MO.sky; MO.sky = function (dt) { const r = sk.apply(this, arguments), Z = MO.Z; if (IM.on && Z && IM.dm) { IM.domeT(dt || .016); const c = IM.SKY[IM.k], a = IM.dm.material.uniforms.uA.value; if (Z.L) { Z.L.color.lerp(new THREE.Color(c[3]), a * .9); } if (Z.hemi) Z.hemi.color.lerp(new THREE.Color(c[3]), a * .8); } return r; }; }
-/* 離開大富翁或把 App 切到背景：聲音和震動馬上停 */
+/* 離開環遊地王或把 App 切到背景：聲音和震動馬上停 */
 document.addEventListener('visibilitychange', () => { if (document.hidden && IM.on) IM.quiet(); });
 { const cl = MO.close; MO.close = function () { if (IM.on) IM.stop(); return cl.apply(this, arguments); }; }

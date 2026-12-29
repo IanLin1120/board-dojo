@@ -1,6 +1,6 @@
 /* ============================================================
    v3.36：畫面幀率，偵測這台手機最高能跑多少（120、144、165…），玩到一半隨時可以改
-   大富翁放在「視角與畫質」，牌桌放在右上角「⋯」，設定頁也有同一份
+   環遊地王放在「視角與畫質」，牌桌放在右上角「⋯」，設定頁也有同一份
    ・Android 的 App：請手機把螢幕切到對應的更新率，畫面和螢幕才會對得剛剛好
    ・網頁、iPhone 或手機不肯切的時候：每隔固定幾格畫一次，間隔一樣長，不會忽快忽慢
    每台手機不一樣，所以選的數字只存在這台手機，不會跟著備份帶到別台
@@ -37,7 +37,7 @@ const FPS = {
 FPS.load();
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fps]'); if (!b) return; e.stopPropagation(); e.preventDefault(); thud(12); if (b.dataset.fps === 'show') { S.fpsOn = !S.fpsOn; saveS(); FPS.sync(); } else FPS.set(+b.dataset.fps); }, true);
 MO.IC.fps = '<svg class="moI2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="f" stroke="none"><path d="M3.500 16.500a8.500 8.500 0 1 1 17 0z"/></g><path d="M5 18.500a8.500 8.500 0 1 1 14 0"/><path d="m12 14.500 4-4.500"/><circle cx="12" cy="14.500" r="1.200"/></svg>';
-/* 大富翁：視角與畫質裡，排在清晰度下面 */
+/* 環遊地王：視角與畫質裡，排在清晰度下面 */
 { const cs = MO.camSet; MO.camSet = () => { cs(); const sh = sheets[sheets.length - 1], b = sh && sh.body && $('.moCam', sh.body); if (!b) return; const w = el(`<div class="moHd"><div class="lbl">畫面幀率（每秒畫幾格）</div>${FPS.html()}</div>`), a = $('.moHd', b); if (a) a.after(w); else b.prepend(w); }; }
 /* 牌桌：右上角「⋯」 */
 { const mh = PT.menuHtml; PT.menuHtml = () => { const s = mh.call(PT); return PT.el && PT.el.classList.contains('d3') ? s.replace('<button data-x="rule"', `<button data-x="fps"><i>${MO.IC.fps}</i>畫面幀率</button><button data-x="rule"`) : s; };

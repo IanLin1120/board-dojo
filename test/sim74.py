@@ -1,4 +1,4 @@
-"""大富翁 v3.29 平衡：圈數差距、末日前後的資產差距、決勝圈破產。sim74.py 局數 圈數 人數 [地圖]；OV=覆蓋的 JS（例如關掉新規則來比較），NM=名稱"""
+"""環遊地王 v3.29 平衡：圈數差距、末日前後的資產差距、決勝圈破產。sim74.py 局數 圈數 人數 [地圖]；OV=覆蓋的 JS（例如關掉新規則來比較），NM=名稱"""
 import sys, os, time, statistics as st, collections
 from h import App
 import sim62

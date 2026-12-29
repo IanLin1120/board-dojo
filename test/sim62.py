@@ -1,4 +1,4 @@
-"""大富翁平衡模擬（有錢人和窮人的差距、有沒有機會翻身）。sim62.py 局數 圈數 人數 [地圖] ；OV=覆蓋用的 JS（放舊規則來比較）"""
+"""環遊地王平衡模擬（有錢人和窮人的差距、有沒有機會翻身）。sim62.py 局數 圈數 人數 [地圖] ；OV=覆蓋用的 JS（放舊規則來比較）"""
 import sys, os, json, time, statistics as st
 from h import App
 from sim import JS

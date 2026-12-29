@@ -1,4 +1,4 @@
-"""大富翁：開局、代打跑完幾回合不出錯，截圖看 3D"""
+"""環遊地王：開局、代打跑完幾回合不出錯，截圖看 3D"""
 import sys; from h import App
 F=[]
 def ok(n,c,x=''): print(('✓ ' if c else '✗ ')+n,'' if c else x); c or F.append(n)

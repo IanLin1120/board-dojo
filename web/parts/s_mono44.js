@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.12：
+   環遊地王 v3.12：
    1. 觀看下方地圖：把上面的格子和角色先收起來，專心看城市、公路和海岸，可以一路放大到街景
    2. 開新的一局：六個快速按鈕，直接跳到要改的那一區
    ============================================================ */
@@ -37,7 +37,7 @@ MO.qkGo = (B, k) => { const t = $(`[data-s="${k}"]`, B); if (!t) return; thud(10
 MO.qkSpy = sh => { const B = sh.body, nav = el(`<nav class="moQs"><div>${MO.QK.map(([k, n]) => `<button data-q="${k}">${n}</button>`).join('')}</div></nav>`); B.before(nav); nav.onclick = e => { const b = e.target.closest('[data-q]'); if (b) MO.qkGo(B, b.dataset.q); };
   let q = 0; const up = () => { q = 0; const box = $('.moQk', B); if (!box) return; const t0 = B.getBoundingClientRect().top, on = box.getBoundingClientRect().bottom < t0 + 4; nav.classList.toggle('on', on); if (!on) return; let c = 'map'; for (const [k] of MO.QK) { const s = $(`[data-s="${k}"]`, B); if (s && s.getBoundingClientRect().top < t0 + 120) c = k; } if (B.scrollTop + B.clientHeight > B.scrollHeight - 6) c = 'ori'; $$('button', nav).forEach(b => b.classList.toggle('on', b.dataset.q === c)); }; B.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(up); }, {passive: true}); new MutationObserver(() => { if (!q) q = requestAnimationFrame(up); }).observe(B, {childList: true}); };
 
-/* ---------- 大富翁自己的角色：只記在大富翁的設定裡，其他遊戲的角色不會變 ---------- */
+/* ---------- 環遊地王自己的角色：只記在環遊地王的設定裡，其他遊戲的角色不會變 ---------- */
 MO.crew = () => { const ok = x => CAST.some(c => c.id === x), C = (S.moO && S.moO.cs) || [], D = [0, 1, 2, 3].map(Cast.at), R = [0, 1, 2, 3].map(i => ok(C[i]) && C.indexOf(C[i]) === i ? C[i] : null); return R.map((c, i) => { if (c) return c; const n = [D[i], ...D, ...CAST.map(x => x.id)].find(x => ok(x) && !R.includes(x)); return R[i] = n; }); };
 MO.npT = n => `你（${esc(MO.crewN(0))}）和 ${n - 1} 位電腦：${[1, 2, 3].slice(0, n - 1).map(i => esc(MO.crewN(i))).join('、')}。上面的「角色」可以換人`;
 MO.crewN = i => (CAST.find(c => c.id === MO.crew()[i]) || CAST[0]).n;
@@ -45,7 +45,7 @@ MO.crewN = i => (CAST.find(c => c.id === MO.crew()[i]) || CAST[0]).n;
 MO.chSlot = (o, cs, net) => { const c = MO.crew(), N = net ? 1 : o.np || 4; return N < 2 ? '' : `<div class="moWs" style="--n:${N}">${c.slice(0, N).map((id, i) => `<button data-w="${i}" class="${i === cs ? 'on' : ''}"><span style="background:${CAST.find(x => x.id === id).bg}">${chib(id, i === cs ? 'joy' : 'n')}</span><small>${i ? '電腦 ' + i : '你'}</small></button>`).join('')}</div>`; };
 MO.chCard = cs => { const k = CAST.find(x => x.id === MO.crew()[cs]), s = MOD.SK[k.id] || ['', '']; return `<span style="background:${k.bg}">${chib(k.id, 'joy')}</span><div><b>${k.n}</b><em>${s[0]}</em></div><button class="ic" data-hr aria-label="聽聽看聲音">🔊</button><p class="${s[1].length > 50 ? 'lg' : ''}">${s[1]}</p>`; };
 MO.chGrid = (cs, N) => { const c = MO.crew(); return CAST.map(x => { const j = c.slice(0, N).indexOf(x.id); return `<button data-ch="${x.id}" class="${j === cs ? 'on' : j >= 0 ? 'us' : ''}"><span style="background:${x.bg}">${chib(x.id, 'n')}</span><b>${x.n}</b></button>`; }).join(''); };
-MO.chBox = (o, cs, net) => `<div class="lbl moRl" data-s="who"><span>${net ? '你的角色' : '角色與技能'}</span>${net ? '' : `<button data-rl="ai">${MO.IC.fresh}換對手</button><button data-rl="all">${MO.IC.dice}全部隨機</button>`}</div><div class="moWh" data-n="${net ? 1 : o.np || 4}">${MO.chSlot(o, cs, net)}<div class="moWd">${MO.chCard(cs)}</div><div class="moWg">${MO.chGrid(cs, net ? 1 : o.np || 4)}</div></div><div class="small muted hintL">${net ? '進房間後也能再換' : '點上面的頭像，可以自己指定電腦的角色。每次開新局，電腦的角色和交通工具都會重新隨機'}。只換大富翁的角色，其他遊戲不受影響</div>`;
+MO.chBox = (o, cs, net) => `<div class="lbl moRl" data-s="who"><span>${net ? '你的角色' : '角色與技能'}</span>${net ? '' : `<button data-rl="ai">${MO.IC.fresh}換對手</button><button data-rl="all">${MO.IC.dice}全部隨機</button>`}</div><div class="moWh" data-n="${net ? 1 : o.np || 4}">${MO.chSlot(o, cs, net)}<div class="moWd">${MO.chCard(cs)}</div><div class="moWg">${MO.chGrid(cs, net ? 1 : o.np || 4)}</div></div><div class="small muted hintL">${net ? '進房間後也能再換' : '點上面的頭像，可以自己指定電腦的角色。每次開新局，電腦的角色和交通工具都會重新隨機'}。只換環遊地王的角色，其他遊戲不受影響</div>`;
 /* 點到哪裡：換位子、換角色、聽聲音 */
 MO.chHit = (e, cs, B) => { const rl = e.target.closest('[data-rl]'); if (rl) { thud(16); MO.crewRoll(rl.dataset.rl === 'all'); MO.vehUp(B); return {}; } const w = e.target.closest('[data-w]'), c = e.target.closest('[data-ch]'); if (w) { thud(10); return {s: +w.dataset.w}; } if (c) { thud(12); MO.crewSet(cs, c.dataset.ch); if (!cs || c.dataset.ch === MO.crew()[0]) MO.vehOwn(B); Vo.say(c.dataset.ch, 'start'); return {}; } if (e.target.closest('[data-hr]')) { const L = ['start', 'nice', 'laugh', 'taunt']; Vo.say(MO.crew()[cs], L[Math.random() * L.length | 0]); return {}; } return null; };
 /* 只更新有變的地方，整頁不重畫，頭像才不會閃 */

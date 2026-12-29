@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.10（四）：天災與世界末日的動畫
+   環遊地王 v3.10（四）：天災與世界末日的動畫
    ============================================================ */
 MO.rmb = (k, d) => { if (S.sound === false) return; try { const N = Sfx.n; if (k === 'quake') { N(46, 0, d || 2.2, 'sawtooth', .13, 30); for (let i = 0; i < 9; i++) N(70 - i * 3, i * .22, .2, 'square', .07, 34); } else if (k === 'wind') { N(320, 0, 1.5, 'triangle', .04, 700); N(520, 1, 1.4, 'triangle', .045, 260); N(180, .3, 2.4, 'sawtooth', .03, 120); } else if (k === 'boom') { N(150, 0, .5, 'square', .16, 32); N(60, 0, 1.4, 'sawtooth', .2, 24); N(1200, 0, .12, 'triangle', .06, 200); } else if (k === 'fall') { N(1500, 0, .9, 'sine', .05, 260); N(420, .1, .8, 'triangle', .05, 110); } } catch (e) {} };
 MO.jolt = (ms, a) => { const Z = MO.Z, G = Z && Z.geo; if (!G) return Promise.resolve(); const p = G.userData.p0 || (G.userData.p0 = G.position.clone()); G.userData.jn = (G.userData.jn || 0) + 1; const id = G.userData.jn; return MO.anim(ms, q => { if (G.userData.jn !== id) return; const k = a * (1 - q) * (1 - q); G.position.set(p.x + Math.sin(q * ms * .05) * k, p.y + Math.sin(q * ms * .071 + 1) * k * .35, p.z + Math.cos(q * ms * .043) * k); if (q >= 1) G.position.copy(p); }); };

@@ -1,5 +1,5 @@
 name: 新角色語音（報牌、台詞、對話一次做完）
-# 推到 voices-new 分支：每位新角色分四份同時合成，放進 voices/v8（報牌與台詞）和 voices/t1（大富翁對話），提交回同一個分支；其他角色的檔案不動
+# 推到 voices-new 分支：每位新角色分四份同時合成，放進 voices/v8（報牌與台詞）和 voices/t1（環遊地王對話），提交回同一個分支；其他角色的檔案不動
 on:
   push:
     branches: [voices-new]

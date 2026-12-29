@@ -1,4 +1,4 @@
-"""大富翁回放的進度條：真的玩一局 → 整理出來的最後結果要跟當時一樣；拖到各回合，局面要跟整理的一樣、接著演得下去。rp28.py [地圖] [圈數] [寬x高]"""
+"""環遊地王回放的進度條：真的玩一局 → 整理出來的最後結果要跟當時一樣；拖到各回合，局面要跟整理的一樣、接著演得下去。rp28.py [地圖] [圈數] [寬x高]"""
 from vt import *; import sys,time,json
 mp=sys.argv[1] if len(sys.argv)>1 else 'tw'; lap=int(sys.argv[2]) if len(sys.argv)>2 else 5; W,H=map(int,(sys.argv[3] if len(sys.argv)>3 else '412x892').split('x')); bad=0
 def ok(n,c,x=''):

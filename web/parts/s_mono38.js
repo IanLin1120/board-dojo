@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.11（七）：把地形、海、道路、模型組成地球儀，車、人、船、火車動起來
+   環遊地王 v3.11（七）：把地形、海、道路、模型組成地球儀，車、人、船、火車動起來
    ============================================================ */
 /* 沿著一串點鋪一條帶子：每個點橫向三個頂點，貼著地面 */
 GEO.strip = (L, p, y, w, up, uv, o) => { o = o || {}; const P = [], N = [], U = [], n = p.length; let len = 0; for (let i = 0; i < n; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(n - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l; if (i) len += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); for (const s of [-1, 0, 1]) { const x = p[i][0] + nx * s * w / 2, z = p[i][1] + nz * s * w / 2; P.push(x, y(i, x, z) + up - L.drop(x, z), z); N.push(x / GEO.rg, 1, z / GEO.rg); U.push((s + 1) / 2, len / uv); } } const I = []; for (let i = 0; i + 1 < n; i++) for (let s = 0; s < 2; s++) { const q = i * 3 + s; I.push(q, q + 1, q + 3, q + 1, q + 4, q + 3); } return {P, N, U, I}; };

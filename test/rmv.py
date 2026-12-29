@@ -24,16 +24,16 @@ for w,h in ((356,732),(320,640),(732,356)):
         ok(f'{w} {k} 預設私人、可切換',good,[q,p,leak,code]); a.ev("()=>{sheets.slice().forEach(s=>s.close());NET.leave();TN.off()}"); a.wait(260)
     # 大廳進來預設公開；牌桌照選的
     a.ev("NET.lobby('b2',{pub:1})"); a.wait(150); ok('從大廳按開房間預設公開',a.ev("document.querySelector('[data-rmv] .on').textContent")=='🌐 公開'); a.ev("()=>{sheets.slice().forEach(s=>s.close())}"); a.wait(300)
-    # 大富翁：單機設定頁 → 線上對戰
-    a.ev("MN.lobby({map:'tw',lap:20,dice:2,veh:'car',bz:28})"); a.wait(300); ok('大富翁預設私人',a.ev("document.querySelector('[data-rmv] .on').textContent")=='🔒 私人'); f=a.ev(fit)
+    # 環遊地王：單機設定頁 → 線上對戰
+    a.ev("MN.lobby({map:'tw',lap:20,dice:2,veh:'car',bz:28})"); a.wait(300); ok('環遊地王預設私人',a.ev("document.querySelector('[data-rmv] .on').textContent")=='🔒 私人'); f=a.ev(fit)
     if w==356: a.shot('rvm0'); I.append('/tmp/s_rvm0.png')
-    a.ev("()=>document.querySelector('[data-mk]').click()"); a.pg.wait_for_function('MN.R&&document.querySelector(".moRc")',timeout=9000); a.wait(200); c=a.ev("MN.code"); ok('大富翁私人房不外流',a.ev("[MN.pub|0,LB.room()]")==[0,None] and not a.ev("c=>__s.filter(x=>x[0]!=='room'&&x[1].includes(c)).length",c)); f1=a.ev(fit)
+    a.ev("()=>document.querySelector('[data-mk]').click()"); a.pg.wait_for_function('MN.R&&document.querySelector(".moRc")',timeout=9000); a.wait(200); c=a.ev("MN.code"); ok('環遊地王私人房不外流',a.ev("[MN.pub|0,LB.room()]")==[0,None] and not a.ev("c=>__s.filter(x=>x[0]!=='room'&&x[1].includes(c)).length",c)); f1=a.ev(fit)
     if w==356: a.shot('rvm1'); I.append('/tmp/s_rvm1.png')
     a.ev("()=>document.querySelector('[data-rmv] [data-v=\"1\"]').click()"); a.wait(400); ok('改公開',a.ev("[MN.pub,(LB.room()||{}).c,JSON.parse(__s.filter(x=>x[0]==='room'&&x[1].includes('\"ml\"')).pop()[1]).pb]")==[1,c,1]); f2=a.ev(fit)
     if w==356: a.shot('rvm2'); I.append('/tmp/s_rvm2.png')
     a.ev("()=>document.querySelector('[data-rmv] [data-v=\"0\"]').click()"); a.wait(400); ok('改回私人',a.ev("[MN.pub,LB.room()]")==[0,None]); ok('字都放得下',not f[0] and not f1[0] and not f2[0] and f1[2] and f2[2],[f,f1,f2])
     a.ev("()=>{sheets.slice().forEach(s=>s.close());MN.leave()}"); a.wait(400)
-    # 從大廳選大富翁公開 → 取消 → 自己開：不可以還是公開
+    # 從大廳選環遊地王公開 → 取消 → 自己開：不可以還是公開
     a.ev("MN.pw=1;MO.setup(1)"); a.wait(500); ok('帶過來的選擇看得到',a.ev("document.querySelector('[data-rmv] .on').textContent")=='🌐 公開')
     if w==356: a.shot('rvm3'); I.append('/tmp/s_rvm3.png')
     a.ev("()=>{sheets.slice().forEach(s=>s.close())}"); a.wait(300); a.ev("MN.lobby({map:'tw',lap:20,dice:2,veh:'car',bz:28})"); a.wait(300); ok('取消後重開不會變公開',a.ev("document.querySelector('[data-rmv] .on').textContent")=='🔒 私人')

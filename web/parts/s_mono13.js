@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.2：非洲、澳洲地圖（拿掉世界地圖）、新地標、
+   環遊地王 v3.2：非洲、澳洲地圖（拿掉世界地圖）、新地標、
    最後兩圈的翻盤規則、世界毀滅（海嘯／火山／彗星）
    ============================================================ */
 /* ---------- 地圖：非洲 ---------- */
@@ -22,7 +22,7 @@ Object.assign(MTER, {af: {mt: .6, pk: [[.3, 4.0, 2.8, 1.6, 1]], mesa: 1, deco: [
 Object.assign(MO.SHP, {af: 4, au: 2});
 Object.assign(MO.LMP, {af: ['orig', 'djen', 'baob', 'dom'], au: ['orig', 'lite', 'ulu', 'apos']});
 Object.assign(MO.LM5, {'吉力馬札羅': 'kili', '塞倫蓋蒂': 'baob', '馬達加斯加': 'baob', '好望角': 'lite', '廷巴克圖': 'djen', '馬拉喀什': 'djen', '卡薩布蘭加': 'dom', '阿迪斯阿貝巴': 'dom', '路克索': 'pyr', '約翰尼斯堡': 'city', '拉哥斯': 'city', '奈洛比': 'city', '維多利亞瀑布': 'tmt', '烏魯魯': 'ulu', '大洋路': 'apos', '尖峰石陣': 'apos', '墨爾本': 'city', '布里斯本': 'city', '伯斯': 'city', '黃金海岸': 'city', '藍山': 'karst', '凱恩斯': 'lite', '達爾文': 'lite', '艾利斯泉': 'ulu', '塔斯馬尼亞': 'tmt'});
-MO.LMX = {'開普敦': ['tmt'], '吉力馬札羅': ['kili'], '塞倫蓋蒂': ['baob'], '馬達加斯加': ['baob'], '廷巴克圖': ['djen'], '馬拉喀什': ['djen'], '路克索': ['pyr'], '撒哈拉沙漠': ['pyr'], '約翰尼斯堡': ['city'], '雪梨': ['ope', 'arch'], '烏魯魯': ['ulu'], '大洋路': ['apos'], '尖峰石陣': ['apos'], '墨爾本': ['city'], '大堡礁': ['lite']};
+MO.LMX = {'開普敦': ['tmt'], '吉力馬札羅': ['kili'], '塞倫蓋蒂': ['baob'], '馬達加斯加': ['baob'], '廷巴克圖': ['djen'], '馬拉喀什': ['djen'], '路克索': ['pyr'], '撒哈拉沙漠': ['pyr'], '約翰尼斯堡': ['city'], '雪梨': ['steelarch'], '烏魯魯': ['ulu'], '大洋路': ['apos'], '尖峰石陣': ['apos'], '墨爾本': ['city'], '大堡礁': ['lite']};
 /* ---------- 新地標：吉力馬札羅、猴麵包樹、桌山、泥造清真寺、烏魯魯、十二門徒、雪梨港灣大橋 ---------- */
 { const lk = MO.lmk; MO.lmk = k => { const m = M3.m, G = new THREE.Group(), add = (geo, mat, x, y, z) => { const e = new THREE.Mesh(geo, mat); e.position.set(x || 0, y || 0, z || 0); e.castShadow = true; G.add(e); return e; };
     if (k === 'kili') { add(new THREE.CylinderGeometry(.28, .78, .95, 9), m('#7a6650', .9), 0, .475); add(new THREE.CylinderGeometry(.2, .3, .16, 9), m('#f6f8fb', .5), 0, 1.0); add(new THREE.CylinderGeometry(.12, .2, .06, 9), m('#e8eef6', .5), 0, 1.1); add(new THREE.CylinderGeometry(.32, .52, .12, 9), m('#5e8a46', .9), 0, .2); return G; }

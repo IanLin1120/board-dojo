@@ -1,5 +1,5 @@
 /* ============================================================
-   大富翁 v3.16（三）：車禍的司機「飆哥」
+   環遊地王 v3.16（三）：車禍的司機「飆哥」
    單手握方向盤、另一隻手掛在車窗外、身體歪一邊。撞到人之前先喊，撞到之後探頭嗆一句
    ============================================================ */
 MO.drvIn = async C => { const Z = MO.Z; if (!Z || S.t3d === false) return null; let D = MO.drvD; try { if (!D) D = MO.drvD = await T3.doll('drv'); } catch (e) { console.info('司機', e.message); return null; } if (!MO.Z || MO.Z !== Z) return null; D.G.traverse(o => { if (o.isMesh) o.castShadow = false; }); if (D.G.parent) D.G.parent.remove(D.G); const k = .181; D.G.visible = true; C.add(D.G);

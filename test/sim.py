@@ -1,4 +1,4 @@
-"""大富翁規則模擬：沒有畫面、全部電腦，跑很多局，看破產時機、結算差距、金額有沒有算錯"""
+"""環遊地王規則模擬：沒有畫面、全部電腦，跑很多局，看破產時機、結算差距、金額有沒有算錯"""
 import sys, json
 from h import App
 JS = r'''async (cfg)=>{ S.voice=false; const M0={}; const no=async()=>{}, keep=['w','anim','banner','say','build','hop','jump','dice','fly','fx','fxA','boom','shake','launch','hit','show','float','coins','flash','rumble','vib','tileFx','doomFx','rideFx','descend','relay','focus','home','mark','giftDraw','geoFx','draw','bar','save','hl','bubble'];

@@ -1,4 +1,4 @@
-"""大富翁的結算、各種選擇視窗：直式橫式量按鈕。moend28.py [寬x高,…]"""
+"""環遊地王的結算、各種選擇視窗：直式橫式量按鈕。moend28.py [寬x高,…]"""
 import sys; A=sys.argv[1:]; from h import App; from hud import MK; from eq28 import EQ; from end28 import POS; from vt import sheet
 SZ=[tuple(map(int,x.split('x'))) for x in (A[0] if A else '356x732,844x390,732x356').split(',')]; tot=0
 IT=[('加蓋',"MO.choose('🏗️ 回到起點，要加蓋嗎？','可以選自己的地加蓋，最多 2 次，照現在的行情付錢。<br><small>你的現金 $229,990，有 4 塊地可以加蓋。</small>',[['go','選地加蓋','pri'],['no','先不要']])"),

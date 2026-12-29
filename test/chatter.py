@@ -1,4 +1,4 @@
-"""跑一段大富翁，記錄每個人說了什麼：多久說一句、同一個人多久會重複同一句、對話有沒有接起來；再檢查輪到我的提醒。chatter.py [虛擬分鐘]"""
+"""跑一段環遊地王，記錄每個人說了什麼：多久說一句、同一個人多久會重複同一句、對話有沒有接起來；再檢查輪到我的提醒。chatter.py [虛擬分鐘]"""
 from vt import *; import sys,time,collections
 mins=float(sys.argv[1]) if len(sys.argv)>1 else 8
 a=VA(scale=.3); a.ev("IDB.del('kv','mo:save');localStorage.removeItem('mtBag');S.voice=false;S.sound=false;S.nxSec='0';S.moSp='mid';0"); a.ev("MO.start({map:'jp',lap:20,dice:2,np:4,lv:3,catch:1,bz:28});0"); a.wait(5000); a.on(); a.ev("{const b=Date.now()-__T.t;Date.now=()=>Math.round(b+__T.t)};0")

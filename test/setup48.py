@@ -1,4 +1,4 @@
-"""大富翁開局頁：滿版分頁、選角色與技能、不影響其他遊戲、線上房間換角色。setup48.py [l] [dark]"""
+"""環遊地王開局頁：滿版分頁、選角色與技能、不影響其他遊戲、線上房間換角色。setup48.py [l] [dark]"""
 import sys; from h import App; from PIL import Image
 L='l' in sys.argv[1:]; W,H=(732,356) if L else (356,732); a=App(W,H,scale=2)
 a.ev("()=>{S.voice=false;S.sound=false;S.cast=['jun','gin','yue','jiao'];S.moO=null;"+("S.theme='dark';applyTheme();" if 'dark' in sys.argv else '')+"}"); a.ev("MO.setup();0"); a.wait(1300); F=[]

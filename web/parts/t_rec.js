@@ -15,11 +15,11 @@ const REC = { KEEP: 120, cur: null, list: () => DB.ptr = DB.ptr || [],
   del(id) { DB.ptr = REC.list().filter(x => x.id !== id); put('ptr', DB.ptr); IDB.del('kv', 'ptr:' + id).catch(() => {}); },
   /* ---------- 全部遊戲的紀錄 ----------
      打開先看到每一種遊戲各有幾局，點了才列出那一種的對局 */
-  G: k => k === 'mo' ? '大富翁' : GAMES[k] ? GAMES[k].n : PGS[k].n, MO: [],
+  G: k => k === 'mo' ? '環遊地王' : GAMES[k] ? GAMES[k].n : PGS[k].n, MO: [],
   /* 三種來源整理成同一種格式。w：0 贏、1 輸、-1 和局、-2 不分輸贏 */
   all() { const T = REC.list().map(x => ({src: 'p', id: x.id, k: x.k, t: x.t, w: x.w === 0 ? 0 : x.w < 0 ? -1 : 1, net: x.net, fav: x.fav, d: x.d, tt: x.nm ? (TB[x.k] && TB[x.k].two ? [x.nm[2]] : x.nm.slice(1, 4)).filter(Boolean).join('、') : x.net ? '線上對局' : '電腦', mt: [`${x.n} 步`, x.sc != null ? `檢討 ${x.sc} 分` : '']})),
       B = DB.recs.filter(r => GAMES[r.g]).map(r => { const a = ANC.tag(r); return {src: 'b', id: r.id, k: r.g, t: r.t, w: r.r ? r.r.w < 0 ? -1 : r.me > 1 ? -2 : r.r.w === r.me ? 0 : 1 : -2, net: r.net, fav: r.fav, tt: r.net ? r.net : r.lv ? 'AI ' + LV[r.lv - 1][0] : r.me === 3 ? 'AI 對打' : '雙人對局', mt: [`${r.s.mv.length} 手`, a ? a.replace(/^・📊 /, '') : '', !r.r ? '沒下完' : r.me > 1 && r.r.w >= 0 ? `${GAMES[r.g].s[r.r.w]}方勝` : '']}; }),
-      M = REC.MO.map(r => { const m = MOD.MAPS[r.map] || {}, ok = r.pl != null; return {src: 'm', id: r.id, k: 'mo', t: r.at, w: ok ? r.pl ? 1 : 0 : -2, net: r.net, fav: r.fav, rk: ok ? `第 ${r.pl + 1} 名` : '', tt: `${m.ic || ''} ${m.n || '大富翁'}`, mt: [r.lap ? `${r.lap} 圈` : '', ok && r.as != null ? `資產 $${n$(r.as)}` : r.w || '']}; });
+      M = REC.MO.map(r => { const m = MOD.MAPS[r.map] || {}, ok = r.pl != null; return {src: 'm', id: r.id, k: 'mo', t: r.at, w: ok ? r.pl ? 1 : 0 : -2, net: r.net, fav: r.fav, rk: ok ? `第 ${r.pl + 1} 名` : '', tt: `${m.ic || ''} ${m.n || '環遊地王'}`, mt: [r.lap ? `${r.lap} 圈` : '', ok && r.as != null ? `資產 $${n$(r.as)}` : r.w || '']}; });
     return T.concat(B, M).sort((a, b) => b.t - a.t); },
   day(t) { const d = new Date(t), z = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), n = Math.round((z(new Date()) - z(d)) / 864e5); return n === 0 ? '今天' : n === 1 ? '昨天' : `${d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '/' : ''}${d.getMonth() + 1}/${d.getDate()}（${'日一二三四五六'[d.getDay()]}）`; },
   hm: t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); },

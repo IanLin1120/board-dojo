@@ -11,7 +11,7 @@ t('首頁',"()=>{}"); t('開新局',"()=>{MO.setup()}"); t('設定',"()=>{const 
 for tab in ('Home','Learn','Play','Ana','Pz'): t('分頁'+tab,"t=>{try{go(t)}catch(e){}}".replace('t=>','()=>').replace('go(t)',f"goTab?goTab('{tab}'):0"))
 for k in ('te','mj','b2','dk','cc','gm'): t('牌桌'+k,"()=>{S.ptSeen=Object.fromEntries(Object.keys(PGS).map(k=>[k,1]));PT.open('%s',{o:TB['%s'].opts?PT.optDef('%s'):undefined})}"%(k,k,k),3500)
 from hud import MK
-a.ev(MK,['tw',.18,'']); a.wait(5000); L=a.ev(J); print('大富翁',len(L) or 'OK'); [print('    ',x) for x in L]
+a.ev(MK,['tw',.18,'']); a.wait(5000); L=a.ev(J); print('環遊地王',len(L) or 'OK'); [print('    ',x) for x in L]
 for n,js in (('玩家卡',"MO.info(MO.g.P[3])"),('地產',"MO.owners()"),('一塊地',"MO.tileInfo(MO.g.T.findIndex(x=>x.t==='prop'))"),('對話',"MO.chatOpen?MO.chatOpen():MT.open()"),('紀錄2',"MO.logOpen()"),('任務',"MO.msOpen&&MO.msOpen()")):
     try: a.ev("()=>{"+js+"}")
     except Exception as e: print(n,'開不了',str(e)[:90]); continue

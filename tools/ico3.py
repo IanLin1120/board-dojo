@@ -1,4 +1,4 @@
-"""製作大富翁的立體圖示 → web/ico3.json（webp，160px）。ico3.py [只做哪幾個] ；加 look 會排成總表 /tmp/ico3.png"""
+"""製作環遊地王的立體圖示 → web/ico3.json（webp，160px）。ico3.py [只做哪幾個] ；加 look 會排成總表 /tmp/ico3.png"""
 import sys,os,json,base64,io; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); sys.path.insert(0,R+'/test'); from h import App; from PIL import Image,ImageDraw
 Z=160; P=R+'/web/ico3.json'; D=json.load(open(P)) if os.path.exists(P) else {}
 a=App(356,732,scale=1); a.ev("(async()=>{await T3.init();return 1})()"); a.pg.add_script_tag(path=R+'/tools/ico3.js')

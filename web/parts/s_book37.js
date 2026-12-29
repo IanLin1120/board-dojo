@@ -203,7 +203,7 @@ const ptyArtX = k => k === 'mj' ? `<span class="tuMj">${[31, 32, 33].map(x => TL
   /* 點圖片＝下一步，不是放大 */ BK.tapd = e => BK.tu && TUT.tap(e); }
 { const r0 = PT.rule; PT.rule = cb => TUT.has(PT.k) ? TUT.open(PT.k, typeof cb === 'function' ? cb : null) : r0(cb); }
 { const r1 = MO.rules; TUT.moR = () => { const r = r1.call(MO), s = sheets[sheets.length - 1]; if (s && s.el && BK.el) s.el.style.zIndex = 130; return r; }; MO.rules = () => TUT.open('mo'); }
-/* 大富翁第一次進去也先翻教學 */
+/* 環遊地王第一次進去也先翻教學 */
 { const o1 = MO.open; MO.open = function () { const a = arguments; if (TUT.first('mo')) return TUT.open('mo', () => o1.apply(MO, a)); return o1.apply(MO, a); }; }
 /* 線上：第一次開某種牌桌的房間，等人的時候先翻教學；對局一開始就自動收起來 */
 { const n0 = NET.lobby; NET.lobby = function (k) { const r = n0.apply(this, arguments); if (PGS[k] && TUT.first(k)) setTimeout(() => { if (NET.sh && !BK.el && !PT.el) TUT.open(k); }, 700); return r; };

@@ -1,4 +1,4 @@
-"""大富翁語音留言：iPhone 錄的（名稱帶空白、MP4）安卓收得到、播得出來；安卓錄的 iPhone 收得到；檔案太大或對方播不了 WebM 會轉 WAV；舊版也收得到。voice34.py"""
+"""環遊地王語音留言：iPhone 錄的（名稱帶空白、MP4）安卓收得到、播得出來；安卓錄的 iPhone 收得到；檔案太大或對方播不了 WebM 會轉 WAV；舊版也收得到。voice34.py"""
 from net import *
 from h import serve
 import base64
