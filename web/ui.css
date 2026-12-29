@@ -1289,7 +1289,7 @@ body:has(.hl3) #fx{opacity:0!important}
 .bdM,.bdB{display:inline-block;width:1.05rem;height:1.05rem;border-radius:50%;margin-right:.28rem;vertical-align:-.2rem;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(8,40,18,.75) 3px 5px),radial-gradient(circle at 35% 30%,#8ad884,#2a7a38);box-shadow:0 1px 2px rgba(0,0,0,.45)}.bdM.c1{background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(150,90,0,.6) 3px 5px),radial-gradient(circle at 35% 30%,#fff0a8,#e3a41f)}.bdB{background:radial-gradient(circle at 35% 30%,#b6e0ff,#1c5fb0 75%)}.bdB.c1{background:radial-gradient(circle at 35% 30%,#ffe0b0,#c8741c 75%)}.dkC .bdM{width:1.5rem;height:1.5rem;margin:0}
 .pgR{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.2rem 0 .1rem}.pgN{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:3.1rem;border-radius:14px;background:rgba(255,246,222,.08);box-shadow:inset 0 0 0 1px rgba(240,210,140,.22);color:#fdf3dc}.pgN b{font-size:1.65rem;font-weight:900;min-width:2.1rem;text-align:center;font-variant-numeric:tabular-nums}.pgN small{font-size:.86rem;opacity:.9;font-weight:700}.pgN .bdB{width:1.35rem;height:1.35rem;margin:0}
 .bdF{flex:1;min-height:0;display:grid;place-items:center;padding:.2rem .3rem 3.6rem}.bdF canvas{border-radius:14px;display:block}
-.gmA .bdA{position:absolute;inset:0;display:grid;place-items:center}.gmA .bdA canvas{width:min(100%,13rem);height:auto;max-height:100%}.hlBd2{display:grid;place-items:center;margin:.5rem 0}.hlBd2 canvas{border-radius:14px;box-shadow:0 6px 16px rgba(80,45,10,.28)}
+.gmA .bdA{position:absolute;inset:0;display:grid;place-items:center}.gmA .bdA canvas{width:min(100%,13rem);height:auto;max-height:100%}.gmA .bdA canvas:is([data-bda=wm],[data-bda=pg]){width:100%;height:100%;object-fit:cover}.hlBd2{display:grid;place-items:center;margin:.5rem 0}.hlBd2 canvas{border-radius:14px;box-shadow:0 6px 16px rgba(80,45,10,.28)}
 .pty.land .pgR{margin:0}.pty.land .pgN{min-height:2.5rem}.pty.land .bdT>div{min-height:1.8rem}
 .hlBd2.wm canvas,.hlBd2.pg canvas{box-shadow:none;border-radius:0}
 #pt8 .rpE[hidden]{display:none}
@@ -1416,3 +1416,16 @@ em.nrD{position:absolute;right:-.3rem;top:-.35rem;min-width:1.3rem;height:1.3rem
 .licI p{margin:.8rem 0 1rem;line-height:1.7}.licI dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1rem;margin:0;padding:1rem 1.1rem;border-radius:16px;background:var(--card2,var(--card))}.licI dt{color:var(--muted);white-space:nowrap}.licI dd{margin:0;overflow-wrap:anywhere}
 .shFoot.licF{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.licF .btn{width:100%;margin:0}
 .licT{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.75;color:var(--fg);user-select:text;-webkit-user-select:text}
+
+/* v3.45 十三支直式：五張牌一定放得進同一排 */
+.pty:not(.land) .tsR .pc{--w:min(3.2rem,calc((100vw - 9rem)/5),6vh)}.pty:not(.land) .tsR>div{min-width:0;min-height:min(4.55rem,9vh)}
+/* 99 的總數：爆掉時（h3）不能套到標題的排法 */
+.pty .n9C,.pty .n9C.h2,.pty .n9C.h3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;margin:auto;letter-spacing:normal}.pty .n9C::before,.pty .n9C::after{content:none}.pty .n9C>small{margin:0}
+/* 直式：中間的提示框會碰到左右名牌時，才縮窄換行（T3.labels 量過以後加 mid45） */
+.pty.d3:not(.land) .mid45{max-width:var(--mid,46vw)!important;white-space:normal;text-wrap:balance;text-align:center;overflow-wrap:anywhere}
+/* v3.45 上下相鄰的卡片、按鈕、選項、輸入框一律留空隙（原本只有幾種組合有寫，其他組合會貼在一起或重疊）。
+   權重很低，個別畫面自己寫的間距優先 */
+:where(.pgInner,.pgBody,#plC,#anC,#pzC,#playBody,#anBody,#pzBody,#lnBody,#setBody,.shBody,.licW,.lnP,.setG,.pzR,.anR,.shSec)>:where(.card,.btn.block,.row2,.callout,.seg,.setC,.btnCol,.btn,details,button.setR,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,.sec,.info,.rec)+:where(.card,.btn.block,.row2,.callout,.seg,.setC,.btnCol,details,button.setR,textarea,.sec,.info,.rec):not(x-0){margin-top:.8rem}
+:where(.pgInner,.pgBody,#plC,#anC,#pzC,#playBody,#anBody,#pzBody,#lnBody,#setBody,.shBody,.card)>:where(.row2,.btn.block,.seg,textarea,input[type=text],.callout)+:where(.btn.block,.row2,.seg,textarea,.callout,.btnCol):not(x-0){margin-top:.75rem}
+/* 大廳的房間卡片：間隔和其他卡片一致 */
+:where(.lbW,.lbB,.shBody,.lbRm,.pgInner) .card.pad+.card.pad:not(x-0){margin-top:.7rem}.rec+.rec,.rec+.card{margin-top:.7rem}
