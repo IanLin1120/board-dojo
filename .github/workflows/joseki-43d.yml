@@ -1,0 +1,18 @@
+name: v3.43 圍棋：先收已經算好的
+on:
+  push:
+    branches: [joseki-43]
+    paths: ['.github/workflows/joseki-43d.yml']
+permissions: {contents: write, actions: read}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p tools/jo2/part
+          for r in 52402200304 52402563053 52402445990 52403262043; do
+            for n in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$r/artifacts?per_page=100" -q '.artifacts[]|select(.name|startswith("j-"))|.name'); do rm -rf dl; gh run download $r -n $n -D dl || continue; for f in dl/*.json; do b=$(basename $f); [ "$r" = 52402563053 ] && b="l1_$b"; cp $f tools/jo2/part/$b; done; done; done
+          ls tools/jo2/part | wc -l
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add tools/jo2/part; git commit -q -m "定石：先收已經算好的 [skip ci]"; git pull -q --rebase; git push

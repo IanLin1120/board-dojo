@@ -27,14 +27,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        g: [0, 1, 2, 3, 4, 5]
+        g: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: kg, path: kg}
       - name: 探索
         run: |
-          chmod +x kg/katago; mkdir -p out; L=$(ls -t tools/jo2/list*.json | sort -V | tail -1); echo $L; KG=$PWD/kg/katago NET=$PWD/kg/net.bin.gz CFG=$PWD/kg/k.cfg timeout 18000 python3 -u tools/jo2/evalpos.py $L ${{ matrix.g }} 6 | cut -c1-200 || true
+          chmod +x kg/katago; mkdir -p out; L=$(ls -t tools/jo2/list*.json | sort -V | tail -1); echo $L; KG=$PWD/kg/katago NET=$PWD/kg/net.bin.gz CFG=$PWD/kg/k.cfg timeout 18000 python3 -u tools/jo2/evalpos.py $L ${{ matrix.g }} 8 | cut -c1-200 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "j-${{ strategy.job-index }}", path: out, retention-days: 5}
