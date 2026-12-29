@@ -43,7 +43,7 @@ def _():
     go("PZ.open(PZ.cur.p);PZ.ai()", 1500); a.tap('.sheet [data-v="+"]'); a.wait(1500); cap('pz_ai', '.trC', h=390, dy=-30); cap('pz_tree', '.trR', h=390); a.wait(8000); go("DLY.open('go')", 1800); cap('daily', y=80, h=350)
 @G('learn')
 def _():
-    go("setGame('go');showTab('Learn')", 900); cap('learn', y=70, h=400); go("[...document.querySelectorAll('#lnTools button')].find(x=>/定石/.test(x.textContent)).click()"); J("document.querySelectorAll('#lnBody .pl')[1].click()", 1800); cap('joseki', '#lnBody canvas', h=440)
+    go("setGame('go');showTab('Learn')", 900); cap('learn', y=70, h=400); go("[...document.querySelectorAll('#lnTools button')].find(x=>/定石/.test(x.textContent)).click()"); J("JO.open('33dbl')", 1800); cap('joseki', y=70, h=640); J("JO.back(); LN.mode='fu'; LN.render(); $('#pgLearn .pgBody').scrollTop = 0", 1500); cap('josfu', y=70, h=640)
 MJT = "const g=MjGame({base:3,per:1,seed:9});g.dealer=0;g.deal();g.tg=[0,0,1,0];g.wait={};for(let i=0;i<240&&g.phase!=='end';i++){if(g.phase==='draw')g.draw();else if(g.phase==='act')g.discard(mjAiDiscard(g,g.turn,2));else{const A=[1,2,3].map(j=>(g.last.p+j)%4).map(q=>{const c=mjClaims(g.hands[q],g.melds[q],g.last.k,q===(g.last.p+1)%4).filter(x=>x.a!=='hu');const r=c.length&&mjAiClaim(g,q,c,2);return r&&r.a!=='hu'?[q,r]:null}).filter(Boolean);if(A[0])g.claim(A[0][0],A[0][1]);else g.pass()}if(g.disc[0].length>5&&g.turn===0&&g.phase==='act')break}PT.open('mj',{resume:g,lv:2})"
 @G('mj')
 def _():

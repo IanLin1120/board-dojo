@@ -19,8 +19,4 @@ R.update(app='1.0.2',apkName='1.0.0',minApk='1.0.0'); a.ev("(async()=>{const h='
 for i in range(3): a.pg.goto(f'http://127.0.0.1:{a.port}/index.html'); a.w(900); print('⑦ 第',i+1,'次開啟 ready=',a.ev("!!window.__ready"))
 print('自動退回內建',a.ev("APP_VERSION")); a.ev("sheets.slice().forEach(s=>s.close())")
 a.ev("showTab('Set')"); a.click('[data-a=updShare]'); a.w(300); a.click('[data-s=qr]'); a.w(900); a.shot('u5'); a.ev("sheets.slice().forEach(s=>s.close())"); a.w(300)
-# 定石
-a.ev("setGame('go');showTab('Learn')"); a.click('[data-md=jo]'); a.click('[data-jo=j33]'); a.w(200)
-for m in 'C3 C4 D3 F3 F2 G2 E3 F4 E4 E5 D5 B5 D6 E6 E7 F7'.split(): a.ev(f"JO.go(JO.node().k.find(x=>x.m==='{m}'))"); a.w(40)
-a.w(300); a.shot('j1'); print('飛刀',a.ev("JO.node().t")[:40]); a.ev("document.querySelector('#pgLearn .pgBody').scrollTop=380"); a.w(200); a.shot('j2'); a.click('[data-jb="0"]'); a.w(100); a.ev("JO.off('K10')"); a.until("document.querySelector('#ofR .why')",30000); a.w(200); a.shot('j3'); a.ev("sheets.slice().forEach(s=>s.close())"); a.w(300); a.click('[data-jb=quiz]'); a.w(500); a.click('.shBody [data-t]'); a.w(400); a.shot('j4'); a.ev("sheets.slice().forEach(s=>s.close())"); a.w(300); a.click('[data-jb=ai]'); a.until("JO.cur.an&&JO.cur.an!=='load'",30000); print('現場評估',a.ev("document.querySelector('#joR').innerText").replace('\n',' ')[:200])
-print(a.err); sheet(['u1','u2','u3','u4','u5'],'/tmp/o1.png'); sheet(['j1','j2','j3','j4'],'/tmp/o2.png')
+print(a.err); sheet(['u1','u2','u3','u4','u5'],'/tmp/o1.png')
